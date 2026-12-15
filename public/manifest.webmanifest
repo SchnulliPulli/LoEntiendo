@@ -1,10 +1,20 @@
 {
-  "name": "LoEntiendo",
+  "id": "./",
+  "name": "LoEntiendo – Spanisch von A1 bis C2",
   "short_name": "LoEntiendo",
   "description": "Spanisch lernen von A1 bis C2",
+  "lang": "de",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#fffaf2",
   "theme_color": "#c8102e",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
 }
