@@ -7,6 +7,7 @@ import type { AnswerResult, Exercise } from '../types';
 import { LookupPanel } from './LookupPanel';
 import { BuddyBubble, type Line } from './Buddy';
 import { buddyLine, moodFor } from '../lib/buddy';
+import { requestMic } from '../lib/consent';
 import { sfx } from '../lib/sfx';
 
 interface Props {
@@ -291,7 +292,8 @@ function Speak({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'speak'
   const [heard, setHeard] = useState<string | null>(null);
   const [err, setErr] = useState('');
   const stop = useRef<() => void>(() => {});
-  const start = () => {
+  const start = async () => {
+    if (!(await requestMic())) return;
     setErr(''); setRec(true);
     stop.current = listen(settings.dialect, {
       onResult: (t) => {

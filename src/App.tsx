@@ -10,6 +10,7 @@ import { GrammarList, GrammarTopicPage } from './pages/Grammar';
 import LessonPage from './pages/LessonPage';
 import Listening from './pages/Listening';
 import Partner from './pages/Partner';
+import Privacy from './pages/Privacy';
 import Path from './pages/Path';
 import Placement from './pages/Placement';
 import Progress from './pages/Progress';
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="nachschlagen" element={<Reference />} />
           <Route path="ueben" element={<Practice />} />
           <Route path="lernpartner" element={<Partner />} />
+          <Route path="datenschutz" element={<Privacy />} />
           <Route path="*" element={<p>Seite nicht gefunden.</p>} />
         </Route>
       </Routes>

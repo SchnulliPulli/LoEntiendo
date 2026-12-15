@@ -4,16 +4,25 @@ import type { Settings } from '../types';
 export const ttsText = (s: string) =>
   s.replace(/\([^)]*\)/g, ' ').replace(/,\s*-\w+/g, '').replace(/,\s*(el|la|los|las)\b/g, '').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
 
+/** Stimme wählen; mit `localOnly` nur Stimmen, die auf dem Gerät erzeugt werden (keine Übertragung). null = keine erlaubte Stimme. */
+export function pickVoice(lang: string, localOnly: boolean): SpeechSynthesisVoice | null | undefined {
+  const all = window.speechSynthesis.getVoices().filter((x) => x.lang.replace('_', '-').startsWith('es'));
+  const voices = localOnly ? all.filter((x) => x.localService) : all;
+  if (localOnly && all.length && !voices.length) return null;
+  return voices.find((x) => x.lang.replace('_', '-') === lang && x.localService) ?? voices.find((x) => x.lang.replace('_', '-') === lang) ?? voices.find((x) => x.localService) ?? voices[0];
+}
+/** Spanische Stimmen mit Angabe, ob sie lokal laufen */
+export const spanishVoices = () => (ttsSupported() ? window.speechSynthesis.getVoices().filter((x) => x.lang.startsWith('es')) : []);
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'>, onEnd?: () => void, opt: { pitch?: number; onStart?: () => void; onWord?: () => void } = {}) {
+export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'> & { localVoices?: boolean }, onEnd?: () => void, opt: { pitch?: number; onStart?: () => void; onWord?: () => void } = {}) {
   if (!ttsSupported()) return onEnd?.();
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(ttsText(text));
   u.lang = s.dialect;
   u.rate = s.ttsRate;
-  const voices = window.speechSynthesis.getVoices();
-  const v = voices.find((x) => x.lang === s.dialect) ?? voices.find((x) => x.lang.startsWith('es'));
+  const v = pickVoice(s.dialect, !!s.localVoices);
+  if (v === null) return onEnd?.(); // nur lokale Stimmen erlaubt, aber keine vorhanden
   if (v) u.voice = v;
   if (opt.pitch) u.pitch = opt.pitch;
   u.onstart = () => opt.onStart?.();

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Buddy, JokeBubble, type Mood } from '../components/Buddy';
 import { DIALOGUES, dialogueById, type Dialogue, type Reply } from '../content/dialogues';
 import { similarity } from '../lib/normalize';
+import { requestMic } from '../lib/consent';
 import { sfx } from '../lib/sfx';
 import { listen, sttSupported } from '../lib/speech';
 import { buddySay, buddyStop } from '../lib/voice';
@@ -105,8 +106,8 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
     }, r.q === 2 ? 900 : 1800);
   }
 
-  function mic() {
-    if (rec) return;
+  async function mic() {
+    if (rec || !(await requestMic())) return;
     setHeard(''); setRec(true);
     listen(settings.dialect, {
       onResult: (text) => {

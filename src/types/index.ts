@@ -187,6 +187,8 @@ export interface Settings {
   /** Name für den Lernnachweis */
   learnerName: string;
   jokes: 'off' | 'clean' | 'adult'; // Lolas Witze
+  micConsent: boolean; // Einwilligung Spracherkennung
+  localVoices: boolean; // nur auf dem Gerät erzeugte Stimmen verwenden
 }
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)

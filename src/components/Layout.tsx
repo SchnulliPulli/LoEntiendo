@@ -1,3 +1,4 @@
+import { MicConsent } from './MicConsent';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLevel, useProgress } from '../store';
@@ -67,6 +68,7 @@ export function Layout() {
           </div>
         </header>
         <main className="content"><Outlet /></main>
+        <MicConsent />
       </div>
       <Celebrations />
     </div>

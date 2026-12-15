@@ -60,6 +60,12 @@ export default function Settings() {
           <select value={s.theme} onChange={(e) => { actions.setSettings({ theme: e.target.value as typeof s.theme }); }}>
             <option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
       </div>
+      <h2>Datenschutz</h2>
+      <div className="card form">
+        <label className="check"><input type="checkbox" checked={s.localVoices} onChange={(e) => actions.setSettings({ localVoices: e.target.checked })} /> Nur Stimmen auf dem Gerät verwenden (keine Online-Stimmen, kein Text verlässt das Gerät)</label>
+        <label className="check"><input type="checkbox" checked={s.micConsent} onChange={(e) => actions.setSettings({ micConsent: e.target.checked })} /> Einwilligung Spracherkennung (Audio wird zur Erkennung an den Browser-Anbieter gesendet)</label>
+        <p className="muted">Keine Cookies, kein Tracking, kein Konto – dein Lernstand bleibt auf deinem Gerät. <Link to="/datenschutz">Datenschutzhinweise lesen</Link></p>
+      </div>
       <h2>Daten</h2>
       <div className="card row">
         <Link className="btn primary" to="/sync">💾 Datensicherung &amp; Sync</Link>

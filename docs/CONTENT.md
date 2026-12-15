@@ -71,3 +71,4 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Stil**: Einstellungen → Darstellung: „Verspielt“ (Lola, Töne, Animationen) oder „Akademisch“ (Serifen, ruhig, ohne Animationen).
 - **Witze** (`content/jokes.ts`): Aufbau + Pointe (es/de) + optionale Sprachnotiz. `tag`: tonto, gramatica (harmlos), morbido, picante (nur bei Einstellung „Frech (ab 18)“). Eigene Witze bzw. verbreitete Volkswitze, keine Verlagsinhalte.
 - **Pfeile** (← → ↑ ↓ ↔ ⇒ …) kommen aus der Mini-Schrift `src/assets/arrows.woff2` (per `unicode-range`), damit sie überall groß und gleich aussehen. Neu erzeugen: `python3 scripts/make-arrow-font.py`.
+- **Datenschutz** (`pages/Privacy.tsx`, Route `/datenschutz`): Angaben zur verantwortlichen Person in `src/content/legal.ts` eintragen (leere Felder werden auf der Seite gelb markiert). Vor der ersten Spracherkennung holt `lib/consent.ts` eine Einwilligung ein; „Nur Stimmen auf dem Gerät“ (`settings.localVoices`) nutzt ausschließlich lokale Stimmen.
