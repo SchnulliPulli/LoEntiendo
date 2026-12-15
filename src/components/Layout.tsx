@@ -1,0 +1,46 @@
+import { NavLink, Outlet } from 'react-router-dom';
+import { useProgress } from '../store';
+import { levelFromXp, todayKey } from '../lib/xp';
+
+const NAV = [
+  ['/', '🏠', 'Start'],
+  ['/lernpfad', '🗺️', 'Lernpfad'],
+  ['/grammatik', '📖', 'Grammatik'],
+  ['/wortschatz', '🧠', 'Wortschatz'],
+  ['/hoeren', '🎧', 'Hören'],
+  ['/lesen', '📰', 'Lesen'],
+  ['/sprechen', '🎤', 'Sprechen'],
+  ['/schreiben', '✍️', 'Schreiben'],
+  ['/pruefungen', '🎓', 'Prüfungen'],
+  ['/fortschritt', '📊', 'Fortschritt'],
+  ['/einstellungen', '⚙️', 'Einstellungen'],
+] as const;
+
+export function Layout() {
+  const p = useProgress();
+  const { lvl } = levelFromXp(p.xp);
+  const today = p.dayXp[todayKey()] ?? 0;
+  return (
+    <div className="shell">
+      <aside className="side">
+        <NavLink to="/" className="brand">¡Lo<b>Entiendo</b>!</NavLink>
+        <nav aria-label="Hauptnavigation">
+          {NAV.map(([to, icon, label]) => (
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
+              <span aria-hidden>{icon}</span><span className="lbl">{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+      <div className="main">
+        <header className="top">
+          <span title="Tage in Folge">🔥 {p.streak}</span>
+          <span title="Heute / Tagesziel">🎯 {today}/{p.settings.dailyGoalXp} XP</span>
+          <span title="Gesamt-XP">⭐ {p.xp} · Lv {lvl}</span>
+          {p.placement && <span className="badge">{p.placement.level}</span>}
+        </header>
+        <main className="content"><Outlet /></main>
+      </div>
+    </div>
+  );
+}

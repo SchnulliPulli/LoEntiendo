@@ -1,0 +1,272 @@
+import { useMemo, useRef, useState } from 'react';
+import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
+import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
+import { useProgress } from '../store';
+import type { AnswerResult, Exercise } from '../types';
+
+interface Props {
+  exercises: Exercise[];
+  onFinish: (r: { correct: number; total: number; wrongIds: string[] }) => void;
+  onAnswer?: (ex: Exercise, res: AnswerResult) => void;
+}
+
+type Submit = (res: AnswerResult, shown: string) => void;
+
+export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
+  const [i, setI] = useState(0);
+  const [fb, setFb] = useState<{ res: AnswerResult; shown: string } | null>(null);
+  const stats = useRef({ correct: 0, wrong: [] as string[] });
+  const ex = exercises[i];
+  const total = exercises.length;
+
+  if (!ex) return null;
+  const submit: Submit = (res, shown) => {
+    if (fb) return;
+    if (res !== 'wrong') stats.current.correct += res === 'correct' ? 1 : 0.5;
+    else stats.current.wrong.push(ex.id);
+    setFb({ res, shown });
+    onAnswer?.(ex, res);
+  };
+  const next = () => {
+    if (i + 1 >= total) onFinish({ correct: stats.current.correct, total, wrongIds: stats.current.wrong });
+    else { setI(i + 1); setFb(null); }
+  };
+
+  return (
+    <div className="player">
+      <div className="progressbar" role="progressbar" aria-valuenow={i} aria-valuemax={total}>
+        <span style={{ width: `${(i / total) * 100}%` }} />
+      </div>
+      <div className="card ex" key={ex.id}>
+        <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} />
+        {fb && (
+          <div className={`feedback ${fb.res}`} role="status">
+            <strong>{fb.res === 'correct' ? '✓ Richtig!' : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>
+            {fb.res !== 'correct' && <p>Lösung: <b>{fb.shown}</b></p>}
+            {ex.explanation && <p className="muted">{ex.explanation}</p>}
+            <button className="btn primary" onClick={next} autoFocus>{i + 1 >= total ? 'Fertig' : 'Weiter'}</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ExerciseView({ ex, locked, onSubmit }: { ex: Exercise; locked: boolean; onSubmit: Submit }) {
+  switch (ex.type) {
+    case 'choice': return <Choice prompt={ex.prompt} options={ex.options} answer={ex.answer} locked={locked} onSubmit={onSubmit} />;
+    case 'gap': return <Gap ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'translate': return <Translate ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'order': return <Order ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'match': return <Match ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'listen': return <Listen ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'speak': return <Speak ex={ex} locked={locked} onSubmit={onSubmit} />;
+  }
+}
+
+function Choice({ prompt, options, answer, locked, onSubmit }: { prompt: string; options: string[]; answer: number; locked: boolean; onSubmit: Submit }) {
+  const [sel, setSel] = useState<number | null>(null);
+  return (
+    <>
+      <h3 className="prompt">{prompt}</h3>
+      <div className="options">
+        {options.map((o, k) => (
+          <button key={k} type="button" disabled={locked}
+            className={`opt ${sel === k ? 'sel' : ''} ${locked && k === answer ? 'right' : ''} ${locked && sel === k && k !== answer ? 'bad' : ''}`}
+            onClick={() => setSel(k)}>{o}</button>
+        ))}
+      </div>
+      {!locked && <button className="btn primary" disabled={sel === null} onClick={() => onSubmit(sel === answer ? 'correct' : 'wrong', options[answer])}>Prüfen</button>}
+    </>
+  );
+}
+
+function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>; locked: boolean; onSubmit: Submit }) {
+  const { settings } = useProgress();
+  const parts = ex.text.split('___');
+  const [vals, setVals] = useState<string[]>(() => ex.answers.map(() => ''));
+  const check = () => {
+    const rs = ex.answers.map((a, k) => checkText(vals[k] ?? '', a, settings.strictAccents));
+    const res: AnswerResult = rs.every((r) => r === 'correct') ? 'correct' : rs.every((r) => r !== 'wrong') ? 'almost' : 'wrong';
+    onSubmit(res, ex.answers.map((a) => a[0]).join(' / '));
+  };
+  return (
+    <>
+      <h3 className="prompt">Ergänze die Lücke{ex.answers.length > 1 ? 'n' : ''}</h3>
+      <p className="gap-text">
+        {parts.map((p, k) => (
+          <span key={k}>{p}{k < parts.length - 1 && (
+            <input className="gap-input" value={vals[k] ?? ''} disabled={locked} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+              aria-label={`Lücke ${k + 1}`}
+              onChange={(e) => setVals(vals.map((v, j) => (j === k ? e.target.value : v)))}
+              onKeyDown={(e) => e.key === 'Enter' && !locked && check()} />
+          )}</span>
+        ))}
+      </p>
+      {ex.hint && <p className="muted">Tipp: {ex.hint}</p>}
+      <AccentBar />
+      {!locked && <button className="btn primary" onClick={check}>Prüfen</button>}
+    </>
+  );
+}
+
+function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'translate' }>; locked: boolean; onSubmit: Submit }) {
+  const { settings } = useProgress();
+  const [v, setV] = useState('');
+  const check = () => onSubmit(checkText(v, ex.answers, settings.strictAccents), ex.answers[0]);
+  return (
+    <>
+      <h3 className="prompt">Übersetze ins {ex.direction === 'de-es' ? 'Spanische' : 'Deutsche'}</h3>
+      <p className="source">{ex.prompt}</p>
+      {ex.direction === 'es-de' && <SrcSpeak text={ex.prompt} />}
+      <textarea className="input" rows={2} value={v} disabled={locked} spellCheck={false} onChange={(e) => setV(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !locked) { e.preventDefault(); check(); } }} />
+      {ex.direction === 'de-es' && <AccentBar />}
+      {!locked && <button className="btn primary" disabled={!v.trim()} onClick={check}>Prüfen</button>}
+    </>
+  );
+}
+
+function SrcSpeak({ text }: { text: string }) {
+  const { settings } = useProgress();
+  if (!ttsSupported()) return null;
+  return <button className="icon-btn" aria-label="Vorlesen" onClick={() => speak(text, settings)}>🔊</button>;
+}
+
+function AccentBar() {
+  const insert = (ch: string) => {
+    const el = document.activeElement as HTMLInputElement | HTMLTextAreaElement | null;
+    if (!el || !('value' in el)) return;
+    const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
+    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value')?.set;
+    setter?.call(el, el.value.slice(0, s) + ch + el.value.slice(e));
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    requestAnimationFrame(() => el.setSelectionRange(s + ch.length, s + ch.length));
+  };
+  return (
+    <div className="accents" aria-label="Sonderzeichen">
+      {['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'].map((c) => (
+        <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(c)}>{c}</button>
+      ))}
+    </div>
+  );
+}
+
+function Order({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'order' }>; locked: boolean; onSubmit: Submit }) {
+  const bank = useMemo(() => shuffle([...ex.words, ...(ex.distractors ?? [])].map((w, k) => ({ w, k }))), [ex]);
+  const [picked, setPicked] = useState<number[]>([]);
+  const check = () => {
+    const out = picked.map((k) => bank.find((b) => b.k === k)!.w);
+    onSubmit(out.join(' ') === ex.words.join(' ') ? 'correct' : 'wrong', ex.words.join(' '));
+  };
+  return (
+    <>
+      <h3 className="prompt">Bringe die Wörter in die richtige Reihenfolge</h3>
+      <p className="source">{ex.prompt}</p>
+      <div className="tray" aria-label="Deine Antwort">
+        {picked.map((k) => <button key={k} className="chip big" disabled={locked} onClick={() => setPicked(picked.filter((x) => x !== k))}>{bank.find((b) => b.k === k)!.w}</button>)}
+      </div>
+      <div className="tray bank">
+        {bank.filter((b) => !picked.includes(b.k)).map((b) => <button key={b.k} className="chip big" disabled={locked} onClick={() => setPicked([...picked, b.k])}>{b.w}</button>)}
+      </div>
+      {!locked && <button className="btn primary" disabled={!picked.length} onClick={check}>Prüfen</button>}
+    </>
+  );
+}
+
+function Match({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'match' }>; locked: boolean; onSubmit: Submit }) {
+  const right = useMemo(() => shuffle(ex.pairs.map((p, k) => ({ t: p[1], k }))), [ex]);
+  const [left, setLeft] = useState<number | null>(null);
+  const [done, setDone] = useState<Record<number, number>>({});
+  const [errors, setErrors] = useState(0);
+  const pick = (rk: number) => {
+    if (left === null || locked) return;
+    if (left === rk) {
+      const nd = { ...done, [left]: rk };
+      setDone(nd); setLeft(null);
+      if (Object.keys(nd).length === ex.pairs.length) onSubmit(errors === 0 ? 'correct' : errors < 3 ? 'almost' : 'wrong', ex.pairs.map((p) => `${p[0]} = ${p[1]}`).join('; '));
+    } else { setErrors(errors + 1); setLeft(null); }
+  };
+  return (
+    <>
+      <h3 className="prompt">{ex.prompt}</h3>
+      <div className="match">
+        <div>{ex.pairs.map((p, k) => <button key={k} disabled={k in done || locked} className={`opt ${left === k ? 'sel' : ''} ${k in done ? 'right' : ''}`} onClick={() => setLeft(k)}>{p[0]}</button>)}</div>
+        <div>{right.map((r) => <button key={r.k} disabled={r.k in done || locked} className={`opt ${r.k in done ? 'right' : ''}`} onClick={() => pick(r.k)}>{r.t}</button>)}</div>
+      </div>
+      <p className="muted">Fehler: {errors}</p>
+    </>
+  );
+}
+
+function Listen({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'listen' }>; locked: boolean; onSubmit: Submit }) {
+  const { settings } = useProgress();
+  const [v, setV] = useState('');
+  const [sel, setSel] = useState<number | null>(null);
+  const play = (slow = false) => {
+    if (ex.audio) { const a = new Audio(ex.audio); a.playbackRate = slow ? 0.7 : 1; void a.play(); }
+    else speak(ex.speak, { ...settings, ttsRate: slow ? 0.6 : settings.ttsRate });
+  };
+  const canPlay = !!ex.audio || ttsSupported();
+  return (
+    <>
+      <h3 className="prompt">{ex.mode === 'dictation' ? 'Höre zu und schreibe, was du hörst' : ex.question}</h3>
+      {canPlay ? (
+        <div className="row"><button className="btn" onClick={() => play()}>▶ Abspielen</button><button className="btn ghost" onClick={() => play(true)}>🐢 Langsam</button></div>
+      ) : <p className="muted">Audio wird von diesem Browser nicht unterstützt. Text: <i>{ex.speak}</i></p>}
+      {ex.mode === 'dictation' ? (
+        <>
+          <textarea className="input" rows={2} value={v} disabled={locked} spellCheck={false} onChange={(e) => setV(e.target.value)} />
+          <AccentBar />
+          {!locked && <button className="btn primary" disabled={!v.trim()} onClick={() => onSubmit(checkText(v, ex.answers ?? [ex.speak], settings.strictAccents), (ex.answers ?? [ex.speak])[0])}>Prüfen</button>}
+        </>
+      ) : (
+        <>
+          <div className="options">{ex.options!.map((o, k) => (
+            <button key={k} disabled={locked} className={`opt ${sel === k ? 'sel' : ''} ${locked && k === ex.answer ? 'right' : ''}`} onClick={() => setSel(k)}>{o}</button>
+          ))}</div>
+          {!locked && <button className="btn primary" disabled={sel === null} onClick={() => onSubmit(sel === ex.answer ? 'correct' : 'wrong', ex.options![ex.answer!])}>Prüfen</button>}
+        </>
+      )}
+    </>
+  );
+}
+
+function Speak({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'speak' }>; locked: boolean; onSubmit: Submit }) {
+  const { settings } = useProgress();
+  const [rec, setRec] = useState(false);
+  const [heard, setHeard] = useState<string | null>(null);
+  const [err, setErr] = useState('');
+  const stop = useRef<() => void>(() => {});
+  const start = () => {
+    setErr(''); setRec(true);
+    stop.current = listen(settings.dialect, {
+      onResult: (t) => {
+        setHeard(t);
+        const s = similarity(t, ex.target);
+        onSubmit(s >= 0.85 ? 'correct' : s >= 0.6 ? 'almost' : 'wrong', ex.target);
+      },
+      onError: setErr, onEnd: () => setRec(false),
+    });
+  };
+  return (
+    <>
+      <h3 className="prompt">{ex.prompt}</h3>
+      <p className="source big">{ex.target} <SrcSpeak text={ex.target} /></p>
+      {sttSupported() ? (
+        !locked && <button className={`btn primary ${rec ? 'rec' : ''}`} onClick={rec ? () => stop.current() : start}>{rec ? '⏹ Stopp' : '🎤 Sprechen'}</button>
+      ) : (
+        <>
+          <p className="muted">Spracherkennung nicht verfügbar – bewerte dich selbst.</p>
+          {!locked && <div className="row"><button className="btn" onClick={() => onSubmit('correct', ex.target)}>Gut gesprochen</button><button className="btn ghost" onClick={() => onSubmit('wrong', ex.target)}>Nochmal üben</button></div>}
+        </>
+      )}
+      {err && <p className="bad-text">{err}</p>}
+      {heard !== null && (
+        <p className="heard">Erkannt: <i>{heard}</i><br />
+          {wordHits(ex.target, heard).map((w, k) => <span key={k} className={w.ok ? 'hit' : 'miss'}>{w.word} </span>)}
+        </p>
+      )}
+    </>
+  );
+}

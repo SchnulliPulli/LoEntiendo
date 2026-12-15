@@ -1,0 +1,61 @@
+import type { Level, VocabItem } from '../../types';
+
+type Row = [es: string, de: string, example?: string, exampleDe?: string, extra?: Partial<VocabItem>];
+const mk = (level: Level, topic: string, rows: Row[]): VocabItem[] =>
+  rows.map(([es, de, example, exampleDe, extra], i) => ({
+    id: `${level.toLowerCase()}-${topic}-${i}-${es.replace(/\W+/g, '').toLowerCase()}`,
+    es, de, level, topic, example, exampleDe, ...extra,
+  }));
+
+/**
+ * Wortschatz. Für große Listen später aus CSV/JSON importieren (siehe docs/CONTENT.md).
+ */
+export const VOCAB: VocabItem[] = [
+  ...mk('A1', 'saludos', [
+    ['hola', 'hallo', 'Hola, ¿qué tal?', 'Hallo, wie geht’s?'],
+    ['buenos días', 'guten Morgen', undefined, undefined, { pos: 'exp' }],
+    ['por favor', 'bitte', 'Un café, por favor.', 'Einen Kaffee, bitte.', { pos: 'exp' }],
+    ['gracias', 'danke', undefined, undefined, { pos: 'exp' }],
+    ['perdón', 'Entschuldigung', undefined, undefined, { pos: 'exp' }],
+    ['me llamo', 'ich heiße', 'Me llamo Ana.', 'Ich heiße Ana.', { pos: 'exp' }],
+  ]),
+  ...mk('A1', 'familia', [
+    ['la madre', 'die Mutter', undefined, undefined, { pos: 'n', gender: 'f' }],
+    ['el padre', 'der Vater', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['el hermano', 'der Bruder', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['la abuela', 'die Großmutter', undefined, undefined, { pos: 'n', gender: 'f' }],
+  ]),
+  ...mk('A2', 'viajes', [
+    ['el billete', 'die Fahrkarte', 'Compré el billete ayer.', 'Ich habe die Fahrkarte gestern gekauft.', { pos: 'n', gender: 'm', region: 'ES' }],
+    ['el boleto', 'die Fahrkarte', undefined, undefined, { pos: 'n', gender: 'm', region: 'LA' }],
+    ['la maleta', 'der Koffer', undefined, undefined, { pos: 'n', gender: 'f' }],
+    ['retrasarse', 'sich verspäten', 'El tren se retrasó.', 'Der Zug hatte Verspätung.', { pos: 'v' }],
+  ]),
+  ...mk('B1', 'opinion', [
+    ['en mi opinión', 'meiner Meinung nach', undefined, undefined, { pos: 'exp' }],
+    ['estar de acuerdo', 'einverstanden sein', 'No estoy de acuerdo contigo.', 'Ich stimme dir nicht zu.', { pos: 'exp' }],
+    ['sin embargo', 'jedoch', undefined, undefined, { pos: 'conj' }],
+    ['darse cuenta de', 'bemerken', 'Me di cuenta del error.', 'Ich bemerkte den Fehler.', { pos: 'exp' }],
+  ]),
+  ...mk('B2', 'trabajo', [
+    ['el currículum', 'der Lebenslauf', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['la plantilla', 'die Belegschaft', undefined, undefined, { pos: 'n', gender: 'f' }],
+    ['aplazar', 'verschieben', 'Aplazaron la reunión.', 'Sie verschoben das Treffen.', { pos: 'v' }],
+    ['desempeñar', 'ausüben (Funktion)', 'Desempeña un cargo importante.', 'Er übt ein wichtiges Amt aus.', { pos: 'v' }],
+  ]),
+  ...mk('C1', 'matices', [
+    ['a regañadientes', 'widerwillig', 'Aceptó a regañadientes.', 'Er stimmte widerwillig zu.', { pos: 'exp' }],
+    ['menoscabar', 'schmälern', undefined, undefined, { pos: 'v', register: 'formal' }],
+    ['desvelar', 'enthüllen', undefined, undefined, { pos: 'v' }],
+    ['a todas luces', 'offensichtlich', 'A todas luces, era un error.', 'Es war offensichtlich ein Fehler.', { pos: 'exp', register: 'formal' }],
+  ]),
+  ...mk('C2', 'modismos', [
+    ['estar en las nubes', 'mit den Gedanken woanders sein', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
+    ['no tener pelos en la lengua', 'kein Blatt vor den Mund nehmen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
+    ['dar gato por liebre', 'jdn. übers Ohr hauen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
+    ['írsele a uno el santo al cielo', 'etwas völlig vergessen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
+  ]),
+];
+
+export const vocabById = (id: string) => VOCAB.find((v) => v.id === id);
+export const vocabTopics = () => [...new Set(VOCAB.map((v) => `${v.level}:${v.topic}`))];

@@ -1,0 +1,28 @@
+import type { WritingTask } from '../../types';
+
+export const WRITING_TASKS: WritingTask[] = [
+  { id: 'w-a1-presentacion', level: 'A1', type: 'email', title: 'Preséntate', minWords: 30, maxWords: 60,
+    prompt: 'Escribe un correo corto a un nuevo amigo: tu nombre, de dónde eres, qué haces y qué te gusta.',
+    checklist: ['Begrüßung und Abschied', 'Name, Herkunft, Beruf', 'Mindestens zwei Hobbys mit „me gusta“', 'Verben korrekt konjugiert'],
+    usefulPhrases: ['Me llamo…', 'Soy de…', 'Vivo en…', 'Me gusta + Infinitiv'] },
+  { id: 'w-a2-vacaciones', level: 'A2', type: 'narración', title: 'Mis últimas vacaciones', minWords: 70, maxWords: 120,
+    prompt: 'Cuenta tus últimas vacaciones: adónde fuiste, con quién, qué hiciste y qué tiempo hizo.',
+    checklist: ['Indefinido für Ereignisse', 'Imperfecto für Beschreibungen', 'Zeitangaben (ayer, el lunes…)', 'Eigene Bewertung'],
+    usefulPhrases: ['Primero…, después…, por último…', 'Fue una experiencia…'] },
+  { id: 'w-b1-opinion', level: 'B1', type: 'opinión', title: '¿Redes sociales: sí o no?', minWords: 120, maxWords: 180,
+    prompt: 'Escribe un texto de opinión sobre el uso de las redes sociales entre los jóvenes.',
+    checklist: ['Klare Meinung in der Einleitung', 'Mindestens zwei Argumente mit Beispiel', 'Subjuntivo nach Verneinung/Wunsch', 'Konnektoren (sin embargo, por eso…)', 'Schluss mit Empfehlung'],
+    usefulPhrases: ['En mi opinión…', 'No creo que + subj.', 'Por un lado… por otro lado…'] },
+  { id: 'w-b2-carta', level: 'B2', type: 'carta formal', title: 'Carta de reclamación', minWords: 150, maxWords: 220,
+    prompt: 'Escribe una carta formal a una aerolínea para reclamar por un vuelo retrasado y pedir una compensación.',
+    checklist: ['Formelle Anrede & Verabschiedung', 'Sachverhalt chronologisch', 'Forderung klar formuliert', 'Höfliche Formen (le ruego que + subj.)', 'Register durchgehend formal'],
+    usefulPhrases: ['Me dirijo a ustedes para…', 'Le ruego que me indemnice…', 'A la espera de su respuesta, le saluda atentamente'] },
+  { id: 'w-c1-ensayo', level: 'C1', type: 'ensayo', title: 'Ensayo argumentativo', minWords: 220, maxWords: 300,
+    prompt: '¿Debería ser obligatorio aprender al menos tres idiomas en la escuela? Redacta un ensayo argumentativo.',
+    checklist: ['These, Argumentation, Gegenargument, Schluss', 'Komplexe Syntax, Nominalisierung', 'Konzessivsätze', 'Differenzierter Wortschatz', 'Kohärenz durch Konnektoren'],
+    usefulPhrases: ['Cabe destacar que…', 'Si bien es cierto que…, no lo es menos que…', 'En definitiva…'] },
+  { id: 'w-c2-resena', level: 'C2', type: 'reseña', title: 'Reseña crítica', minWords: 280, maxWords: 380,
+    prompt: 'Redacta una reseña crítica de una obra (libro, película o exposición) con análisis estilístico y valoración matizada.',
+    checklist: ['Stilistisch bewusste Wortwahl', 'Hedging und Nuancen', 'Idiomatik treffsicher', 'Verschiedene Textebenen (Beschreibung, Analyse, Wertung)', 'Souveräne Struktur'],
+    usefulPhrases: ['Cabría señalar…', 'No deja de ser llamativo que…', 'Lejos de ser…, resulta…'] },
+];

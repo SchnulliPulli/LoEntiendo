@@ -1,0 +1,10 @@
+{
+  "name": "LoEntiendo",
+  "short_name": "LoEntiendo",
+  "description": "Spanisch lernen von A1 bis C2",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#c8102e",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
