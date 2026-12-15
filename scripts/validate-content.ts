@@ -1,4 +1,5 @@
 /* Prüft Inhalte auf Konsistenz: eindeutige IDs, gültige Referenzen, sinnvolle Übungen. */
+import { COURSE } from '../src/content/course';
 import { CURRICULUM } from '../src/content/curriculum';
 import { GRAMMAR } from '../src/content/grammar';
 import { LESSONS } from '../src/content/lessons';
@@ -42,6 +43,10 @@ uniq('Einstufung', PLACEMENT.map((q) => q.id));
 
 GRAMMAR.forEach((g) => { if (!CURRICULUM.some((c) => c.id === g.id)) err(`Grammatik ${g.id} fehlt in curriculum.ts`); });
 LESSONS.forEach((l) => l.grammarIds?.forEach((g) => { if (!GRAMMAR.some((x) => x.id === g)) err(`Lektion ${l.id}: unbekanntes Grammatikthema ${g} (noch nicht geschrieben?)`); }));
+Object.entries(COURSE).forEach(([lvl, units]) => units?.forEach((u) => {
+  u.topics.forEach((t) => { if (!VOCAB.some((v) => v.level === lvl && v.topic === t && v.units?.includes(u.n) || v.level === lvl && v.topic === t)) err(`Kurs ${lvl} U${u.n}: Thema „${t}“ hat keine Vokabeln`); });
+  u.grammarIds.forEach((g) => { if (!GRAMMAR.some((x) => x.id === g)) err(`Kurs ${lvl} U${u.n}: Grammatik ${g} fehlt`); });
+}));
 PLACEMENT.forEach((q) => { if (q.answer >= q.options.length) err(`Einstufung ${q.id}: answer ungültig`); });
 [...LESSONS, ...GRAMMAR, ...READINGS, ...WRITING_TASKS, ...VOCAB].forEach((x) => { if (!LEVELS.includes(x.level)) err(`${x.id}: ungültiges Level`); });
 

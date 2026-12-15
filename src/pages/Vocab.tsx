@@ -1,33 +1,70 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ExercisePlayer } from '../components/ExercisePlayer';
+import { Result } from '../components/Result';
+import { buildVocabQuiz } from '../lib/quiz';
 import { LevelTabs } from '../components/LevelTabs';
 import { SpeakButton } from '../components/SpeakButton';
-import { VOCAB, vocabById } from '../content/vocab';
+import { VOCAB, unitsOf, vocabById } from '../content/vocab';
 import { isDue, previewInterval, type Grade } from '../lib/srs';
 import { actions, useLevel, useProgress } from '../store';
 import { newCard } from '../lib/srs';
-import type { Level } from '../types';
+import { LEVELS, type Exercise, type Level } from '../types';
 
 export default function Vocab() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
+  const [sp] = useSearchParams();
+  const qLevel = sp.get('level') as Level | null;
+  const qUnit = sp.get('unit');
+  const mine = useLevel();
+  const [lvl, setLvl] = useState<Level | 'all'>(qLevel && LEVELS.includes(qLevel) ? qLevel : mine);
   const [q, setQ] = useState('');
+  const [unit, setUnit] = useState<number | 'all'>(qUnit ? +qUnit : p.settings.courseUnit && lvl === mine ? p.settings.courseUnit : 'all');
+  const [quiz, setQuiz] = useState<Exercise[] | null>(null);
+  const [quizRes, setQuizRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
+  const [topic, setTopic] = useState('all');
+  const [limit, setLimit] = useState(60);
   const [session, setSession] = useState<string[] | null>(null);
-  const list = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (!q || (v.es + v.de).toLowerCase().includes(q.toLowerCase()))), [lvl, q]);
+  const units = lvl === 'all' ? [] : unitsOf(lvl);
+  const base = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (unit === 'all' || v.units?.includes(unit))), [lvl, unit]);
+  const topics = useMemo(() => [...new Set(base.map((v) => v.topic))].sort(), [base]);
+  const list = useMemo(() => base.filter((v) => (topic === 'all' || v.topic === topic) && (!q || (v.es + ' ' + v.de).toLowerCase().includes(q.toLowerCase()))), [base, topic, q]);
   const dueIds = Object.entries(p.cards).filter(([, c]) => isDue(c)).map(([id]) => id);
   const unseen = list.filter((v) => !p.cards[v.id]);
 
+  const startQuiz = () => { setQuizRes(null); setQuiz(buildVocabQuiz(list, 10)); };
+  if (quiz && !quizRes) return (<><p className="muted"><button className="chip" onClick={() => setQuiz(null)}>← Abbrechen</button></p>
+    <ExercisePlayer exercises={quiz} onFinish={({ correct, total }) => { const xp = Math.round(correct * 3) + 2; actions.addXp(xp, 'vocab'); setQuizRes({ correct, total, xp }); }} /></>);
+  if (quiz && quizRes) return <Result {...quizRes} backTo="/wortschatz" backLabel="Zum Wortschatz" onRetry={startQuiz} />;
   if (session) return <Review ids={session} onDone={() => setSession(null)} />;
   return (
     <>
       <h1>Wortschatz</h1>
       <div className="row">
         <button className="btn primary" disabled={!dueIds.length} onClick={() => setSession(dueIds.slice(0, 20))}>Wiederholen ({dueIds.length})</button>
-        <button className="btn" disabled={!unseen.length} onClick={() => { const ids = unseen.slice(0, 10).map((v) => v.id); actions.learnCards(ids); setSession(ids); }}>10 neue lernen ({unseen.length})</button>
       </div>
-      <LevelTabs all value={lvl} onChange={setLvl} />
-      <input className="input" placeholder="Suchen…" value={q} onChange={(e) => setQ(e.target.value)} />
+      <LevelTabs all value={lvl} onChange={(l) => { setLvl(l); setUnit('all'); setTopic('all'); setLimit(60); }} />
+      {units.length > 0 && (
+        <div className="tabs" role="tablist" aria-label="Einheit">
+          <button className={unit === 'all' ? 'on' : ''} onClick={() => { setUnit('all'); setTopic('all'); setLimit(60); }}>Alle Einheiten</button>
+          {units.map((u) => <button key={u} className={unit === u ? 'on' : ''} onClick={() => { setUnit(u); setTopic('all'); setLimit(60); }}>U{u}</button>)}
+        </div>
+      )}
+      <div className="row">
+        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder="Suchen (Spanisch oder Deutsch)…" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
+        <select className="input" style={{ flex: 1, minWidth: 140 }} aria-label="Thema" value={topic} onChange={(e) => { setTopic(e.target.value); setLimit(60); }}>
+          <option value="all">Alle Themen ({base.length})</option>
+          {topics.map((t) => <option key={t} value={t}>{t}</option>)}
+        </select>
+      </div>
+      <p className="muted">{list.length} Wörter{unit !== 'all' ? ` · Einheit ${unit}` : ''} · {list.filter((v) => p.cards[v.id]).length} gelernt</p>
+      <div className="row">
+        <button className="btn" disabled={!unseen.length} onClick={() => { const ids = unseen.slice(0, 10).map((v) => v.id); actions.learnCards(ids); setSession(ids); }}>10 neue aus dieser Auswahl</button>
+        <button className="btn primary" disabled={list.length < 4} onClick={startQuiz}>Quiz (10 Fragen)</button>
+        <button className="btn ghost" disabled={!list.length} onClick={() => actions.learnCards(list.map((v) => v.id))}>Alle in Wiederholung aufnehmen</button>
+      </div>
       <div className="list">
-        {list.map((v) => (
+        {list.slice(0, limit).map((v) => (
           <div key={v.id} className="card row-item">
             <span className="badge">{v.level}</span>
             <div><b>{v.es}</b> <SpeakButton text={v.es} />
@@ -38,6 +75,7 @@ export default function Vocab() {
           </div>
         ))}
       </div>
+      {list.length > limit && <button className="btn" onClick={() => setLimit(limit + 100)}>Mehr anzeigen ({list.length - limit})</button>}
     </>
   );
 }

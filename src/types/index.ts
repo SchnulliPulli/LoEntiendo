@@ -113,6 +113,8 @@ export interface VocabItem {
   gender?: 'm' | 'f';
   example?: string;
   exampleDe?: string;
+  /** Kurs-Einheiten, in denen das Wort vorkommt (z. B. [1, 5]) */
+  units?: number[];
   region?: string; // z. B. 'MX', 'AR', 'ES'
   register?: 'neutral' | 'coloquial' | 'formal' | 'vulgar';
 }
@@ -173,6 +175,8 @@ export interface Settings {
   courseLevel: Level | null;
   /** Freitext, z. B. „VHS B1.2, Dienstag“ */
   courseName: string;
+  /** Aktuelle Einheit im Kurs (Wortschatz/Üben richtet sich danach) */
+  courseUnit: number | null;
 }
 export interface ProgressState {
   version: 1;

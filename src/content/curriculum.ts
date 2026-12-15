@@ -14,11 +14,23 @@ export const CURRICULUM: CurriculumEntry[] = [
   e('a1-negacion-preguntas', 'A1', 'Verneinung und Fragewörter', 'Satzbau'),
   e('a1-posesivos-demostrativos', 'A1', 'Possessiv- und Demonstrativbegleiter', 'Pronomen'),
   e('a1-gustar', 'A1', 'gustar & Verben wie gustar', 'Verben'),
+  e('a1-presente-irregular', 'A1', 'Präsens: Stammwechsler und unregelmäßige Verben', 'Verben'),
+  e('a1-reflexivos', 'A1', 'Reflexive Verben & Tagesablauf', 'Verben'),
+  e('a1-preterito-perfecto', 'A1', 'Pretérito perfecto', 'Verben'),
+  e('a1-preposiciones', 'A1', 'Präpositionen (a, en, de, con, por, para, desde)', 'Satzbau'),
+  e('a1-numeros', 'A1', 'Zahlen und Uhrzeit', 'Sonstiges'),
+  e('a1-aussprache', 'A1', 'Aussprache & Betonung', 'Sonstiges'),
+  e('a1-saber-poder', 'A1', 'saber vs. poder, querer, tener que', 'Verben'),
+  e('a1-muy-mucho', 'A1', 'muy vs. mucho', 'Sonstiges'),
+  e('a1-lugar-camino', 'A1', 'hay vs. estar, Orte & Wegbeschreibung', 'Satzbau'),
+  e('a1-pronombres-objeto', 'A1', 'lo/la/los/las & unpersönliches se', 'Pronomen'),
+  e('a1-que-cual', 'A1', '¿Qué? vs. ¿Cuál?', 'Pronomen'),
+  e('a1-hora-frecuencia', 'A1', 'Uhrzeit, Häufigkeit & Zeitangaben', 'Sonstiges'),
   // A2
-  e('a2-presente-irregular', 'A2', 'Präsens: Stammwechsler und unregelmäßige Verben', 'Verben'),
+  
   e('a2-ser-vs-estar', 'A2', 'ser vs. estar', 'Verben'),
-  e('a2-reflexivos', 'A2', 'Reflexive Verben', 'Verben'),
-  e('a2-preterito-perfecto', 'A2', 'Pretérito perfecto', 'Verben'),
+  
+  
   e('a2-preterito-indefinido', 'A2', 'Pretérito indefinido', 'Verben'),
   e('a2-imperfecto', 'A2', 'Pretérito imperfecto', 'Verben'),
   e('a2-pronombres-od-oi', 'A2', 'Objektpronomen (OD/OI)', 'Pronomen'),

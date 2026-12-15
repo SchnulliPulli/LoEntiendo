@@ -1,11 +1,15 @@
 import type { Settings } from '../types';
 
+/** Entfernt Lernhinweise („(e>ie)“, „, -a“, „, el“) für die Sprachausgabe */
+export const ttsText = (s: string) =>
+  s.replace(/\([^)]*\)/g, ' ').replace(/,\s*-\w+/g, '').replace(/,\s*(el|la|los|las)\b/g, '').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
+
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
 export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'>, onEnd?: () => void) {
   if (!ttsSupported()) return onEnd?.();
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(ttsText(text));
   u.lang = s.dialect;
   u.rate = s.ttsRate;
   const voices = window.speechSynthesis.getVoices();

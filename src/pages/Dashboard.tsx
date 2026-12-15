@@ -28,7 +28,7 @@ export default function Dashboard() {
       ) : (
         <div className="card course">
           <div><span className="badge">{level}</span> <b>{p.settings.courseName || `Kurs ${level}`}</b>
-            <div className="muted">{LEVEL_INFO[level].name} – {LEVEL_INFO[level].desc}</div></div>
+            <div className="muted">{p.settings.courseUnit ? `Einheit ${p.settings.courseUnit} · ` : ''}{LEVEL_INFO[level].name} – {LEVEL_INFO[level].desc}</div></div>
           <Link className="chip" to="/einstellungen">Ändern</Link>
         </div>
       )}

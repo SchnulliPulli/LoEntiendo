@@ -21,6 +21,11 @@ export default function Settings() {
             <option value="">– nicht festgelegt –</option>
             {LEVELS.map((l) => <option key={l} value={l}>{l} · {LEVEL_INFO[l].name}</option>)}
           </select></label>
+        <label>Aktuelle Einheit im Kurs
+          <select value={s.courseUnit ?? ''} onChange={(e) => actions.setSettings({ courseUnit: e.target.value ? +e.target.value : null })}>
+            <option value="">– alle –</option>
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((u) => <option key={u} value={u}>Einheit {u}</option>)}
+          </select></label>
         <label>Kursname / Notiz (optional)
           <input className="input" maxLength={60} placeholder="z. B. VHS B1.2, dienstags" value={s.courseName} onChange={(e) => actions.setSettings({ courseName: e.target.value })} /></label>
         <p className="muted">Alle Bereiche (Lernpfad, Grammatik, Wortschatz, Hören, Lesen, Sprechen, Schreiben) starten mit diesem Niveau. Du kannst jederzeit auch andere Niveaus ansehen.</p>

@@ -10,7 +10,12 @@ const mk = (level: Level, topic: string, rows: Row[]): VocabItem[] =>
 /**
  * Wortschatz. Für große Listen später aus CSV/JSON importieren (siehe docs/CONTENT.md).
  */
-export const VOCAB: VocabItem[] = [
+import kursA1 from './a1-kurs.json';
+
+/** Importierter Kurswortschatz (scripts/import-vocab.ts) */
+export const KURS_VOCAB = kursA1 as VocabItem[];
+
+const SAMPLE: VocabItem[] = [
   ...mk('A1', 'saludos', [
     ['hola', 'hallo', 'Hola, ¿qué tal?', 'Hallo, wie geht’s?'],
     ['buenos días', 'guten Morgen', undefined, undefined, { pos: 'exp' }],
@@ -56,6 +61,11 @@ export const VOCAB: VocabItem[] = [
     ['írsele a uno el santo al cielo', 'etwas völlig vergessen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
   ]),
 ];
+
+export const VOCAB: VocabItem[] = [...KURS_VOCAB, ...SAMPLE];
+
+/** Verfügbare Kurs-Einheiten je Niveau */
+export const unitsOf = (level: Level) => [...new Set(VOCAB.filter((v) => v.level === level).flatMap((v) => v.units ?? []))].sort((a, b) => a - b);
 
 export const vocabById = (id: string) => VOCAB.find((v) => v.id === id);
 export const vocabTopics = () => [...new Set(VOCAB.map((v) => `${v.level}:${v.topic}`))];

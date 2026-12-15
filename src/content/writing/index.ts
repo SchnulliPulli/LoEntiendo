@@ -1,6 +1,18 @@
 import type { WritingTask } from '../../types';
 
 export const WRITING_TASKS: WritingTask[] = [
+  { id: 'w-a1-familia', level: 'A1', type: 'narración', title: 'Mi familia', minWords: 40, maxWords: 80,
+    prompt: 'Describe a tu familia: ¿Cuántas personas hay? ¿Cómo se llaman, cuántos años tienen, qué hacen y cómo son?',
+    checklist: ['tener für das Alter (tiene 45 años)', 'ser für Beruf und Charakter', 'Possessiva (mi, mis, su, sus)', 'Adjektive passen in Geschlecht/Zahl'],
+    usefulPhrases: ['Mi madre se llama…', 'Tiene … años', 'Es profesora / simpática', 'Tengo dos hermanos'] },
+  { id: 'w-a1-ciudad', level: 'A1', type: 'narración', title: 'Mi ciudad', minWords: 40, maxWords: 80,
+    prompt: 'Describe tu ciudad o tu barrio: ¿Dónde está? ¿Qué hay? ¿Te gusta? ¿Por qué?',
+    checklist: ['hay für Unbestimmtes, está für Bestimmtes', 'Ortsangaben (al lado de, enfrente de)', 'me gusta / me gustan korrekt', 'Begründung mit porque'],
+    usefulPhrases: ['Vivo en…', 'En mi barrio hay…', 'El parque está al lado de…', 'Me gusta porque…'] },
+  { id: 'w-a1-dia', level: 'A1', type: 'narración', title: 'Mi día', minWords: 50, maxWords: 90,
+    prompt: 'Cuenta cómo es un día normal tuyo: ¿A qué hora te levantas, qué haces por la mañana, por la tarde y por la noche?',
+    checklist: ['Reflexive Verben (me levanto, me ducho)', 'Uhrzeiten mit a las…', 'Verbindungswörter (primero, luego, después)', 'Stammwechsler richtig (duermo, vuelvo)'],
+    usefulPhrases: ['Me levanto a las…', 'Por la mañana…', 'Después de comer…', 'Me acuesto a las…'] },
   { id: 'w-a1-presentacion', level: 'A1', type: 'email', title: 'Preséntate', minWords: 30, maxWords: 60,
     prompt: 'Escribe un correo corto a un nuevo amigo: tu nombre, de dónde eres, qué haces y qué te gusta.',
     checklist: ['Begrüßung und Abschied', 'Name, Herkunft, Beruf', 'Mindestens zwei Hobbys mit „me gusta“', 'Verben korrekt konjugiert'],
