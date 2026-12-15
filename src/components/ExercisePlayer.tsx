@@ -5,6 +5,9 @@ import { grammarById } from '../content/grammar';
 import { useProgress } from '../store';
 import type { AnswerResult, Exercise } from '../types';
 import { LookupPanel } from './LookupPanel';
+import { BuddyBubble, type Line } from './Buddy';
+import { buddyLine, moodFor } from '../lib/buddy';
+import { sfx } from '../lib/sfx';
 
 interface Props {
   exercises: Exercise[];
@@ -43,7 +46,9 @@ type Submit = (res: AnswerResult, shown: string) => void;
 
 export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp }: Props) {
   const [i, setI] = useState(0);
-  const [fb, setFb] = useState<{ res: AnswerResult; shown: string } | null>(null);
+  const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line } | null>(null);
+  const { settings } = useProgress();
+  const playful = settings.style === 'playful' && settings.buddy;
   const stats = useRef({ correct: 0, wrong: [] as string[] });
   const [combo, setCombo] = useState(0);
   const [tipN, setTipN] = useState(0);
@@ -57,8 +62,10 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     if (fb) return;
     if (res !== 'wrong') stats.current.correct += res === 'correct' ? 1 : 0.5;
     else stats.current.wrong.push(ex.id);
-    setCombo(res === 'correct' ? combo + 1 : 0);
-    setFb({ res, shown });
+    const c = res === 'correct' ? combo + 1 : 0;
+    setCombo(c);
+    sfx(res);
+    setFb({ res, shown, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     onAnswer?.(ex, res);
   };
   const next = () => {
@@ -84,7 +91,9 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
         <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} fifty={tips.slice(0, tipN).some((t) => t.fifty)} />
         {fb && (
           <div className={`feedback ${fb.res}`} role="status">
-            <strong>{fb.res === 'correct' ? (combo >= 3 ? `✓ Richtig! 🔥 ${combo} in Folge` : '✓ Richtig!') : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>
+            {playful ? (
+              <BuddyBubble line={fb.line} mood={fb.res === 'correct' && combo >= 3 ? 'cheer' : moodFor[fb.res]} size={78} auto={ex.type !== 'listen' && ex.type !== 'speak'} compact />
+            ) : <strong>{fb.res === 'correct' ? (combo >= 3 ? `✓ Richtig! ${combo} in Folge` : '✓ Richtig!') : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>}
             {fb.res !== 'correct' && <p>Lösung: <b>{fb.shown}</b></p>}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
             <button className="btn primary" onClick={next} autoFocus>{i + 1 >= total ? 'Fertig' : 'Weiter'}</button>

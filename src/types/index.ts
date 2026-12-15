@@ -179,6 +179,13 @@ export interface Settings {
   courseName: string;
   /** Aktuelle Einheit im Kurs (Wortschatz/Üben richtet sich danach) */
   courseUnit: number | null;
+  /** Darstellung: verspielt (Lernpartnerin, Animationen) oder akademisch (schlicht) */
+  style: 'playful' | 'academic';
+  sounds: boolean;
+  /** Lernpartnerin in Übungen anzeigen */
+  buddy: boolean;
+  /** Name für den Lernnachweis */
+  learnerName: string;
 }
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)
@@ -200,5 +207,6 @@ export interface ProgressState {
   dayCount: Record<string, { cards: number; verbs: number }>; // Tagesaufgaben-Zähler
   freezes: number; // Streak-Schutz (max. 2)
   games: Record<string, { best: number; plays: number }>; // Spiele: Rekord & Anzahl
+  dialogues: Record<string, { best: number }>; // Gespräche mit der Lernpartnerin
   settings: Settings;
 }

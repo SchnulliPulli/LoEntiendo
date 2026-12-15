@@ -5,6 +5,22 @@ export interface Sheet extends GrammarSection { id: string; level: Level; area: 
 
 export const SHEETS: Sheet[] = [
   {
+    id: 'ref-terminologia', level: 'A1', area: 'Sonstiges', heading: 'Grammatische Fachbegriffe (es – de)', keywords: 'terminología fachbegriffe sustantivo verbo modo tiempo oración subordinada uni',
+    body: 'Die spanischen Termini, die in Lehrwerken, Uni-Kursen und DELE-Vorbereitung verwendet werden. Tipp: Lern sie mit – Dozent:innen erklären Grammatik oft auf Spanisch.',
+    table: { head: ['español', 'deutsch', 'Beispiel'], rows: [
+      ['el sustantivo', 'Nomen / Substantiv', 'la casa'], ['el artículo (in)determinado', '(un)bestimmter Artikel', 'el / un'], ['el adjetivo', 'Adjektiv', 'alto'], ['el adverbio', 'Adverb', 'rápidamente'],
+      ['el pronombre (átono / tónico)', 'Pronomen (unbetont / betont)', 'lo / él'], ['la preposición', 'Präposition', 'por, para'], ['la conjunción', 'Konjunktion', 'aunque, porque'],
+      ['el verbo (regular / irregular)', 'Verb (regelmäßig / unregelmäßig)', 'hablar / tener'], ['el infinitivo', 'Infinitiv / Grundform', 'comer'], ['el gerundio', 'Gerundium', 'comiendo'], ['el participio', 'Partizip', 'comido'],
+      ['el modo indicativo / subjuntivo / imperativo', 'Indikativ / Subjunktiv / Imperativ', 'vienes / vengas / ven'], ['el tiempo verbal', 'Tempus / Zeitform', 'presente, futuro'],
+      ['el pretérito indefinido (perfecto simple)', 'einfache Vergangenheit', 'fui'], ['el pretérito imperfecto', 'Imperfekt', 'iba'], ['el pretérito perfecto (compuesto)', 'Perfekt', 'he ido'], ['el pretérito pluscuamperfecto', 'Plusquamperfekt', 'había ido'],
+      ['el condicional (simple / compuesto)', 'Konditional I / II', 'iría / habría ido'], ['la perífrasis verbal', 'Verbalperiphrase', 'ir a + inf., estar + ger.'],
+      ['la voz pasiva / la pasiva refleja', 'Passiv / reflexives Passiv', 'fue construido / se vende'], ['el sujeto / el predicado', 'Subjekt / Prädikat', ''], ['el complemento directo / indirecto', 'direktes / indirektes Objekt (Akk./Dat.)', 'lo / le'],
+      ['la oración principal / subordinada', 'Haupt- / Nebensatz', ''], ['la oración de relativo', 'Relativsatz', 'el libro que leo'], ['la oración condicional / concesiva / final', 'Konditional- / Konzessiv- / Finalsatz', 'si…, aunque…, para que…'],
+      ['el estilo (in)directo', '(in)direkte Rede', 'dijo que…'], ['la concordancia (de tiempos)', 'Kongruenz / Zeitenfolge', ''], ['la tilde / el acento gráfico', 'Akzentzeichen', 'canción'], ['la sílaba tónica', 'betonte Silbe', 'ca-SA'],
+      ['el registro (formal / coloquial)', 'Register / Sprachebene', 'usted / tú'], ['el marcador del discurso / el conector', 'Diskursmarker / Konnektor', 'sin embargo'],
+    ] },
+  },
+  {
     id: 'ref-articulos', level: 'A1', area: 'Nomen & Artikel', heading: 'Artikel & Genus', keywords: 'el la los las un una género',
     body: '- **-o** meist männlich (*el libro*), **-a** meist weiblich (*la casa*)\n- Ausnahmen: *el día, el mapa, el problema, el idioma, el tema, el sistema* · *la mano, la radio, la foto, la moto*\n- **-ción, -sión, -dad, -tad, -tud, -umbre** → weiblich · **-aje, -or** → meist männlich\n- Betontes a-/ha- am Anfang: *el agua, el aula, el hambre* (aber: *las aguas*, *agua fría*)\n- **a + el = al**, **de + el = del**',
     table: { head: ['', 'männlich', 'weiblich'], rows: [['bestimmt Sg.', 'el', 'la'], ['bestimmt Pl.', 'los', 'las'], ['unbestimmt Sg.', 'un', 'una'], ['unbestimmt Pl.', 'unos', 'unas'], ['neutral', 'lo (lo bueno)', '']] },

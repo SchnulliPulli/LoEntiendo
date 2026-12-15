@@ -9,6 +9,7 @@ import Reference from './pages/Reference';
 import { GrammarList, GrammarTopicPage } from './pages/Grammar';
 import LessonPage from './pages/LessonPage';
 import Listening from './pages/Listening';
+import Partner from './pages/Partner';
 import Path from './pages/Path';
 import Placement from './pages/Placement';
 import Progress from './pages/Progress';
@@ -24,7 +25,7 @@ import { useProgress } from './store';
 
 export default function App() {
   const { settings } = useProgress();
-  useEffect(() => { document.documentElement.dataset.theme = settings.theme; }, [settings.theme]);
+  useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.style = settings.style; }, [settings.theme, settings.style]);
   return (
     <HashRouter>
       <Routes>
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="spiele/:id" element={<GameRoute />} />
           <Route path="nachschlagen" element={<Reference />} />
           <Route path="ueben" element={<Practice />} />
+          <Route path="lernpartner" element={<Partner />} />
           <Route path="*" element={<p>Seite nicht gefunden.</p>} />
         </Route>
       </Routes>

@@ -9,12 +9,12 @@ import type { Level, ProgressState, Settings, Skill, WritingEntry } from '../typ
 const KEY = 'loentiendo:v1';
 
 export const defaultSettings: Settings = {
-  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null,
+  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', sounds: true, buddy: true, learnerName: '',
 };
 
 const fresh = (): ProgressState => ({
   version: 2, updatedAt: 0, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
-  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {},
+  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {}, dialogues: {},
   skillXp: { grammar: 0, vocab: 0, listening: 0, reading: 0, speaking: 0, writing: 0 },
   settings: defaultSettings,
 });
@@ -22,7 +22,7 @@ const fresh = (): ProgressState => ({
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
@@ -129,6 +129,10 @@ export const actions = {
     const g = state.games[id] ?? { best: 0, plays: 0 };
     set({ ...state, games: { ...state.games, [id]: { best: Math.max(g.best, score), plays: g.plays + 1 } } });
     return score > g.best;
+  },
+  finishDialogue(id: string, score: number) {
+    const prev = state.dialogues[id]?.best ?? 0;
+    set({ ...state, dialogues: { ...state.dialogues, [id]: { best: Math.max(prev, score) } } });
   },
   /** Übernimmt einen (zusammengeführten) Stand aus Sync/Import, ohne neuen Sync auszulösen. */
   applyRemote(next: ProgressState) { set(migrate(next), true); },

@@ -451,3 +451,88 @@ a.ua-row:hover{background:var(--surface-2)}
 .chip-details summary{list-style:none;cursor:pointer}.chip-details summary::-webkit-details-marker{display:none}
 .chip-details[open]{flex-basis:100%}
 @media(max-width:760px){.conj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.conj-card{min-width:0;padding:.4rem}.conj-t{font-size:.85rem}.conj-name{flex-wrap:wrap;gap:.2rem}}
+
+/* ===== Lernpartnerin Lola ===== */
+.buddy3d{flex:none;cursor:pointer;touch-action:manipulation}
+.buddy3d canvas{display:block}
+.buddy-fallback{flex:none;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd9a0,#e4a35e)}
+.buddy-fallback small{position:absolute;right:4%;bottom:4%;font-size:.4em}
+.buddy-row{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 .5rem}
+.bubble{position:relative;flex:1;min-width:0;background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:.6rem .85rem .45rem;box-shadow:3px 3px 0 var(--ink);animation:bubbleIn .35s cubic-bezier(.2,1.4,.4,1)}
+.bubble::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:11px solid var(--ink);border-left:0}
+.bubble::after{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:8px solid var(--surface);border-left:0}
+@keyframes bubbleIn{from{transform:scale(.85) translateX(-8px);opacity:0}}
+.b-es{margin:0;font-weight:700;font-size:1.02rem;line-height:1.35;color:var(--ink)}
+.b-de{margin:.2rem 0 0;color:var(--muted);font-size:.88rem}
+.b-actions{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
+.b-btn{font:inherit;font-size:.78rem;font-weight:700;min-height:30px;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.b-btn.on{background:var(--ink);color:var(--bg)}
+.buddy-row.compact{margin:0 0 .4rem}.buddy-row.compact .b-es{font-size:.98rem}
+.feedback .buddy-row .bubble{border-color:currentColor;box-shadow:3px 3px 0 currentColor}
+.feedback .buddy-row .bubble::before{border-right-color:currentColor}
+.result .buddy-row{max-width:30rem;margin:0 auto .4rem;text-align:left}
+
+/* ===== Akademische Darstellung ===== */
+:root[data-style=academic]{--brand:#7a1f2b;--brand-2:#7a1f2b;--brand-soft:#f3e7e9;--radius:10px;--radius-s:8px;--gold:#b08d3c;--shadow:0 1px 2px rgba(0,0,0,.06)}
+:root[data-style=academic][data-theme=dark]{--brand:#d77b88;--brand-2:#d77b88;--brand-soft:#3a2226}
+[data-style=academic] h1,[data-style=academic] h2,[data-style=academic] .brand,[data-style=academic] .topic-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;font-weight:700}
+[data-style=academic] .btn,[data-style=academic] .opt{border-bottom-width:2px;border-radius:8px}
+[data-style=academic] .card.hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--brand);box-shadow:var(--shadow)}
+[data-style=academic] .card.hero .cta-ico{background:var(--surface-2)}[data-style=academic] .cta-go{background:var(--brand);color:#fff;animation:none;box-shadow:none}
+[data-style=academic] .card.hero h2,[data-style=academic] .hero-link{color:var(--ink)}
+[data-style=academic] .lvlpick button{background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+[data-style=academic] .confetti,[data-style=academic] .combo{display:none}
+[data-style=academic] *{animation-duration:.01s!important}
+[data-style=academic] .num{background:var(--brand);box-shadow:none}
+[data-style=academic] .gt-ico,[data-style=academic] .ht-ico{background:var(--surface-2)}
+[data-style=academic] .spill.fire.lit{background:var(--surface);color:var(--ink);border-color:var(--line)}
+
+/* ---------- v5: Gespräche mit Lola ---------- */
+.partner-hero{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}.partner-hero h1{margin:.1rem 0}
+.dlg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem}
+.dlg-card{display:flex;gap:.7rem;align-items:center;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin:0;transition:transform .1s,border-color .12s}
+.dlg-card:hover{border-color:var(--brand);transform:translateY(-1px)}.dlg-card.mine{border-color:var(--brand)}
+.dlg-icon{font-size:1.8rem}.dlg-txt{flex:1;display:flex;flex-direction:column;gap:.1rem}.dlg-txt small{color:var(--muted);font-size:.8rem}
+.dlg-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem}.dlg-meta small{font-weight:800;color:var(--good)}
+.chat-head{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.chat-title{flex:1}
+.chat-stage{display:grid;grid-template-columns:170px 1fr;gap:1rem;align-items:start}
+.chat-buddy{position:sticky;top:4.5rem}
+.chat-log{display:flex;flex-direction:column;gap:.55rem;min-height:200px}
+.msg{max-width:85%;padding:.6rem .85rem;border-radius:16px;border:2px solid var(--line);background:var(--surface)}
+.msg p{margin:0;display:flex;gap:.4rem;align-items:flex-start;justify-content:space-between}
+.msg.lola{align-self:flex-start;border-bottom-left-radius:4px;background:var(--surface-2)}
+.msg.me{align-self:flex-end;border-bottom-right-radius:4px;background:var(--brand);color:#fff;border-color:var(--brand)}
+.msg.me.q1{background:#b7791f;border-color:#b7791f}.msg.me.q0{background:var(--bad);border-color:var(--bad)}
+.msg .why{display:block;margin-top:.3rem;font-size:.8rem;opacity:.95}
+.msg.typing{display:flex;gap:.25rem;padding:.75rem}.msg.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.chat-answers{display:flex;flex-direction:column;gap:.45rem;margin-top:1rem}
+.chat-answers .opt{text-align:left;justify-content:flex-start;white-space:normal}
+.chat-end{margin-top:1rem;text-align:center}
+@media(max-width:760px){.chat-stage{grid-template-columns:1fr}.chat-buddy{position:static;display:flex;justify-content:center}.msg{max-width:92%}.partner-hero{flex-direction:column;text-align:center}}
+/* Kompetenzprofil & Lernnachweis */
+.cando-row{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-top:1px solid var(--line)}.cando-row:first-of-type{border-top:0}
+.cando-row>div{flex:1}.cando-row p{margin:.1rem 0 0;font-size:.9rem;color:var(--muted)}
+.cando-ico{width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;background:var(--surface-2);color:var(--muted)}
+.cando-row.ok .cando-ico{background:var(--good);color:#fff}.cando-row.part .cando-ico{background:#f5c451;color:#5a3d00}
+.cando-pct{font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
+.print-only{display:none}
+@media print{
+  @page{margin:16mm}
+  html,body{background:#fff!important;color:#000!important}
+  .side,.tabbar,.top,.no-print,.sheet,.scrim,.cele-wrap,.confetti,canvas{display:none!important}
+  .shell,.main{display:block!important;padding:0!important;margin:0!important}
+  .print-only{display:block!important}
+  .certificate~*{display:none!important}
+  .certificate{font-family:Georgia,'Times New Roman',serif;color:#000}
+  .certificate header{text-align:center;border-bottom:2px solid #7a1f2b;padding-bottom:.6rem;margin-bottom:1rem}
+  .certificate h1{font-size:1.6rem;margin:.2rem 0;color:#7a1f2b}.certificate h2{font-size:1.05rem;margin:1.1rem 0 .4rem;color:#7a1f2b}
+  .cert-brand{font-size:.9rem;letter-spacing:.05em;margin:0}
+  .certificate table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .certificate th,.certificate td{border:1px solid #999;padding:.3rem .45rem;text-align:left;vertical-align:top}
+  .certificate th{background:#f2ece4}
+  .cert-note{font-size:.75rem;color:#444;margin-top:1rem}
+  .cert-sign{display:flex;justify-content:space-between;gap:3rem;margin-top:2.5rem}.cert-sign span{flex:1;border-top:1px solid #000;padding-top:.2rem;font-size:.8rem}
+}
+.form select,.form input{max-width:100%}

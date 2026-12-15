@@ -62,3 +62,10 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Nachschlagen** (`/nachschlagen`): Spickzettel in `src/content/reference.ts`, alle Grammatikthemen, Konjugator (`src/content/conjugate.ts`, getestet in `conjugate.test.ts`).
 - **Tipps in Übungen:** gestuft automatisch erzeugt (Regel des Themas → konkreter Hinweis → 50:50). Eigener Tipp pro Lücke über `hint` in der Übung.
 - **📖 in Übungen:** öffnet die Grammatik der aktuellen Lektion bzw. des Themas (über `grammarIds`) und eine Suche über alles.
+
+## Lernpartnerin Lola, Gespräche, Lernnachweis
+- **Lola** ist eine eigene Figur (comichafter Iberischer Luchs), prozedural mit three.js gebaut (`components/Buddy3D.tsx`, lazy geladen; ohne WebGL Emoji-Fallback). Sie spricht über die spanische Browserstimme (`lib/voice.ts`), Sprüche in `lib/buddy.ts`.
+- **Gespräche** (`content/dialogues.ts`, Seite `/lernpartner`): Rollenspiele A1–C2. Jede Runde = Lolas Satz (es/de) + genau 3 Antworten mit `q` 2 (passt) / 1 (verständlich, aber Fehler) / 0 (passt nicht); bei `q < 2` muss `why` den Fehler erklären (Test: `dialogues.test.ts`). Neue Gespräche einfach anhängen.
+- **Kompetenzprofil** (`content/competences.ts`): eigene, am GER orientierte Kann-Beschreibungen je Niveau und Bereich; Status wird aus Lektionen, Texten, Gesprächen und Grammatik berechnet (`pages/Progress.tsx → coverage`).
+- **Lernnachweis**: Fortschritt → „🖨️ Lernnachweis“ druckt eine schlichte Übersicht (Name, Kurs, Statistik, Kompetenzprofil) oder speichert sie als PDF.
+- **Stil**: Einstellungen → Darstellung: „Verspielt“ (Lola, Töne, Animationen) oder „Akademisch“ (Serifen, ruhig, ohne Animationen).

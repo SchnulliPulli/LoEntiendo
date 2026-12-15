@@ -6,7 +6,7 @@ export const ttsText = (s: string) =>
 
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'>, onEnd?: () => void) {
+export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'>, onEnd?: () => void, opt: { pitch?: number; onStart?: () => void; onWord?: () => void } = {}) {
   if (!ttsSupported()) return onEnd?.();
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(ttsText(text));
@@ -15,7 +15,11 @@ export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'>, on
   const voices = window.speechSynthesis.getVoices();
   const v = voices.find((x) => x.lang === s.dialect) ?? voices.find((x) => x.lang.startsWith('es'));
   if (v) u.voice = v;
+  if (opt.pitch) u.pitch = opt.pitch;
+  u.onstart = () => opt.onStart?.();
+  u.onboundary = () => opt.onWord?.();
   u.onend = () => onEnd?.();
+  u.onerror = () => onEnd?.();
   window.speechSynthesis.speak(u);
 }
 
