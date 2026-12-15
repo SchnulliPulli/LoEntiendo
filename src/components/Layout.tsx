@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useProgress } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
 
@@ -16,8 +17,13 @@ const NAV = [
   ['/einstellungen', '⚙️', 'Einstellungen'],
 ] as const;
 
+const PRIMARY = ['/', '/lernpfad', '/wortschatz', '/grammatik'];
+
 export function Layout() {
   const p = useProgress();
+  const [more, setMore] = useState(false);
+  const loc = useLocation();
+  useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
   const { lvl } = levelFromXp(p.xp);
   const today = p.dayXp[todayKey()] ?? 0;
   return (
@@ -26,11 +32,24 @@ export function Layout() {
         <NavLink to="/" className="brand">¡Lo<b>Entiendo</b>!</NavLink>
         <nav aria-label="Hauptnavigation">
           {NAV.map(([to, icon, label]) => (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `${isActive ? 'active' : ''} ${PRIMARY.includes(to) ? '' : 'secondary'}`}>
               <span aria-hidden>{icon}</span><span className="lbl">{label}</span>
             </NavLink>
           ))}
+          <button type="button" className="more-btn" aria-expanded={more} onClick={() => setMore(!more)}>
+            <span aria-hidden>{more ? '✕' : '⋯'}</span><span className="lbl">Mehr</span>
+          </button>
         </nav>
+        {more && (
+          <>
+            <div className="scrim" onClick={() => setMore(false)} />
+            <div className="sheet" role="menu">
+              {NAV.filter(([to]) => !PRIMARY.includes(to)).map(([to, icon, label]) => (
+                <NavLink key={to} to={to} role="menuitem" className={({ isActive }) => (isActive ? 'active' : '')}><span aria-hidden>{icon}</span><span>{label}</span></NavLink>
+              ))}
+            </div>
+          </>
+        )}
       </aside>
       <div className="main">
         <header className="top">
