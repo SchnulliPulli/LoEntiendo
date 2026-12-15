@@ -83,4 +83,34 @@ export const READINGS: ReadingText[] = [
       { id: 'rq-a2k-9', type: 'choice', prompt: 'Welche Zeit steht für das Ereignis „tuvo un accidente“?', options: ['Imperfecto', 'Indefinido', 'Perfecto', 'Futur'], answer: 1 },
     ],
   },
+  {
+    id: 'r-b1-futuro', level: 'B1', title: '¿Cómo viviremos dentro de treinta años?',
+    paragraphs: [
+      'Nadie sabe con seguridad cómo será el mundo en 2050, pero muchos expertos se atreven a hacer pronósticos. Según la mayoría, viviremos en ciudades más grandes y más verdes, y es probable que el coche privado pierda importancia frente al transporte público y la bicicleta.',
+      'Algunos investigadores creen que la inteligencia artificial cambiará profundamente el trabajo: muchas tareas repetitivas desaparecerán y surgirán profesiones que hoy ni siquiera imaginamos. Otros, en cambio, no creen que las máquinas puedan sustituir la creatividad humana.',
+      'Lo que sí está claro es que el cambio climático marcará nuestra vida. Si no reducimos las emisiones, habrá más sequías e inundaciones. Por eso es imprescindible que gobiernos y ciudadanos actúen ya.',
+    ],
+    glossary: { pronóstico: 'Prognose', atreverse: 'sich trauen', surgir: 'entstehen', sustituir: 'ersetzen', emisiones: 'Emissionen' },
+    questions: [
+      { id: 'rq-b1k-1', type: 'choice', prompt: 'Según el texto, ¿qué perderá importancia?', options: ['El transporte público', 'El coche privado', 'La bicicleta', 'Las ciudades'], answer: 1 },
+      { id: 'rq-b1k-2', type: 'choice', prompt: '¿Qué opinan algunos sobre la creatividad?', options: ['Que las máquinas la sustituirán', 'Que no la pueden sustituir', 'Que ya no existe', 'Que es un problema'], answer: 1 },
+      { id: 'rq-b1k-3', type: 'choice', prompt: 'Warum steht „pierda“ im Subjuntivo?', options: ['Wegen „es probable que“', 'Wegen „la mayoría“', 'Es ist ein Imperativ', 'Wegen „frente a“'], answer: 0 },
+      { id: 'rq-b1k-4', type: 'choice', prompt: '„Si no reducimos las emisiones, habrá …“ – welcher Satztyp?', options: ['Irreale Bedingung', 'Reale Bedingung (si + Präsens, Futur)', 'Indirekte Rede', 'Relativsatz'], answer: 1 },
+    ],
+  },
+  {
+    id: 'r-b1-amistad', level: 'B1', title: 'Una amistad a distancia',
+    paragraphs: [
+      'Conocí a Irene en un intercambio en Lyon cuando las dos teníamos veinte años. Nos llevamos bien desde el primer día: ella acababa de llegar de Sevilla y yo había llegado una semana antes, así que le enseñé la ciudad.',
+      'Cuando terminó el semestre, cada una volvió a su país. Al principio hablábamos casi todos los días, pero poco a poco dejamos de escribirnos. Hace dos años, de repente, me llamó: se casaba y quería que yo estuviera en la boda.',
+      'Desde entonces nos vemos al menos una vez al año. Me alegra mucho que hayamos recuperado nuestra amistad, y espero que nunca volvamos a perder el contacto.',
+    ],
+    glossary: { intercambio: 'Austausch', recuperar: 'wiedergewinnen', boda: 'Hochzeit' },
+    questions: [
+      { id: 'rq-b1k-5', type: 'choice', prompt: '¿Quién llegó antes a Lyon?', options: ['Irene', 'La narradora', 'Llegaron juntas', 'No se sabe'], answer: 1 },
+      { id: 'rq-b1k-6', type: 'choice', prompt: '¿Qué pasó después del semestre?', options: ['Se fueron a vivir juntas', 'Poco a poco dejaron de escribirse', 'Se pelearon', 'Irene se mudó a Lyon'], answer: 1 },
+      { id: 'rq-b1k-7', type: 'choice', prompt: '¿Por qué la llamó Irene hace dos años?', options: ['Para pedir dinero', 'Para invitarla a su boda', 'Porque estaba enferma', 'Para un intercambio'], answer: 1 },
+      { id: 'rq-b1k-8', type: 'choice', prompt: '„había llegado una semana antes“ ist …', options: ['Pluscuamperfecto', 'Imperfecto', 'Perfecto', 'Condicional'], answer: 0 },
+    ],
+  },
 ];

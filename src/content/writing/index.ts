@@ -49,4 +49,12 @@ export const WRITING_TASKS: WritingTask[] = [
     prompt: 'Escribe un correo a un amigo: describe tu piso (habitaciones, muebles, dónde está cada cosa) y cuéntale por qué te gusta o qué no te gusta.',
     checklist: ['hay (unbestimmt) vs. estar (bestimmt)', 'Ortspräpositionen (al lado de, encima de, entre)', 'tener für Ausstattung', 'Bewertung mit me parece / es + Adjektiv'],
     usefulPhrases: ['Mi piso tiene…', 'En el salón hay…', 'La cama está al lado de…', 'Me encanta porque…'] },
+  { id: 'w-b1-futuro', level: 'B1', type: 'opinión', title: 'El mundo en 2050', minWords: 120, maxWords: 180,
+    prompt: '¿Cómo crees que será la vida dentro de 30 años? Escribe sobre el trabajo, la tecnología y el medio ambiente. Da tu opinión y expresa dudas y deseos.',
+    checklist: ['Futuro simple für Prognosen (será, habrá, tendremos)', 'creo que + Indikativ / no creo que + Subjuntivo', 'es probable / posible que + Subjuntivo', 'Wunsch: ojalá / espero que + Subjuntivo', 'Konnektoren (sin embargo, por eso, además)'],
+    usefulPhrases: ['Dentro de treinta años…', 'Es probable que…', 'No creo que…', 'Ojalá…', 'En cambio,…'] },
+  { id: 'w-b1-consejos', level: 'B1', type: 'email', title: 'Consejos para un amigo estresado', minWords: 100, maxWords: 160,
+    prompt: 'Un amigo te escribe que está muy estresado con los estudios y no duerme bien. Contéstale: muestra comprensión, dale consejos y cuéntale una experiencia tuya.',
+    checklist: ['Gefühle: me preocupa que / siento que + Subjuntivo', 'Ratschläge: yo en tu lugar + Condicional, te recomiendo que + Subjuntivo', 'Imperativ bejaht und verneint (duerme, no estudies…)', 'eine eigene Erfahrung im Indefinido/Imperfecto'],
+    usefulPhrases: ['Siento mucho que…', 'Yo en tu lugar…', 'Te recomiendo que…', 'No te preocupes por…', 'A mí me pasó algo parecido cuando…'] },
 ];

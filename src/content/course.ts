@@ -33,4 +33,15 @@ export const COURSE: Partial<Record<Level, CourseUnit[]>> = {
     { n: 7, title: 'Wohnen & Räume', topics: ['Haus- und Wohntypen', 'Materialien', 'Positionsbeschreibung im Raum', 'Teile und Möbel von Wohnungen', 'Wohnungsbeschreibung'], grammarIds: ['a2-posicion-espacio'] },
     { n: 8, title: 'Gesundheit, Körper & Rezepte', topics: ['Gemütszustände, Krankheiten und Symptome', 'Gewichte und Maßeinheiten', 'Körperteile', 'Nahrungsmittel', 'Rezepte'], grammarIds: ['a2-dolor-salud', 'a2-imperativo-recetas'] },
   ],
+  B1: [
+    { n: 1, title: 'Gewohnheiten & Erzählen', topics: ['Bildung & Lernen'], grammarIds: ['b1-perifrasis', 'b1-conectores', 'b1-indefinido-vs-imperfecto'] },
+    { n: 2, title: 'Zukunft & Bedingungen', topics: ['Geografie & Umwelt'], grammarIds: ['b1-futuro-simple', 'b1-si-condiciones'] },
+    { n: 3, title: 'Vergangenheit & Struktur', topics: ['Freundschaft & Beziehungen'], grammarIds: ['b1-pluscuamperfecto', 'b1-pronombres-combinados'] },
+    { n: 4, title: 'Imperativ & Unpersönlichkeit', topics: ['Lebensphasen & Biografie'], grammarIds: ['b1-imperativo', 'b1-impersonal-se'] },
+    { n: 5, title: 'Subjuntivo: Wünsche & Zeit', topics: ['Wünsche & Pläne'], grammarIds: ['b1-subjuntivo-presente', 'b1-subjuntivo-deseos-emocion', 'b1-subjuntivo-conectores'] },
+    { n: 6, title: 'Meinung, Zweifel & indirekte Rede', topics: ['Medien & Meinung'], grammarIds: ['b1-indicativo-vs-subjuntivo', 'b1-estilo-indirecto'] },
+    { n: 7, title: 'Gefühle & gesundes Leben', topics: ['Gesundes Leben'], grammarIds: ['b1-verbos-sentimiento', 'b1-verbos-preposicion'] },
+    { n: 8, title: 'Konditional, Relativsätze & Technik', topics: ['Technologie'], grammarIds: ['b1-condicional', 'b1-relativos'] },
+    { n: 9, title: 'Bewerten', topics: ['Gesellschaft & Bewertung'], grammarIds: ['b1-valoraciones', 'b1-acentuacion'] },
+  ],
 };
