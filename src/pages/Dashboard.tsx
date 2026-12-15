@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BuddyBubble } from '../components/Buddy';
+import { BuddyBubble, JokeBubble } from '../components/Buddy';
 import { buddyLine, greetLine } from '../lib/buddy';
 import { Quests, WeekStrip } from '../components/Quests';
 import { Ring } from '../components/Ring';
@@ -29,6 +29,7 @@ export default function Dashboard() {
   const game = gameOfDay();
   const playful = p.settings.style === 'playful';
   const [n, setN] = useState(0);
+  const [joking, setJoking] = useState(false);
   const line = useMemo(() => (n > 0 ? buddyLine('facts') : goalPct >= 1 ? buddyLine('goal') : atRisk ? buddyLine('risk') : greetLine(p.settings.learnerName)), [n, goalPct >= 1, atRisk]);
   const quick = [
     { to: '/vokabeltrainer', icon: '🃏', label: 'Vokabeln', sub: due ? `${due} fällig` : 'alles erledigt', hot: due > 0 },
@@ -43,7 +44,7 @@ export default function Dashboard() {
         <Link className="chip level-chip" to="/einstellungen" title="Mein Kurs-Niveau">{p.settings.courseName || `Kurs ${level}`}{p.settings.courseUnit ? ` · E${p.settings.courseUnit}` : ''}</Link>
       </div>
 
-      {playful && <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={118}><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡 Noch was?</button><Link className="b-btn" to="/lernpartner">💬 Gespräch</Link></BuddyBubble>}
+      {playful && (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={118}><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡 Noch was?</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)}>😂 Witz</button>}<Link className="b-btn" to="/lernpartner">💬 Gespräch</Link></BuddyBubble>)}
 
       {!hasLevel ? (
         <div className="card hero">

@@ -69,3 +69,5 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Kompetenzprofil** (`content/competences.ts`): eigene, am GER orientierte Kann-Beschreibungen je Niveau und Bereich; Status wird aus Lektionen, Texten, Gesprächen und Grammatik berechnet (`pages/Progress.tsx → coverage`).
 - **Lernnachweis**: Fortschritt → „🖨️ Lernnachweis“ druckt eine schlichte Übersicht (Name, Kurs, Statistik, Kompetenzprofil) oder speichert sie als PDF.
 - **Stil**: Einstellungen → Darstellung: „Verspielt“ (Lola, Töne, Animationen) oder „Akademisch“ (Serifen, ruhig, ohne Animationen).
+- **Witze** (`content/jokes.ts`): Aufbau + Pointe (es/de) + optionale Sprachnotiz. `tag`: tonto, gramatica (harmlos), morbido, picante (nur bei Einstellung „Frech (ab 18)“). Eigene Witze bzw. verbreitete Volkswitze, keine Verlagsinhalte.
+- **Pfeile** (← → ↑ ↓ ↔ ⇒ …) kommen aus der Mini-Schrift `src/assets/arrows.woff2` (per `unicode-range`), damit sie überall groß und gleich aussehen. Neu erzeugen: `python3 scripts/make-arrow-font.py`.

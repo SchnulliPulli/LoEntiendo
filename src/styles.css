@@ -1,3 +1,4 @@
+@font-face{font-family:"LE Arrows";src:url("./assets/arrows.woff2") format("woff2");unicode-range:U+2190-2195,U+21D0,U+21D2,U+21D4;font-display:block}
 /* ===== Design-Tokens ===== */
 :root{
   --bg:#f6f4f1;--surface:#fff;--surface-2:#f1eee9;--ink:#1d1a17;--muted:#6f675e;--line:#e6e0d8;
@@ -6,8 +7,8 @@
   --radius:18px;--radius-s:12px;
   --shadow:0 1px 2px rgba(40,25,10,.05),0 6px 20px -8px rgba(40,25,10,.12);
   --shadow-lg:0 12px 40px -10px rgba(40,25,10,.3);
-  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font:"LE Arrows","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --display:"LE Arrows","Fraunces",Georgia,"Times New Roman",serif;
 }
 :root[data-theme=dark]{--bg:#121011;--surface:#1c1a1b;--surface-2:#262324;--ink:#f3eee8;--muted:#a69d93;--line:#322e2f;--brand-soft:#3a1a20;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 40px -10px #000}
 @media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#121011;--surface:#1c1a1b;--surface-2:#262324;--ink:#f3eee8;--muted:#a69d93;--line:#322e2f;--brand-soft:#3a1a20;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 40px -10px #000}}
@@ -475,7 +476,7 @@ a.ua-row:hover{background:var(--surface-2)}
 /* ===== Akademische Darstellung ===== */
 :root[data-style=academic]{--brand:#7a1f2b;--brand-2:#7a1f2b;--brand-soft:#f3e7e9;--radius:10px;--radius-s:8px;--gold:#b08d3c;--shadow:0 1px 2px rgba(0,0,0,.06)}
 :root[data-style=academic][data-theme=dark]{--brand:#d77b88;--brand-2:#d77b88;--brand-soft:#3a2226}
-[data-style=academic] h1,[data-style=academic] h2,[data-style=academic] .brand,[data-style=academic] .topic-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;font-weight:700}
+[data-style=academic] h1,[data-style=academic] h2,[data-style=academic] .brand,[data-style=academic] .topic-title{font-family:"LE Arrows",Georgia,"Times New Roman",serif;letter-spacing:0;font-weight:700}
 [data-style=academic] .btn,[data-style=academic] .opt{border-bottom-width:2px;border-radius:8px}
 [data-style=academic] .card.hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--brand);box-shadow:var(--shadow)}
 [data-style=academic] .card.hero .cta-ico{background:var(--surface-2)}[data-style=academic] .cta-go{background:var(--brand);color:#fff;animation:none;box-shadow:none}
@@ -525,7 +526,7 @@ a.ua-row:hover{background:var(--surface-2)}
   .shell,.main{display:block!important;padding:0!important;margin:0!important}
   .print-only{display:block!important}
   .certificate~*{display:none!important}
-  .certificate{font-family:Georgia,'Times New Roman',serif;color:#000}
+  .certificate{font-family:'LE Arrows',Georgia,'Times New Roman',serif;color:#000}
   .certificate header{text-align:center;border-bottom:2px solid #7a1f2b;padding-bottom:.6rem;margin-bottom:1rem}
   .certificate h1{font-size:1.6rem;margin:.2rem 0;color:#7a1f2b}.certificate h2{font-size:1.05rem;margin:1.1rem 0 .4rem;color:#7a1f2b}
   .cert-brand{font-size:.9rem;letter-spacing:.05em;margin:0}
@@ -536,3 +537,13 @@ a.ua-row:hover{background:var(--surface-2)}
   .cert-sign{display:flex;justify-content:space-between;gap:3rem;margin-top:2.5rem}.cert-sign span{flex:1;border-top:1px solid #000;padding-top:.2rem;font-size:.8rem}
 }
 .form select,.form input{max-width:100%}
+/* Witze */
+.b-btn.hot{background:var(--brand);color:#fff;border-color:var(--brand);animation:wiggle 1.6s ease-in-out infinite}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.b-punch{font-weight:800;color:var(--brand);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.b-drum{font-size:1.4rem;margin:.2rem 0;animation:wiggle .3s infinite}
+.b-note{font-size:.82rem;background:var(--surface-2);border-radius:10px;padding:.35rem .55rem;margin:.4rem 0 0}
+.buddy-row.joke{margin-bottom:1rem}
+[data-style=academic] .b-btn.hot,[data-style=academic] .b-drum{animation:none}
+.btn.sm{padding:.4rem .85rem;font-size:.9rem;border-radius:12px;border-bottom-width:3px}

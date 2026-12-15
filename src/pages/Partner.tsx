@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Buddy, type Mood } from '../components/Buddy';
+import { Buddy, JokeBubble, type Mood } from '../components/Buddy';
 import { DIALOGUES, dialogueById, type Dialogue, type Reply } from '../content/dialogues';
 import { similarity } from '../lib/normalize';
 import { sfx } from '../lib/sfx';
@@ -25,15 +25,18 @@ function Hub({ open }: { open: (id: string) => void }) {
   const level = useLevel();
   const sorted = [...DIALOGUES].sort((a, b) => (a.level === level ? -1 : 0) - (b.level === level ? -1 : 0) || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
   const academic = settings.style === 'academic';
+  const [joking, setJoking] = useState(false);
   return (
     <div className="page">
+      {joking && <JokeBubble size={130} onClose={() => setJoking(false)} />}
       <div className="partner-hero">
-        {!academic && <Buddy mood="happy" size={130} />}
+        {!academic && !joking && <Buddy mood="happy" size={130} />}
         <div>
           <h1>{academic ? 'Gesprächssimulationen' : '¡Hablemos! 💬'}</h1>
           <p className="muted">{academic
             ? 'Rollenspiele zu Alltag, Studium und Beruf (A1–C2). Wähle eine Antwort oder sprich sie ein – mit Rückmeldung zu Grammatik, Register und Pragmatik.'
             : 'Übe echte Gespräche mit Lola, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.'}</p>
+          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>😂 Lola, cuéntame un chiste</button>}
         </div>
       </div>
       <div className="dlg-grid">

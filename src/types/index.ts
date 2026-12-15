@@ -186,6 +186,7 @@ export interface Settings {
   buddy: boolean;
   /** Name für den Lernnachweis */
   learnerName: string;
+  jokes: 'off' | 'clean' | 'adult'; // Lolas Witze
 }
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)

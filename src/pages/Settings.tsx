@@ -17,6 +17,12 @@ export default function Settings() {
           </select></label>
         <label>Dein Name (für Lola und den Lernnachweis)
           <input className="input" maxLength={40} placeholder="z. B. Alex" value={s.learnerName} onChange={(e) => actions.setSettings({ learnerName: e.target.value })} /></label>
+        <label>Lolas Witze
+          <select value={s.jokes} onChange={(e) => actions.setSettings({ jokes: e.target.value as typeof s.jokes })}>
+            <option value="adult">Frech – auch schwarzer Humor &amp; zweideutig (ab 18)</option>
+            <option value="clean">Harmlos – nur alberne &amp; Grammatik-Witze</option>
+            <option value="off">Keine Witze</option>
+          </select></label>
         <label className="check"><input type="checkbox" checked={s.buddy} onChange={(e) => actions.setSettings({ buddy: e.target.checked })} /> Lola bei Übungen einblenden</label>
         <label className="check"><input type="checkbox" checked={s.sounds} onChange={(e) => actions.setSettings({ sounds: e.target.checked })} /> Töne &amp; Sprachausgabe der Lernpartnerin</label>
         <p className="muted">Lola spricht mit der spanischen Stimme deines Browsers/Geräts. Fehlt eine spanische Stimme, kannst du sie in den Systemeinstellungen nachinstallieren.</p>

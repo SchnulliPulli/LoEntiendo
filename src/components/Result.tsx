@@ -3,10 +3,10 @@ import { nextUp } from '../lib/nextUp';
 import { todayKey } from '../lib/xp';
 import { useProgress } from '../store';
 import { Ring } from './Ring';
-import { BuddyBubble } from './Buddy';
+import { BuddyBubble, JokeBubble } from './Buddy';
 import { buddyLine } from '../lib/buddy';
 import { sfx } from '../lib/sfx';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export function Result({ correct, total, xp, backTo, backLabel, onRetry }: { correct: number; total: number; xp: number; backTo: string; backLabel: string; onRetry?: () => void }) {
   const p = useProgress();
@@ -17,9 +17,10 @@ export function Result({ correct, total, xp, backTo, backLabel, onRetry }: { cor
   const playful = p.settings.style === 'playful' && p.settings.buddy;
   const line = useMemo(() => buddyLine(pct >= 90 ? 'great' : pct >= 50 ? 'good' : 'low'), [pct]);
   useEffect(() => { sfx('finish'); }, []);
+  const [joking, setJoking] = useState(false);
   return (
     <div className="card result center">
-      {playful && <BuddyBubble line={line} mood={pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think'} size={130} auto />}
+      {playful && (joking ? <JokeBubble size={130} /> : <BuddyBubble line={line} mood={pct >= 80 ? 'cheer' : pct >= 50 ? 'happy' : 'think'} size={130} auto>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)}>😂 Witz als Belohnung</button>}</BuddyBubble>)}
       <Ring pct={pct / 100} size={playful ? 90 : 120} stroke={12}><b className="ring-num">{pct}%</b></Ring>
       <h2>{pct === 100 ? '¡Perfecto! 🏆' : pct >= 80 ? '¡Excelente! 🎉' : pct >= 50 ? '¡Bien hecho! 👍' : 'Fast – nochmal und du hast es 💪'}</h2>
       <p className="muted">{correct.toFixed(correct % 1 ? 1 : 0)} von {total} richtig</p>
