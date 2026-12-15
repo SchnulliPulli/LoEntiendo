@@ -49,6 +49,10 @@ export const CURRICULUM: CurriculumEntry[] = [
   // B1
   e('b1-indefinido-vs-imperfecto', 'B1', 'Indefinido vs. Imperfecto', 'Verben'),
   e('b1-subjuntivo-presente', 'B1', 'Subjuntivo Presente: Bildung und Grundgebrauch', 'Modus'),
+  e('b1-indicativo-vs-subjuntivo', 'B1', 'Indicativo oder Subjuntivo? Meinung, Zweifel', 'Modus'),
+  e('b1-subjuntivo-deseos-emocion', 'B1', 'Subjuntivo: Wunsch, Bitte, Gefühl, Wertung', 'Modus'),
+  e('b1-subjuntivo-conectores', 'B1', 'Subjuntivo nach Konjunktionen', 'Modus'),
+  e('b1-acentuacion', 'B1', 'Betonung und Akzente (Tilde)', 'Sonstiges'),
   e('b1-imperativo', 'B1', 'Imperativ (afirmativo/negativo)', 'Modus'),
   e('b1-condicional', 'B1', 'Condicional simple', 'Verben'),
   e('b1-futuro-simple', 'B1', 'Futuro simple (inkl. Vermutung)', 'Verben'),
