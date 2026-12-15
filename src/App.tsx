@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import Exams from './pages/Exams';
+import { GamePage, GamesHub } from './pages/Games';
+import Practice from './pages/Practice';
+import Reference from './pages/Reference';
 import { GrammarList, GrammarTopicPage } from './pages/Grammar';
 import LessonPage from './pages/LessonPage';
 import Listening from './pages/Listening';
@@ -43,9 +46,15 @@ export default function App() {
           <Route path="vokabeltrainer" element={<VocabTrainer />} />
           <Route path="verbentrainer" element={<VerbTrainer />} />
           <Route path="einstellungen" element={<Settings />} />
+          <Route path="spiele" element={<GamesHub />} />
+          <Route path="spiele/:id" element={<GameRoute />} />
+          <Route path="nachschlagen" element={<Reference />} />
+          <Route path="ueben" element={<Practice />} />
           <Route path="*" element={<p>Seite nicht gefunden.</p>} />
         </Route>
       </Routes>
     </HashRouter>
   );
 }
+
+function GameRoute() { const { id } = useParams(); return <GamePage key={id} />; }

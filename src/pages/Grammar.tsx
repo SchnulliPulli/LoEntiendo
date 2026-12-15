@@ -1,32 +1,34 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
+import { GrammarBody } from '../components/GrammarBody';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
 import { CURRICULUM } from '../content/curriculum';
-import { GRAMMAR, grammarById } from '../content/grammar';
-import { Md } from '../lib/markdown';
-import { SpeakButton } from '../components/SpeakButton';
+import { grammarById } from '../content/grammar';
 import { actions, useLevel, useProgress } from '../store';
 import type { Level } from '../types';
 
 export function GrammarList() {
   const p = useProgress();
   const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
-  const items = CURRICULUM.filter((c) => lvl === 'all' || c.level === lvl);
-  const ready = GRAMMAR.length;
+  const items = CURRICULUM.filter((c) => (lvl === 'all' || c.level === lvl) && grammarById(c.id));
+  const done = items.filter((c) => p.grammar[c.id]).length;
   return (
     <>
-      <h1>Grammatik</h1>
-      <p className="muted">{ready} von {CURRICULUM.length} Themen verfügbar – der Rest ist im Lehrplan vorgesehen.</p>
+      <div className="page-head"><h1>Grammatik</h1><Link className="chip" to="/nachschlagen">🔍 Nachschlagen</Link></div>
       <LevelTabs all value={lvl} onChange={setLvl} />
-      <div className="list">
+      <p className="muted small">{done}/{items.length} Themen geübt</p>
+      <div className="list compact-list">
         {items.map((c) => {
-          const g = grammarById(c.id);
           const s = p.grammar[c.id];
-          const inner = (<><span className="badge">{c.level}</span><div><b>{c.title}</b><div className="muted">{c.area}{s ? ` · ${Math.round(s.best * 100)} %` : ''}</div></div><span>{g ? '›' : '⏳'}</span></>);
-          return g ? <Link key={c.id} to={`/grammatik/${c.id}`} className="card row-item">{inner}</Link>
-            : <div key={c.id} className="card row-item disabled" title="Material folgt">{inner}</div>;
+          return (
+            <Link key={c.id} to={`/grammatik/${c.id}`} className="card row-item slim">
+              <span className="badge">{c.level}</span>
+              <div><b>{grammarById(c.id)!.title}</b><div className="muted small">{c.area}</div></div>
+              <span className={`g-score ${s ? 'done' : ''}`}>{s ? `${Math.round(s.best * 100)}%` : '›'}</span>
+            </Link>
+          );
         })}
       </div>
     </>
@@ -40,29 +42,24 @@ export function GrammarTopicPage() {
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
   if (!g) return <p>Thema nicht gefunden. <Link to="/grammatik">Zurück</Link></p>;
+  const related = (g.related ?? []).map(grammarById).filter((x) => !!x);
   return (
     <>
-      <p className="muted"><Link to="/grammatik">← Grammatik</Link></p>
-      <h1>{g.title} <span className="badge">{g.level}</span></h1>
-      <p className="lead">{g.summary}</p>
-      <div className="tabs"><button className={mode === 'read' ? 'on' : ''} onClick={() => setMode('read')}>Erklärung</button><button className={mode === 'practice' ? 'on' : ''} onClick={() => { setMode('practice'); setRes(null); }}>Üben ({g.exercises.length})</button></div>
+      <p className="muted small"><Link to="/grammatik">← Grammatik</Link></p>
+      <h1 className="topic-title">{g.title} <span className="badge">{g.level}</span></h1>
+      <p className="lead small">{g.summary}</p>
+      <div className="tabs sticky-tabs">
+        <button className={mode === 'read' ? 'on' : ''} onClick={() => setMode('read')}>📖 Erklärung</button>
+        <button className={mode === 'practice' ? 'on' : ''} onClick={() => { setMode('practice'); setRes(null); }}>✏️ Üben ({g.exercises.length})</button>
+      </div>
       {mode === 'read' ? (
         <>
-          {g.sections.map((s, i) => (
-            <section key={i} className="card">
-              <h2>{s.heading}</h2>
-              <Md text={s.body} />
-              {s.table && (
-                <div className="tablewrap"><table><thead><tr>{s.table.head.map((h, k) => <th key={k}>{h}</th>)}</tr></thead>
-                  <tbody>{s.table.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>
-              )}
-              {s.examples?.map((e, k) => <p key={k} className="example"><SpeakButton text={e.es} /> <b>{e.es}</b><br /><span className="muted">{e.de}</span></p>)}
-            </section>
-          ))}
-          <button className="btn primary" onClick={() => setMode('practice')}>Jetzt üben</button>
+          <div className="card"><GrammarBody sections={g.sections} compact /></div>
+          <button className="btn primary wide" onClick={() => setMode('practice')}>Jetzt üben</button>
+          {related.length > 0 && <><p className="eyebrow mt">Verwandte Themen</p><div className="row chips">{related.map((r) => <Link key={r.id} className="chip" to={`/grammatik/${r.id}`}>{r.title} <small className="muted">{r.level}</small></Link>)}</div></>}
         </>
       ) : !res ? (
-        <ExercisePlayer key={run} exercises={g.exercises} onFinish={({ correct, total }) => {
+        <ExercisePlayer key={run} exercises={g.exercises} grammarIds={[g.id]} onFinish={({ correct, total }) => {
           const xp = Math.round(correct * 4) + 4; actions.addXp(xp, 'grammar'); actions.finishGrammar(g.id, correct / total); setRes({ correct, total, xp });
         }} />
       ) : <Result {...res} backTo="/grammatik" backLabel="Zur Übersicht" onRetry={() => { setRes(null); setRun(run + 1); }} />}

@@ -11,6 +11,7 @@ export interface Verb {
   part: string;   // Partizip Perfekt
   irrPart: boolean; // unregelmäßiges Partizip
   note?: string;
+  sc?: SC; // Stammwechsel
 }
 export const PERSONS = ['yo', 'tú', 'él/ella/usted', 'nosotros/-as', 'vosotros/-as', 'ellos/ellas/ustedes'] as const;
 export const REFL = ['me', 'te', 'se', 'nos', 'os', 'se'];
@@ -20,7 +21,7 @@ const ENDS = {
   er: ['o', 'es', 'e', 'emos', 'éis', 'en'],
   ir: ['o', 'es', 'e', 'imos', 'ís', 'en'],
 } as const;
-type SC = 'e>ie' | 'o>ue' | 'e>i' | 'u>ue';
+export type SC = 'e>ie' | 'o>ue' | 'e>i' | 'u>ue';
 const swap = (stem: string, sc: SC) => {
   const [from, to] = sc.split('>');
   const i = stem.lastIndexOf(from);
@@ -118,10 +119,17 @@ function impf(inf: string): string[] {
 }
 
 export const VERBS: Verb[] = SPECS.map(([inf, de, unit, o]) => ({
-  inf, de, unit, group: groupOf(inf, o), pres: o?.forms ?? conj(inf, o?.sc, o?.yo), indef: indef(inf, o?.sc), impf: impf(inf), part: o?.part ?? partOf(inf), irrPart: !!o?.part, note: o?.note,
+  inf, de, unit, sc: o?.sc, group: groupOf(inf, o), pres: o?.forms ?? conj(inf, o?.sc, o?.yo), indef: indef(inf, o?.sc), impf: impf(inf), part: o?.part ?? partOf(inf), irrPart: !!o?.part, note: o?.note,
 }));
 
 export const verbByInf = (inf: string) => VERBS.find((v) => v.inf === inf);
+/** Baut ein (als regelmäßig angenommenes) Verb für beliebige Infinitive, z. B. für den Konjugator. */
+export function makeVerb(inf: string): Verb | null {
+  const known = verbByInf(inf);
+  if (known) return known;
+  if (!/^[a-zñáéíóú]+(ar|er|ir)(se)?$/.test(inf)) return null;
+  return { inf, de: '', unit: 0, group: inf.endsWith('se') ? 'reflexive' : 'regular', pres: conj(inf), indef: indef(inf), impf: impf(inf), part: partOf(inf), irrPart: false, note: 'Regelmäßig gebildet – bei unregelmäßigen Verben bitte prüfen.' };
+}
 const AUX = ['he', 'has', 'ha', 'hemos', 'habéis', 'han'];
 export const GROUP_LABEL: Record<VerbGroup, string> = { regular: 'regelmäßig', stem: 'Stammwechsler', irregular: 'unregelmäßig', reflexive: 'reflexiv' };
 export type Tense = 'pres' | 'perf' | 'indef' | 'impf';

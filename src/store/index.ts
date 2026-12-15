@@ -14,7 +14,7 @@ export const defaultSettings: Settings = {
 
 const fresh = (): ProgressState => ({
   version: 2, updatedAt: 0, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
-  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0,
+  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {},
   skillXp: { grammar: 0, vocab: 0, listening: 0, reading: 0, speaking: 0, writing: 0 },
   settings: defaultSettings,
 });
@@ -22,7 +22,7 @@ const fresh = (): ProgressState => ({
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
@@ -123,6 +123,12 @@ export const actions = {
     const p = state.verbs[key] ?? { ok: 0, fail: 0, at: 0 };
     const t = todayKey(), d = state.dayCount[t] ?? { cards: 0, verbs: 0 };
     set({ ...state, verbs: { ...state.verbs, [key]: { ok: p.ok + (ok ? 1 : 0), fail: p.fail + (ok ? 0 : 1), at: Date.now() } }, dayCount: { ...state.dayCount, [t]: { ...d, verbs: d.verbs + 1 } } });
+  },
+  /** Spielergebnis speichern; gibt zurück, ob es ein neuer Rekord ist. */
+  finishGame(id: string, score: number): boolean {
+    const g = state.games[id] ?? { best: 0, plays: 0 };
+    set({ ...state, games: { ...state.games, [id]: { best: Math.max(g.best, score), plays: g.plays + 1 } } });
+    return score > g.best;
   },
   /** Übernimmt einen (zusammengeführten) Stand aus Sync/Import, ohne neuen Sync auszulösen. */
   applyRemote(next: ProgressState) { set(migrate(next), true); },

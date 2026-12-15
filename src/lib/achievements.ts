@@ -31,4 +31,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'speak', icon: '🎤', title: 'Sprechen', desc: 'Sprechtraining genutzt', test: (p) => p.skillXp.speaking > 0 },
   { id: 'listen', icon: '🎧', title: 'Gutes Ohr', desc: 'Hörtraining genutzt', test: (p) => p.skillXp.listening > 0 },
   { id: 'allround', icon: '🎯', title: 'Allrounder', desc: 'In allen 6 Fertigkeiten XP gesammelt', test: (p) => Object.values(p.skillXp).every((v) => v > 0) },
+  { id: 'game1', icon: '🎮', title: 'Spielkind', desc: 'Erstes Lernspiel gespielt', test: (p) => n(p.games ?? {}) >= 1 },
+  { id: 'game6', icon: '🕹️', title: 'Spielesammler', desc: '6 verschiedene Lernspiele gespielt', test: (p) => n(p.games ?? {}) >= 6 },
+  { id: 'game50', icon: '🎲', title: 'Dauerzocker', desc: '50 Spielrunden', test: (p) => Object.values(p.games ?? {}).reduce((s, g) => s + g.plays, 0) >= 50 },
 ];

@@ -199,5 +199,6 @@ export interface ProgressState {
   achievements: Record<string, number>; // Erfolg-ID → Zeitpunkt der Freischaltung
   dayCount: Record<string, { cards: number; verbs: number }>; // Tagesaufgaben-Zähler
   freezes: number; // Streak-Schutz (max. 2)
+  games: Record<string, { best: number; plays: number }>; // Spiele: Rekord & Anzahl
   settings: Settings;
 }

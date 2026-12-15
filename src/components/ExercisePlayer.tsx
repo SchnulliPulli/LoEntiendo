@@ -1,23 +1,55 @@
 import { useMemo, useRef, useState } from 'react';
 import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
+import { grammarById } from '../content/grammar';
 import { useProgress } from '../store';
 import type { AnswerResult, Exercise } from '../types';
+import { LookupPanel } from './LookupPanel';
 
 interface Props {
   exercises: Exercise[];
   onFinish: (r: { correct: number; total: number; wrongIds: string[] }) => void;
   onAnswer?: (ex: Exercise, res: AnswerResult) => void;
+  /** Grammatikthemen dieser Übungen – im 📖-Panel direkt geöffnet */
+  grammarIds?: string[];
+  /** Keine Tipps/Grammatik (z. B. Einstufungstest) */
+  noHelp?: boolean;
+}
+
+interface Tip { text: string; fifty?: boolean }
+const first = (s: string, n: number) => s.slice(0, s.length > 4 ? n : 1);
+/** Gestufte Tipps: Regel → konkreter Hinweis (→ 50:50) */
+function tipsFor(ex: Exercise, gids: string[]): Tip[] {
+  const g = gids.map(grammarById).find((x) => !!x);
+  const t: Tip[] = [];
+  if ('hint' in ex && ex.hint) t.push({ text: ex.hint });
+  else if (g) t.push({ text: `${g.title}: ${g.summary}` });
+  switch (ex.type) {
+    case 'gap':
+      if (!g && /\(/.test(ex.text)) t.push({ text: 'Das Wort in Klammern musst du anpassen – achte auf Person, Zeit und Modus.' });
+      t.push({ text: ex.answers.map((a, i) => `${ex.answers.length > 1 ? `Lücke ${i + 1}: ` : ''}beginnt mit „${first(a[0], 2)}…“ (${a[0].length} Zeichen)`).join(' · ') });
+      break;
+    case 'translate': { const w = ex.answers[0].split(' '); t.push({ text: `${w.length} Wörter – beginnt mit „${w.slice(0, w.length > 3 ? 2 : 1).join(' ')} …“` }); break; }
+    case 'order': t.push({ text: `Der Satz beginnt mit „${ex.words[0]}“.` }); break;
+    case 'choice': t.push({ text: 'Zwei falsche Antworten sind ausgeblendet.', fifty: true }); break;
+    case 'listen': t.push({ text: 'Spiel den Satz mit 🐢 langsam ab.' }); if (ex.mode === 'dictation') t.push({ text: `Der Satz beginnt mit „${(ex.answers?.[0] ?? ex.speak).split(' ').slice(0, 2).join(' ')} …“` }); break;
+    case 'match': t.push({ text: 'Beginne mit den Paaren, die du sicher kennst – der Rest ergibt sich.' }); break;
+    case 'speak': t.push({ text: 'Hör dir den Satz zuerst an (🔊) und sprich langsam und deutlich.' }); break;
+  }
+  return t;
 }
 
 type Submit = (res: AnswerResult, shown: string) => void;
 
-export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
+export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp }: Props) {
   const [i, setI] = useState(0);
   const [fb, setFb] = useState<{ res: AnswerResult; shown: string } | null>(null);
   const stats = useRef({ correct: 0, wrong: [] as string[] });
   const [combo, setCombo] = useState(0);
+  const [tipN, setTipN] = useState(0);
+  const [panel, setPanel] = useState(false);
   const ex = exercises[i];
+  const tips = useMemo(() => (ex ? tipsFor(ex, grammarIds) : []), [ex, grammarIds]);
   const total = exercises.length;
 
   if (!ex) return null;
@@ -31,7 +63,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
   };
   const next = () => {
     if (i + 1 >= total) onFinish({ correct: stats.current.correct, total, wrongIds: stats.current.wrong });
-    else { setI(i + 1); setFb(null); }
+    else { setI(i + 1); setFb(null); setTipN(0); }
   };
 
   return (
@@ -41,9 +73,15 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
           <span style={{ width: `${((i + (fb ? 1 : 0)) / total) * 100}%` }} />
         </div>
         <span className={`combo ${combo >= 3 ? 'hot' : ''}`} title="Richtig in Folge">{combo >= 3 ? '🔥' : '✓'} {combo}</span>
+        {!noHelp && <>
+          <button type="button" className="help-btn" disabled={!!fb || tipN >= tips.length} onClick={() => setTipN(tipN + 1)} title="Tipp anzeigen">💡<span className="lbl"> Tipp</span>{tips.length - tipN > 0 && !fb && <small>{tips.length - tipN}</small>}</button>
+          <button type="button" className="help-btn" onClick={() => setPanel(true)} title="Grammatik nachschlagen">📖<span className="lbl"> Grammatik</span></button>
+        </>}
       </div>
+      {panel && <><div className="panel-scrim" onClick={() => setPanel(false)} /><aside className="side-panel" role="dialog" aria-label="Grammatik"><LookupPanel grammarIds={grammarIds} onClose={() => setPanel(false)} /></aside></>}
       <div className="card ex" key={ex.id}>
-        <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} />
+        {tipN > 0 && <div className="tipbox">{tips.slice(0, tipN).map((t, k) => <p key={k}>💡 {t.text}</p>)}</div>}
+        <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} fifty={tips.slice(0, tipN).some((t) => t.fifty)} />
         {fb && (
           <div className={`feedback ${fb.res}`} role="status">
             <strong>{fb.res === 'correct' ? (combo >= 3 ? `✓ Richtig! 🔥 ${combo} in Folge` : '✓ Richtig!') : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>
@@ -57,9 +95,9 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
   );
 }
 
-function ExerciseView({ ex, locked, onSubmit }: { ex: Exercise; locked: boolean; onSubmit: Submit }) {
+function ExerciseView({ ex, locked, onSubmit, fifty }: { ex: Exercise; locked: boolean; onSubmit: Submit; fifty?: boolean }) {
   switch (ex.type) {
-    case 'choice': return <Choice prompt={ex.prompt} options={ex.options} answer={ex.answer} locked={locked} onSubmit={onSubmit} />;
+    case 'choice': return <Choice prompt={ex.prompt} options={ex.options} answer={ex.answer} locked={locked} onSubmit={onSubmit} fifty={fifty} />;
     case 'gap': return <Gap ex={ex} locked={locked} onSubmit={onSubmit} />;
     case 'translate': return <Translate ex={ex} locked={locked} onSubmit={onSubmit} />;
     case 'order': return <Order ex={ex} locked={locked} onSubmit={onSubmit} />;
@@ -69,13 +107,14 @@ function ExerciseView({ ex, locked, onSubmit }: { ex: Exercise; locked: boolean;
   }
 }
 
-function Choice({ prompt, options, answer, locked, onSubmit }: { prompt: string; options: string[]; answer: number; locked: boolean; onSubmit: Submit }) {
+function Choice({ prompt, options, answer, locked, onSubmit, fifty }: { prompt: string; options: string[]; answer: number; locked: boolean; onSubmit: Submit; fifty?: boolean }) {
   const [sel, setSel] = useState<number | null>(null);
+  const hide = useMemo(() => shuffle(options.map((_, k) => k).filter((k) => k !== answer)).slice(0, Math.max(0, options.length - 2)), [options, answer]);
   return (
     <>
       <h3 className="prompt">{prompt}</h3>
       <div className="options">
-        {options.map((o, k) => (
+        {options.map((o, k) => !(fifty && !locked && hide.includes(k)) && (
           <button key={k} type="button" disabled={locked}
             className={`opt ${sel === k ? 'sel' : ''} ${locked && k === answer ? 'right' : ''} ${locked && sel === k && k !== answer ? 'bad' : ''}`}
             onClick={() => setSel(k)}>{o}</button>

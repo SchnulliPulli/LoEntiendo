@@ -37,7 +37,7 @@ export default function Placement() {
     <>
       <h1>Einstufungstest</h1>
       <p className="muted">Fragen werden schwerer. Rate nicht – „Ich weiß es nicht“ gibt es nicht, aber das Ergebnis ist nur ein Startpunkt.</p>
-      <ExercisePlayer exercises={exs}
+      <ExercisePlayer noHelp exercises={exs}
         onAnswer={(ex, r) => { const l = byId.get(ex.id)!.level; if (r === 'correct') setCorrect((c) => { const n = { ...c, [l]: (c[l] ?? 0) + 1 }; return n; }); }}
         onFinish={() => setLevel(estimateLevel(correct, tally.t))} />
     </>

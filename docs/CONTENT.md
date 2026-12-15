@@ -55,3 +55,10 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Lektionen:** `b2-k1…k6`, `c1-k1…k5`, `c2-k1…k4` (Übungs-IDs `l-b2k*`, `l-c1k*`, `l-c2k*`).
 - **Lesetexte:** `r-b2-ciencia`, `r-b2-pueblo`, `r-c1-bilinguismo`, `r-c1-consumo`, `r-c2-cartas`, `r-c2-ia`.
 - **Schreibaufgaben:** `w-b2-pueblo`, `w-b2-informe`, `w-c1-solicitud`, `w-c1-debate`, `w-c2-relato`, `w-c2-discurso`.
+
+## Spiele, Nachschlagen, Tipps
+
+- **Spiele** (`src/games/`): 12 Lernspiele (`index.ts` = Liste). Wortquellen kommen automatisch aus Wortschatz und Grammatik (`pool.ts`) – neue Inhalte erscheinen also auch in den Spielen. Rekorde stehen in `ProgressState.games`.
+- **Nachschlagen** (`/nachschlagen`): Spickzettel in `src/content/reference.ts`, alle Grammatikthemen, Konjugator (`src/content/conjugate.ts`, getestet in `conjugate.test.ts`).
+- **Tipps in Übungen:** gestuft automatisch erzeugt (Regel des Themas → konkreter Hinweis → 50:50). Eigener Tipp pro Lücke über `hint` in der Übung.
+- **📖 in Übungen:** öffnet die Grammatik der aktuellen Lektion bzw. des Themas (über `grammarIds`) und eine Suche über alles.

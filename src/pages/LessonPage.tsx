@@ -16,18 +16,20 @@ export default function LessonPage() {
   const vocab = VOCAB.filter((v) => lesson.vocabTopic && v.topic === lesson.vocabTopic && v.level === lesson.level);
   return (
     <>
-      <p className="muted"><Link to="/lernpfad">← Lernpfad</Link></p>
-      <h1>{lesson.title} <span className="badge">{lesson.level}</span></h1>
-      <p className="muted">🎯 {lesson.objective}</p>
+      <p className="muted small"><Link to="/lernpfad">← Kurs</Link></p>
+      <h1 className="topic-title">{lesson.title} <span className="badge">{lesson.level}</span></h1>
+      <p className="muted small">🎯 {lesson.objective}</p>
       {!res ? (
         <>
           {run === 0 && (lesson.grammarIds?.length || vocab.length) ? (
-            <div className="card">
-              {lesson.grammarIds?.map((g) => grammarById(g) && <p key={g}>📖 <Link to={`/grammatik/${g}`}>{grammarById(g)!.title}</Link></p>)}
-              {vocab.length > 0 && <p>🧠 Neue Wörter: {vocab.map((v) => v.es).join(', ')}</p>}
+            <div className="lesson-intro">
+              {lesson.grammarIds?.map((g) => grammarById(g) && <Link key={g} className="chip" to={`/grammatik/${g}`}>📖 {grammarById(g)!.title}</Link>)}
+              {vocab.length > 0 && (
+                <details className="chip-details"><summary className="chip">🧠 {vocab.length} neue Wörter</summary><p className="muted small">{vocab.map((v) => v.es).join(' · ')}</p></details>
+              )}
             </div>
           ) : null}
-          <ExercisePlayer key={run} exercises={lesson.exercises} onFinish={({ correct, total }) => {
+          <ExercisePlayer key={run} exercises={lesson.exercises} grammarIds={lesson.grammarIds} onFinish={({ correct, total }) => {
             const xp = Math.round(correct * 5) + 5;
             actions.addXp(xp, 'grammar'); actions.finishLesson(lesson.id, correct / total);
             actions.learnCards(vocab.map((v) => v.id));
