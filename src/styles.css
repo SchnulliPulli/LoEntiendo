@@ -241,3 +241,12 @@ p,li,h1,h2,h3,button.row-item{overflow-wrap:anywhere}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}.stat-pills .spill:nth-child(2){display:none}.stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Grammatik in Einheiten */
+.gram-list{margin:.8rem 0 .4rem;display:flex;flex-direction:column;gap:.45rem}
+.gram-list .eyebrow{margin-bottom:.1rem}
+.gram-item{display:flex;gap:.8rem;align-items:center;padding:.7rem .8rem;border-radius:var(--radius-s);background:var(--surface-2);text-decoration:none;color:var(--ink);transition:background .12s,transform .1s}
+.gram-item:hover{background:var(--brand-soft);transform:translateY(-1px)}
+.gram-item>span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.gram-item small{color:var(--muted);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g-ico{font-size:1.4rem}.g-score{font-weight:800;color:var(--muted)}.g-score.done{color:var(--ok)}

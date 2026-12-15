@@ -48,8 +48,19 @@ export default function Path() {
                 <div className="row">
                   <Link className="btn primary" to={`/wortschatz?level=${lvl}&unit=${u.n}`}>🧠 Wortschatz</Link>
                   <Link className="btn" to={`/wortschatz?level=${lvl}&unit=${u.n}&quiz=1`}>Quiz</Link>
-                  {u.grammarIds.map((g) => grammarById(g) && <Link key={g} className="btn ghost" to={`/grammatik/${g}`}>📖 {grammarById(g)!.title.split(':')[0]}</Link>)}
                 </div>
+                {u.grammarIds.length > 0 && (
+                  <div className="gram-list">
+                    <p className="eyebrow">Grammatik dieser Einheit</p>
+                    {u.grammarIds.map((g) => grammarById(g) && (
+                      <Link key={g} className="gram-item" to={`/grammatik/${g}`}>
+                        <span className="g-ico">📖</span>
+                        <span><b>{grammarById(g)!.title}</b><small>{grammarById(g)!.summary}</small></span>
+                        <span className={`g-score ${p.grammar[g] ? 'done' : ''}`}>{p.grammar[g] ? `${Math.round(p.grammar[g].best * 100)}%` : '›'}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 {ls.map(lessonCard)}
               </section>
             );

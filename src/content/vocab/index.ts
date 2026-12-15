@@ -11,9 +11,10 @@ const mk = (level: Level, topic: string, rows: Row[]): VocabItem[] =>
  * Wortschatz. Für große Listen später aus CSV/JSON importieren (siehe docs/CONTENT.md).
  */
 import kursA1 from './a1-kurs.json';
+import kursA2 from './a2-kurs.json';
 
 /** Importierter Kurswortschatz (scripts/import-vocab.ts) */
-export const KURS_VOCAB = kursA1 as VocabItem[];
+export const KURS_VOCAB = [...(kursA1 as VocabItem[]), ...(kursA2 as VocabItem[])];
 
 const SAMPLE: VocabItem[] = [
   ...mk('A1', 'saludos', [

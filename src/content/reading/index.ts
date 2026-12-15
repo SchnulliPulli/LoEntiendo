@@ -52,4 +52,35 @@ export const READINGS: ReadingText[] = [
       { id: 'rq-b2-2', type: 'choice', prompt: 'Welche Funktion hat „asimismo“ im 2. Absatz?', options: ['Gegensatz', 'Ergänzung (außerdem)', 'Folge', 'Bedingung'], answer: 1 },
     ],
   },
+  {
+    id: 'r-a2-biografia', level: 'A2', title: 'La vida de Lucía',
+    paragraphs: [
+      'Lucía nació en 1994 en Valencia. De pequeña vivía con sus padres y su abuela en un piso cerca del mar, y todos los veranos pasaba unas semanas en el pueblo de su abuelo. Siempre le gustaban los idiomas.',
+      'En 2012 empezó la universidad y estudió Traducción durante cuatro años. En el tercer curso consiguió una beca y se fue a Alemania. Allí conoció a Jonas, que le enseñó a cocinar y a montar en bici. Un año más tarde volvió a España, pero no se olvidó de Alemania.',
+      'Hoy trabaja en una editorial en Madrid y lleva tres años viviendo en el mismo barrio. Hace dos meses compró un piso pequeño y luminoso. Todavía no tiene muebles, pero está muy contenta.',
+    ],
+    glossary: { beca: 'Stipendium', editorial: 'Verlag', luminoso: 'hell', muebles: 'Möbel', conseguir: 'erreichen, bekommen' },
+    questions: [
+      { id: 'rq-a2k-1', type: 'choice', prompt: '¿Dónde nació Lucía?', options: ['En Madrid', 'En Valencia', 'En Alemania', 'En un pueblo'], answer: 1 },
+      { id: 'rq-a2k-2', type: 'choice', prompt: '¿Cuánto tiempo estudió en la universidad?', options: ['Dos años', 'Tres años', 'Cuatro años', 'Un año'], answer: 2 },
+      { id: 'rq-a2k-3', type: 'choice', prompt: '¿Qué consiguió en el tercer curso?', options: ['Un piso', 'Una beca', 'Un trabajo', 'Un viaje a Madrid'], answer: 1 },
+      { id: 'rq-a2k-4', type: 'choice', prompt: '¿Qué hizo hace dos meses?', options: ['Se mudó a Alemania', 'Empezó la universidad', 'Compró un piso', 'Conoció a Jonas'], answer: 2 },
+      { id: 'rq-a2k-5', type: 'choice', prompt: 'Warum steht „vivía“ (Absatz 1) im Imperfecto?', options: ['Es war ein einmaliges Ereignis.', 'Es beschreibt eine Gewohnheit / einen Zustand in der Kindheit.', 'Es ist die Zukunft.', 'Es ist eine Anweisung.'], answer: 1 },
+    ],
+  },
+  {
+    id: 'r-a2-antes', level: 'A2', title: 'Antes y ahora',
+    paragraphs: [
+      'Mi abuelo cuenta que, cuando era joven, la vida era muy diferente. No había televisión en las casas y la gente salía a la plaza por las noches para hablar. Los niños jugaban en la calle hasta que oscurecía y las madres cocinaban todos los días porque no existían los platos preparados.',
+      'Un día, hace muchos años, él tuvo un accidente en bici cuando volvía del trabajo. Estuvo una semana en el hospital y, mientras descansaba, conoció a mi abuela, que trabajaba allí como enfermera. Se casaron dos años después.',
+      'Hoy mi abuelo dice que no echa de menos todo de aquella época, pero que la gente tenía más tiempo para charlar.',
+    ],
+    glossary: { oscurecer: 'dunkel werden', enfermera: 'Krankenschwester', 'echar de menos': 'vermissen', charlar: 'plaudern', existían: 'gab es (existir)' },
+    questions: [
+      { id: 'rq-a2k-6', type: 'choice', prompt: '¿Qué hacía la gente por las noches antes?', options: ['Veía la tele', 'Salía a la plaza a hablar', 'Trabajaba', 'Viajaba'], answer: 1 },
+      { id: 'rq-a2k-7', type: 'choice', prompt: '¿Cuánto tiempo estuvo el abuelo en el hospital?', options: ['Un día', 'Una semana', 'Un mes', 'Dos años'], answer: 1 },
+      { id: 'rq-a2k-8', type: 'choice', prompt: '¿Dónde conoció a su futura esposa?', options: ['En la plaza', 'En una fiesta', 'En el hospital', 'En el trabajo de ella en una tienda'], answer: 2 },
+      { id: 'rq-a2k-9', type: 'choice', prompt: 'Welche Zeit steht für das Ereignis „tuvo un accidente“?', options: ['Imperfecto', 'Indefinido', 'Perfecto', 'Futur'], answer: 1 },
+    ],
+  },
 ];

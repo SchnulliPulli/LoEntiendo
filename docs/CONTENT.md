@@ -38,3 +38,9 @@ Eigene **Audiodateien**: in `public/audio/` ablegen und bei `listen`-Übungen `a
 - Eindeutige IDs (Präfix: Lektion/Thema), Lösungen mit allen gültigen Varianten (Akzente werden standardmäßig tolerant geprüft).
 - Erklärungen auf Deutsch, Beispiele auf Spanisch mit deutscher Übersetzung.
 - Region/Register markieren (`region: 'LA'`, `register: 'coloquial'`).
+
+## A2 (ELE.O A2, 8 Einheiten)
+- Wortschatz: `scripts/import-glossary.ts` liest die Glossar-PDFs (per `pdftotext -layout`) → `src/content/vocab/a2-kurs.json` (1500 Einträge, Themen aus den Seitenköpfen).
+- Grammatik (eigene Texte, Schwerpunkt der A2-Einheiten): `src/content/grammar/a2-*.ts` – Indefinido (regelmäßig/unregelmäßig), Imperfecto, Indefinido vs. Imperfecto, Gerundio, Zeitangaben, Vergleiche, Objektpronomen, por/para, Futur, Höflichkeit, Imperativ/Rezepte, Wohnung/Lage, Gesundheit, Meinung.
+- Kursplan: `COURSE.A2` in `src/content/course.ts` (Titel und Grammatik-Zuordnung sind abgeleitet – mit dem echten Kursplan abgleichen).
+- Verbentrainer: zusätzlich Indefinido und Imperfecto.

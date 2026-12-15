@@ -6,6 +6,8 @@ export type VerbGroup = 'regular' | 'stem' | 'irregular' | 'reflexive';
 export interface Verb {
   inf: string; de: string; group: VerbGroup; unit: number;
   pres: string[]; // ohne Reflexivpronomen
+  indef: string[]; // Pretérito indefinido
+  impf: string[];  // Pretérito imperfecto
   part: string;   // Partizip Perfekt
   irrPart: boolean; // unregelmäßiges Partizip
   note?: string;
@@ -78,18 +80,58 @@ const SPECS: Spec[] = [
 
 const groupOf = (inf: string, o: Spec[3]): VerbGroup => o?.group ?? (inf.endsWith('se') ? 'reflexive' : o?.forms ? 'irregular' : o?.sc ? 'stem' : o?.yo ? 'irregular' : 'regular');
 
+/** Unregelmäßiges Indefinido (ohne Reflexivpronomen). */
+const stemEnd = ['e', 'iste', 'o', 'imos', 'isteis', 'ieron'];
+const withStem = (s: string, jEnd = false) => stemEnd.map((e, i) => s + (jEnd && i === 5 ? 'eron' : e));
+const IND_IRR: Record<string, string[]> = {
+  ser: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'], ir: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'], irse: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'],
+  dar: ['di', 'diste', 'dio', 'dimos', 'disteis', 'dieron'], ver: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'],
+  estar: withStem('estuv'), tener: withStem('tuv'), poder: withStem('pud'), poner: withStem('pus'), saber: withStem('sup'),
+  querer: withStem('quis'), venir: withStem('vin'), hacer: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'],
+  decir: withStem('dij', true), traer: withStem('traj', true),
+};
+function indef(inf: string, sc?: SC): string[] {
+  const base = inf.replace(/se$/, '');
+  if (IND_IRR[inf] ?? IND_IRR[base]) return IND_IRR[inf] ?? IND_IRR[base];
+  const t = base.slice(-2) as 'ar' | 'er' | 'ir';
+  const stem = base.slice(0, -2);
+  if (t === 'ar') {
+    const yoStem = /car$/.test(base) ? stem.slice(0, -1) + 'qu' : /gar$/.test(base) ? stem + 'u' : /zar$/.test(base) ? stem.slice(0, -1) + 'c' : stem;
+    return [yoStem + 'é', stem + 'aste', stem + 'ó', stem + 'amos', stem + 'asteis', stem + 'aron'];
+  }
+  if (/[aeo]$/.test(stem)) return [stem + 'í', stem + 'íste', stem + 'yó', stem + 'ímos', stem + 'ísteis', stem + 'yeron']; // leer → leyó
+  // -ir mit Stammwechsel: 3. Person e→i / o→u (pedir → pidió, dormir → durmió, preferir → prefirió)
+  const third = t === 'ir' && sc ? (sc === 'o>ue' ? swap(stem, 'o>ue').replace('ue', 'u') : sc === 'e>ie' ? swap(stem, 'e>ie').replace('ie', 'i') : swap(stem, 'e>i')) : stem;
+  return ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'].map((end, i) => (i === 2 || i === 5 ? third : stem) + end);
+}
+const IMPF_IRR: Record<string, string[]> = {
+  ser: ['era', 'eras', 'era', 'éramos', 'erais', 'eran'], ir: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'], irse: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'],
+  ver: ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'],
+};
+function impf(inf: string): string[] {
+  const base = inf.replace(/se$/, '');
+  if (IMPF_IRR[inf] || IMPF_IRR[base]) return IMPF_IRR[inf] ?? IMPF_IRR[base];
+  const stem = base.slice(0, -2);
+  return base.endsWith('ar')
+    ? ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'].map((e) => stem + e)
+    : ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'].map((e) => stem + e);
+}
+
 export const VERBS: Verb[] = SPECS.map(([inf, de, unit, o]) => ({
-  inf, de, unit, group: groupOf(inf, o), pres: o?.forms ?? conj(inf, o?.sc, o?.yo), part: o?.part ?? partOf(inf), irrPart: !!o?.part, note: o?.note,
+  inf, de, unit, group: groupOf(inf, o), pres: o?.forms ?? conj(inf, o?.sc, o?.yo), indef: indef(inf, o?.sc), impf: impf(inf), part: o?.part ?? partOf(inf), irrPart: !!o?.part, note: o?.note,
 }));
 
 export const verbByInf = (inf: string) => VERBS.find((v) => v.inf === inf);
 const AUX = ['he', 'has', 'ha', 'hemos', 'habéis', 'han'];
 export const GROUP_LABEL: Record<VerbGroup, string> = { regular: 'regelmäßig', stem: 'Stammwechsler', irregular: 'unregelmäßig', reflexive: 'reflexiv' };
-export type Tense = 'pres' | 'perf';
-export const TENSE_LABEL: Record<Tense, string> = { pres: 'Presente', perf: 'Pretérito perfecto' };
+export type Tense = 'pres' | 'perf' | 'indef' | 'impf';
+export const TENSE_LABEL: Record<Tense, string> = { pres: 'Presente', perf: 'Pretérito perfecto', indef: 'Indefinido', impf: 'Imperfecto' };
 
 /** Vollständige Form inkl. Reflexivpronomen und Hilfsverb (z. B. „me levanto“, „se ha ido“). */
 export function form(v: Verb, tense: Tense, person: number): string {
   const refl = v.group === 'reflexive' ? REFL[person] + ' ' : '';
-  return tense === 'pres' ? refl + v.pres[person] : `${refl}${AUX[person]} ${v.part}`;
+  if (tense === 'pres') return refl + v.pres[person];
+  if (tense === 'indef') return refl + v.indef[person];
+  if (tense === 'impf') return refl + v.impf[person];
+  return `${refl}${AUX[person]} ${v.part}`;
 }

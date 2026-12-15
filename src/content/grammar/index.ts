@@ -23,6 +23,10 @@ import { topic as b1b } from './b1-subjuntivo-presente';
 import { topic as b2 } from './b2-condicionales';
 import { topic as c2 } from './c2-variedades';
 
+import { gerundio, imperfecto, indefVsImp, indefinido, indefinidoIrr } from './a2-vergangenheit';
+import { comparativos, futuro, porPara, pronombres, tiempo } from './a2-satzbau';
+import { cortesia, imperativo, opinion, posicion, salud } from './a2-alltag';
+
 /** Neue Grammatikthemen: Datei anlegen, hier eintragen – id muss in curriculum.ts stehen. */
-export const GRAMMAR: GrammarTopic[] = [a1au, a1art, a1, a1set, a1pd, a1neg, a1gus, a1pi, a1rf, a1pre, a1num, a1pp, a1sp, a1mm, a1lc, a1po, a1qc, a1hf, a2, b1a, b1b, b2, c2];
+export const GRAMMAR: GrammarTopic[] = [a1au, a1art, a1, a1set, a1pd, a1neg, a1gus, a1pi, a1rf, a1pre, a1num, a1pp, a1sp, a1mm, a1lc, a1po, a1qc, a1hf, a2, indefinido, indefinidoIrr, imperfecto, indefVsImp, gerundio, tiempo, comparativos, pronombres, porPara, futuro, cortesia, imperativo, posicion, salud, opinion, b1a, b1b, b2, c2];
 export const grammarById = (id: string) => GRAMMAR.find((g) => g.id === id);
