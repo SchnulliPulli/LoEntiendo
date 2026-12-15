@@ -196,5 +196,8 @@ export interface ProgressState {
   skillXp: Record<Skill, number>;
   placement?: { level: Level; at: number };
   verbs: Record<string, VerbStat>; // Verbentrainer: Schlüssel `infinitiv|zeit`
+  achievements: Record<string, number>; // Erfolg-ID → Zeitpunkt der Freischaltung
+  dayCount: Record<string, { cards: number; verbs: number }>; // Tagesaufgaben-Zähler
+  freezes: number; // Streak-Schutz (max. 2)
   settings: Settings;
 }

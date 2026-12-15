@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLevel, useProgress } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
+import { Celebrations } from './Celebrations';
 
 const NAV = [
   ['/', '🏠', 'Start'],
@@ -20,7 +21,7 @@ const NAV = [
   ['/einstellungen', '⚙️', 'Einstellungen'],
 ] as const;
 
-const PRIMARY = ['/', '/lernpfad', '/wortschatz', '/grammatik'];
+const PRIMARY = ['/', '/lernpfad', '/vokabeltrainer', '/fortschritt'];
 
 export function Layout() {
   const p = useProgress();
@@ -57,13 +58,17 @@ export function Layout() {
       </aside>
       <div className="main">
         <header className="top">
-          <span title="Tage in Folge">🔥 {p.streak}</span>
-          <span title="Heute / Tagesziel">🎯 {today}/{p.settings.dailyGoalXp} XP</span>
-          <span title="Gesamt-XP">⭐ {p.xp} · Lv {lvl}</span>
-          <NavLink to="/einstellungen" className="badge" title="Mein Kurs-Level">{level}</NavLink>
+          <NavLink to="/" className="brand mobile-brand">¡Lo<b>Entiendo</b>!</NavLink>
+          <div className="stat-pills">
+            <span className={`spill fire ${p.streak > 0 && today > 0 ? 'lit' : ''}`} title="Tage in Folge">🔥 {p.streak}</span>
+            <span className="spill" title="Heute / Tagesziel">🎯 {Math.min(today, p.settings.dailyGoalXp)}/{p.settings.dailyGoalXp}</span>
+            <NavLink to="/fortschritt" className="spill" title="Gesamt-XP">⭐ {p.xp} <small>Lv {lvl}</small></NavLink>
+            <NavLink to="/einstellungen" className="spill lvl" title="Mein Kurs-Level">{level}</NavLink>
+          </div>
         </header>
         <main className="content"><Outlet /></main>
       </div>
+      <Celebrations />
     </div>
   );
 }

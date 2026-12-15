@@ -2,6 +2,7 @@ import { CURRICULUM } from '../content/curriculum';
 import { GRAMMAR } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
 import { VOCAB } from '../content/vocab';
+import { ACHIEVEMENTS } from '../lib/achievements';
 import { todayKey } from '../lib/xp';
 import { useProgress } from '../store';
 import { LEVELS, type Skill } from '../types';
@@ -23,6 +24,12 @@ export default function Progress() {
         <div className="card"><h3>Wörter</h3><p className="big">{Object.keys(p.cards).length}</p><p className="muted">{mature} gefestigt (≥ 21 Tage)</p></div>
         <div className="card"><h3>Texte</h3><p className="big">{p.writing.length}</p></div>
       </div>
+      <h2>Erfolge <span className="pill">{Object.keys(p.achievements).length}/{ACHIEVEMENTS.length}</span></h2>
+      <div className="trophies">{ACHIEVEMENTS.map((a) => (
+        <div key={a.id} className={`trophy ${p.achievements[a.id] ? 'got' : ''}`} title={a.desc}>
+          <span className="t-ico">{p.achievements[a.id] ? a.icon : '🔒'}</span><b>{a.title}</b><small>{a.desc}</small>
+        </div>
+      ))}</div>
       <h2>Fertigkeiten</h2>
       <div className="card">{(Object.keys(SKILLS) as Skill[]).map((s) => (
         <div key={s} className="barrow"><span>{SKILLS[s]}</span><div className="meter"><span style={{ width: `${(p.skillXp[s] / maxSkill) * 100}%` }} /></div><span>{p.skillXp[s]}</span></div>

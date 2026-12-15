@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import type { Grade } from '../lib/srs';
 import { newCard, review } from '../lib/srs';
-import { daysBetween, todayKey } from '../lib/xp';
+import { ACHIEVEMENTS } from '../lib/achievements';
+import { celebrate } from '../lib/celebrate';
+import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
 import type { Level, ProgressState, Settings, Skill, WritingEntry } from '../types';
 
 const KEY = 'loentiendo:v1';
@@ -12,7 +14,7 @@ export const defaultSettings: Settings = {
 
 const fresh = (): ProgressState => ({
   version: 2, updatedAt: 0, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
-  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {},
+  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0,
   skillXp: { grammar: 0, vocab: 0, listening: 0, reading: 0, speaking: 0, writing: 0 },
   settings: defaultSettings,
 });
@@ -20,7 +22,7 @@ const fresh = (): ProgressState => ({
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
@@ -30,12 +32,30 @@ function load(): ProgressState {
   } catch { return fresh(); }
 }
 
+/** Erkennt Meilensteine (Stufe, Tagesziel, Serie, Erfolge) und löst Feier-Events aus. */
+function detect(prev: ProgressState, next: ProgressState): ProgressState {
+  if (next.xp > prev.xp) {
+    const a = levelFromXp(prev.xp).lvl, b = levelFromXp(next.xp).lvl;
+    if (b > a) celebrate({ kind: 'level', title: `Stufe ${b} erreicht!`, text: 'Du wirst immer besser.', icon: '🚀' });
+    const t = todayKey(), goal = next.settings.dailyGoalXp;
+    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: 'Tagesziel geschafft!', text: `${goal} XP heute – ¡genial!`, icon: '🎯' });
+  }
+  if (next.streak > prev.streak && next.streak > 1) celebrate({ kind: 'streak', title: `${next.streak} Tage in Folge`, text: next.streak % 7 === 0 ? 'Bonus: Streak-Schutz erhalten.' : 'Bleib dran – morgen geht’s weiter.', icon: '🔥' });
+  const ach = { ...next.achievements };
+  for (const a of ACHIEVEMENTS) if (!ach[a.id] && a.test(next)) {
+    ach[a.id] = Date.now();
+    celebrate({ kind: 'achievement', title: a.title, text: a.desc, icon: a.icon });
+  }
+  return Object.keys(ach).length === Object.keys(next.achievements).length ? next : { ...next, achievements: ach };
+}
+
 let state: ProgressState = load();
 const subs = new Set<() => void>();
 const changeSubs = new Set<() => void>();
 /** Wird nur bei lokalen Änderungen gerufen (Auto-Sync), nicht bei Sync-Importen. */
 export const onLocalChange = (f: () => void) => (changeSubs.add(f), () => changeSubs.delete(f));
 function set(next: ProgressState, remote = false) {
+  if (!remote) next = detect(state, next);
   state = remote ? next : { ...next, updatedAt: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* voll/privat */ }
   subs.forEach((f) => f());
@@ -54,20 +74,25 @@ export const useLevel = (): Level => levelOf(useProgress());
 export const actions = {
   addXp(amount: number, skill: Skill) {
     const today = todayKey();
-    let { streak, bestStreak } = state;
+    let { streak, bestStreak, freezes } = state;
     if (state.lastDay !== today) {
-      streak = state.lastDay && daysBetween(state.lastDay, today) === 1 ? streak + 1 : 1;
+      const gap = state.lastDay ? daysBetween(state.lastDay, today) : 0;
+      if (gap === 1) streak += 1;
+      else if (gap > 1 && gap - 1 <= freezes) { freezes -= gap - 1; streak += 1; }
+      else streak = 1;
+      if (streak % 7 === 0) freezes = Math.min(2, freezes + 1);
       bestStreak = Math.max(bestStreak, streak);
     }
     set({
-      ...state, xp: state.xp + amount, streak, bestStreak, lastDay: today,
+      ...state, freezes, xp: state.xp + amount, streak, bestStreak, lastDay: today,
       dayXp: { ...state.dayXp, [today]: (state.dayXp[today] ?? 0) + amount },
       skillXp: { ...state.skillXp, [skill]: state.skillXp[skill] + amount },
     });
   },
   gradeCard(id: string, grade: Grade) {
     const c = review(state.cards[id] ?? newCard(), grade);
-    set({ ...state, cards: { ...state.cards, [id]: c } });
+    const t = todayKey(), d = state.dayCount[t] ?? { cards: 0, verbs: 0 };
+    set({ ...state, cards: { ...state.cards, [id]: c }, dayCount: { ...state.dayCount, [t]: { ...d, cards: d.cards + 1 } } });
   },
   learnCards(ids: string[]) {
     const cards = { ...state.cards };
@@ -96,7 +121,8 @@ export const actions = {
   setSettings(p: Partial<Settings>) { set({ ...state, settings: { ...state.settings, ...p } }); },
   gradeVerb(key: string, ok: boolean) {
     const p = state.verbs[key] ?? { ok: 0, fail: 0, at: 0 };
-    set({ ...state, verbs: { ...state.verbs, [key]: { ok: p.ok + (ok ? 1 : 0), fail: p.fail + (ok ? 0 : 1), at: Date.now() } } });
+    const t = todayKey(), d = state.dayCount[t] ?? { cards: 0, verbs: 0 };
+    set({ ...state, verbs: { ...state.verbs, [key]: { ok: p.ok + (ok ? 1 : 0), fail: p.fail + (ok ? 0 : 1), at: Date.now() } }, dayCount: { ...state.dayCount, [t]: { ...d, verbs: d.verbs + 1 } } });
   },
   /** Übernimmt einen (zusammengeführten) Stand aus Sync/Import, ohne neuen Sync auszulösen. */
   applyRemote(next: ProgressState) { set(migrate(next), true); },

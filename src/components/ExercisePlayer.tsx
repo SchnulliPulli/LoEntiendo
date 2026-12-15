@@ -16,6 +16,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
   const [i, setI] = useState(0);
   const [fb, setFb] = useState<{ res: AnswerResult; shown: string } | null>(null);
   const stats = useRef({ correct: 0, wrong: [] as string[] });
+  const [combo, setCombo] = useState(0);
   const ex = exercises[i];
   const total = exercises.length;
 
@@ -24,6 +25,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
     if (fb) return;
     if (res !== 'wrong') stats.current.correct += res === 'correct' ? 1 : 0.5;
     else stats.current.wrong.push(ex.id);
+    setCombo(res === 'correct' ? combo + 1 : 0);
     setFb({ res, shown });
     onAnswer?.(ex, res);
   };
@@ -34,14 +36,17 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer }: Props) {
 
   return (
     <div className="player">
-      <div className="progressbar" role="progressbar" aria-valuenow={i} aria-valuemax={total}>
-        <span style={{ width: `${(i / total) * 100}%` }} />
+      <div className="player-top">
+        <div className="progressbar" role="progressbar" aria-valuenow={i} aria-valuemax={total}>
+          <span style={{ width: `${((i + (fb ? 1 : 0)) / total) * 100}%` }} />
+        </div>
+        <span className={`combo ${combo >= 3 ? 'hot' : ''}`} title="Richtig in Folge">{combo >= 3 ? '🔥' : '✓'} {combo}</span>
       </div>
       <div className="card ex" key={ex.id}>
         <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} />
         {fb && (
           <div className={`feedback ${fb.res}`} role="status">
-            <strong>{fb.res === 'correct' ? '✓ Richtig!' : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>
+            <strong>{fb.res === 'correct' ? (combo >= 3 ? `✓ Richtig! 🔥 ${combo} in Folge` : '✓ Richtig!') : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>
             {fb.res !== 'correct' && <p>Lösung: <b>{fb.shown}</b></p>}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
             <button className="btn primary" onClick={next} autoFocus>{i + 1 >= total ? 'Fertig' : 'Weiter'}</button>
