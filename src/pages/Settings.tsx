@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { actions, useProgress } from '../store';
 import { speak } from '../lib/speech';
+import { LEVELS, LEVEL_INFO } from '../types';
 
 export default function Settings() {
   const { settings: s } = useProgress();
@@ -13,6 +14,18 @@ export default function Settings() {
   return (
     <>
       <h1>Einstellungen</h1>
+      <h2>Mein Kurs</h2>
+      <div className="card form">
+        <label>Aktuelles Kurs-Niveau
+          <select value={s.courseLevel ?? ''} onChange={(e) => actions.setSettings({ courseLevel: (e.target.value || null) as typeof s.courseLevel })}>
+            <option value="">– nicht festgelegt –</option>
+            {LEVELS.map((l) => <option key={l} value={l}>{l} · {LEVEL_INFO[l].name}</option>)}
+          </select></label>
+        <label>Kursname / Notiz (optional)
+          <input className="input" maxLength={60} placeholder="z. B. VHS B1.2, dienstags" value={s.courseName} onChange={(e) => actions.setSettings({ courseName: e.target.value })} /></label>
+        <p className="muted">Alle Bereiche (Lernpfad, Grammatik, Wortschatz, Hören, Lesen, Sprechen, Schreiben) starten mit diesem Niveau. Du kannst jederzeit auch andere Niveaus ansehen.</p>
+      </div>
+      <h2>Lernen</h2>
       <div className="card form">
         <label>Spanische Varietät (Sprachausgabe & Erkennung)
           <select value={s.dialect} onChange={(e) => actions.setSettings({ dialect: e.target.value as typeof s.dialect })}>

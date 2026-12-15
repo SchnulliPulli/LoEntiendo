@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useProgress } from '../store';
+import { useLevel, useProgress } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
 
 const NAV = [
@@ -25,6 +25,7 @@ export function Layout() {
   const loc = useLocation();
   useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
   const { lvl } = levelFromXp(p.xp);
+  const level = useLevel();
   const today = p.dayXp[todayKey()] ?? 0;
   return (
     <div className="shell">
@@ -56,7 +57,7 @@ export function Layout() {
           <span title="Tage in Folge">🔥 {p.streak}</span>
           <span title="Heute / Tagesziel">🎯 {today}/{p.settings.dailyGoalXp} XP</span>
           <span title="Gesamt-XP">⭐ {p.xp} · Lv {lvl}</span>
-          {p.placement && <span className="badge">{p.placement.level}</span>}
+          <NavLink to="/einstellungen" className="badge" title="Mein Kurs-Level">{level}</NavLink>
         </header>
         <main className="content"><Outlet /></main>
       </div>

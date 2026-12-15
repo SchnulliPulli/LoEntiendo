@@ -26,7 +26,11 @@ export default function Placement() {
   if (level) return (
     <div className="card center">
       <h1>Dein Niveau: {level}</h1><p className="lead">{LEVEL_INFO[level].name} – {LEVEL_INFO[level].desc}</p>
-      <Link className="btn primary" to="/lernpfad" onClick={() => actions.setPlacement(level)}>Lernpfad öffnen</Link>
+      <p className="muted">Das Ergebnis ist nur ein Vorschlag. Dein Kurs-Niveau bestimmst du selbst.</p>
+      <div className="row center">
+        <Link className="btn primary" to="/lernpfad" onClick={() => actions.setPlacement(level, true)}>Als mein Kurs-Level übernehmen</Link>
+        <Link className="btn" to="/" onClick={() => actions.setPlacement(level, false)}>Nur merken</Link>
+      </div>
     </div>
   );
   return (

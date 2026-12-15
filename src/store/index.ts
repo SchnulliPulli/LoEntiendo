@@ -7,7 +7,7 @@ import type { Level, ProgressState, Settings, Skill, WritingEntry } from '../typ
 const KEY = 'loentiendo:v1';
 
 export const defaultSettings: Settings = {
-  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto',
+  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '',
 };
 
 const fresh = (): ProgressState => ({
@@ -39,6 +39,10 @@ export const useProgress = () =>
   useSyncExternalStore((cb) => (subs.add(cb), () => subs.delete(cb)), () => state);
 
 export const getState = () => state;
+
+/** Aktuelles Lernniveau: Kurs-Level > Einstufungstest > A1 */
+export const levelOf = (s: ProgressState): Level => s.settings.courseLevel ?? s.placement?.level ?? 'A1';
+export const useLevel = (): Level => levelOf(useProgress());
 
 export const actions = {
   addXp(amount: number, skill: Skill) {
@@ -79,7 +83,9 @@ export const actions = {
     set({ ...state, writing: [{ ...e, id: crypto.randomUUID(), at: Date.now() }, ...state.writing] });
   },
   deleteWriting(id: string) { set({ ...state, writing: state.writing.filter((w) => w.id !== id) }); },
-  setPlacement(level: Level) { set({ ...state, placement: { level, at: Date.now() } }); },
+  setPlacement(level: Level, adopt = false) {
+    set({ ...state, placement: { level, at: Date.now() }, settings: adopt ? { ...state.settings, courseLevel: level } : state.settings });
+  },
   setSettings(p: Partial<Settings>) { set({ ...state, settings: { ...state.settings, ...p } }); },
   exportJson: () => JSON.stringify(state, null, 2),
   importJson(json: string) {

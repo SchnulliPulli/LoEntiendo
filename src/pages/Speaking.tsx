@@ -6,7 +6,7 @@ import { LESSONS } from '../content/lessons';
 import { VOCAB } from '../content/vocab';
 import { shuffle } from '../lib/normalize';
 import { sttSupported } from '../lib/speech';
-import { actions, useProgress } from '../store';
+import { actions, useLevel } from '../store';
 import type { Exercise, Level } from '../types';
 
 const MONOLOGS: Record<Level, string[]> = {
@@ -19,8 +19,7 @@ const MONOLOGS: Record<Level, string[]> = {
 };
 
 export default function Speaking() {
-  const p = useProgress();
-  const [lvl, setLvl] = useState<Level>(p.placement?.level ?? 'A1');
+  const [lvl, setLvl] = useState<Level>(useLevel());
   const [tab, setTab] = useState<'shadow' | 'mono'>('shadow');
   const [run, setRun] = useState<number | null>(null);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);

@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { LevelTabs } from '../components/LevelTabs';
 import { WRITING_TASKS } from '../content/writing';
 import { countWords } from '../lib/normalize';
-import { actions, useProgress } from '../store';
+import { actions, useLevel, useProgress } from '../store';
 import type { Level, WritingTask } from '../types';
 
 export default function Writing() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>('all');
+  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
   const [task, setTask] = useState<WritingTask | null>(null);
   const [text, setText] = useState('');
   const [checked, setChecked] = useState<Record<number, boolean>>({});

@@ -3,13 +3,13 @@ import { LevelTabs } from '../components/LevelTabs';
 import { SpeakButton } from '../components/SpeakButton';
 import { VOCAB, vocabById } from '../content/vocab';
 import { isDue, previewInterval, type Grade } from '../lib/srs';
-import { actions, useProgress } from '../store';
+import { actions, useLevel, useProgress } from '../store';
 import { newCard } from '../lib/srs';
 import type { Level } from '../types';
 
 export default function Vocab() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>('all');
+  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
   const [q, setQ] = useState('');
   const [session, setSession] = useState<string[] | null>(null);
   const list = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (!q || (v.es + v.de).toLowerCase().includes(q.toLowerCase()))), [lvl, q]);

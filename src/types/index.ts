@@ -169,6 +169,10 @@ export interface Settings {
   strictAccents: boolean;
   showDe: boolean;
   theme: 'auto' | 'light' | 'dark';
+  /** Niveau des laufenden Spanischkurses – vom Nutzer gewählt */
+  courseLevel: Level | null;
+  /** Freitext, z. B. „VHS B1.2, Dienstag“ */
+  courseName: string;
 }
 export interface ProgressState {
   version: 1;

@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { LevelTabs } from '../components/LevelTabs';
 import { LESSONS } from '../content/lessons';
 import { LEVEL_INFO, type Level } from '../types';
-import { useProgress } from '../store';
+import { useLevel, useProgress } from '../store';
 
 export default function Path() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level>(p.placement?.level ?? 'A1');
+  const mine = useLevel();
+  const [lvl, setLvl] = useState<Level>(mine);
   const list = LESSONS.filter((l) => l.level === lvl).sort((a, b) => a.unit - b.unit);
   return (
     <>

@@ -3,23 +3,33 @@ import { LESSONS } from '../content/lessons';
 import { VOCAB } from '../content/vocab';
 import { isDue } from '../lib/srs';
 import { levelFromXp, todayKey } from '../lib/xp';
-import { useProgress } from '../store';
+import { actions, useLevel, useProgress } from '../store';
+import { LEVELS, LEVEL_INFO } from '../types';
 
 export default function Dashboard() {
   const p = useProgress();
+  const level = useLevel();
+  const hasLevel = !!p.settings.courseLevel;
   const due = Object.entries(p.cards).filter(([, c]) => isDue(c)).length;
-  const next = LESSONS.find((l) => !p.lessons[l.id]);
+  const next = LESSONS.find((l) => l.level === level && !p.lessons[l.id]) ?? LESSONS.find((l) => !p.lessons[l.id]);
   const today = p.dayXp[todayKey()] ?? 0;
   const goal = Math.min(100, Math.round((today / p.settings.dailyGoalXp) * 100));
   const { lvl, into, span } = levelFromXp(p.xp);
   return (
     <>
       <h1>¡Hola! 👋</h1>
-      {!p.placement && (
+      {!hasLevel ? (
         <div className="card hero">
-          <h2>Welches Niveau hast du?</h2>
-          <p>Mach den 5-Minuten-Einstufungstest und starte genau dort, wo es passt.</p>
-          <Link className="btn primary" to="/einstufung">Einstufungstest starten</Link>
+          <h2>In welchem Spanischkurs bist du?</h2>
+          <p>Wähle dein aktuelles Kurs-Niveau – die App zeigt dir dann passende Inhalte zum Kurs. Du kannst es jederzeit ändern.</p>
+          <div className="tabs lvlpick">{LEVELS.map((l) => <button key={l} onClick={() => actions.setSettings({ courseLevel: l })}>{l}</button>)}</div>
+          <p><Link className="hero-link" to="/einstufung">Level unsicher? Einstufungstest machen →</Link></p>
+        </div>
+      ) : (
+        <div className="card course">
+          <div><span className="badge">{level}</span> <b>{p.settings.courseName || `Kurs ${level}`}</b>
+            <div className="muted">{LEVEL_INFO[level].name} – {LEVEL_INFO[level].desc}</div></div>
+          <Link className="chip" to="/einstellungen">Ändern</Link>
         </div>
       )}
       <div className="grid">
@@ -45,7 +55,7 @@ export default function Dashboard() {
           <p className="muted">{into}/{span} XP bis zur nächsten Stufe</p>
         </div>
       </div>
-      <h2>Fertigkeiten trainieren</h2>
+      <h2>Zum Kurs {level} üben</h2>
       <div className="grid skills">
         {[['/grammatik', '📖', 'Grammatik'], ['/wortschatz', '🧠', 'Wortschatz'], ['/hoeren', '🎧', 'Hören'], ['/lesen', '📰', 'Lesen'], ['/sprechen', '🎤', 'Sprechen'], ['/schreiben', '✍️', 'Schreiben']].map(([to, i, l]) => (
           <Link key={to} to={to} className="card tile"><span className="emoji">{i}</span>{l}</Link>

@@ -5,7 +5,7 @@ import { Result } from '../components/Result';
 import { LESSONS } from '../content/lessons';
 import { VOCAB } from '../content/vocab';
 import { shuffle } from '../lib/normalize';
-import { actions, useProgress } from '../store';
+import { actions, useLevel } from '../store';
 import type { Exercise, Level } from '../types';
 
 export function buildListening(level: Level | 'all'): Exercise[] {
@@ -16,8 +16,7 @@ export function buildListening(level: Level | 'all'): Exercise[] {
 }
 
 export default function Listening() {
-  const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>(p.placement?.level ?? 'all');
+  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
   const [run, setRun] = useState<number | null>(null);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const pool = useMemo(() => buildListening(lvl), [lvl]);

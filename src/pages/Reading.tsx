@@ -4,12 +4,12 @@ import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
 import { SpeakButton } from '../components/SpeakButton';
 import { READINGS } from '../content/reading';
-import { actions, useProgress } from '../store';
+import { actions, useLevel, useProgress } from '../store';
 import type { Level, ReadingText } from '../types';
 
 export default function Reading() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>('all');
+  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
   const [cur, setCur] = useState<ReadingText | null>(null);
   const [quiz, setQuiz] = useState(false);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);

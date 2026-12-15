@@ -106,3 +106,8 @@ code{background:var(--bg);padding:0 .3rem;border-radius:4px}
 }
 @media(max-width:380px){.grid,.grid.skills{grid-template-columns:1fr}.top span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.course{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.lvlpick{margin:.6rem 0}.lvlpick button{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.5);font-weight:700}.lvlpick button:hover{background:var(--gold);color:#2a2118}
+.hero-link{color:#fff;font-weight:600}
+a.badge{text-decoration:none}

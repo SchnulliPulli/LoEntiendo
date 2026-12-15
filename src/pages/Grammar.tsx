@@ -7,12 +7,12 @@ import { CURRICULUM } from '../content/curriculum';
 import { GRAMMAR, grammarById } from '../content/grammar';
 import { Md } from '../lib/markdown';
 import { SpeakButton } from '../components/SpeakButton';
-import { actions, useProgress } from '../store';
+import { actions, useLevel, useProgress } from '../store';
 import type { Level } from '../types';
 
 export function GrammarList() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>('all');
+  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
   const items = CURRICULUM.filter((c) => lvl === 'all' || c.level === lvl);
   const ready = GRAMMAR.length;
   return (
