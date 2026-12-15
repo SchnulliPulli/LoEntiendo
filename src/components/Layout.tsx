@@ -8,12 +8,15 @@ const NAV = [
   ['/lernpfad', '🗺️', 'Lernpfad'],
   ['/grammatik', '📖', 'Grammatik'],
   ['/wortschatz', '🧠', 'Wortschatz'],
+  ['/vokabeltrainer', '🃏', 'Vokabeltrainer'],
+  ['/verbentrainer', '🔁', 'Verbentrainer'],
   ['/hoeren', '🎧', 'Hören'],
   ['/lesen', '📰', 'Lesen'],
   ['/sprechen', '🎤', 'Sprechen'],
   ['/schreiben', '✍️', 'Schreiben'],
   ['/pruefungen', '🎓', 'Prüfungen'],
   ['/fortschritt', '📊', 'Fortschritt'],
+  ['/sync', '💾', 'Sync & Backup'],
   ['/einstellungen', '⚙️', 'Einstellungen'],
 ] as const;
 

@@ -15,7 +15,7 @@ export function review(card: SrsCard, grade: Grade, now = Date.now()): SrsCard {
     reps = 0;
     interval = 0;
     ease = Math.max(1.3, ease - 0.2);
-    return { ease, interval, reps, lapses, due: now + 10 * 60_000 };
+    return { ease, interval, reps, lapses, due: now + 10 * 60_000, at: now };
   }
   if (reps === 0) interval = grade === 3 ? 4 : 1;
   else if (reps === 1) interval = grade === 1 ? 3 : grade === 3 ? 8 : 6;
@@ -25,7 +25,7 @@ export function review(card: SrsCard, grade: Grade, now = Date.now()): SrsCard {
   }
   ease = Math.max(1.3, ease + (grade === 1 ? -0.15 : grade === 3 ? 0.15 : 0));
   reps += 1;
-  return { ease, interval, reps, lapses, due: now + interval * DAY };
+  return { ease, interval, reps, lapses, due: now + interval * DAY, at: now };
 }
 
 export function isDue(card: SrsCard | undefined, now = Date.now()): boolean {

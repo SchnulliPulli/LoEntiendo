@@ -1,16 +1,10 @@
-import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { actions, useProgress } from '../store';
 import { speak } from '../lib/speech';
 import { LEVELS, LEVEL_INFO } from '../types';
 
 export default function Settings() {
   const { settings: s } = useProgress();
-  const file = useRef<HTMLInputElement>(null);
-  const exportData = () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([actions.exportJson()], { type: 'application/json' }));
-    a.download = `loentiendo-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-  };
   return (
     <>
       <h1>Einstellungen</h1>
@@ -49,12 +43,10 @@ export default function Settings() {
       </div>
       <h2>Daten</h2>
       <div className="card row">
-        <button className="btn" onClick={exportData}>Export (JSON)</button>
-        <button className="btn" onClick={() => file.current?.click()}>Import</button>
-        <input ref={file} hidden type="file" accept="application/json" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { actions.importJson(await f.text()); alert('Importiert.'); } catch { alert('Ungültige Datei.'); } }} />
+        <Link className="btn primary" to="/sync">💾 Datensicherung &amp; Sync</Link>
         <button className="btn danger" onClick={() => confirm('Wirklich allen Fortschritt löschen?') && actions.reset()}>Alles zurücksetzen</button>
       </div>
-      <p className="muted">Alle Daten liegen lokal in deinem Browser (localStorage). Ein Konto/Sync-Backend ist in der Roadmap.</p>
+      <p className="muted">Export/Import, lokaler Ordner, NAS (WebDAV) und Google Drive findest du unter „Datensicherung &amp; Sync“.</p>
     </>
   );
 }

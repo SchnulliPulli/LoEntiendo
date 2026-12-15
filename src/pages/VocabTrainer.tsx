@@ -1,0 +1,205 @@
+import { useMemo, useRef, useState } from 'react';
+import { LevelTabs } from '../components/LevelTabs';
+import { SpeakButton } from '../components/SpeakButton';
+import { VOCAB, unitsOf } from '../content/vocab';
+import { checkText, shuffle } from '../lib/normalize';
+import { spanishAnswers } from '../lib/quiz';
+import { isDue, newCard, previewInterval, type Grade } from '../lib/srs';
+import { speak } from '../lib/speech';
+import { actions, useLevel, useProgress } from '../store';
+import type { Level, VocabItem } from '../types';
+
+type Mode = 'flash' | 'type' | 'choice' | 'listen' | 'mixed';
+type Dir = 'es-de' | 'de-es' | 'both';
+type Scope = 'smart' | 'new' | 'weak' | 'all';
+const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+const germanAnswers = (de: string) => [...new Set(clean(de).split(/\s*[;,/]\s*/).map((x) => x.trim()).filter(Boolean).concat(clean(de)))];
+
+interface Item { v: VocabItem; mode: Exclude<Mode, 'mixed'>; dir: 'es-de' | 'de-es'; retry?: boolean }
+
+export default function VocabTrainer() {
+  const p = useProgress();
+  const mine = useLevel();
+  const [lvl, setLvl] = useState<Level | 'all'>(mine);
+  const [unit, setUnit] = useState<number | 'all'>(p.settings.courseUnit ?? 'all');
+  const [topic, setTopic] = useState('all');
+  const [mode, setMode] = useState<Mode>('mixed');
+  const [dir, setDir] = useState<Dir>('both');
+  const [scope, setScope] = useState<Scope>('smart');
+  const [size, setSize] = useState(15);
+  const [run, setRun] = useState<Item[] | null>(null);
+  const [summary, setSummary] = useState<{ ok: number; total: number; xp: number } | null>(null);
+
+  const units = lvl === 'all' ? [] : unitsOf(lvl);
+  const base = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (unit === 'all' || v.units?.includes(unit))), [lvl, unit]);
+  const topics = useMemo(() => [...new Set(base.map((v) => v.topic))].sort(), [base]);
+  const sel = useMemo(() => base.filter((v) => topic === 'all' || v.topic === topic), [base, topic]);
+
+  const stats = useMemo(() => {
+    let nw = 0, learning = 0, mature = 0, due = 0;
+    sel.forEach((v) => { const c = p.cards[v.id]; if (!c) nw++; else { (c.interval >= 21 ? mature++ : learning++); if (isDue(c)) due++; } });
+    return { nw, learning, mature, due };
+  }, [sel, p.cards]);
+
+  const build = () => {
+    const now = Date.now();
+    let pool: VocabItem[];
+    if (scope === 'new') pool = shuffle(sel.filter((v) => !p.cards[v.id]));
+    else if (scope === 'weak') pool = sel.filter((v) => (p.cards[v.id]?.lapses ?? 0) > 0).sort((a, b) => p.cards[b.id].lapses - p.cards[a.id].lapses);
+    else if (scope === 'all') pool = shuffle(sel);
+    else {
+      const due = sel.filter((v) => p.cards[v.id] && p.cards[v.id].due <= now).sort((a, b) => p.cards[a.id].due - p.cards[b.id].due);
+      const fresh = shuffle(sel.filter((v) => !p.cards[v.id])).slice(0, Math.max(5, Math.ceil(size / 3)));
+      pool = [...due, ...fresh];
+    }
+    pool = pool.slice(0, size);
+    const modes: Exclude<Mode, 'mixed'>[] = ['flash', 'type', 'choice', 'listen'];
+    const items: Item[] = pool.map((v, i) => {
+      let m: Exclude<Mode, 'mixed'> = mode === 'mixed' ? modes[i % 4] : mode;
+      if (m === 'choice' && sel.length < 4) m = 'flash';
+      const d = dir === 'both' ? (Math.random() < 0.5 ? 'es-de' : 'de-es') : dir;
+      return { v, mode: m, dir: m === 'listen' ? 'es-de' : d };
+    });
+    setSummary(null);
+    setRun(shuffle(items));
+  };
+
+  if (run) return <Session items={run} pool={sel} onExit={(s) => { setRun(null); setSummary(s); }} />;
+
+  return (
+    <>
+      <h1>Vokabeltrainer</h1>
+      {summary && <div className="card"><b>Letzte Runde:</b> {summary.ok}/{summary.total} richtig · +{summary.xp} XP</div>}
+      <LevelTabs all value={lvl} onChange={(l) => { setLvl(l); setUnit('all'); setTopic('all'); }} />
+      {units.length > 0 && (
+        <div className="tabs" aria-label="Einheit">
+          <button className={unit === 'all' ? 'on' : ''} onClick={() => { setUnit('all'); setTopic('all'); }}>Alle</button>
+          {units.map((u) => <button key={u} className={unit === u ? 'on' : ''} onClick={() => { setUnit(u); setTopic('all'); }}>U{u}</button>)}
+        </div>
+      )}
+      <select className="input" aria-label="Thema" value={topic} onChange={(e) => setTopic(e.target.value)}>
+        <option value="all">Alle Themen ({base.length})</option>
+        {topics.map((t) => <option key={t} value={t}>{t}</option>)}
+      </select>
+      <div className="card">
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(4,1fr)', textAlign: 'center' }}>
+          <div><b>{stats.nw}</b><br /><small className="muted">neu</small></div>
+          <div><b>{stats.learning}</b><br /><small className="muted">in Arbeit</small></div>
+          <div><b>{stats.mature}</b><br /><small className="muted">sicher</small></div>
+          <div><b style={{ color: stats.due ? 'var(--brand)' : undefined }}>{stats.due}</b><br /><small className="muted">fällig</small></div>
+        </div>
+        <div className="meter"><span style={{ width: `${sel.length ? (stats.mature / sel.length) * 100 : 0}%` }} /></div>
+      </div>
+
+      <h3>Übungsart</h3>
+      <div className="tabs">
+        {([['mixed', '🎲 Gemischt'], ['flash', '🃏 Karteikarten'], ['type', '⌨️ Tippen'], ['choice', '☑️ Auswahl'], ['listen', '🎧 Hören & Schreiben']] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
+      </div>
+      <h3>Richtung</h3>
+      <div className="tabs">
+        {([['es-de', 'ES → DE'], ['de-es', 'DE → ES'], ['both', 'Beides']] as [Dir, string][]).map(([m, l]) => <button key={m} className={dir === m ? 'on' : ''} onClick={() => setDir(m)}>{l}</button>)}
+      </div>
+      <h3>Welche Wörter?</h3>
+      <div className="tabs">
+        {([['smart', 'Fällige + neue'], ['new', 'Nur neue'], ['weak', 'Fehlerwörter'], ['all', 'Alles zufällig']] as [Scope, string][]).map(([m, l]) => <button key={m} className={scope === m ? 'on' : ''} onClick={() => setScope(m)}>{l}</button>)}
+      </div>
+      <div className="tabs">{[10, 15, 25, 40].map((n) => <button key={n} className={size === n ? 'on' : ''} onClick={() => setSize(n)}>{n} Wörter</button>)}</div>
+      <div className="row"><button className="btn primary" disabled={!sel.length} onClick={build}>Training starten</button></div>
+      {scope === 'weak' && stats.learning + stats.mature === 0 && <p className="muted">Noch keine Fehlerwörter – starte erst eine Runde.</p>}
+    </>
+  );
+}
+
+function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; onExit: (s: { ok: number; total: number; xp: number }) => void }) {
+  const p = useProgress();
+  const [queue, setQueue] = useState(items);
+  const [i, setI] = useState(0);
+  const [stat, setStat] = useState({ ok: 0, total: 0, xp: 0 });
+  const it = queue[i];
+  const finish = (s = stat) => { onExit(s); };
+  if (!it) { return <div className="card center"><h2>Runde geschafft 🎉</h2><p>{stat.ok}/{stat.total} richtig · +{stat.xp} XP</p><button className="btn primary" onClick={() => finish()}>Fertig</button></div>; }
+
+  /** result: Note 0..3; beim ersten Versuch → SRS, bei Fehlern wird das Wort ans Ende gehängt */
+  const done = (grade: Grade) => {
+    const ok = grade >= 2;
+    if (!it.retry) actions.gradeCard(it.v.id, grade);
+    const xp = ok ? 2 : 0;
+    if (xp) actions.addXp(xp, 'vocab');
+    setStat((s) => ({ ok: s.ok + (ok && !it.retry ? 1 : 0), total: s.total + (it.retry ? 0 : 1), xp: s.xp + xp }));
+    if (!ok && !it.retry) setQueue((q) => [...q, { ...it, retry: true, mode: 'flash' }]);
+    setI(i + 1);
+  };
+  return (
+    <>
+      <p className="muted">{Math.min(i + 1, queue.length)}/{queue.length} <button className="chip" onClick={() => finish()}>Beenden</button></p>
+      <div className="meter"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
+      {it.mode === 'flash' && <Flash key={i} it={it} onGrade={done} />}
+      {it.mode === 'type' && <Typed key={i} it={it} strict={p.settings.strictAccents} onGrade={done} />}
+      {it.mode === 'listen' && <Typed key={i} it={it} strict={p.settings.strictAccents} listen onGrade={done} />}
+      {it.mode === 'choice' && <Choice key={i} it={it} pool={pool} onGrade={done} />}
+    </>
+  );
+}
+
+function Flash({ it, onGrade }: { it: Item; onGrade: (g: Grade) => void }) {
+  const p = useProgress();
+  const [flip, setFlip] = useState(false);
+  const card = p.cards[it.v.id] ?? newCard();
+  const front = it.dir === 'es-de' ? it.v.es : it.v.de;
+  const back = it.dir === 'es-de' ? it.v.de : it.v.es;
+  return (
+    <>
+      <div className="card flash" onClick={() => setFlip(true)}>
+        <p className="big">{front}</p>{it.dir === 'es-de' && <SpeakButton text={it.v.es} />}
+        {flip ? <><hr /><p className="big">{back}</p>{it.dir === 'de-es' && <SpeakButton text={it.v.es} />}{it.v.example && <p className="muted"><i>{it.v.example}</i><br />{it.v.exampleDe}</p>}</> : <p className="muted">Tippen zum Aufdecken</p>}
+      </div>
+      {flip && <div className="row grades">{([['Nochmal', 0], ['Schwer', 1], ['Gut', 2], ['Leicht', 3]] as [string, Grade][]).map(([l, g]) => <button key={g} className={`btn g${g}`} onClick={() => onGrade(g)}>{l}<small>{previewInterval(card, g)}</small></button>)}</div>}
+    </>
+  );
+}
+
+function Typed({ it, strict, listen, onGrade }: { it: Item; strict: boolean; listen?: boolean; onGrade: (g: Grade) => void }) {
+  const toEs = listen || it.dir === 'de-es';
+  const answers = toEs ? spanishAnswers(it.v.es) : germanAnswers(it.v.de);
+  const [val, setVal] = useState('');
+  const [res, setRes] = useState<null | 'correct' | 'almost' | 'wrong'>(null);
+  const inp = useRef<HTMLInputElement>(null);
+  const p = useProgress();
+  const target = answers.find((a) => /^(el|la|los|las) /.test(a)) ?? answers[0];
+  const check = () => setRes(checkText(val, answers, strict));
+  const proceed = () => onGrade(res === 'correct' ? 2 : res === 'almost' ? 1 : 0);
+  return (
+    <div className="card center">
+      {listen
+        ? <><p className="muted">Höre zu und schreibe das Wort</p><button className="btn" onClick={() => speak(target, p.settings)}>🔊 Anhören</button></>
+        : <><p className="muted">{toEs ? 'Auf Spanisch:' : 'Auf Deutsch:'}</p><p className="big">{toEs ? it.v.de : it.v.es}</p>{!toEs && <SpeakButton text={it.v.es} />}</>}
+      <input ref={inp} autoFocus className="input" value={val} disabled={!!res} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+        onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') (res ? proceed() : val.trim() && check()); }} />
+      {res && <p style={{ color: res === 'correct' ? 'var(--ok)' : res === 'almost' ? 'var(--gold)' : 'var(--bad)' }}>{res === 'correct' ? '✓ Richtig' : res === 'almost' ? 'Fast richtig (Akzent/Tippfehler): ' : '✗ Richtig wäre: '}{res !== 'correct' && <b>{answers.join(' / ')}</b>}</p>}
+      <div className="row">{!res ? <button className="btn primary" disabled={!val.trim()} onClick={check}>Prüfen</button> : <button className="btn primary" onClick={proceed}>Weiter</button>}
+        {!res && <button className="btn ghost" onClick={() => setRes('wrong')}>Weiß ich nicht</button>}</div>
+      {toEs && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map((c) => <button key={c} className="chip" disabled={!!res} onClick={() => { setVal(val + c); inp.current?.focus(); }}>{c}</button>)}</div>}
+    </div>
+  );
+}
+
+function Choice({ it, pool, onGrade }: { it: Item; pool: VocabItem[]; onGrade: (g: Grade) => void }) {
+  const toEs = it.dir === 'de-es';
+  const key = toEs ? 'es' : 'de';
+  const correct = clean(it.v[key]);
+  const opts = useMemo(() => {
+    const others = shuffle(pool.filter((x) => x.id !== it.v.id && clean(x[key]) !== correct)).slice(0, 3).map((x) => clean(x[key]));
+    return shuffle([correct, ...others]);
+  }, [it.v.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [pick, setPick] = useState<number | null>(null);
+  return (
+    <div className="card center">
+      <p className="muted">{toEs ? 'Wie sagt man auf Spanisch?' : 'Was bedeutet das?'}</p>
+      <p className="big">{toEs ? it.v.de : it.v.es} {!toEs && <SpeakButton text={it.v.es} />}</p>
+      <div className="options">
+        {opts.map((o, k) => <button key={o} disabled={pick !== null} className={`opt ${pick !== null ? (o === correct ? 'right' : k === pick ? 'bad' : '') : ''}`} onClick={() => setPick(k)}>{o}</button>)}
+      </div>
+      {pick !== null && <div className="row"><button className="btn primary" onClick={() => onGrade(opts[pick] === correct ? 2 : 0)}>Weiter</button></div>}
+    </div>
+  );
+}

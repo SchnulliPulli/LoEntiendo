@@ -11,28 +11,35 @@ export const defaultSettings: Settings = {
 };
 
 const fresh = (): ProgressState => ({
-  version: 1, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
-  lessons: {}, grammar: {}, reading: {}, writing: [],
+  version: 2, updatedAt: 0, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
+  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {},
   skillXp: { grammar: 0, vocab: 0, listening: 0, reading: 0, speaking: 0, writing: 0 },
   settings: defaultSettings,
 });
 
+/** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
+export function migrate(p: Partial<ProgressState>): ProgressState {
+  const f = fresh();
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+}
+
 function load(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return fresh();
-    const p = JSON.parse(raw) as ProgressState;
-    const f = fresh();
-    return { ...f, ...p, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+    return raw ? migrate(JSON.parse(raw)) : fresh();
   } catch { return fresh(); }
 }
 
 let state: ProgressState = load();
 const subs = new Set<() => void>();
-function set(next: ProgressState) {
-  state = next;
+const changeSubs = new Set<() => void>();
+/** Wird nur bei lokalen Änderungen gerufen (Auto-Sync), nicht bei Sync-Importen. */
+export const onLocalChange = (f: () => void) => (changeSubs.add(f), () => changeSubs.delete(f));
+function set(next: ProgressState, remote = false) {
+  state = remote ? next : { ...next, updatedAt: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* voll/privat */ }
   subs.forEach((f) => f());
+  if (!remote) changeSubs.forEach((f) => f());
 }
 
 export const useProgress = () =>
@@ -87,11 +94,13 @@ export const actions = {
     set({ ...state, placement: { level, at: Date.now() }, settings: adopt ? { ...state.settings, courseLevel: level } : state.settings });
   },
   setSettings(p: Partial<Settings>) { set({ ...state, settings: { ...state.settings, ...p } }); },
-  exportJson: () => JSON.stringify(state, null, 2),
-  importJson(json: string) {
-    const p = JSON.parse(json) as ProgressState;
-    if (p.version !== 1) throw new Error('Unbekannte Version');
-    set({ ...fresh(), ...p });
+  gradeVerb(key: string, ok: boolean) {
+    const p = state.verbs[key] ?? { ok: 0, fail: 0, at: 0 };
+    set({ ...state, verbs: { ...state.verbs, [key]: { ok: p.ok + (ok ? 1 : 0), fail: p.fail + (ok ? 0 : 1), at: Date.now() } } });
   },
+  /** Übernimmt einen (zusammengeführten) Stand aus Sync/Import, ohne neuen Sync auszulösen. */
+  applyRemote(next: ProgressState) { set(migrate(next), true); },
+  /** Ersetzt den lokalen Stand komplett (Import „Ersetzen“). */
+  replaceAll(next: ProgressState) { set(migrate(next)); },
   reset() { set(fresh()); },
 };

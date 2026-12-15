@@ -57,7 +57,7 @@ export default function Dashboard() {
       </div>
       <h2>Zum Kurs {level} üben</h2>
       <div className="grid skills">
-        {[['/grammatik', '📖', 'Grammatik'], ['/wortschatz', '🧠', 'Wortschatz'], ['/hoeren', '🎧', 'Hören'], ['/lesen', '📰', 'Lesen'], ['/sprechen', '🎤', 'Sprechen'], ['/schreiben', '✍️', 'Schreiben']].map(([to, i, l]) => (
+        {[['/grammatik', '📖', 'Grammatik'], ['/wortschatz', '🧠', 'Wortschatz'], ['/vokabeltrainer', '🃏', 'Vokabeltrainer'], ['/verbentrainer', '🔁', 'Verbentrainer'], ['/hoeren', '🎧', 'Hören'], ['/lesen', '📰', 'Lesen'], ['/sprechen', '🎤', 'Sprechen'], ['/schreiben', '✍️', 'Schreiben']].map(([to, i, l]) => (
           <Link key={to} to={to} className="card tile"><span className="emoji">{i}</span>{l}</Link>
         ))}
       </div>

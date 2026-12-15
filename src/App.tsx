@@ -12,7 +12,10 @@ import Progress from './pages/Progress';
 import Reading from './pages/Reading';
 import Settings from './pages/Settings';
 import Speaking from './pages/Speaking';
+import Sync from './pages/Sync';
+import VerbTrainer from './pages/VerbTrainer';
 import Vocab from './pages/Vocab';
+import VocabTrainer from './pages/VocabTrainer';
 import Writing from './pages/Writing';
 import { useProgress } from './store';
 
@@ -36,6 +39,9 @@ export default function App() {
           <Route path="pruefungen" element={<Exams />} />
           <Route path="einstufung" element={<Placement />} />
           <Route path="fortschritt" element={<Progress />} />
+          <Route path="sync" element={<Sync />} />
+          <Route path="vokabeltrainer" element={<VocabTrainer />} />
+          <Route path="verbentrainer" element={<VerbTrainer />} />
           <Route path="einstellungen" element={<Settings />} />
           <Route path="*" element={<p>Seite nicht gefunden.</p>} />
         </Route>

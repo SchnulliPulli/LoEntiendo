@@ -156,7 +156,9 @@ export interface SrsCard {
   reps: number;
   lapses: number;
   due: number; // ms epoch
+  at?: number; // letzte Wiederholung (für Sync-Merge)
 }
+export interface VerbStat { ok: number; fail: number; at: number }
 export interface WritingEntry {
   id: string;
   taskId: string;
@@ -179,7 +181,8 @@ export interface Settings {
   courseUnit: number | null;
 }
 export interface ProgressState {
-  version: 1;
+  version: number; // Schema-Version (aktuell 2)
+  updatedAt: number; // letzte lokale Änderung (ms)
   xp: number;
   streak: number;
   bestStreak: number;
@@ -192,5 +195,6 @@ export interface ProgressState {
   writing: WritingEntry[];
   skillXp: Record<Skill, number>;
   placement?: { level: Level; at: number };
+  verbs: Record<string, VerbStat>; // Verbentrainer: Schlüssel `infinitiv|zeit`
   settings: Settings;
 }

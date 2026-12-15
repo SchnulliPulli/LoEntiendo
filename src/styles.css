@@ -114,3 +114,6 @@ a.badge{text-decoration:none}
 
 .unit{padding:1rem}.unit.current{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
 .unit-head{display:flex;gap:.8rem;align-items:center}.unit-head>div{flex:1}.unit .node{margin:.5rem 0 0}
+p,li,h1,h2,h3,button.row-item{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:.75rem;padding:.05rem .5rem;border-radius:999px;background:var(--brand);color:#fff;vertical-align:middle}
+.meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:.5rem 0}.meter span{display:block;height:100%;background:var(--ok)}
