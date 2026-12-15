@@ -44,3 +44,14 @@ Eigene **Audiodateien**: in `public/audio/` ablegen und bei `listen`-Übungen `a
 - Grammatik (eigene Texte, Schwerpunkt der A2-Einheiten): `src/content/grammar/a2-*.ts` – Indefinido (regelmäßig/unregelmäßig), Imperfecto, Indefinido vs. Imperfecto, Gerundio, Zeitangaben, Vergleiche, Objektpronomen, por/para, Futur, Höflichkeit, Imperativ/Rezepte, Wohnung/Lage, Gesundheit, Meinung.
 - Kursplan: `COURSE.A2` in `src/content/course.ts` (Titel und Grammatik-Zuordnung sind abgeleitet – mit dem echten Kursplan abgleichen).
 - Verbentrainer: zusätzlich Indefinido und Imperfecto.
+
+## B2, C1, C2 (eigene Inhalte)
+
+Komplett selbst erstellt, keine Fremdmaterialien:
+
+- **Grammatik:** `src/content/grammar/b2.ts` (8 Themen inkl. Verben der Veränderung), `c1.ts` (8 Themen), `c2.ts` (5 Themen) – damit sind alle 77 Themen des Curriculums ausgearbeitet.
+- **Wortschatz:** `src/content/vocab/advanced.ts` – B2 (6 Themen), C1 (5 Themen), C2 (4 Themen), je ca. 25 Wörter.
+- **Kursplan:** `COURSE.B2` (6 Einheiten), `COURSE.C1` (5), `COURSE.C2` (4) in `course.ts`.
+- **Lektionen:** `b2-k1…k6`, `c1-k1…k5`, `c2-k1…k4` (Übungs-IDs `l-b2k*`, `l-c1k*`, `l-c2k*`).
+- **Lesetexte:** `r-b2-ciencia`, `r-b2-pueblo`, `r-c1-bilinguismo`, `r-c1-consumo`, `r-c2-cartas`, `r-c2-ia`.
+- **Schreibaufgaben:** `w-b2-pueblo`, `w-b2-informe`, `w-c1-solicitud`, `w-c1-debate`, `w-c2-relato`, `w-c2-discurso`.

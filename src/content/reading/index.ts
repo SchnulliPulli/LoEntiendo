@@ -113,4 +113,94 @@ export const READINGS: ReadingText[] = [
       { id: 'rq-b1k-8', type: 'choice', prompt: '„había llegado una semana antes“ ist …', options: ['Pluscuamperfecto', 'Imperfecto', 'Perfecto', 'Condicional'], answer: 0 },
     ],
   },
+  {
+    id: 'r-b2-ciencia', level: 'B2', title: 'Una vacuna en tiempo récord',
+    paragraphs: [
+      'Durante décadas, desarrollar una vacuna llevaba entre diez y quince años. Por eso sorprendió a todo el mundo que, en menos de un año, varios laboratorios hubieran conseguido vacunas eficaces contra un virus completamente nuevo.',
+      'Los expertos insisten en que no fue un milagro. La tecnología que se utilizó llevaba años investigándose, y los gobiernos invirtieron cantidades enormes para que los ensayos clínicos pudieran hacerse en paralelo y no uno detrás de otro.',
+      'Aun así, muchos ciudadanos desconfiaban. «Si me hubieran explicado mejor cómo funcionaba, me habría vacunado antes», reconoce una enfermera jubilada. Para la próxima crisis, los científicos piden que la divulgación sea tan rápida como la investigación.',
+    ],
+    glossary: { 'en tiempo récord': 'in Rekordzeit', ensayo: 'Studie, Versuch', desconfiar: 'misstrauen', divulgación: 'Vermittlung' },
+    questions: [
+      { id: 'rq-b2k-1', type: 'choice', prompt: '¿Por qué fue posible desarrollar la vacuna tan rápido?', options: ['Por casualidad', 'Porque la tecnología ya se investigaba y hubo mucha inversión', 'Porque se saltaron los ensayos', 'Porque el virus era conocido'], answer: 1 },
+      { id: 'rq-b2k-2', type: 'choice', prompt: '¿Qué dice la enfermera jubilada?', options: ['Que nunca se vacunará', 'Que se habría vacunado antes con mejor información', 'Que la vacuna no funciona', 'Que trabajó en el laboratorio'], answer: 1 },
+      { id: 'rq-b2k-3', type: 'choice', prompt: '„hubieran conseguido“ ist …', options: ['Subjuntivo pluscuamperfecto', 'Condicional perfecto', 'Pluscuamperfecto de indicativo', 'Futuro perfecto'], answer: 0 },
+      { id: 'rq-b2k-4', type: 'choice', prompt: '¿Qué piden los científicos?', options: ['Más dinero para ellos', 'Que la divulgación sea igual de rápida', 'Menos ensayos', 'Prohibir las vacunas'], answer: 1 },
+    ],
+  },
+  {
+    id: 'r-b2-pueblo', level: 'B2', title: 'Volver al pueblo',
+    paragraphs: [
+      'Hace cinco años, Lucía era diseñadora en una agencia de Madrid. Ganaba bien, pero pasaba dos horas al día en el transporte público y apenas veía a sus amigos. «Me había convertido en alguien que solo trabajaba», recuerda.',
+      'Cuando su empresa le ofreció teletrabajar, no se lo pensó dos veces: se mudó a un pueblo de Teruel de 300 habitantes. Al principio los vecinos la miraban con curiosidad; hoy organiza un festival de cine que atrae a miles de visitantes cada verano.',
+      'No todo es idílico. La conexión a internet falla a menudo y el centro de salud más cercano está a 40 kilómetros. Aun así, Lucía lo tiene claro: «Aunque me ofrecieran el doble, no volvería a la ciudad».',
+    ],
+    glossary: { apenas: 'kaum', 'no pensárselo dos veces': 'nicht lange überlegen', idílico: 'idyllisch' },
+    questions: [
+      { id: 'rq-b2k-5', type: 'choice', prompt: '¿Por qué dejó Lucía Madrid?', options: ['La despidieron', 'Pasaba demasiado tiempo trabajando y viajando', 'Se casó', 'Quería estudiar cine'], answer: 1 },
+      { id: 'rq-b2k-6', type: 'choice', prompt: '¿Qué ha creado Lucía en el pueblo?', options: ['Una agencia de diseño', 'Un festival de cine', 'Un centro de salud', 'Una escuela'], answer: 1 },
+      { id: 'rq-b2k-7', type: 'choice', prompt: '¿Qué problema menciona el texto?', options: ['Los vecinos son hostiles', 'El internet falla a veces', 'No hay trabajo', 'Hace demasiado calor'], answer: 1 },
+      { id: 'rq-b2k-8', type: 'choice', prompt: '„Aunque me ofrecieran el doble“ drückt aus …', options: ['eine Tatsache', 'eine unwahrscheinliche Annahme', 'eine Bitte', 'eine Vergangenheit'], answer: 1 },
+    ],
+  },
+  {
+    id: 'r-c1-bilinguismo', level: 'C1', title: 'El cerebro bilingüe',
+    paragraphs: [
+      'Durante buena parte del siglo XX se creyó que criar a un niño en dos lenguas a la vez le generaba confusión. Hoy, sin embargo, son pocos los especialistas que sostienen esa idea. Lo que sí parece claro es que el bilingüismo no convierte a nadie en un genio, por mucho que lo prometan algunos anuncios de academias.',
+      'Varios estudios señalan que las personas bilingües tienden a cambiar de tarea con mayor facilidad, si bien otros trabajos no han logrado replicar esos resultados. La comunidad científica lleva años debatiendo si la llamada «ventaja bilingüe» existe o si se trata de un sesgo de publicación: los estudios con resultados llamativos se publican; los que no encuentran nada, rara vez.',
+      'Lo que nadie discute es el valor social y afectivo de hablar la lengua de los abuelos. Perderla, señalan los psicólogos, puede vivirse como una forma de desarraigo. Mantenerla, en cambio, refuerza el sentimiento de pertenencia, aun cuando el niño responda en otro idioma.',
+    ],
+    glossary: { criar: 'aufziehen', llamativo: 'auffällig', 'sesgo de publicación': 'Publikationsbias', afectivo: 'emotional' },
+    questions: [
+      { id: 'rq-c1k-1', type: 'choice', prompt: '¿Qué opina hoy la mayoría de los especialistas?', options: ['Que el bilingüismo confunde a los niños', 'Que el bilingüismo no genera confusión', 'Que convierte a los niños en genios', 'Que es mejor esperar a la adolescencia'], answer: 1 },
+      { id: 'rq-c1k-2', type: 'choice', prompt: '¿Por qué se duda de la «ventaja bilingüe»?', options: ['Porque nadie la ha estudiado', 'Porque algunos resultados no se han podido replicar', 'Porque es ilegal investigarla', 'Porque los niños bilingües hablan peor'], answer: 1 },
+      { id: 'rq-c1k-3', type: 'choice', prompt: '„si bien otros trabajos no han logrado …“ – si bien bedeutet hier …', options: ['wenn', 'obwohl/zwar', 'sobald', 'weil'], answer: 1 },
+      { id: 'rq-c1k-4', type: 'choice', prompt: 'Laut Text stärkt die Sprache der Großeltern vor allem …', options: ['die Mathematiknoten', 'das Zugehörigkeitsgefühl', 'die Aussprache', 'das Gedächtnis'], answer: 1 },
+    ],
+  },
+  {
+    id: 'r-c1-consumo', level: 'C1', title: 'La trampa de la moda rápida',
+    paragraphs: [
+      'Una camiseta por cinco euros parece una ganga. Ahora bien, detrás de ese precio se esconde una cadena de suministro que atraviesa varios continentes y en la que, con frecuencia, se vulneran derechos laborales básicos. La deslocalización de la producción permitió abaratar costes; lo que no se suele contar es quién paga la diferencia.',
+      'La industria textil es responsable de una parte considerable de las emisiones globales y del consumo de agua. Por más que las grandes marcas anuncien colecciones «sostenibles», los expertos advierten de que el problema de fondo no es el material, sino el volumen: se fabrica muchísima más ropa de la que se usa.',
+      'Frente a ello, crecen las tiendas de segunda mano y las plataformas de intercambio. No obstante, su impacto sigue siendo limitado mientras comprar ropa nueva resulte más barato y cómodo que repararla.',
+    ],
+    glossary: { ganga: 'Schnäppchen', vulnerar: 'verletzen', abaratar: 'verbilligen', 'de fondo': 'grundlegend' },
+    questions: [
+      { id: 'rq-c1k-5', type: 'choice', prompt: '¿Cuál es, según los expertos, el problema principal?', options: ['El material de la ropa', 'La enorme cantidad de ropa producida', 'Los precios altos', 'La falta de tiendas'], answer: 1 },
+      { id: 'rq-c1k-6', type: 'choice', prompt: '¿Qué permitió la deslocalización?', options: ['Subir los sueldos', 'Abaratar costes', 'Mejorar los derechos laborales', 'Reducir las emisiones'], answer: 1 },
+      { id: 'rq-c1k-7', type: 'choice', prompt: '¿Por qué tiene un impacto limitado la segunda mano?', options: ['Porque es ilegal', 'Porque comprar nuevo es más barato y cómodo', 'Porque la ropa usada es mala', 'Porque no hay plataformas'], answer: 1 },
+      { id: 'rq-c1k-8', type: 'choice', prompt: '„Ahora bien“ leitet ein …', options: ['eine Einschränkung', 'ein Beispiel', 'eine Zusammenfassung', 'eine Zeitangabe'], answer: 0 },
+    ],
+  },
+  {
+    id: 'r-c2-cartas', level: 'C2', title: 'Las cartas del desván',
+    paragraphs: [
+      'Las encontró un martes de lluvia, atadas con una cinta que alguna vez debió de ser azul. Eran cartas de su abuela, la que fuera maestra en un pueblo de la sierra antes de la guerra, y estaban dirigidas a un hombre cuyo nombre nadie en la familia había pronunciado jamás.',
+      'Leyó la primera de pie, junto a la ventana; la segunda, ya sentada en el suelo polvoriento. La letra, apretada y elegante, hablaba de libros prestados, de paseos junto al río, de un futuro que se daba por hecho. ¿Cómo era posible que nunca le hubieran contado nada? ¿Lo sabría su madre?',
+      'Años más tarde escribiría una novela sobre aquella historia, aunque cambiaría los nombres y, sobre todo, el final. «La realidad», diría en una entrevista, «no siempre es verosímil; la literatura no puede permitirse ese lujo».',
+    ],
+    glossary: { desván: 'Dachboden', cinta: 'Band', 'dar por hecho': 'als selbstverständlich betrachten', verosímil: 'glaubwürdig' },
+    questions: [
+      { id: 'rq-c2k-1', type: 'choice', prompt: '„la que fuera maestra“ bedeutet …', options: ['die Lehrerin werden wollte', 'die früher Lehrerin gewesen war', 'die vielleicht Lehrerin war', 'die heute Lehrerin ist'], answer: 1 },
+      { id: 'rq-c2k-2', type: 'choice', prompt: '„¿Lo sabría su madre?“ – Welche Technik wird verwendet?', options: ['Direkte Rede', 'Erlebte Rede (estilo indirecto libre)', 'Dialog', 'Zitat'], answer: 1 },
+      { id: 'rq-c2k-3', type: 'choice', prompt: '„debió de ser azul“ drückt aus …', options: ['eine Pflicht', 'eine Vermutung', 'einen Befehl', 'einen Wunsch'], answer: 1 },
+      { id: 'rq-c2k-4', type: 'choice', prompt: '¿Qué cambió la autora en su novela?', options: ['Nada', 'Los nombres y el final', 'Solo el título', 'La época'], answer: 1 },
+    ],
+  },
+  {
+    id: 'r-c2-ia', level: 'C2', title: '¿Piensan las máquinas?',
+    paragraphs: [
+      'Cada cierto tiempo resurge la misma pregunta con renovado dramatismo: ¿piensan las máquinas? Conviene, antes de responder, poner en tela de juicio la pregunta misma. Si por «pensar» entendemos manipular símbolos con eficacia, la respuesta es, a todas luces, afirmativa; si exigimos conciencia, intención o experiencia subjetiva, la cuestión se vuelve bastante más espinosa.',
+      'Los entusiastas esgrimen la sofisticación de los resultados; los escépticos replican que imitar no equivale a comprender. Ambos bandos incurren, a mi modo de ver, en la misma falacia: confundir el comportamiento observable con lo que ocurre «dentro». Nadie niega que el debate tenga interés filosófico; ahora bien, no es menos cierto que las decisiones urgentes son de otra índole.',
+      'Quién responde de los errores, quién se beneficia de los datos, a quién se sustituye: esas son las preguntas que, con toda probabilidad, marcarán las próximas décadas. Discutir si la máquina «piensa» mientras se eluden estas cuestiones viene a ser como debatir el sexo de los ángeles con la casa en llamas.',
+    ],
+    glossary: { espinoso: 'heikel', incurrir: 'verfallen in', índole: 'Art', eludir: 'umgehen', 'el sexo de los ángeles': 'eine müßige Frage' },
+    questions: [
+      { id: 'rq-c2k-5', type: 'choice', prompt: 'Laut Autor/-in begehen beide Lager welchen Fehler?', options: ['Sie ignorieren die Technik.', 'Sie verwechseln beobachtbares Verhalten mit innerem Erleben.', 'Sie sind zu optimistisch.', 'Sie lesen keine Philosophie.'], answer: 1 },
+      { id: 'rq-c2k-6', type: 'choice', prompt: 'Welche Fragen hält der Text für dringender?', options: ['Ob Maschinen träumen', 'Verantwortung, Daten und Ersetzung von Arbeit', 'Die Geschichte der Informatik', 'Welche Firma die beste KI hat'], answer: 1 },
+      { id: 'rq-c2k-7', type: 'choice', prompt: '„debatir el sexo de los ángeles“ bedeutet …', options: ['über Religion streiten', 'eine müßige, nutzlose Diskussion führen', 'einen wichtigen Streit lösen', 'eine Feuerwehrübung machen'], answer: 1 },
+      { id: 'rq-c2k-8', type: 'choice', prompt: 'Welche Argumentationsstruktur nutzt der zweite Absatz?', options: ['Konzession + Widerlegung (Nadie niega que …; ahora bien …)', 'Nur Beispiele', 'Chronologische Erzählung', 'Definition'], answer: 0 },
+    ],
+  },
 ];

@@ -12,6 +12,7 @@ const mk = (level: Level, topic: string, rows: Row[]): VocabItem[] =>
  */
 import kursA1 from './a1-kurs.json';
 import kursA2 from './a2-kurs.json';
+import { ADVANCED_VOCAB } from './advanced';
 import { B1_VOCAB } from './b1';
 
 /** Importierter Kurswortschatz (scripts/import-vocab.ts) */
@@ -64,7 +65,7 @@ const SAMPLE: VocabItem[] = [
   ]),
 ];
 
-export const VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...SAMPLE];
+export const VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, ...SAMPLE];
 
 /** Verfügbare Kurs-Einheiten je Niveau */
 export const unitsOf = (level: Level) => [...new Set(VOCAB.filter((v) => v.level === level).flatMap((v) => v.units ?? []))].sort((a, b) => a - b);

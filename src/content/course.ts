@@ -44,4 +44,25 @@ export const COURSE: Partial<Record<Level, CourseUnit[]>> = {
     { n: 8, title: 'Konditional, Relativsätze & Technik', topics: ['Technologie'], grammarIds: ['b1-condicional', 'b1-relativos'] },
     { n: 9, title: 'Bewerten', topics: ['Gesellschaft & Bewertung'], grammarIds: ['b1-valoraciones', 'b1-acentuacion'] },
   ],
+  B2: [
+    { n: 1, title: 'Arbeitswelt & Wünsche', topics: ['Arbeit & Wirtschaft'], grammarIds: ['b2-subjuntivo-imperfecto'] },
+    { n: 2, title: 'Wissenschaft, Gesundheit & Rückblick', topics: ['Wissenschaft & Gesundheit'], grammarIds: ['b2-subjuntivo-perfecto', 'b2-futuro-perfecto'] },
+    { n: 3, title: 'Umwelt & Hypothesen', topics: ['Umwelt & Nachhaltigkeit'], grammarIds: ['b2-condicionales'] },
+    { n: 4, title: 'Politik, Gesellschaft & Passiv', topics: ['Politik & Gesellschaft'], grammarIds: ['b2-pasiva', 'b2-subjuntivo-subordinadas'] },
+    { n: 5, title: 'Kultur, Kunst & Veränderung', topics: ['Kultur & Kunst'], grammarIds: ['b2-ser-estar-avanzado', 'b2-verbos-cambio'] },
+    { n: 6, title: 'Medien & Argumentation', topics: ['Medien & Kommunikation'], grammarIds: ['b2-conectores'] },
+  ],
+  C1: [
+    { n: 1, title: 'Recht, Verwaltung & formelles Schreiben', topics: ['Recht & Verwaltung'], grammarIds: ['c1-registro-formal', 'c1-nominalizacion'] },
+    { n: 2, title: 'Psychologie & Moduswahl', topics: ['Psychologie & Verhalten'], grammarIds: ['c1-subjuntivo-matices', 'c1-leismo-laismo'] },
+    { n: 3, title: 'Forschung & Verbalstil', topics: ['Wissenschaft & Forschung'], grammarIds: ['c1-perifrasis-avanzadas', 'c1-gerundio-participio'] },
+    { n: 4, title: 'Globalisierung & Gegenargumente', topics: ['Wirtschaft & Globalisierung'], grammarIds: ['c1-oraciones-concesivas'] },
+    { n: 5, title: 'Sprache, Identität & Hervorhebung', topics: ['Sprache & Identität'], grammarIds: ['c1-lo-neutro'] },
+  ],
+  C2: [
+    { n: 1, title: 'Literatur & Erzählkunst', topics: ['Literatur & Ästhetik'], grammarIds: ['c2-estilo-literario'] },
+    { n: 2, title: 'Debatte & Denken', topics: ['Debatte & Denken'], grammarIds: ['c2-modalidad-epistemica', 'c2-retorica'] },
+    { n: 3, title: 'Umgangssprache, Humor & Ironie', topics: ['Umgangssprache & Humor'], grammarIds: ['c2-modismos', 'c2-ironia-pragmatica'] },
+    { n: 4, title: 'Die hispanische Welt', topics: ['Hispanidad & Varietäten'], grammarIds: ['c2-variedades'] },
+  ],
 };

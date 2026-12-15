@@ -29,7 +29,10 @@ import { cortesia, imperativo, opinion, posicion, salud } from './a2-alltag';
 import { imperativo as b1imp, indSubjOpinion, pronombresComb, subjConectores, subjDeseos } from './b1-modo';
 import { acentuacion, condicional, futuroSimple, pluscuamperfecto } from './b1-tiempos';
 import { conectores, estiloIndirecto, impersonal, perifrasis, relativos, sentimiento, siCondiciones, valoraciones, verbosPrep } from './b1-kurs';
+import { cambio, conectoresB2, futPerf, pasiva, serEstarAv, subjImp, subjPerf, subordinadas } from './b2';
+import { concesivas, formal, gerPart, leismo, loNeutro, matices, nominal, perifC1 } from './c1';
+import { epist, ironia, literario, modismos, retorica } from './c2';
 
 /** Neue Grammatikthemen: Datei anlegen, hier eintragen – id muss in curriculum.ts stehen. */
-export const GRAMMAR: GrammarTopic[] = [a1au, a1art, a1, a1set, a1pd, a1neg, a1gus, a1pi, a1rf, a1pre, a1num, a1pp, a1sp, a1mm, a1lc, a1po, a1qc, a1hf, a2, indefinido, indefinidoIrr, imperfecto, indefVsImp, gerundio, tiempo, comparativos, pronombres, porPara, futuro, cortesia, imperativo, posicion, salud, opinion, b1a, b1b, b1imp, pronombresComb, indSubjOpinion, subjDeseos, subjConectores, futuroSimple, condicional, pluscuamperfecto, acentuacion, perifrasis, conectores, siCondiciones, impersonal, estiloIndirecto, sentimiento, relativos, valoraciones, verbosPrep, b2, c2];
+export const GRAMMAR: GrammarTopic[] = [a1au, a1art, a1, a1set, a1pd, a1neg, a1gus, a1pi, a1rf, a1pre, a1num, a1pp, a1sp, a1mm, a1lc, a1po, a1qc, a1hf, a2, indefinido, indefinidoIrr, imperfecto, indefVsImp, gerundio, tiempo, comparativos, pronombres, porPara, futuro, cortesia, imperativo, posicion, salud, opinion, b1a, b1b, b1imp, pronombresComb, indSubjOpinion, subjDeseos, subjConectores, futuroSimple, condicional, pluscuamperfecto, acentuacion, perifrasis, conectores, siCondiciones, impersonal, estiloIndirecto, sentimiento, relativos, valoraciones, verbosPrep, b2, subjImp, subjPerf, subordinadas, pasiva, futPerf, conectoresB2, serEstarAv, cambio, matices, concesivas, perifC1, nominal, formal, loNeutro, gerPart, leismo, c2, epist, literario, modismos, ironia, retorica];
 export const grammarById = (id: string) => GRAMMAR.find((g) => g.id === id);

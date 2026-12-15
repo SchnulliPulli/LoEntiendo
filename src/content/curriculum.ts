@@ -76,6 +76,7 @@ export const CURRICULUM: CurriculumEntry[] = [
   e('b2-futuro-perfecto', 'B2', 'Futuro perfecto & Condicional perfecto', 'Verben'),
   e('b2-conectores', 'B2', 'Konnektoren und Textgliederung', 'Register & Stil'),
   e('b2-ser-estar-avanzado', 'B2', 'ser/estar mit Adjektiven – Bedeutungswechsel', 'Verben'),
+  e('b2-verbos-cambio', 'B2', 'Verben der Veränderung (ponerse, volverse, hacerse …)', 'Verben'),
   // C1
   e('c1-subjuntivo-matices', 'C1', 'Subjuntivo vs. Indicativo: Nuancen', 'Modus'),
   e('c1-oraciones-concesivas', 'C1', 'Konzessivsätze (aunque, por más que, a pesar de que)', 'Satzbau'),
