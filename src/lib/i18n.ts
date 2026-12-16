@@ -7,7 +7,7 @@ import { ES } from './i18n-es';
 
 export type UiLang = 'de' | 'es';
 let current: UiLang = 'de';
-export const setUiLang = (l: UiLang) => { current = l; if (typeof document !== 'undefined') document.documentElement.lang = l; };
+export const setUiLang = (l: UiLang) => { current = l; if (typeof document !== 'undefined') { document.documentElement.lang = l; document.documentElement.setAttribute('translate', 'no'); } };
 export const uiLang = () => current;
 
 export function tr(s: string, v?: Record<string, string | number>, lang: UiLang = current): string {
