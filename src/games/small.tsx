@@ -1,3 +1,4 @@
+import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
 import { conjugateAll } from '../content/conjugate';
 import { PERSONS, VERBS } from '../content/verbs';
@@ -313,10 +314,10 @@ export function Numeros({ level, onEnd }: GameProps) {
         <div className="card big-q"><small>{tts ? tr('Hör zu und tippe die Zahl') : tr('Schreibe als Ziffern')}</small>{tts ? <button className="btn" onClick={play}>{tr('🔊 Abspielen')}</button> : <b>{word}</b>}</div>
       ) : <div className="card big-q"><small>{tr('Schreibe auf Spanisch')}</small><b>{r.n.toLocaleString(locale())}</b></div>}
       <form className="row" onSubmit={(e) => { e.preventDefault(); fb ? next() : submit(); }}>
-        <input className="input" autoFocus inputMode={r.mode === 'read' ? 'numeric' : 'text'} value={val} onChange={(e) => setVal(e.target.value)} disabled={!!fb} autoCapitalize="off" spellCheck={false} />
-        {!fb && <button className="btn primary">OK</button>}
+        <input className="input" autoFocus inputMode={r.mode === 'read' ? 'numeric' : 'text'} value={val} onChange={(e) => setVal(e.target.value)} readOnly={!!fb} autoCapitalize="off" spellCheck={false} />
+        {!fb && <button className="btn primary" onMouseDown={(e) => e.preventDefault()}>OK</button>}
       </form>
-      {fb && <div className={`feedback ${fb.ok ? 'correct' : 'wrong'}`}><strong>{fb.ok ? '¡Correcto!' : tr('Lösung:')}</strong> {!fb.ok && fb.sol}{r.mode === 'read' && <p className="muted">{word}</p>}<button className="btn primary" onClick={next} autoFocus>{tr('Weiter')}</button></div>}
+      {fb && <div className={`feedback ${fb.ok ? 'correct' : 'wrong'}`}><strong>{fb.ok ? '¡Correcto!' : tr('Lösung:')}</strong> {!fb.ok && fb.sol}{r.mode === 'read' && <p className="muted">{word}</p>}<button className="btn primary" {...keepFocus(next)}>{tr('Weiter')}</button></div>}
     </>
   );
 }

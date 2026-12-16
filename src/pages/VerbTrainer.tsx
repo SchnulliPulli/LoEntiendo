@@ -1,3 +1,4 @@
+import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
 import { Conjugator } from '../components/Conjugator';
 import { SpeakButton } from '../components/SpeakButton';
@@ -113,7 +114,7 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
       {!q.t.single && <p className="big">→ {personLabel(q.t, q.person)}</p>}
       {refl && !q.t.single && <p className="muted small">{tr('inkl. Pronomen')}{q.t.mood === 'Imperativo' ? ' (angehängt bzw. davor bei Verneinung)' : ''}</p>}
       {q.t.id === 'impn' && <p className="muted small">{tr('mit „no“')}</p>}
-      <input ref={inp} autoFocus className="input" value={val} disabled={!!res} placeholder={tr('Form eintippen…')} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+      <input ref={inp} autoFocus className="input" value={val} readOnly={!!res} placeholder={tr('Form eintippen…')} autoCapitalize="off" autoCorrect="off" spellCheck={false}
         onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') (res ? next() : val.trim() && check()); }} />
       {res && (
         <div className={`verb-fb ${res}`}>
@@ -122,8 +123,8 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
           {slips.map((s, k) => <p key={k} className="accent-fix"><s>{s.wrote}</s> → <b>{s.correct}</b> <small>{tildeReason(s.correct)}</small></p>)}
         </div>
       )}
-      <div className="row center">{!res ? <button className="btn primary" disabled={!val.trim()} onClick={check}>{tr('Prüfen')}</button> : <button className="btn primary" onClick={next}>{tr('Weiter')}</button>}</div>
-      <div className="accents row center">{['á', 'é', 'í', 'ó', 'ú', 'ñ'].map((c) => <button key={c} className="chip" disabled={!!res} onClick={() => { setVal(val + c); inp.current?.focus(); }}>{c}</button>)}</div>
+      <div className="row center">{!res ? <button className="btn primary" disabled={!val.trim()} {...keepFocus(check)}>{tr('Prüfen')}</button> : <button className="btn primary" {...keepFocus(next)}>{tr('Weiter')}</button>}</div>
+      <div className="accents row center">{['á', 'é', 'í', 'ó', 'ú', 'ñ'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>
     </div>
   );
 }
