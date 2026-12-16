@@ -13,6 +13,12 @@ const COOLDOWN = 55_000; // ms zwischen zwei Besuchen
 const IDLE = 40_000;
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const busy = () => !!document.querySelector('.tour, .unit-sheet, .chest-modal, .side-panel, .sheet, [role=dialog]');
+/** Steht Lola schon sichtbar auf der Seite (Startseite, Feedback, Ergebnis, Gespräch …)? */
+const lolaVisible = () => [...document.querySelectorAll('[data-lola]')].some((el) => {
+  if (el.closest('.lola-peek')) return false;
+  const r = (el.firstElementChild ?? el).getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < window.innerHeight && r.left < window.innerWidth;
+});
 
 /** Lola lugt ab und zu vom Bildschirmrand herein – passend zur Seite, nach Pausen und bei Combos. */
 export function LolaPeek() {
@@ -35,7 +41,7 @@ export function LolaPeek() {
   }, []);
 
   const show = useCallback((pool: string, force = false) => {
-    if (!enabled || busy() || peek) return;
+    if (!enabled || busy() || peek || lolaVisible()) return;
     if (!force && Date.now() - last.current < COOLDOWN) return;
     last.current = Date.now();
     let line = pick(PEEK[pool] ?? PEEK.general);
@@ -73,6 +79,13 @@ export function LolaPeek() {
     window.addEventListener('lola:peek', on);
     return () => window.removeEventListener('lola:peek', on);
   }, [show]);
+
+  // Taucht Lola währenddessen auf der Seite auf (z. B. Feedback), verschwindet die Gucklola
+  useEffect(() => {
+    if (!peek || out) return;
+    const id = window.setInterval(() => { if (lolaVisible()) hide(); }, 700);
+    return () => window.clearInterval(id);
+  }, [peek, out, hide]);
 
   if (!peek) return null;
   const { side, line } = peek;

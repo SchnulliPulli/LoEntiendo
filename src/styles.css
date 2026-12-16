@@ -692,8 +692,8 @@ a.ua-row:hover{background:var(--surface-2)}
   h2{font-size:1.05rem;margin:1em 0 .45em}
   .card{padding:.8rem;border-radius:16px}
   .buddy-row{gap:.25rem;margin:.1rem 0 .4rem}
-  .buddy-row>.buddy3d,.buddy-row>.buddy-fallback{width:84px!important;height:84px!important}
-  .buddy-row>.buddy3d canvas{width:100%!important;height:100%!important}
+  .buddy-row>.buddy3d,.buddy-row>.buddy-fallback,.buddy-row>.lola-here>.buddy3d,.buddy-row>.lola-here>.buddy-fallback{width:84px!important;height:84px!important}
+  .buddy-row>.buddy3d canvas,.buddy-row>.lola-here>.buddy3d canvas{width:100%!important;height:100%!important}
   .bubble{padding:.45rem .65rem .35rem;font-size:.92rem}
   .b-btn{padding:.2rem .5rem;font-size:.75rem}
   .cta{padding:.75rem .85rem;gap:.7rem}.cta-ico{width:2.6rem;height:2.6rem;font-size:1.5rem;border-radius:12px}

@@ -22,8 +22,8 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { er
 /** Die 3D-Lernpartnerin Lola */
 export function Buddy({ mood = 'idle', size = 120 }: { mood?: Mood; size?: number }) {
   const fb = <Fallback mood={mood} size={size} />;
-  if (!webgl) return fb;
-  return <Guard fallback={fb}><Suspense fallback={fb}><Buddy3D mood={mood} size={size} /></Suspense></Guard>;
+  // data-lola: LolaPeek erkennt daran, dass Lola schon auf der Seite steht
+  return <span className="lola-here" data-lola style={{ display: 'contents' }}>{!webgl ? fb : <Guard fallback={fb}><Suspense fallback={fb}><Buddy3D mood={mood} size={size} /></Suspense></Guard>}</span>;
 }
 
 export interface Line { es: string; de: string }
