@@ -8,9 +8,10 @@ import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS, type Level } from '../types';
 import { Hud, useCountdown, useFlash, type GameProps } from './kit';
 import { sentences, words } from './pool';
+import { tr } from '../lib/i18n';
 
 const rank = (l: Level) => LEVELS.indexOf(l);
-const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">Zum Wiederholen</p>{items.slice(0, 14).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
+const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">{tr('Zum Wiederholen')}</p>{items.slice(0, 14).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
 
 // ---------- 1. Tilde-Jagd ----------
 interface TItem { word: string; hint: string }
@@ -47,12 +48,12 @@ export function Tilde({ level, onEnd }: GameProps) {
   return (
     <div className={`flashwrap ${flash}`}>
       <Hud time={left} score={score} />
-      <div className="card big-q"><small>Wo gehört die Tilde hin?</small>
+      <div className="card big-q"><small>{tr('Wo gehört die Tilde hin?')}</small>
         <div className="syl-row">{syl.map((x, k) => <button key={k} className="syl" onClick={() => answer(k)}>{plain(x)}</button>)}</div>
         <small className="muted">{it.hint}</small></div>
-      <button className="btn wide" onClick={() => answer(-1)}>Keine Tilde</button>
+      <button className="btn wide" onClick={() => answer(-1)}>{tr('Keine Tilde')}</button>
       {last && <p className="small center">{last}</p>}
-      <p className="muted small">Tippe die Silbe an, die eine Tilde bekommt. Falsch kostet 3 Sekunden.</p>
+      <p className="muted small">{tr('Tippe die Silbe an, die eine Tilde bekommt. Falsch kostet 3 Sekunden.')}</p>
     </div>
   );
 }
@@ -102,7 +103,7 @@ const SE: [string, 0 | 1, string, string][] = [
 ];
 export function SerEstar({ level, onEnd }: GameProps) {
   const items = useMemo<CItem[]>(() => SE.slice(0, rank(level) < 1 ? 20 : SE.length).map(([q, a, f, why]) => ({ q, opts: ['ser', 'estar'], a, why: `${f} – ${why}` })), [level]);
-  return <QuickChoice items={items} onEnd={onEnd} label="ser oder estar?" />;
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('ser oder estar?')} />;
 }
 
 // ---------- 3. ¿Por o para? ----------
@@ -119,7 +120,7 @@ const PP: [string, 0 | 1, string][] = [
 ];
 export function PorPara({ onEnd }: GameProps) {
   const items = useMemo<CItem[]>(() => PP.map(([q, a, why]) => ({ q, opts: ['por', 'para'], a, why })), []);
-  return <QuickChoice items={items} onEnd={onEnd} label="por oder para?" />;
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('por oder para?')} />;
 }
 
 // ---------- 4. Falsche Freunde ----------
@@ -139,7 +140,7 @@ const FF: [string, string, string, string, string][] = [
 ];
 export function Falsos({ onEnd }: GameProps) {
   const items = useMemo<CItem[]>(() => FF.map(([es, ok, trap, other, tip]) => ({ q: es, opts: [ok, trap, other], a: 0, why: `${es} = ${ok}${tip ? ` (${tip})` : ''}` })), []);
-  return <QuickChoice items={items} onEnd={onEnd} label="Was bedeutet …? Vorsicht, falsche Freunde!" />;
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('Was bedeutet …? Vorsicht, falsche Freunde!')} />;
 }
 
 // ---------- 5. Zeiten-Detektiv ----------
@@ -167,7 +168,7 @@ export function Detective({ level, onEnd }: GameProps) {
   const { flash, show } = useFlash();
   const s = useRef(score); s.current = score;
   const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />));
-  if (!q) return <p>Keine Formen gefunden.</p>;
+  if (!q) return <p>{tr('Keine Formen gefunden.')}</p>;
   const pick = (id: string) => {
     if (left === 0) return;
     if (id === q.t.id) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {q.f} = {q.t.label}</span>); }
@@ -177,7 +178,7 @@ export function Detective({ level, onEnd }: GameProps) {
   return (
     <div className={`flashwrap ${flash}`}>
       <Hud time={left} score={score} />
-      <div className="card big-q"><small>Welche Zeit / welcher Modus?</small><b>{q.f}</b><small className="muted">{q.v.inf} · {q.v.de}</small></div>
+      <div className="card big-q"><small>{tr('Welche Zeit / welcher Modus?')}</small><b>{q.f}</b><small className="muted">{q.v.inf} · {q.v.de}</small></div>
       <div className="options">{q.opts.map((o) => <button key={o.id} className="opt" onClick={() => pick(o.id)}>{o.label.replace(/ \(.*\)$/, '')}</button>)}</div>
       {last && <p className="small center">{last}</p>}
     </div>
@@ -193,8 +194,8 @@ export function Dictado({ level, onEnd }: GameProps) {
   const [res, setRes] = useState<{ w: string; ok: boolean; acc: boolean }[] | null>(null);
   const [score, setScore] = useState(0);
   const missed = useRef<string[]>([]);
-  if (!ttsSupported()) return <p>Für das Diktat braucht dein Browser eine Sprachausgabe.</p>;
-  if (!list.length) return <p>Keine Sätze für dieses Niveau.</p>;
+  if (!ttsSupported()) return <p>{tr('Für das Diktat braucht dein Browser eine Sprachausgabe.')}</p>;
+  if (!list.length) return <p>{tr('Keine Sätze für dieses Niveau.')}</p>;
   const cur = list[i];
   const play = (slow = false) => speak(cur.es, { ...settings, ttsRate: slow ? 0.6 : settings.ttsRate });
   const check = () => {
@@ -212,15 +213,15 @@ export function Dictado({ level, onEnd }: GameProps) {
   const next = () => { if (i + 1 >= list.length) onEnd(score, <Missed items={missed.current} />); else { setI(i + 1); setVal(''); setRes(null); } };
   return (
     <>
-      <Hud score={score} extra={<span className="hud-pill">Satz {i + 1}/{list.length}</span>} />
+      <Hud score={score} extra={<span className="hud-pill">{tr('Satz')} {i + 1}/{list.length}</span>} />
       <div className="card center">
-        <div className="row center"><button className="btn primary" onClick={() => play()}>▶ Anhören</button><button className="btn" onClick={() => play(true)}>🐢 Langsam</button></div>
-        <textarea className="input" rows={2} value={val} disabled={!!res} onChange={(e) => setVal(e.target.value)} placeholder="Schreib, was du hörst – mit Akzenten!" autoCapitalize="off" spellCheck={false} />
+        <div className="row center"><button className="btn primary" onClick={() => play()}>{tr('▶ Anhören')}</button><button className="btn" onClick={() => play(true)}>{tr('🐢 Langsam')}</button></div>
+        <textarea className="input" rows={2} value={val} disabled={!!res} onChange={(e) => setVal(e.target.value)} placeholder={tr('Schreib, was du hörst – mit Akzenten!')} autoCapitalize="off" spellCheck={false} />
         {res && <p className="dict-res">{res.map((x, k) => <span key={k} className={x.ok ? (x.acc ? 'acc' : 'ok') : 'bad'}>{x.w} </span>)}</p>}
         {res && <p className="muted small">{cur.de}</p>}
-        {!res ? <button className="btn primary" disabled={!val.trim()} onClick={check}>Prüfen</button> : <button className="btn primary" onClick={next}>{i + 1 >= list.length ? 'Fertig' : 'Nächster Satz'}</button>}
+        {!res ? <button className="btn primary" disabled={!val.trim()} onClick={check}>{tr('Prüfen')}</button> : <button className="btn primary" onClick={next}>{i + 1 >= list.length ? tr('Fertig') : tr('Nächster Satz')}</button>}
       </div>
-      <p className="muted small">Ein Punkt pro richtigem Wort. Gelb = Akzent fehlt/falsch{strictAccentsFor(getState()) ? ' (zählt ab B1 als Fehler)' : ''}.</p>
+      <p className="muted small">{tr('Ein Punkt pro richtigem Wort. Gelb = Akzent fehlt/falsch')}{strictAccentsFor(getState()) ? ` ${tr('(zählt ab B1 als Fehler)')}` : ''}.</p>
     </>
   );
 }

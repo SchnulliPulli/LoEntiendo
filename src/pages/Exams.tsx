@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { tr } from '../lib/i18n';
 
 const DELE = [
   { level: 'A1', parts: ['Leer 45 min', 'Escuchar 20 min', 'Escribir 25 min', 'Hablar 15 min'] },
@@ -12,16 +13,16 @@ const DELE = [
 export default function Exams() {
   return (
     <>
-      <h1>Prüfungsvorbereitung</h1>
-      <p className="lead">Offizielle Prüfungen: <b>DELE</b> (Instituto Cervantes, lebenslang gültig), <b>SIELE</b> (online, 5 Jahre gültig), <b>DELE Escolar</b>. Die Zeiten sind Richtwerte – bitte beim Anbieter prüfen.</p>
-      <div className="tablewrap"><table><thead><tr><th>Niveau</th><th colSpan={4}>Teile (DELE)</th></tr></thead>
+      <h1>{tr('Prüfungsvorbereitung')}</h1>
+      <p className="lead">{tr('Offizielle Prüfungen:')} <b>DELE</b> {tr('(Instituto Cervantes, lebenslang gültig),')} <b>SIELE</b> {tr('(online, 5 Jahre gültig),')} <b>{tr('DELE Escolar')}</b>{tr('. Die Zeiten sind Richtwerte – bitte beim Anbieter prüfen.')}</p>
+      <div className="tablewrap"><table><thead><tr><th>{tr('Niveau')}</th><th colSpan={4}>{tr('Teile (DELE)')}</th></tr></thead>
         <tbody>{DELE.map((d) => <tr key={d.level}><td><b>{d.level}</b></td>{d.parts.map((p) => <td key={p}>{p}</td>)}</tr>)}</tbody></table></div>
-      <h2>Geplant</h2>
+      <h2>{tr('Geplant')}</h2>
       <div className="card"><ul>
-        <li>Zeitgesteuerte Modelltests pro Niveau (Leer/Escuchar/Escribir/Hablar)</li>
-        <li>Bewertungsraster nach Cervantes-Kriterien für Schreiben & Sprechen</li>
-        <li>Schwächenanalyse aus Fehlern → automatischer Wiederholungsplan</li>
-      </ul><p className="muted">Bis dahin: <Link to="/lesen">Lesen</Link>, <Link to="/hoeren">Hören</Link>, <Link to="/schreiben">Schreiben</Link> und <Link to="/sprechen">Sprechen</Link> trainieren die Teile einzeln.</p></div>
+        <li>{tr('Zeitgesteuerte Modelltests pro Niveau (Leer/Escuchar/Escribir/Hablar)')}</li>
+        <li>{tr('Bewertungsraster nach Cervantes-Kriterien für Schreiben & Sprechen')}</li>
+        <li>{tr('Schwächenanalyse aus Fehlern → automatischer Wiederholungsplan')}</li>
+      </ul><p className="muted">{tr('Bis dahin:')} <Link to="/lesen">{tr('Lesen')}</Link>, <Link to="/hoeren">{tr('Hören')}</Link>, <Link to="/schreiben">{tr('Schreiben')}</Link> {tr('und')} <Link to="/sprechen">{tr('Sprechen')}</Link> {tr('trainieren die Teile einzeln.')}</p></div>
     </>
   );
 }

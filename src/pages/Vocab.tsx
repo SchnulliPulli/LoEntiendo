@@ -10,6 +10,7 @@ import { isDue, previewInterval, type Grade } from '../lib/srs';
 import { actions, useLevel, useProgress } from '../store';
 import { newCard } from '../lib/srs';
 import { LEVELS, type Exercise, type Level } from '../types';
+import { tr } from '../lib/i18n';
 
 export default function Vocab() {
   const p = useProgress();
@@ -33,35 +34,35 @@ export default function Vocab() {
   const unseen = list.filter((v) => !p.cards[v.id]);
 
   const startQuiz = () => { setQuizRes(null); setQuiz(buildVocabQuiz(list, 10)); };
-  if (quiz && !quizRes) return (<><p className="muted"><button className="chip" onClick={() => setQuiz(null)}>← Abbrechen</button></p>
+  if (quiz && !quizRes) return (<><p className="muted"><button className="chip" onClick={() => setQuiz(null)}>{tr('← Abbrechen')}</button></p>
     <ExercisePlayer exercises={quiz} onFinish={({ correct, total }) => { const xp = Math.round(correct * 3) + 2; actions.addXp(xp, 'vocab'); setQuizRes({ correct, total, xp }); }} /></>);
   if (quiz && quizRes) return <Result {...quizRes} backTo="/wortschatz" backLabel="Zum Wortschatz" onRetry={startQuiz} />;
   if (session) return <Review ids={session} onDone={() => setSession(null)} />;
   return (
     <>
-      <h1>Wortschatz</h1>
+      <h1>{tr('Wortschatz')}</h1>
       <div className="row">
-        <button className="btn primary" disabled={!dueIds.length} onClick={() => setSession(dueIds.slice(0, 20))}>Wiederholen ({dueIds.length})</button>
+        <button className="btn primary" disabled={!dueIds.length} onClick={() => setSession(dueIds.slice(0, 20))}>{tr('Wiederholen (')}{dueIds.length})</button>
       </div>
       <LevelTabs all value={lvl} onChange={(l) => { setLvl(l); setUnit('all'); setTopic('all'); setLimit(60); }} />
       {units.length > 0 && (
-        <div className="tabs" role="tablist" aria-label="Einheit">
-          <button className={unit === 'all' ? 'on' : ''} onClick={() => { setUnit('all'); setTopic('all'); setLimit(60); }}>Alle Einheiten</button>
+        <div className="tabs" role="tablist" aria-label={tr('Einheit')}>
+          <button className={unit === 'all' ? 'on' : ''} onClick={() => { setUnit('all'); setTopic('all'); setLimit(60); }}>{tr('Alle Einheiten')}</button>
           {units.map((u) => <button key={u} className={unit === u ? 'on' : ''} onClick={() => { setUnit(u); setTopic('all'); setLimit(60); }}>U{u}</button>)}
         </div>
       )}
       <div className="row">
-        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder="Suchen (Spanisch oder Deutsch)…" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
-        <select className="input" style={{ flex: 1, minWidth: 140 }} aria-label="Thema" value={topic} onChange={(e) => { setTopic(e.target.value); setLimit(60); }}>
-          <option value="all">Alle Themen ({base.length})</option>
+        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder={tr('Suchen (Spanisch oder Deutsch)…')} value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
+        <select className="input" style={{ flex: 1, minWidth: 140 }} aria-label={tr('Thema')} value={topic} onChange={(e) => { setTopic(e.target.value); setLimit(60); }}>
+          <option value="all">{tr('Alle Themen (')}{base.length})</option>
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
       </div>
-      <p className="muted">{list.length} Wörter{unit !== 'all' ? ` · Einheit ${unit}` : ''} · {list.filter((v) => p.cards[v.id]).length} gelernt</p>
+      <p className="muted">{list.length} {tr('Wörter')}{unit !== 'all' ? ` · Einheit ${unit}` : ''} · {list.filter((v) => p.cards[v.id]).length} {tr('gelernt')}</p>
       <div className="row">
-        <button className="btn" disabled={!unseen.length} onClick={() => { const ids = unseen.slice(0, 10).map((v) => v.id); actions.learnCards(ids); setSession(ids); }}>10 neue aus dieser Auswahl</button>
-        <button className="btn primary" disabled={list.length < 4} onClick={startQuiz}>Quiz (10 Fragen)</button>
-        <button className="btn ghost" disabled={!list.length} onClick={() => actions.learnCards(list.map((v) => v.id))}>Alle in Wiederholung aufnehmen</button>
+        <button className="btn" disabled={!unseen.length} onClick={() => { const ids = unseen.slice(0, 10).map((v) => v.id); actions.learnCards(ids); setSession(ids); }}>{tr('10 neue aus dieser Auswahl')}</button>
+        <button className="btn primary" disabled={list.length < 4} onClick={startQuiz}>{tr('Quiz (10 Fragen)')}</button>
+        <button className="btn ghost" disabled={!list.length} onClick={() => actions.learnCards(list.map((v) => v.id))}>{tr('Alle in Wiederholung aufnehmen')}</button>
       </div>
       <div className="list">
         {list.slice(0, limit).map((v) => (
@@ -71,11 +72,11 @@ export default function Vocab() {
               <div className="muted">{p.settings.showDe && v.de}{v.region ? ` · ${v.region}` : ''}{v.register && v.register !== 'neutral' ? ` · ${v.register}` : ''}</div>
               {v.example && <div className="example muted"><i>{v.example}</i></div>}
             </div>
-            <span title={p.cards[v.id] ? 'gelernt' : 'neu'}>{p.cards[v.id] ? '✓' : '·'}</span>
+            <span title={p.cards[v.id] ? tr('gelernt') : tr('neu')}>{p.cards[v.id] ? '✓' : '·'}</span>
           </div>
         ))}
       </div>
-      {list.length > limit && <button className="btn" onClick={() => setLimit(limit + 100)}>Mehr anzeigen ({list.length - limit})</button>}
+      {list.length > limit && <button className="btn" onClick={() => setLimit(limit + 100)}>{tr('Mehr anzeigen (')}{list.length - limit})</button>}
     </>
   );
 }
@@ -86,7 +87,7 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   const [flip, setFlip] = useState(false);
   const [rev, setRev] = useState(false); // Richtung DE → ES
   const id = ids[i];
-  if (!id) { return <div className="card center"><h2>Fertig! 🎉</h2><button className="btn primary" onClick={onDone}>Zurück</button></div>; }
+  if (!id) { return <div className="card center"><h2>{tr('Fertig! 🎉')}</h2><button className="btn primary" onClick={onDone}>{tr('Zurück')}</button></div>; }
   const v = vocabById(id)!;
   const card = p.cards[id] ?? newCard();
   const grade = (g: Grade) => {
@@ -95,12 +96,12 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   };
   return (
     <>
-      <p className="muted">{i + 1}/{ids.length} <button className="chip" onClick={() => setRev(!rev)}>{rev ? 'DE → ES' : 'ES → DE'}</button> <button className="chip" onClick={onDone}>Abbrechen</button></p>
+      <p className="muted">{i + 1}/{ids.length} <button className="chip" onClick={() => setRev(!rev)}>{rev ? 'DE → ES' : 'ES → DE'}</button> <button className="chip" onClick={onDone}>{tr('Abbrechen')}</button></p>
       <div className="card flash" onClick={() => setFlip(true)}>
         <p className="big">{rev ? v.de : v.es}</p>
         {!rev && <SpeakButton text={v.es} />}
         {flip && <><hr /><p className="big">{rev ? v.es : v.de}</p>{rev && <SpeakButton text={v.es} />}{v.example && <p className="muted"><i>{v.example}</i><br />{v.exampleDe}</p>}</>}
-        {!flip && <p className="muted">Tippen zum Aufdecken</p>}
+        {!flip && <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
       </div>
       {flip && (
         <div className="row grades">

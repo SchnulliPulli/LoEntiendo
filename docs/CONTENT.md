@@ -78,3 +78,10 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Textprüfer** `src/lib/textcheck.ts` (offline): Wörterbuch aus Wortschatz, Lesetexten, Grammatikbeispielen und allen Verbformen; Regeln für Fragewörter, está, mí, al/del, ¿¡, Monate/Wochentage, RAE-2010-Tilden. `sure: false` = nur Hinweis. Neue Regeln immer mit Test in `textcheck.test.ts`.
 - **Zeiten** `src/content/tenses.ts`: alle 20 Zeiten/Modi (Indikativ, Subjuntivo inkl. -ra/-se und Futur, Imperativ bejaht/verneint, Gerundio, Participio) mit Niveau. Verbtrainer und Konjugator nutzen diese Liste.
 - **Fertigkeiten**: Hören (Training, Hörtexte aus den Lesetexten mit Tempo, Minimalpaare), Lesen (Vorlesen mit Markierung, Lesetempo, Lückentext, Glossar → Vokabeltrainer), Sprechen (Shadowing, Monolog mit Live-Transkript, Zungenbrecher), Schreiben (freies Schreiben, Entwurf-Autosave, Prüfungstimer, Textprüfer, Konnektoren-Statistik).
+
+## Lernplan-Landkarte, Truhen, App-Sprache
+
+- **Landkarte** (`/lernpfad`, `src/components/RoadMap.tsx`, Logik in `src/lib/plan.ts`): Jede Kurseinheit ist ein Halt auf einer Straße; jedes Niveau ist eine Region (A1 Salamanca … C2 Bogotá, `REGIONS`). Fortschritt einer Einheit = 80 % Übungen + 20 % Vokabeln. „Du bist hier“ = im Kurs gesetzte Einheit, sonst die erste unfertige. Kurzansicht auf dem Dashboard: `MiniRoad`.
+- **Truhen** (`src/components/Chest.tsx`, `actions.claimChest`): Tagestruhe (alle 3 Missionen), Einheiten-Truhe (Einheit 100 %), Niveau-Truhe. Belohnung: XP, mit Glück Streak-Schutz. Einmal pro ID (`progress.chests`).
+- **App-Sprache** (Einstellungen → 🇩🇪/🇪🇸): Oberfläche und Aufgabenstellungen auf Spanisch. Der deutsche Text ist der Schlüssel; Übersetzungen in `src/lib/i18n-es.ts`. In Komponenten `t('…')` (Hook `useT`) bzw. `tr('…')`, Platzhalter `{n}`. Wiederkehrende Aufgabenformeln aus Inhalten übersetzt `tp()` per Regex. Grammatik-Erklärungen und Übersetzungsaufgaben bleiben bewusst deutsch.
+- Neuer UI-Text → in `i18n-es.ts` ergänzen. `npx tsx scripts/i18n-keys.ts missing` listet fehlende Schlüssel; der Test `i18n.test.ts` schlägt sonst fehl.

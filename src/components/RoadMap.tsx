@@ -1,0 +1,147 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { REGIONS, currentStop, levelPct, unitsOf, type UnitPlan } from '../lib/plan';
+import { useProgress, useT } from '../store';
+import { LEVELS, LEVEL_INFO, type Level } from '../types';
+
+type Item =
+  | { kind: 'sign'; level: Level; y: number; x: number }
+  | { kind: 'unit'; u: UnitPlan; y: number; x: number; idx: number }
+  | { kind: 'goal'; level: Level; y: number; x: number; done: boolean };
+
+const DECOR: Record<Level, string[]> = {
+  A1: ['🌻', '🏰', '🐑', '🌳'], A2: ['🍊', '⛪', '🌞', '🎸'], B1: ['🌊', '🥘', '⛵', '🎆'],
+  B2: ['🌵', '🏜️', '🌶️', '🎺'], C1: ['💃', '🌉', '🥩', '🎭'], C2: ['🌴', '☕', '⛰️', '🦋'],
+};
+
+/** Glatte Kurve durch alle Punkte (Catmull-Rom → Bézier) */
+function smooth(pts: [number, number][]) {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+
+export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void; onChest: (level: Level) => void }) {
+  const p = useProgress();
+  const t = useT();
+  const box = useRef<HTMLDivElement>(null);
+  const here = useRef<HTMLButtonElement>(null);
+  const [w, setW] = useState(360);
+  useLayoutEffect(() => {
+    const el = box.current; if (!el) return;
+    const ro = new ResizeObserver(() => setW(Math.min(560, el.clientWidth)));
+    ro.observe(el); return () => ro.disconnect();
+  }, []);
+  const cur = currentStop(p);
+
+  const { items, height, curIdx } = useMemo(() => {
+    const items: Item[] = [];
+    let y = 70, k = 0, curIdx = 0;
+    const amp = w * 0.27, mid = w / 2;
+    LEVELS.forEach((level, li) => {
+      items.push({ kind: 'sign', level, y, x: mid }); y += 118;
+      unitsOf(p, level).forEach((u, i) => {
+        const x = mid + amp * Math.sin(i * 1.15 + li * 0.7 + 0.8);
+        if (level === cur.level && u.unit.n === cur.unit) curIdx = items.length;
+        items.push({ kind: 'unit', u, x, y, idx: k++ }); y += 104;
+      });
+      items.push({ kind: 'goal', level, y: y + 6, x: mid, done: levelPct(p, level) >= 0.999 }); y += 150;
+    });
+    return { items, height: y - 40, curIdx };
+  }, [p, w, cur.level, cur.unit]);
+
+  useEffect(() => { here.current?.scrollIntoView({ block: 'center' }); }, []);
+
+  const pts = items.map((i) => [i.x, i.y] as [number, number]);
+  const road = smooth(pts);
+  const done = smooth(pts.slice(0, curIdx + 1));
+  const curRank = LEVELS.indexOf(cur.level);
+
+  return (
+    <div className="roadmap" ref={box} style={{ height }}>
+      <svg width={w} height={height} className="road-svg" aria-hidden>
+        <path d={road} className="road-edge" />
+        <path d={road} className="road-base" />
+        <path d={road} className="road-mid" />
+        <path d={done} className="road-done" />
+      </svg>
+      {items.map((it, i) => {
+        if (it.kind === 'sign') {
+          const r = REGIONS[it.level];
+          const lp = Math.round(levelPct(p, it.level) * 100);
+          return (
+            <div key={`s${it.level}`} className={`rm-sign ${LEVELS.indexOf(it.level) < curRank ? 'past' : ''}`} style={{ top: it.y - 44, ['--rc' as string]: r.color }}>
+              <span className="rm-sign-ico">{r.icon}</span>
+              <span><b>{it.level} · {r.place}</b><small>{t(LEVEL_INFO[it.level].name)} · {lp}%</small></span>
+            </div>
+          );
+        }
+        if (it.kind === 'goal') {
+          const claimed = !!p.chests[`lvl-${it.level}`];
+          return (
+            <button key={`g${it.level}`} type="button" className={`rm-goal ${it.done ? 'done' : ''} ${claimed ? 'claimed' : ''}`} style={{ top: it.y - 34, left: it.x - 34 }} onClick={() => it.done && !claimed && onChest(it.level)} disabled={!it.done || claimed}
+              title={it.done ? (claimed ? t('Truhe geöffnet') : t('Truhe öffnen!')) : t('Schließe alle Einheiten ab')}>
+              <span>{claimed ? '🏆' : '🎁'}</span><small>{it.level} {t('geschafft')}</small>
+            </button>
+          );
+        }
+        const { u } = it;
+        const isCur = i === curIdx;
+        const left = it.x < w / 2;
+        const deco = DECOR[u.level][it.idx % 4];
+        return (
+          <div key={u.id}>
+            {it.idx % 2 === 0 && <span className="rm-deco" style={{ top: it.y + 30, left: left ? w - 46 : 14 }}>{deco}</span>}
+            <button ref={isCur ? here : undefined} type="button" onClick={() => onSelect(u)}
+              className={`rm-node ${u.complete ? 'done' : ''} ${isCur ? 'cur' : ''} ${u.pct > 0 && !u.complete ? 'started' : ''}`}
+              style={{ top: it.y - (isCur ? 36 : 29), left: it.x - (isCur ? 36 : 29), ['--pct' as string]: `${Math.round(u.pct * 100)}%`, ['--rc' as string]: REGIONS[u.level].color }}
+              aria-label={`${u.level} ${t('Einheit')} ${u.unit.n}: ${u.unit.title}`}>
+              <span className="rm-in">{u.complete ? '✓' : u.unit.n}</span>
+              {u.complete && !p.chests[u.id] && <span className="rm-chest" title={t('Truhe öffnen!')}>🎁</span>}
+            </button>
+            {isCur && <span className="rm-here" style={{ top: it.y - 70, left: it.x - 48 }}>📍 {t('Du bist hier')}</span>}
+            <span className={`rm-label ${left ? 'r' : 'l'}`} style={{ top: it.y - 18, ...(left ? { left: it.x + 42 } : { right: w - it.x + 42 }), maxWidth: left ? w - it.x - 50 : it.x - 50 }}>
+              <b>{t(u.unit.title)}</b><small>{u.done}/{u.total} · {Math.round(u.pct * 100)}%</small>
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Kompakter Weg fürs Dashboard: Einheiten des aktuellen Niveaus als Straße */
+export function MiniRoad() {
+  const p = useProgress();
+  const t = useT();
+  const cur = currentStop(p);
+  const us = unitsOf(p, cur.level);
+  const r = REGIONS[cur.level];
+  const pct = Math.round(levelPct(p, cur.level) * 100);
+  const ci = Math.max(0, us.findIndex((u) => u.unit.n === cur.unit));
+  const next = LEVELS[LEVELS.indexOf(cur.level) + 1];
+  const left = us.filter((u) => !u.complete).length;
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = scroller.current?.querySelector('.mr-dot.cur') as HTMLElement | null; el?.scrollIntoView({ inline: 'center', block: 'nearest' }); }, []);
+  if (!us.length) return null;
+  return (
+    <Link to="/lernpfad" className="card miniroad" style={{ ['--rc' as string]: r.color }}>
+      <div className="mr-head"><span className="mr-ico">{r.icon}</span>
+        <span><b>{cur.level} · {r.place}</b><small>{t('Einheit {n} von {m}', { n: cur.unit, m: us.length })} · {t(us[ci]?.unit.title ?? "")}</small></span>
+        <span className="mr-pct">{pct}%</span></div>
+      <div className="mr-track" ref={scroller}>
+        <div className="mr-line"><span style={{ width: `${(ci / Math.max(1, us.length - 1)) * 100}%` }} /></div>
+        {us.map((u, i) => (
+          <span key={u.id} className={`mr-dot ${u.complete ? 'done' : ''} ${i === ci ? 'cur' : ''}`}>{i === ci ? '📍' : u.complete ? '✓' : u.unit.n}</span>
+        ))}
+        <span className="mr-dot goal">{next ? '🏁' : '🏆'}</span>
+      </div>
+      <small className="muted">{left ? t('Noch {n} Einheiten bis {l}', { n: left, l: next ?? t('zum Ziel') }) : t('Niveau geschafft! Weiter zu {l}', { l: next ?? 'C2+' })} · {t('Zur Karte')} ›</small>
+    </Link>
+  );
+}

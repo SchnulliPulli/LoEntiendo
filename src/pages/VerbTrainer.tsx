@@ -8,6 +8,7 @@ import { checkText, shuffle } from '../lib/normalize';
 import { sfx } from '../lib/sfx';
 import { actions, levelOf, strictAccentsFor, useProgress } from '../store';
 import { LEVELS } from '../types';
+import { tr } from '../lib/i18n';
 
 type Mode = 'blitz' | 'table' | 'lookup';
 type Q = { v: Verb; t: TenseDef; person: number };
@@ -35,18 +36,18 @@ export default function VerbTrainer() {
 
   return (
     <>
-      <h1>Verbentrainer</h1>
+      <h1>{tr('Verbentrainer')}</h1>
       <div className="tabs" role="tablist">
-        {([['blitz', '⚡ Blitz'], ['table', '📋 Tabelle'], ['lookup', '🔎 Konjugator']] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
+        {([['blitz', tr('⚡ Blitz')], ['table', tr('📋 Tabelle')], ['lookup', tr('🔎 Konjugator')]] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
       </div>
       {mode !== 'lookup' && (
         <details className="card tense-pick">
-          <summary><b>Zeiten & Modi</b> <span className="muted">· {tenses.map((t) => t.short).join(', ')}</span> <span className="chip">ändern ▾</span></summary>
+          <summary><b>{tr('Zeiten & Modi')}</b> <span className="muted">· {tenses.map((t) => t.short).join(', ')}</span> <span className="chip">{tr('ändern ▾')}</span></summary>
           <div className="row chips">
-            <button className="chip" onClick={() => save(upTo(lvl))}>🎯 Mein Niveau ({lvl})</button>
-            <button className="chip" onClick={() => save(PAST)}>⏪ Alle Vergangenheiten</button>
-            <button className="chip" onClick={() => save(TENSES.filter((t) => t.mood === 'Subjuntivo').map((t) => t.id))}>Subjuntivo komplett</button>
-            <button className="chip" onClick={() => save(TENSES.map((t) => t.id))}>Alles</button>
+            <button className="chip" onClick={() => save(upTo(lvl))}>{tr('🎯 Mein Niveau (')}{lvl})</button>
+            <button className="chip" onClick={() => save(PAST)}>{tr('⏪ Alle Vergangenheiten')}</button>
+            <button className="chip" onClick={() => save(TENSES.filter((t) => t.mood === 'Subjuntivo').map((t) => t.id))}>{tr('Subjuntivo komplett')}</button>
+            <button className="chip" onClick={() => save(TENSES.map((t) => t.id))}>{tr('Alles')}</button>
           </div>
           {MOODS.map((m) => (
             <div key={m} className="mood-row">
@@ -60,13 +61,13 @@ export default function VerbTrainer() {
               </div>
             </div>
           ))}
-          <p className="mood-name">Verbgruppen</p>
+          <p className="mood-name">{tr('Verbgruppen')}</p>
           <div className="tabs">{(Object.keys(GROUP_LABEL) as VerbGroup[]).map((g) => <button key={g} className={groups.includes(g) ? 'on' : ''} onClick={() => toggleG(g)}>{GROUP_LABEL[g]}</button>)}</div>
         </details>
       )}
-      {mode !== 'lookup' && weak.length > 0 && <p className="muted small">Schwächen: {weak.map((w) => `${w.v.inf} (${w.t.short})`).join(' · ')}</p>}
+      {mode !== 'lookup' && weak.length > 0 && <p className="muted small">{tr('Schwächen:')} {weak.map((w) => `${w.v.inf} (${w.t.short})`).join(' · ')}</p>}
       {mode === 'lookup' ? <Conjugator />
-        : pool.length === 0 ? <p>Wähle mindestens eine Verbgruppe.</p>
+        : pool.length === 0 ? <p>{tr('Wähle mindestens eine Verbgruppe.')}</p>
         : mode === 'blitz' ? <Blitz key={sel.join() + groups.join()} pool={pool} tenses={tenses} weak={weak.map((w) => ({ v: w.v, t: w.t }))} />
         : <Table key={sel.join() + groups.join()} pool={pool} tenses={tenses} />}
     </>
@@ -90,8 +91,8 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
   const q = qs[i];
   if (!q) {
     const xp = score * 2;
-    return <div className="card center"><h2>{score}/{qs.length} richtig 🎉</h2><p>+{xp} XP</p>
-      <button className="btn primary" onClick={() => { actions.addXp(xp, 'grammar'); setQs(make()); setI(0); setScore(0); }}>Nächste Runde</button></div>;
+    return <div className="card center"><h2>{score}/{qs.length} {tr('richtig 🎉')}</h2><p>+{xp} XP</p>
+      <button className="btn primary" onClick={() => { actions.addXp(xp, 'grammar'); setQs(make()); setI(0); setScore(0); }}>{tr('Nächste Runde')}</button></div>;
   }
   const answers = q.t.forms(q.v)[q.person];
   const check = () => {
@@ -110,18 +111,18 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
       <p className="tense-tag"><span className="badge alt">{q.t.mood}</span> <b>{q.t.label}</b></p>
       <p className="big"><b>{q.v.inf}</b> <span className="muted">({q.v.de})</span></p>
       {!q.t.single && <p className="big">→ {personLabel(q.t, q.person)}</p>}
-      {refl && !q.t.single && <p className="muted small">inkl. Pronomen{q.t.mood === 'Imperativo' ? ' (angehängt bzw. davor bei Verneinung)' : ''}</p>}
-      {q.t.id === 'impn' && <p className="muted small">mit „no“</p>}
-      <input ref={inp} autoFocus className="input" value={val} disabled={!!res} placeholder="Form eintippen…" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+      {refl && !q.t.single && <p className="muted small">{tr('inkl. Pronomen')}{q.t.mood === 'Imperativo' ? ' (angehängt bzw. davor bei Verneinung)' : ''}</p>}
+      {q.t.id === 'impn' && <p className="muted small">{tr('mit „no“')}</p>}
+      <input ref={inp} autoFocus className="input" value={val} disabled={!!res} placeholder={tr('Form eintippen…')} autoCapitalize="off" autoCorrect="off" spellCheck={false}
         onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') (res ? next() : val.trim() && check()); }} />
       {res && (
         <div className={`verb-fb ${res}`}>
-          <p>{res === 'ok' ? '✓ Richtig!' : res === 'almost' ? '≈ Fast – nur die Akzente: ' : '✗ Richtig: '}{res !== 'ok' && <b>{answers.join(' / ')}</b>} <SpeakButton text={answers[0]} /></p>
-          {res === 'ok' && answers.length > 1 && <p className="muted small">Auch möglich: {answers.filter((a) => a !== val.trim().toLowerCase()).join(' / ')}</p>}
+          <p>{res === 'ok' ? tr('✓ Richtig!') : res === 'almost' ? tr('≈ Fast – nur die Akzente: ') : tr('✗ Richtig: ')}{res !== 'ok' && <b>{answers.join(' / ')}</b>} <SpeakButton text={answers[0]} /></p>
+          {res === 'ok' && answers.length > 1 && <p className="muted small">{tr('Auch möglich:')} {answers.filter((a) => a !== val.trim().toLowerCase()).join(' / ')}</p>}
           {slips.map((s, k) => <p key={k} className="accent-fix"><s>{s.wrote}</s> → <b>{s.correct}</b> <small>{tildeReason(s.correct)}</small></p>)}
         </div>
       )}
-      <div className="row center">{!res ? <button className="btn primary" disabled={!val.trim()} onClick={check}>Prüfen</button> : <button className="btn primary" onClick={next}>Weiter</button>}</div>
+      <div className="row center">{!res ? <button className="btn primary" disabled={!val.trim()} onClick={check}>{tr('Prüfen')}</button> : <button className="btn primary" onClick={next}>{tr('Weiter')}</button>}</div>
       <div className="accents row center">{['á', 'é', 'í', 'ó', 'ú', 'ñ'].map((c) => <button key={c} className="chip" disabled={!!res} onClick={() => { setVal(val + c); inp.current?.focus(); }}>{c}</button>)}</div>
     </div>
   );
@@ -147,7 +148,7 @@ function Table({ pool, tenses }: { pool: Verb[]; tenses: TenseDef[] }) {
   };
   return (
     <div className="card">
-      <p className="tense-tag center"><span className="badge alt">{t.mood}</span> <b>{t.label}</b>{tenses.length > 1 && <button className="chip" onClick={() => setCur({ v, t: tenseById(tenses[(tenses.indexOf(t) + 1) % tenses.length].id)! })}>andere Zeit ↻</button>}</p>
+      <p className="tense-tag center"><span className="badge alt">{t.mood}</span> <b>{t.label}</b>{tenses.length > 1 && <button className="chip" onClick={() => setCur({ v, t: tenseById(tenses[(tenses.indexOf(t) + 1) % tenses.length].id)! })}>{tr('andere Zeit ↻')}</button>}</p>
       <p className="big center"><b>{v.inf}</b> <span className="muted">({v.de})</span> <SpeakButton text={v.inf} /></p>
       <p className="muted center">{GROUP_LABEL[v.group]}</p>
       {persons.map((i) => (
@@ -158,7 +159,7 @@ function Table({ pool, tenses }: { pool: Verb[]; tenses: TenseDef[] }) {
           {shown && results[i] !== 'correct' && <b className="conj-sol">{forms[i].join(' / ')}</b>}
         </div>
       ))}
-      <div className="row">{!shown ? <button className="btn primary" onClick={submit}>Prüfen</button> : <button className="btn primary" onClick={nextVerb}>Nächstes Verb</button>}</div>
+      <div className="row">{!shown ? <button className="btn primary" onClick={submit}>{tr('Prüfen')}</button> : <button className="btn primary" onClick={nextVerb}>{tr('Nächstes Verb')}</button>}</div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { tr } from './i18n';
 /**
  * Kleine Akzent-Engine fürs Spanische: Silben, Betonung, Tilde-Regeln,
  * Pronomen anhängen (dímelo, levántate) und Akzentvergleich.
@@ -155,11 +156,11 @@ export function tildeReason(word: string): string {
   const end = plain(w).slice(-1);
   const vns = /[aeiouns]/.test(end);
   const hiato = (() => { const s = stressIndex(w); return 'íú'.includes(w[s]) && nuclei(plain(w)).some(([a, b]) => s >= a && s < b && b - a > 1); })();
-  if (hiato) return 'Hiato: betonter schwacher Vokal (i/u) neben a/e/o → immer Tilde.';
+  if (hiato) return tr('Hiato: betonter schwacher Vokal (i/u) neben a/e/o → immer Tilde.');
   switch (cls) {
-    case 'monosílaba': return 'Einsilbig → normalerweise keine Tilde (außer zur Unterscheidung: tú/tu, él/el, sí/si …).';
-    case 'aguda': return `Aguda (letzte Silbe betont) auf „${end}“ → ${vns ? 'Tilde, weil sie auf Vokal, -n oder -s endet' : 'keine Tilde, weil sie nicht auf Vokal, -n oder -s endet'}.`;
-    case 'llana': return `Llana (vorletzte Silbe betont) auf „${end}“ → ${vns ? 'keine Tilde, weil sie auf Vokal, -n oder -s endet' : 'Tilde, weil sie nicht auf Vokal, -n oder -s endet'}.`;
-    default: return `${cls === 'esdrújula' ? 'Esdrújula (drittletzte Silbe betont)' : 'Sobresdrújula'} → immer Tilde.`;
+    case 'monosílaba': return tr('Einsilbig → normalerweise keine Tilde (außer zur Unterscheidung: tú/tu, él/el, sí/si …).');
+    case 'aguda': return tr(vns ? 'Aguda (letzte Silbe betont) auf „{e}“ → Tilde, weil sie auf Vokal, -n oder -s endet.' : 'Aguda (letzte Silbe betont) auf „{e}“ → keine Tilde, weil sie nicht auf Vokal, -n oder -s endet.', { e: end });
+    case 'llana': return tr(vns ? 'Llana (vorletzte Silbe betont) auf „{e}“ → keine Tilde, weil sie auf Vokal, -n oder -s endet.' : 'Llana (vorletzte Silbe betont) auf „{e}“ → Tilde, weil sie nicht auf Vokal, -n oder -s endet.', { e: end });
+    default: return cls === 'esdrújula' ? tr('Esdrújula (drittletzte Silbe betont) → immer Tilde.') : tr('Sobresdrújula → immer Tilde.');
   }
 }

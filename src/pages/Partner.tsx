@@ -9,6 +9,7 @@ import { listen, sttSupported } from '../lib/speech';
 import { buddySay, buddyStop } from '../lib/voice';
 import { actions, useLevel, useProgress } from '../store';
 import { LEVELS } from '../types';
+import { tr } from '../lib/i18n';
 
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -33,11 +34,11 @@ function Hub({ open }: { open: (id: string) => void }) {
       <div className="partner-hero">
         {!academic && !joking && <Buddy mood="happy" size={130} />}
         <div>
-          <h1>{academic ? 'Gesprächssimulationen' : '¡Hablemos! 💬'}</h1>
+          <h1>{academic ? tr('Gesprächssimulationen') : '¡Hablemos! 💬'}</h1>
           <p className="muted">{academic
-            ? 'Rollenspiele zu Alltag, Studium und Beruf (A1–C2). Wähle eine Antwort oder sprich sie ein – mit Rückmeldung zu Grammatik, Register und Pragmatik.'
-            : 'Übe echte Gespräche mit Lola, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.'}</p>
-          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>😂 Lola, cuéntame un chiste</button>}
+            ? tr('Rollenspiele zu Alltag, Studium und Beruf (A1–C2). Wähle eine Antwort oder sprich sie ein – mit Rückmeldung zu Grammatik, Register und Pragmatik.')
+            : tr('Übe echte Gespräche mit Lola, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.')}</p>
+          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>{tr('😂 Lola, cuéntame un chiste')}</button>}
         </div>
       </div>
       <div className="dlg-grid">
@@ -124,7 +125,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
   return (
     <div className="page chat-page">
       <div className="chat-head">
-        <button className="btn ghost sm" onClick={onExit}>← Alle Gespräche</button>
+        <button className="btn ghost sm" onClick={onExit}>{tr('← Alle Gespräche')}</button>
         <span className="badge">{d.level}</span>
         <b className="chat-title">{d.icon} {d.title}</b>
         <label className="chk sm"><input type="checkbox" checked={showDe} onChange={(e) => setShowDe(e.target.checked)} /> DE</label>
@@ -135,9 +136,9 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
         <div className="chat-log" aria-live="polite">
           {msgs.map((m, i) => (
             <div key={i} className={`msg ${m.who} ${m.q !== undefined ? `q${m.q}` : ''}`}>
-              <p>{m.es}{m.who === 'lola' && <button className="b-btn" onClick={() => buddySay(m.es, settings)} aria-label="Vorlesen">🔊</button>}</p>
+              <p>{m.es}{m.who === 'lola' && <button className="b-btn" onClick={() => buddySay(m.es, settings)} aria-label={tr('Vorlesen')}>🔊</button>}</p>
               {m.who === 'lola' && showDe && m.de && <p className="b-de">{m.de}</p>}
-              {m.q !== undefined && <small className="why">{m.q === 2 ? '✓ Passt perfekt.' : m.q === 1 ? '◐ Verständlich, aber:' : '✗ Passt nicht.'} {m.why}</small>}
+              {m.q !== undefined && <small className="why">{m.q === 2 ? tr('✓ Passt perfekt.') : m.q === 1 ? tr('◐ Verständlich, aber:') : tr('✗ Passt nicht.')} {m.why}</small>}
             </div>
           ))}
           {waiting && <div className="msg lola typing"><span /><span /><span /></div>}
@@ -147,17 +148,17 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
       {!done ? (
         <div className="chat-answers">
           {opts.map((o) => <button key={o.es} className="btn opt" disabled={waiting} onClick={() => choose(o)}>{o.es}</button>)}
-          {sttSupported() && <button className={`btn mic ${rec ? 'rec' : ''}`} disabled={waiting} onClick={mic}>{rec ? '● Ich höre zu …' : '🎤 Antwort sprechen'}</button>}
+          {sttSupported() && <button className={`btn mic ${rec ? 'rec' : ''}`} disabled={waiting} onClick={mic}>{rec ? tr('● Ich höre zu …') : tr('🎤 Antwort sprechen')}</button>}
           {heard && <p className="muted small">{heard}</p>}
         </div>
       ) : (
         <div className="card chat-end">
           <h2>{score >= 80 ? '¡Fenomenal! 🎉' : score >= 50 ? '¡Bien hecho! 👍' : '¡Sigue practicando! 💪'}</h2>
-          <p><b>{score} %</b> passende Antworten · +{10 + Math.round(score / 10)} XP (Sprechen)</p>
+          <p><b>{score} %</b> {tr('passende Antworten · +')}{10 + Math.round(score / 10)} {tr('XP (Sprechen)')}</p>
           <div className="row">
-            <button className="btn" onClick={onAgain}>Nochmal</button>
-            <button className="btn ghost" onClick={onExit}>Anderes Gespräch</button>
-            <Link className="btn ghost" to="/sprechen">Aussprache üben</Link>
+            <button className="btn" onClick={onAgain}>{tr('Nochmal')}</button>
+            <button className="btn ghost" onClick={onExit}>{tr('Anderes Gespräch')}</button>
+            <Link className="btn ghost" to="/sprechen">{tr('Aussprache üben')}</Link>
           </div>
         </div>
       )}

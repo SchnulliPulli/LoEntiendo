@@ -7,8 +7,9 @@ import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS } from '../types';
 import { Hud, useCountdown, useFlash, useStopwatch, type GameProps } from './kit';
 import { grammarChoices, numEs, numMax, sentences, words, type W } from './pool';
+import { locale, tr } from '../lib/i18n';
 
-const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">Zum Wiederholen</p>{items.slice(0, 12).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
+const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">{tr('Zum Wiederholen')}</p>{items.slice(0, 12).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
 
 // ---------- Memory ----------
 export function Memoria({ level, onEnd }: GameProps) {
@@ -69,9 +70,9 @@ export function Blitz({ level, onEnd }: GameProps) {
   return (
     <div className={`flashwrap ${flash}`}>
       <Hud time={left} score={score} extra={streak >= 5 ? <span className="hud-pill hot">🔥 x2</span> : null} />
-      <div className="card big-q"><small>{toDe ? 'Was bedeutet …' : 'Auf Spanisch:'}</small><b>{toDe ? w.es : w.de}</b></div>
+      <div className="card big-q"><small>{toDe ? tr('Was bedeutet …') : tr('Auf Spanisch:')}</small><b>{toDe ? w.es : w.de}</b></div>
       <div className="options two">{opts.map((o) => <button key={o.id} className="opt" onClick={() => answer(o)}>{toDe ? o.de : o.es}</button>)}</div>
-      <p className="muted small">Falsch kostet 3 Sekunden · ab 5 in Folge doppelte Punkte</p>
+      <p className="muted small">{tr('Falsch kostet 3 Sekunden · ab 5 in Folge doppelte Punkte')}</p>
     </div>
   );
 }
@@ -103,14 +104,14 @@ export function Ahorcado({ level, onEnd }: GameProps) {
   return (
     <>
       <Hud score={score} lives={lives} extra={<span className="hud-pill">Wort {i + 1}/{pool.length}</span>} />
-      <div className="card big-q"><small>Gesucht: das spanische Wort für</small><b>{w.de}</b></div>
+      <div className="card big-q"><small>{tr('Gesucht: das spanische Wort für')}</small><b>{w.de}</b></div>
       <div className="hang-word">{[...w.es].map((c, k) => <span key={k} className="hl">{guess.includes(stripAccents(c)) || over ? c : ''}</span>)}</div>
       {over ? (
-        <div className={`feedback ${over === 'won' ? 'correct' : 'wrong'}`}><strong>{over === 'won' ? '¡Bien!' : `Schade – ${w.es}`}</strong><button className="btn primary" onClick={next}>{i + 1 >= pool.length ? 'Fertig' : 'Nächstes Wort'}</button></div>
+        <div className={`feedback ${over === 'won' ? 'correct' : 'wrong'}`}><strong>{over === 'won' ? '¡Bien!' : `Schade – ${w.es}`}</strong><button className="btn primary" onClick={next}>{i + 1 >= pool.length ? tr('Fertig') : tr('Nächstes Wort')}</button></div>
       ) : (
         <div className="keyboard">{ABC.map((c) => <button key={c} className={`key ${guess.includes(c) ? (plain.includes(c) ? 'hit' : 'miss') : ''}`} disabled={guess.includes(c)} onClick={() => press(c)}>{c}</button>)}</div>
       )}
-      {!over && !solved && <p className="muted small">Akzente werden automatisch ergänzt (a = á).</p>}
+      {!over && !solved && <p className="muted small">{tr('Akzente werden automatisch ergänzt (a = á).')}</p>}
     </>
   );
 }
@@ -138,13 +139,13 @@ export function Revoltillo({ level, onEnd }: GameProps) {
   return (
     <>
       <Hud score={score} extra={<span className="hud-pill">{i + 1}/{pool.length}</span>} />
-      <div className="card big-q"><small>Ordne die Buchstaben:</small><b>{w.de}</b></div>
+      <div className="card big-q"><small>{tr('Ordne die Buchstaben:')}</small><b>{w.de}</b></div>
       <div className="tray word-tray">{picked.map((k, j) => <button key={j} className="tile-l" disabled={!!res} onClick={() => setPicked(picked.filter((x) => x !== k))}>{letters.find((l) => l.k === k)!.c}</button>)}</div>
       <div className="tray bank">{letters.filter((l) => !picked.includes(l.k)).map((l) => <button key={l.k} className="tile-l" disabled={!!res} onClick={() => tap(l.k)}>{l.c}</button>)}</div>
       {res ? (
-        <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? '¡Correcto!' : `Lösung: ${w.es}`}</strong><button className="btn primary" onClick={next}>Weiter</button></div>
+        <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? '¡Correcto!' : `Lösung: ${w.es}`}</strong><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
       ) : (
-        <div className="row"><button className="btn" onClick={tip}>💡 Tipp (−3)</button><button className="btn ghost" onClick={() => setPicked([])}>Zurücksetzen</button><button className="btn ghost" onClick={() => { setRes('bad'); missed.current.push(`${w.es} = ${w.de}`); }}>Auflösen</button></div>
+        <div className="row"><button className="btn" onClick={tip}>{tr('💡 Tipp (−3)')}</button><button className="btn ghost" onClick={() => setPicked([])}>{tr('Zurücksetzen')}</button><button className="btn ghost" onClick={() => { setRes('bad'); missed.current.push(`${w.es} = ${w.de}`); }}>{tr('Auflösen')}</button></div>
       )}
     </>
   );
@@ -244,9 +245,9 @@ export function Correcto({ level, onEnd }: GameProps) {
   return (
     <div className={`flashwrap ${flash}`}>
       <Hud time={left} score={score} />
-      <div className="card big-q sentence"><small>Ist der Satz grammatisch richtig?</small><span>{a}<mark>{mark}</mark>{b}</span></div>
-      <div className="row duo"><button className="btn big yes" onClick={() => say(true)}>✓ Richtig</button><button className="btn big no" onClick={() => say(false)}>✗ Falsch</button></div>
-      {last && !last.ok && <p className="bad-text small">Richtig wäre: <b>{last.sol}</b> <span className="muted">({last.topic})</span></p>}
+      <div className="card big-q sentence"><small>{tr('Ist der Satz grammatisch richtig?')}</small><span>{a}<mark>{mark}</mark>{b}</span></div>
+      <div className="row duo"><button className="btn big yes" onClick={() => say(true)}>{tr('✓ Richtig')}</button><button className="btn big no" onClick={() => say(false)}>{tr('✗ Falsch')}</button></div>
+      {last && !last.ok && <p className="bad-text small">{tr('Richtig wäre: ')}<b>{last.sol}</b> <span className="muted">({last.topic})</span></p>}
       <p className="muted small center">Falsche Antwort: −1 Punkt</p>
     </div>
   );
@@ -270,16 +271,16 @@ export function Frase({ level, onEnd }: GameProps) {
     else { setRes('bad'); missed.current.push(q.es); }
   };
   const next = () => { if (i + 1 >= pool.length) return onEnd(score, <Missed items={missed.current} />); setI(i + 1); setPicked([]); setTries(0); setRes(''); };
-  if (!q) return <p>Keine Sätze für dieses Niveau.</p>;
+  if (!q) return <p>{tr('Keine Sätze für dieses Niveau.')}</p>;
   return (
     <>
       <Hud score={score} extra={<span className="hud-pill">{i + 1}/{pool.length}</span>} />
-      <div className="card big-q"><small>Baue den Satz:</small><b className="de">{q.de}</b></div>
+      <div className="card big-q"><small>{tr('Baue den Satz:')}</small><b className="de">{q.de}</b></div>
       <div className="tray">{picked.map((k) => <button key={k} className="chip big" disabled={!!res} onClick={() => setPicked(picked.filter((x) => x !== k))}>{toks.find((x) => x.k === k)!.t}</button>)}</div>
       <div className="tray bank">{toks.filter((x) => !picked.includes(x.k)).map((x) => <button key={x.k} className="chip big" disabled={!!res} onClick={() => setPicked([...picked, x.k])}>{x.t}</button>)}</div>
-      {tries === 1 && !res && <p className="warn-text">Noch nicht – zweiter Versuch (halbe Punkte).</p>}
-      {res ? <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? '¡Perfecto!' : 'Lösung:'}</strong><p>{q.es}</p><button className="btn primary" onClick={next}>Weiter</button></div>
-        : <button className="btn primary" disabled={picked.length !== toks.length} onClick={check}>Prüfen</button>}
+      {tries === 1 && !res && <p className="warn-text">{tr('Noch nicht – zweiter Versuch (halbe Punkte).')}</p>}
+      {res ? <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? '¡Perfecto!' : tr('Lösung:')}</strong><p>{q.es}</p><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
+        : <button className="btn primary" disabled={picked.length !== toks.length} onClick={check}>{tr('Prüfen')}</button>}
     </>
   );
 }
@@ -309,13 +310,13 @@ export function Numeros({ level, onEnd }: GameProps) {
     <>
       <Hud score={score} extra={<span className="hud-pill">{i + 1}/10</span>} />
       {r.mode === 'read' ? (
-        <div className="card big-q"><small>{tts ? 'Hör zu und tippe die Zahl' : 'Schreibe als Ziffern'}</small>{tts ? <button className="btn" onClick={play}>🔊 Abspielen</button> : <b>{word}</b>}</div>
-      ) : <div className="card big-q"><small>Schreibe auf Spanisch</small><b>{r.n.toLocaleString('de-DE')}</b></div>}
+        <div className="card big-q"><small>{tts ? tr('Hör zu und tippe die Zahl') : tr('Schreibe als Ziffern')}</small>{tts ? <button className="btn" onClick={play}>{tr('🔊 Abspielen')}</button> : <b>{word}</b>}</div>
+      ) : <div className="card big-q"><small>{tr('Schreibe auf Spanisch')}</small><b>{r.n.toLocaleString(locale())}</b></div>}
       <form className="row" onSubmit={(e) => { e.preventDefault(); fb ? next() : submit(); }}>
         <input className="input" autoFocus inputMode={r.mode === 'read' ? 'numeric' : 'text'} value={val} onChange={(e) => setVal(e.target.value)} disabled={!!fb} autoCapitalize="off" spellCheck={false} />
         {!fb && <button className="btn primary">OK</button>}
       </form>
-      {fb && <div className={`feedback ${fb.ok ? 'correct' : 'wrong'}`}><strong>{fb.ok ? '¡Correcto!' : 'Lösung:'}</strong> {!fb.ok && fb.sol}{r.mode === 'read' && <p className="muted">{word}</p>}<button className="btn primary" onClick={next} autoFocus>Weiter</button></div>}
+      {fb && <div className={`feedback ${fb.ok ? 'correct' : 'wrong'}`}><strong>{fb.ok ? '¡Correcto!' : tr('Lösung:')}</strong> {!fb.ok && fb.sol}{r.mode === 'read' && <p className="muted">{word}</p>}<button className="btn primary" onClick={next} autoFocus>{tr('Weiter')}</button></div>}
     </>
   );
 }

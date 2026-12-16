@@ -4,6 +4,7 @@ import { LESSONS } from '../content/lessons';
 import type { ProgressState } from '../types';
 import { levelOf } from '../store';
 import { isDue } from './srs';
+import { tr } from './i18n';
 
 export interface NextUp { to: string; icon: string; title: string; sub: string }
 
@@ -15,9 +16,9 @@ export function nextUp(p: ProgressState): NextUp {
   const units = COURSE[level] ?? [];
   const start = Math.max(0, units.findIndex((u) => u.n === p.settings.courseUnit));
   const gid = [...units.slice(start), ...units.slice(0, start)].flatMap((u) => u.grammarIds).find((g) => grammarById(g) && !p.grammar[g]);
-  if (due < 5 && gid) return { to: `/grammatik/${gid}`, icon: '📖', title: grammarById(gid)!.title, sub: 'Grammatik zu deinem Kurs' };
-  if (due >= 5) return { to: '/vokabeltrainer', icon: '🃏', title: `${due} Karten wiederholen`, sub: 'Jetzt, bevor du sie vergisst' };
-  if (lesson) return { to: `/lektion/${lesson.id}`, icon: '🗺️', title: lesson.title, sub: `Nächste Lektion · ${lesson.level}` };
-  if (due > 0) return { to: '/vokabeltrainer', icon: '🃏', title: `${due} Karten wiederholen`, sub: 'Kurze Runde' };
-  return { to: '/verbentrainer', icon: '🔁', title: 'Verben-Blitz', sub: 'Konjugation trainieren' };
+  if (due < 5 && gid) return { to: `/grammatik/${gid}`, icon: '📖', title: grammarById(gid)!.title, sub: tr('Grammatik zu deinem Kurs') };
+  if (due >= 5) return { to: '/vokabeltrainer', icon: '🃏', title: tr('{n} Karten wiederholen', { n: due }), sub: tr('Jetzt, bevor du sie vergisst') };
+  if (lesson) return { to: `/lektion/${lesson.id}`, icon: '🗺️', title: lesson.title, sub: `${tr('Nächste Lektion')} · ${lesson.level}` };
+  if (due > 0) return { to: '/vokabeltrainer', icon: '🃏', title: tr('{n} Karten wiederholen', { n: due }), sub: tr('Kurze Runde') };
+  return { to: '/verbentrainer', icon: '🔁', title: tr('Verben-Blitz'), sub: tr('Konjugation trainieren') };
 }

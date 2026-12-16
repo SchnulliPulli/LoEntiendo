@@ -3,6 +3,7 @@ import { randomJoke, type Joke } from '../content/jokes';
 import { sfx } from '../lib/sfx';
 import { buddySay, buddyStop } from '../lib/voice';
 import { useProgress } from '../store';
+import { tr } from '../lib/i18n';
 
 export type Mood = 'idle' | 'happy' | 'cheer' | 'sad' | 'think' | 'wow' | 'laugh';
 const Buddy3D = lazy(() => import('./Buddy3D'));
@@ -39,7 +40,7 @@ export function BuddyBubble({ line, mood = 'idle', size = 110, auto = false, chi
         <p className="b-es">{line.es}</p>
         {de && <p className="b-de">{line.de}</p>}
         <div className="b-actions">
-          <button type="button" className="b-btn" onClick={() => buddySay(line.es, settings)} aria-label="Vorlesen">🔊</button>
+          <button type="button" className="b-btn" onClick={() => buddySay(line.es, settings)} aria-label={tr('Vorlesen')}>🔊</button>
           <button type="button" className={`b-btn ${de ? 'on' : ''}`} onClick={() => setDe(!de)}>DE</button>
           {children}
         </div>
@@ -81,10 +82,10 @@ export function JokeBubble({ size = 118, onClose }: { size?: number; onClose?: (
         </>}
         <div className="b-actions">
           {stage === 'setup' && <button type="button" className="b-btn hot" onClick={reveal}>🥁 ¿Y…?</button>}
-          <button type="button" className="b-btn" onClick={() => buddySay(stage === 'punch' ? `${joke.setup} ${joke.punch}` : joke.setup, settings)} aria-label="Vorlesen">🔊</button>
+          <button type="button" className="b-btn" onClick={() => buddySay(stage === 'punch' ? `${joke.setup} ${joke.punch}` : joke.setup, settings)} aria-label={tr('Vorlesen')}>🔊</button>
           <button type="button" className={`b-btn ${de ? 'on' : ''}`} onClick={() => setDe(!de)}>DE</button>
-          {stage === 'punch' && <button type="button" className="b-btn" onClick={() => setJoke(randomJoke(settings.jokes))}>😂 Noch einer!</button>}
-          {onClose && <button type="button" className="b-btn" onClick={onClose} aria-label="Schließen">✕</button>}
+          {stage === 'punch' && <button type="button" className="b-btn" onClick={() => setJoke(randomJoke(settings.jokes))}>{tr('😂 Noch einer!')}</button>}
+          {onClose && <button type="button" className="b-btn" onClick={onClose} aria-label={tr('Schließen')}>✕</button>}
         </div>
       </div>
     </div>

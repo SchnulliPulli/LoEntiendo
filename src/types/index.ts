@@ -189,6 +189,8 @@ export interface Settings {
   jokes: 'off' | 'clean' | 'adult'; // Lolas Witze
   micConsent: boolean; // Einwilligung Spracherkennung
   localVoices: boolean; // nur auf dem Gerät erzeugte Stimmen verwenden
+  /** Sprache der Oberfläche und der Aufgabenstellungen */
+  uiLang: 'de' | 'es';
 }
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)
@@ -211,5 +213,6 @@ export interface ProgressState {
   freezes: number; // Streak-Schutz (max. 2)
   games: Record<string, { best: number; plays: number }>; // Spiele: Rekord & Anzahl
   dialogues: Record<string, { best: number }>; // Gespräche mit der Lernpartnerin
+  chests: Record<string, number>; // geöffnete Schatztruhen (ID → Zeitpunkt)
   settings: Settings;
 }

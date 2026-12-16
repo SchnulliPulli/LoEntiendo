@@ -1,13 +1,14 @@
 import { MicConsent } from './MicConsent';
 import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useLevel, useProgress } from '../store';
+import { useLevel, useProgress, useT } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
 import { Celebrations } from './Celebrations';
 import { NAV_GROUPS, TABBAR } from './nav';
 
 export function Layout() {
   const p = useProgress();
+  const t = useT();
   const [more, setMore] = useState(false);
   const loc = useLocation();
   useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
@@ -20,24 +21,24 @@ export function Layout() {
     <div className="shell">
       <aside className="side">
         <NavLink to="/" className="brand">¡Lo<b>Entiendo</b>!</NavLink>
-        <nav aria-label="Hauptnavigation" className="side-nav">
+        <nav aria-label={t('Hauptnavigation')} className="side-nav">
           {NAV_GROUPS.map((g, gi) => (
             <div key={gi} className="nav-group">
-              {g.title && <p className="nav-title">{g.title}</p>}
+              {g.title && <p className="nav-title">{t(g.title)}</p>}
               {g.items.map(([to, icon, label]) => (
                 <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
-                  <span aria-hidden>{icon}</span><span>{label}</span>
+                  <span aria-hidden>{icon}</span><span>{t(label)}</span>
                 </NavLink>
               ))}
             </div>
           ))}
         </nav>
       </aside>
-      <nav className="tabbar" aria-label="Hauptnavigation">
-        {TABBAR.map((t) => (
-          <NavLink key={t.to} to={t.to} className={() => (inTab(t.match) && !more ? 'active' : '')}><span aria-hidden>{t.icon}</span><span>{t.label}</span></NavLink>
+      <nav className="tabbar" aria-label={t('Hauptnavigation')}>
+        {TABBAR.map((tb) => (
+          <NavLink key={tb.to} to={tb.to} className={() => (inTab(tb.match) && !more ? 'active' : '')}><span aria-hidden>{tb.icon}</span><span>{t(tb.label)}</span></NavLink>
         ))}
-        <button type="button" className={more || !tabActive ? 'active' : ''} aria-expanded={more} onClick={() => setMore(!more)}><span aria-hidden>{more ? '✕' : '☰'}</span><span>Mehr</span></button>
+        <button type="button" className={more || !tabActive ? 'active' : ''} aria-expanded={more} onClick={() => setMore(!more)}><span aria-hidden>{more ? '✕' : '☰'}</span><span>{t('Mehr')}</span></button>
       </nav>
       {more && (
         <>
@@ -45,10 +46,10 @@ export function Layout() {
           <div className="sheet" role="menu">
             {NAV_GROUPS.filter((g) => g.title).map((g) => (
               <div key={g.title} className="sheet-group">
-                <p className="nav-title">{g.title}</p>
+                <p className="nav-title">{t(g.title!)}</p>
                 <div className="sheet-grid">
                   {g.items.map(([to, icon, label]) => (
-                    <NavLink key={to} to={to} role="menuitem" className={({ isActive }) => (isActive ? 'active' : '')}><span aria-hidden>{icon}</span><span>{label}</span></NavLink>
+                    <NavLink key={to} to={to} role="menuitem" className={({ isActive }) => (isActive ? 'active' : '')}><span aria-hidden>{icon}</span><span>{t(label)}</span></NavLink>
                   ))}
                 </div>
               </div>
@@ -60,14 +61,15 @@ export function Layout() {
         <header className="top">
           <NavLink to="/" className="brand mobile-brand">¡Lo<b>Entiendo</b>!</NavLink>
           <div className="stat-pills">
-            <NavLink to="/nachschlagen" className="spill search-pill" title="Grammatik nachschlagen" aria-label="Nachschlagen">🔍</NavLink>
-            <span className={`spill fire ${p.streak > 0 && today > 0 ? 'lit' : ''}`} title="Tage in Folge">🔥 {p.streak}</span>
-            <span className="spill goal-pill" title="Heute / Tagesziel">🎯 {Math.min(today, p.settings.dailyGoalXp)}/{p.settings.dailyGoalXp}</span>
-            <NavLink to="/fortschritt" className="spill" title="Gesamt-XP">⭐ {p.xp} <small>Lv {lvl}</small></NavLink>
-            <NavLink to="/einstellungen" className="spill lvl" title="Mein Kurs-Level">{level}</NavLink>
+            <NavLink to="/nachschlagen" className="spill search-pill" title={t('Grammatik nachschlagen')} aria-label={t('Nachschlagen')}>🔍</NavLink>
+            <span className={`spill fire ${p.streak > 0 && today > 0 ? 'lit' : ''}`} title={t('Tage in Folge')}>🔥 {p.streak}</span>
+            <span className="spill goal-pill" title={t('Heute / Tagesziel')}>🎯 {Math.min(today, p.settings.dailyGoalXp)}/{p.settings.dailyGoalXp}</span>
+            <NavLink to="/fortschritt" className="spill" title={t('Gesamt-XP')}>⭐ {p.xp} <small>Lv {lvl}</small></NavLink>
+            <NavLink to="/einstellungen" className="spill lvl" title={t('Mein Kurs-Level')}>{level}</NavLink>
           </div>
+          <span className="day-bar" title={t('Heute / Tagesziel')}><span className={today >= p.settings.dailyGoalXp ? 'full' : ''} style={{ width: `${Math.min(100, (today / p.settings.dailyGoalXp) * 100)}%` }} /></span>
         </header>
-        <main className="content"><Suspense fallback={<div className="page-load" aria-label="Lädt …"><i /></div>}><Outlet /></Suspense></main>
+        <main className="content" key={p.settings.uiLang}><Suspense fallback={<div className="page-load" aria-label={t('Lädt …')}><i /></div>}><Outlet /></Suspense></main>
         <MicConsent />
       </div>
       <Celebrations />

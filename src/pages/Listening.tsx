@@ -10,6 +10,7 @@ import { shuffle } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { actions, useLevel, useProgress } from '../store';
 import type { Exercise, Level, ReadingText } from '../types';
+import { tr } from '../lib/i18n';
 
 export function buildListening(level: Level | 'all'): Exercise[] {
   const fromLessons = LESSONS.filter((l) => level === 'all' || l.level === level).flatMap((l) => l.exercises.filter((e) => e.type === 'listen'));
@@ -23,17 +24,17 @@ export default function Listening() {
   const [tab, setTab] = useState<Tab>('train');
   return (
     <>
-      <h1>Hören</h1>
-      {!ttsSupported() && <div className="card warn">Dein Browser hat keine Sprachausgabe – Hörübungen funktionieren hier nicht.</div>}
+      <h1>{tr('Hören')}</h1>
+      {!ttsSupported() && <div className="card warn">{tr('Dein Browser hat keine Sprachausgabe – Hörübungen funktionieren hier nicht.')}</div>}
       <div className="tabs">
-        <button className={tab === 'train' ? 'on' : ''} onClick={() => setTab('train')}>Training</button>
-        <button className={tab === 'texte' ? 'on' : ''} onClick={() => setTab('texte')}>Hörtexte</button>
-        <button className={tab === 'paare' ? 'on' : ''} onClick={() => setTab('paare')}>Minimalpaare</button>
+        <button className={tab === 'train' ? 'on' : ''} onClick={() => setTab('train')}>{tr('Training')}</button>
+        <button className={tab === 'texte' ? 'on' : ''} onClick={() => setTab('texte')}>{tr('Hörtexte')}</button>
+        <button className={tab === 'paare' ? 'on' : ''} onClick={() => setTab('paare')}>{tr('Minimalpaare')}</button>
       </div>
       {tab === 'train' && <Training />}
       {tab === 'texte' && <Texts />}
       {tab === 'paare' && <Pairs />}
-      <p className="muted small">Mehr: <Link to="/spiele/dictado">✍️ Diktat-Spiel</Link> · <Link to="/spiele/numeros">🔢 Zahlen-Duell</Link> · Tempo und Stimme unter Einstellungen.</p>
+      <p className="muted small">{tr('Mehr:')} <Link to="/spiele/dictado">{tr('✍️ Diktat-Spiel')}</Link> · <Link to="/spiele/numeros">{tr('🔢 Zahlen-Duell')}</Link> {tr('· Tempo und Stimme unter Einstellungen.')}</p>
     </>
   );
 }
@@ -49,8 +50,8 @@ function Training() {
   return (
     <>
       <LevelTabs all value={lvl} onChange={setLvl} />
-      <div className="card"><p>Diktate und Hörverständnis: {pool.length} Übungen.</p>
-        <button className="btn primary" disabled={!pool.length} onClick={() => setRun(0)}>Training starten</button></div>
+      <div className="card"><p>{tr('Diktate und Hörverständnis:')} {pool.length} {tr('Übungen.')}</p>
+        <button className="btn primary" disabled={!pool.length} onClick={() => setRun(0)}>{tr('Training starten')}</button></div>
     </>
   );
 }
@@ -80,18 +81,18 @@ function Texts() {
     if (quiz) return <ExercisePlayer exercises={cur.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 7) + 4; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
     return (
       <>
-        <p><button className="chip" onClick={() => { halt(); setCur(null); }}>← Texte</button></p>
+        <p><button className="chip" onClick={() => { halt(); setCur(null); }}>{tr('← Texte')}</button></p>
         <h2>{cur.title} <span className="badge">{cur.level}</span></h2>
         <div className="card center">
-          <p className="muted">Höre den Text (so oft du willst) und beantworte dann die Fragen – ohne mitzulesen. Gehört: {plays}×</p>
+          <p className="muted">{tr('Höre den Text (so oft du willst) und beantworte dann die Fragen – ohne mitzulesen. Gehört:')} {plays}×</p>
           <div className="row center">
-            {playing < 0 ? <button className="btn primary" onClick={() => { setPlays(plays + 1); playFrom(0); }}>▶ Text abspielen</button> : <button className="btn" onClick={halt}>⏹ Stopp</button>}
-            {[0.7, 0.9, 1.1].map((r) => <button key={r} className={`chip ${rate === r ? 'on' : ''}`} onClick={() => setRate(r)}>{r === 0.7 ? '🐢 langsam' : r === 0.9 ? 'normal' : '🐇 schnell'}</button>)}
+            {playing < 0 ? <button className="btn primary" onClick={() => { setPlays(plays + 1); playFrom(0); }}>{tr('▶ Text abspielen')}</button> : <button className="btn" onClick={halt}>{tr('⏹ Stopp')}</button>}
+            {[0.7, 0.9, 1.1].map((r) => <button key={r} className={`chip ${rate === r ? 'on' : ''}`} onClick={() => setRate(r)}>{r === 0.7 ? tr('🐢 langsam') : r === 0.9 ? tr('normal') : tr('🐇 schnell')}</button>)}
           </div>
-          {playing >= 0 && <p className="muted">Absatz {playing + 1} / {cur.paragraphs.length}</p>}
+          {playing >= 0 && <p className="muted">{tr('Absatz')} {playing + 1} / {cur.paragraphs.length}</p>}
         </div>
-        <div className="row"><button className="btn primary" onClick={() => { halt(); setQuiz(true); }}>Fragen beantworten</button>
-          <button className="btn" onClick={() => setShow(!show)}>{show ? 'Text verbergen' : 'Transkript zeigen'}</button></div>
+        <div className="row"><button className="btn primary" onClick={() => { halt(); setQuiz(true); }}>{tr('Fragen beantworten')}</button>
+          <button className="btn" onClick={() => setShow(!show)}>{show ? tr('Text verbergen') : tr('Transkript zeigen')}</button></div>
         {show && <div className="card reading">{cur.paragraphs.map((t, i) => <p key={i} className={playing === i ? 'reading-now' : ''} onClick={() => { halt(); playFrom(i); }}>{t}</p>)}</div>}
       </>
     );
@@ -101,7 +102,7 @@ function Texts() {
       <LevelTabs all value={lvl} onChange={setLvl} />
       <div className="list">{READINGS.filter((r) => lvl === 'all' || r.level === lvl).map((r) => (
         <button key={r.id} className="card row-item" onClick={() => { setCur(r); setPlays(0); setShow(false); }}>
-          <span className="badge">{r.level}</span><div><b>🎧 {r.title}</b><div className="muted">ca. {Math.ceil(r.paragraphs.join(' ').split(/\s+/).length / 130)} Min. · {r.questions.length} Fragen</div></div><span>›</span></button>
+          <span className="badge">{r.level}</span><div><b>🎧 {r.title}</b><div className="muted">ca. {Math.ceil(r.paragraphs.join(' ').split(/\s+/).length / 130)} {tr('Min. ·')} {r.questions.length} {tr('Fragen')}</div></div><span>›</span></button>
       ))}</div>
     </>
   );
@@ -139,12 +140,12 @@ function Pairs() {
   const next = () => { setI(i + 1); setPicked(null); const nt = Math.floor(Math.random() * list[(i + 1) % list.length].a.length); setTarget(nt); setTimeout(() => speak(list[(i + 1) % list.length].a[nt], settings), 150); };
   return (
     <>
-      <div className="tabs small">{['alle', 'Betonung', 'r / rr', 'n / ñ', 'l / r'].map((x) => <button key={x} className={topic === x ? 'on' : ''} onClick={() => { setTopic(x); setI(0); setPicked(null); }}>{x}</button>)}</div>
+      <div className="tabs small">{['alle', 'Betonung', 'r / rr', 'n / ñ', 'l / r'].map((x) => <button key={x} className={topic === x ? 'on' : ''} onClick={() => { setTopic(x); setI(0); setPicked(null); }}>{tr(x)}</button>)}</div>
       <div className="card center">
-        <p className="muted">Welches Wort hörst du? <b>{score.ok}/{score.n}</b></p>
-        <button className="btn primary" onClick={play}>🔊 Anhören</button>
+        <p className="muted">{tr('Welches Wort hörst du?')} <b>{score.ok}/{score.n}</b></p>
+        <button className="btn primary" onClick={play}>{tr('🔊 Anhören')}</button>
         <div className="options">{p.a.map((w, k) => <button key={w} className={`opt ${picked !== null && k === t ? 'right' : ''} ${picked === k && k !== t ? 'bad' : ''}`} onClick={() => pick(k)}>{w} <small className="muted">– {p.de[k]}</small></button>)}</div>
-        {picked !== null && <div className="row center">{p.a.map((w) => <button key={w} className="chip" onClick={() => speak(w, settings)}>🔊 {w}</button>)}<button className="btn primary" onClick={next}>Weiter</button></div>}
+        {picked !== null && <div className="row center">{p.a.map((w) => <button key={w} className="chip" onClick={() => speak(w, settings)}>🔊 {w}</button>)}<button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>}
       </div>
       <p className="muted small">Tipp: Die Betonung entscheidet über die Bedeutung – hablo (ich spreche) vs. habló (er sprach). Die Browserstimme betont nicht immer perfekt; vergleiche nach der Antwort beide Wörter.</p>
     </>

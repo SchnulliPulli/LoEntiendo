@@ -10,6 +10,7 @@ import { listen, speak, sttSupported } from '../lib/speech';
 import { textStats } from '../lib/textcheck';
 import { actions, useLevel, useProgress } from '../store';
 import type { Exercise, Level } from '../types';
+import { tr } from '../lib/i18n';
 
 const MONOLOGS: Record<Level, string[]> = {
   A1: ['Stell dich vor: Name, Herkunft, Beruf.', 'Beschreibe deine Familie.', 'Was isst du gern? Was nicht?', 'Beschreibe deinen typischen Tag.'],
@@ -36,13 +37,13 @@ export default function Speaking() {
   if (res) return <Result {...res} backTo="/sprechen" backLabel="Zurück" onRetry={() => { setRes(null); setRun((run ?? 0) + 1); }} />;
   return (
     <>
-      <h1>Sprechen</h1>
-      {!sttSupported() && <div className="card warn">Dein Browser unterstützt keine Spracherkennung (Chrome/Edge/Safari verwenden). Die Übungen laufen dann mit Selbstbewertung.</div>}
+      <h1>{tr('Sprechen')}</h1>
+      {!sttSupported() && <div className="card warn">{tr('Dein Browser unterstützt keine Spracherkennung (Chrome/Edge/Safari verwenden). Die Übungen laufen dann mit Selbstbewertung.')}</div>}
       <LevelTabs value={lvl} onChange={(l) => l !== 'all' && setLvl(l)} />
-      <div className="tabs"><button className={tab === 'shadow' ? 'on' : ''} onClick={() => setTab('shadow')}>Shadowing</button><button className={tab === 'mono' ? 'on' : ''} onClick={() => setTab('mono')}>Monolog</button><button className={tab === 'tongue' ? 'on' : ''} onClick={() => setTab('tongue')}>Zungenbrecher</button></div>
+      <div className="tabs"><button className={tab === 'shadow' ? 'on' : ''} onClick={() => setTab('shadow')}>{tr('Shadowing')}</button><button className={tab === 'mono' ? 'on' : ''} onClick={() => setTab('mono')}>{tr('Monolog')}</button><button className={tab === 'tongue' ? 'on' : ''} onClick={() => setTab('tongue')}>{tr('Zungenbrecher')}</button></div>
       {tab === 'shadow' && (
-        <div className="card"><p>Höre den Satz, sprich ihn nach – die Erkennung gibt dir Wort-für-Wort-Feedback. ({pool.length} Sätze)</p>
-          <button className="btn primary" disabled={!pool.length} onClick={() => setRun(0)}>Start</button></div>
+        <div className="card"><p>{tr('Höre den Satz, sprich ihn nach – die Erkennung gibt dir Wort-für-Wort-Feedback. (')}{pool.length}{tr(" Sätze)")}</p>
+          <button className="btn primary" disabled={!pool.length} onClick={() => setRun(0)}>{tr('Start')}</button></div>
       )}
       {tab === 'mono' && <Monolog level={lvl} />}
       {tab === 'tongue' && <Tongue />}
@@ -80,14 +81,14 @@ function Monolog({ level }: { level: Level }) {
   const stop = () => { live.current = false; stopSr.current(); mr.current?.stop(); setRec(false); actions.addXp(Math.min(20, Math.max(2, Math.round(secs / 6))), 'speaking'); };
   return (
     <div className="card">
-      <p className="lead">{prompts[pi % prompts.length]}</p>
-      <button className="chip" onClick={() => setPi(pi + 1)}>Anderes Thema</button>
+      <p className="lead">{tr(prompts[pi % prompts.length])}</p>
+      <button className="chip" onClick={() => setPi(pi + 1)}>{tr('Anderes Thema')}</button>
       <p className="big">{String(Math.floor(secs / 60)).padStart(2, '0')}:{String(secs % 60).padStart(2, '0')}</p>
-      <button className={`btn primary ${rec ? 'rec' : ''}`} onClick={rec ? stop : start}>{rec ? '⏹ Stopp' : '⏺ Aufnahme starten'}</button>
-      {sttSupported() && !rec && <label className="check"><input type="checkbox" checked={withText} onChange={(e) => setWithText(e.target.checked)} /> Live-Transkript (nutzt die Spracherkennung des Browsers)</label>}
+      <button className={`btn primary ${rec ? 'rec' : ''}`} onClick={rec ? stop : start}>{rec ? tr('⏹ Stopp') : tr('⏺ Aufnahme starten')}</button>
+      {sttSupported() && !rec && <label className="check"><input type="checkbox" checked={withText} onChange={(e) => setWithText(e.target.checked)} /> {tr('Live-Transkript (nutzt die Spracherkennung des Browsers)')}</label>}
       {transcript && <div className="card transcript"><p>{transcript}</p>
-        <p className="muted small">{stats.words} Wörter · {secs ? Math.round(stats.words / (secs / 60)) : 0} Wörter/Min. · Konnektoren: {stats.connectors.join(', ') || '–'}{stats.suggest.length ? ` · Probier mal: ${stats.suggest.slice(0, 4).join(', ')}` : ''}</p></div>}
-      {url && <><p className="muted">Höre dich selbst ab und vergleiche mit der Checkliste: Flüssigkeit · Aussprache · Grammatik · Wortschatz.</p><audio controls src={url} /></>}
+        <p className="muted small">{stats.words} {tr('Wörter ·')} {secs ? Math.round(stats.words / (secs / 60)) : 0} {tr('Wörter/Min. · Konnektoren:')} {stats.connectors.join(', ') || '–'}{stats.suggest.length ? ` · Probier mal: ${stats.suggest.slice(0, 4).join(', ')}` : ''}</p></div>}
+      {url && <><p className="muted">{tr('Höre dich selbst ab und vergleiche mit der Checkliste: Flüssigkeit · Aussprache · Grammatik · Wortschatz.')}</p><audio controls src={url} /></>}
     </div>
   );
 }
@@ -129,16 +130,16 @@ function Tongue() {
   };
   return (
     <div className="card center">
-      <p className="muted">Trabalenguas {i % TONGUE.length + 1}/{TONGUE.length} · Fokus: {t.focus}{best[i % TONGUE.length] ? ` · Bestwert ${best[i % TONGUE.length]} %` : ''}</p>
+      <p className="muted">{tr('Trabalenguas')} {i % TONGUE.length + 1}/{TONGUE.length} {tr('· Fokus:')} {t.focus}{best[i % TONGUE.length] ? ` · Bestwert ${best[i % TONGUE.length]} %` : ''}</p>
       <p className="tongue">{hits ? hits.map((h, k) => <span key={k} className={h.ok ? 'ok-text' : 'bad-text'}>{h.word} </span>) : t.es}</p>
-      <p className="muted small">{t.de}</p>
+      <p className="muted small">{tr(t.de)}</p>
       <div className="row center">
-        <button className="chip" onClick={() => speak(t.es, { ...settings, ttsRate: 0.7 })}>🐢 langsam hören</button>
-        <button className="chip" onClick={() => speak(t.es, { ...settings, ttsRate: 1.25 })}>🐇 schnell hören</button>
-        {sttSupported() && <button className={`btn primary ${rec ? 'rec' : ''}`} disabled={rec} onClick={go}>{rec ? '… ich höre zu' : '🎤 Jetzt du!'}</button>}
-        <button className="btn" onClick={() => { setI(i + 1); setHits(null); }}>Nächster ›</button>
+        <button className="chip" onClick={() => speak(t.es, { ...settings, ttsRate: 0.7 })}>{tr('🐢 langsam hören')}</button>
+        <button className="chip" onClick={() => speak(t.es, { ...settings, ttsRate: 1.25 })}>{tr('🐇 schnell hören')}</button>
+        {sttSupported() && <button className={`btn primary ${rec ? 'rec' : ''}`} disabled={rec} onClick={go}>{rec ? tr('… ich höre zu') : tr('🎤 Jetzt du!')}</button>}
+        <button className="btn" onClick={() => { setI(i + 1); setHits(null); }}>{tr('Nächster ›')}</button>
       </div>
-      {!sttSupported() && <p className="muted small">Ohne Spracherkennung: sprich laut mit und steigere das Tempo.</p>}
+      {!sttSupported() && <p className="muted small">{tr('Ohne Spracherkennung: sprich laut mit und steigere das Tempo.')}</p>}
     </div>
   );
 }

@@ -1,71 +1,105 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useChest } from '../components/Chest';
 import { LevelTabs } from '../components/LevelTabs';
-import { COURSE } from '../content/course';
-import { grammarById } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
+import { RoadMap } from '../components/RoadMap';
+import { REGIONS, currentStop, levelPct, unitsOf, type UnitPlan } from '../lib/plan';
+import { actions, useLevel, useProgress, useT } from '../store';
 import { LEVEL_INFO, type Level } from '../types';
-import { useLevel, useProgress } from '../store';
+
+const VKEY = 'loentiendo:pathview';
 
 export default function Path() {
   const p = useProgress();
+  const t = useT();
   const mine = useLevel();
+  const [view, setView] = useState<'map' | 'list'>(() => (localStorage.getItem(VKEY) as 'map' | 'list') || 'map');
   const [lvl, setLvl] = useState<Level>(mine);
-  const units = COURSE[lvl] ?? [];
-  const list = LESSONS.filter((l) => l.level === lvl).sort((a, b) => a.unit - b.unit);
-  const firstOpen = units.find((u) => list.some((l) => l.unit === u.n && !p.lessons[l.id]))?.n ?? units[0]?.n;
-  const [open, setOpen] = useState<number | null>(lvl === mine && p.settings.courseUnit ? p.settings.courseUnit : firstOpen ?? null);
+  const [sel, setSel] = useState<UnitPlan | null>(null);
+  const chest = useChest();
+  const cur = currentStop(p);
+  const curU = unitsOf(p, cur.level).find((u) => u.unit.n === cur.unit);
+  const pick = (v: 'map' | 'list') => { setView(v); localStorage.setItem(VKEY, v); };
+
   return (
     <>
-      <div className="page-head"><h1>Kurs</h1><span className="muted small">{lvl} · {LEVEL_INFO[lvl].name}</span></div>
-      <LevelTabs value={lvl} onChange={(l) => { if (l !== 'all') { setLvl(l); setOpen(null); } }} />
-      <div className="units">
-        {units.map((u) => {
-          const words = VOCAB.filter((v) => v.level === lvl && v.units?.includes(u.n));
-          const learned = words.filter((v) => p.cards[v.id]).length;
-          const ls = list.filter((l) => l.unit === u.n);
-          const gs = u.grammarIds.map(grammarById).filter((g) => !!g);
-          const doneN = ls.filter((l) => p.lessons[l.id]).length + gs.filter((g) => p.grammar[g.id]).length;
-          const total = ls.length + gs.length;
-          const isOpen = open === u.n;
-          const current = lvl === mine && p.settings.courseUnit === u.n;
-          return (
-            <section key={u.n} className={`unit-acc ${isOpen ? 'open' : ''} ${current ? 'current' : ''}`}>
-              <button className="ua-head" onClick={() => setOpen(isOpen ? null : u.n)} aria-expanded={isOpen}>
-                <span className={`num ${total && doneN === total ? 'done' : ''}`}>{total && doneN === total ? '✓' : u.n}</span>
-                <span className="ua-title"><b>{u.title}</b><small>{doneN}/{total} erledigt · {learned}/{words.length} Wörter{current ? ' · aktuell' : ''}</small></span>
-                <span className="acc-i">{isOpen ? '−' : '+'}</span>
+      <div className="page-head"><h1>{t('Kurs')}</h1>
+        <div className="seg"><button className={view === 'map' ? 'on' : ''} onClick={() => pick('map')}>🗺️ {t('Karte')}</button><button className={view === 'list' ? 'on' : ''} onClick={() => pick('list')}>☰ {t('Liste')}</button></div></div>
+
+      {curU && (
+        <div className="card here-card" style={{ ['--rc' as string]: REGIONS[cur.level].color }}>
+          <span className="hc-pin">📍</span>
+          <span className="hc-body"><small>{t('Du bist hier')} · {cur.level} · {t('Einheit')} {cur.unit}</small><b>{t(curU.unit.title)}</b>
+            <span className="meter"><span style={{ width: `${Math.round(levelPct(p, cur.level) * 100)}%` }} /></span>
+            <small>{Math.round(levelPct(p, cur.level) * 100)}% {t('von')} {cur.level} · {REGIONS[cur.level].place}</small></span>
+          {curU.next && <Link className="btn primary hc-go" to={curU.next.to}>▶</Link>}
+        </div>
+      )}
+
+      {view === 'map' ? (
+        <RoadMap onSelect={setSel} onChest={(l) => chest.show(`lvl-${l}`, 'big', t('{l} geschafft – Meilenstein!', { l }))} />
+      ) : (
+        <>
+          <LevelTabs value={lvl} onChange={(l) => { if (l !== 'all') setLvl(l); }} />
+          <div className="units">
+            {unitsOf(p, lvl).map((u) => (
+              <button key={u.id} type="button" className={`card row-item unit-row ${u.level === cur.level && u.unit.n === cur.unit ? 'current' : ''}`} onClick={() => setSel(u)}>
+                <span className={`num ${u.complete ? 'done' : ''}`}>{u.complete ? '✓' : u.unit.n}</span>
+                <span className="ua-title"><b>{t(u.unit.title)}</b><small>{u.done}/{u.total} {t('erledigt')} · {u.learned}/{u.words} {t('Wörter')}</small>
+                  <span className="meter"><span style={{ width: `${Math.round(u.pct * 100)}%` }} /></span></span>
+                <span>›</span>
               </button>
-              {isOpen && (
-                <div className="ua-body">
-                  {ls.map((l) => (
-                    <Link key={l.id} to={`/lektion/${l.id}`} className="ua-row">
-                      <span className="ua-ico">{p.lessons[l.id] ? '✅' : '🗺️'}</span>
-                      <span><b>Lektion: {l.title}</b><small>{l.objective}</small></span>
-                      <span className="g-score">{p.lessons[l.id] ? `${Math.round(p.lessons[l.id].best * 100)}%` : '›'}</span>
-                    </Link>
-                  ))}
-                  {gs.map((g) => (
-                    <Link key={g.id} to={`/grammatik/${g.id}`} className="ua-row">
-                      <span className="ua-ico">{p.grammar[g.id] ? '✅' : '📖'}</span>
-                      <span><b>{g.title}</b><small>{g.summary}</small></span>
-                      <span className={`g-score ${p.grammar[g.id] ? 'done' : ''}`}>{p.grammar[g.id] ? `${Math.round(p.grammar[g.id].best * 100)}%` : '›'}</span>
-                    </Link>
-                  ))}
-                  {words.length > 0 && (
-                    <div className="ua-row static">
-                      <span className="ua-ico">🧠</span>
-                      <span><b>Wortschatz</b><small>{u.topics.join(' · ')}</small><span className="meter"><span style={{ width: `${(learned / words.length) * 100}%` }} /></span></span>
-                      <span className="row tight"><Link className="chip" to={`/wortschatz?level=${lvl}&unit=${u.n}`}>Liste</Link><Link className="chip" to={`/wortschatz?level=${lvl}&unit=${u.n}&quiz=1`}>Quiz</Link></span>
-                    </div>
-                  )}
-                </div>
-              )}
-            </section>
-          );
-        })}
-        {units.length === 0 && list.map((l) => <Link key={l.id} to={`/lektion/${l.id}`} className="card row-item slim"><span>🗺️</span><div><b>{l.title}</b><div className="muted small">{l.objective}</div></div></Link>)}
+            ))}
+          </div>
+          <p className="muted small center">{lvl} · {t(LEVEL_INFO[lvl].name)}</p>
+        </>
+      )}
+
+      {sel && <UnitSheet u={sel} onClose={() => setSel(null)} onChest={() => chest.show(sel.id, 'small', t('Einheit {n} abgeschlossen!', { n: sel.unit.n }))} />}
+      {chest.el}
+    </>
+  );
+}
+
+function UnitSheet({ u, onClose, onChest }: { u: UnitPlan; onClose: () => void; onChest: () => void }) {
+  const p = useProgress();
+  const t = useT();
+  const isMine = p.settings.courseLevel === u.level && p.settings.courseUnit === u.unit.n;
+  return (
+    <>
+      <div className="us-scrim" onClick={onClose} />
+      <div className="unit-sheet" role="dialog" aria-label={u.unit.title}>
+        <div className="us-head" style={{ ['--rc' as string]: REGIONS[u.level].color }}>
+          <span className={`num ${u.complete ? 'done' : ''}`}>{u.complete ? '✓' : u.unit.n}</span>
+          <span><small>{u.level} · {t('Einheit')} {u.unit.n} · {Math.round(u.pct * 100)}%</small><b>{t(u.unit.title)}</b></span>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('Schließen')}>✕</button>
+        </div>
+        {u.complete && !p.chests[u.id] && <button type="button" className="btn primary wide chest-cta" onClick={onChest}>🎁 {t('Truhe öffnen!')}</button>}
+        {u.next && <Link className="btn primary wide" to={u.next.to}>▶ {t('Weiter')}: {t(u.next.title)}</Link>}
+        <div className="ua-body">
+          {u.lessons.map((l) => (
+            <Link key={l.id} to={`/lektion/${l.id}`} className="ua-row">
+              <span className="ua-ico">{p.lessons[l.id] ? '✅' : '🗺️'}</span>
+              <span><b>{t('Lektion')}: {l.title}</b><small>{l.objective}</small></span>
+              <span className="g-score">{p.lessons[l.id] ? `${Math.round(p.lessons[l.id].best * 100)}%` : '›'}</span>
+            </Link>
+          ))}
+          {u.grammar.map((g) => (
+            <Link key={g.id} to={`/grammatik/${g.id}`} className="ua-row">
+              <span className="ua-ico">{p.grammar[g.id] ? '✅' : '📖'}</span>
+              <span><b>{g.title}</b><small>{g.summary}</small></span>
+              <span className={`g-score ${p.grammar[g.id] ? 'done' : ''}`}>{p.grammar[g.id] ? `${Math.round(p.grammar[g.id].best * 100)}%` : '›'}</span>
+            </Link>
+          ))}
+          {u.words > 0 && (
+            <div className="ua-row static">
+              <span className="ua-ico">🧠</span>
+              <span><b>{t('Wortschatz')}</b><small>{u.learned}/{u.words} {t('Wörter')} · {u.unit.topics.join(' · ')}</small><span className="meter"><span style={{ width: `${(u.learned / u.words) * 100}%` }} /></span></span>
+              <span className="row tight"><Link className="chip" to={`/wortschatz?level=${u.level}&unit=${u.unit.n}`}>{t('Liste')}</Link><Link className="chip" to={`/wortschatz?level=${u.level}&unit=${u.unit.n}&quiz=1`}>Quiz</Link></span>
+            </div>
+          )}
+        </div>
+        {!isMine && <button type="button" className="chip" onClick={() => { actions.setSettings({ courseLevel: u.level, courseUnit: u.unit.n }); onClose(); }}>📍 {t('Hier bin ich gerade im Kurs')}</button>}
       </div>
     </>
   );

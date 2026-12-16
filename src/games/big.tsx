@@ -5,6 +5,7 @@ import { LEVELS, type Level } from '../types';
 import { GRAMMAR } from '../content/grammar';
 import { Hud, useStopwatch, type GameProps } from './kit';
 import { grammarChoices, words, type W } from './pool';
+import { tr } from '../lib/i18n';
 
 // ---------- Wortregen ----------
 interface Drop { id: number; w: W; x: number; y: number; v: number }
@@ -59,7 +60,7 @@ export function Lluvia({ level, onEnd }: GameProps) {
         <div className="ground" />
       </div>
       <input className="input" autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="Spanisch eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-      <p className="muted small">Akzente sind egal. Das Tempo steigt mit jedem Treffer.</p>
+      <p className="muted small">{tr('Akzente sind egal. Das Tempo steigt mit jedem Treffer.')}</p>
     </>
   );
 }
@@ -107,7 +108,7 @@ export function Sopa({ level, onEnd }: GameProps) {
   return (
     <>
       <Hud clock={secs} extra={<span className="hud-pill">{found.length}/{placed.length} gefunden</span>} />
-      <p className="muted small">Tippe auf den <b>ersten</b> und dann auf den <b>letzten</b> Buchstaben eines Wortes (waagrecht, senkrecht oder diagonal).</p>
+      <p className="muted small">{tr('Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes (waagrecht, senkrecht oder diagonal).')}</p>
       <div className={`sopa ${miss ? 'shake' : ''}`} style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
         {grid.map((row, r) => row.map((ch, c) => (
           <button key={key(r, c)} className={`sc ${foundCells.has(key(r, c)) ? 'f' : ''} ${start && start[0] === r && start[1] === c ? 's' : ''}`} onClick={() => tap(r, c)}>{ch}</button>
@@ -166,7 +167,7 @@ export function Escalera({ level, onEnd }: GameProps) {
         const s = step + 1;
         if (s >= STEPS) return onEnd(STEPS * 10 + 20);
         setStep(s); setQi(qi + 1); setSel(null); setHidden([]); setShowTip(false);
-      } else onEnd(safe(step) * 10, <p className="muted">Richtig wäre: <b>{q.options[q.answer]}</b>{q.topic ? ` · ${q.topic}` : ''}</p>);
+      } else onEnd(safe(step) * 10, <p className="muted">{tr('Richtig wäre: ')}<b>{q.options[q.answer]}</b>{q.topic ? ` · ${q.topic}` : ''}</p>);
     }, 900);
   };
   return (
@@ -178,17 +179,17 @@ export function Escalera({ level, onEnd }: GameProps) {
         <Hud extra={<span className="hud-pill">Stufe {step + 1}/{STEPS} · gesichert: {safe(step) * 10}</span>} />
         <div className="row jokers">
           <button className="chip" disabled={!jokers.fifty || sel !== null} onClick={() => { setJokers({ ...jokers, fifty: false }); setHidden(shuffle(q.options.map((_, k) => k).filter((k) => k !== q.answer)).slice(0, Math.max(0, q.options.length - 2))); }}>½ 50:50</button>
-          <button className="chip" disabled={!jokers.tip || sel !== null} onClick={() => { setJokers({ ...jokers, tip: false }); setShowTip(true); }}>💡 Tipp</button>
-          <button className="chip" disabled={!jokers.swap || sel !== null} onClick={() => { setJokers({ ...jokers, swap: false }); setQi(qi + 1); setHidden([]); }}>🔄 Tauschen</button>
+          <button className="chip" disabled={!jokers.tip || sel !== null} onClick={() => { setJokers({ ...jokers, tip: false }); setShowTip(true); }}>{tr('💡 Tipp')}</button>
+          <button className="chip" disabled={!jokers.swap || sel !== null} onClick={() => { setJokers({ ...jokers, swap: false }); setQi(qi + 1); setHidden([]); }}>{tr('🔄 Tauschen')}</button>
         </div>
         <h3 className="prompt">{q.prompt}</h3>
-        {showTip && <div className="tipbox">💡 {q.topic && <b>{q.topic}: </b>}{q.tip ?? 'Lies die Optionen genau – oft verrät die Zeit im Hauptsatz die Lösung.'}</div>}
+        {showTip && <div className="tipbox">💡 {q.topic && <b>{q.topic}: </b>}{q.tip ?? tr('Lies die Optionen genau – oft verrät die Zeit im Hauptsatz die Lösung.')}</div>}
         <div className="options">
           {q.options.map((o, k) => !hidden.includes(k) && (
             <button key={k} className={`opt ${sel === k ? (k === q.answer ? 'right' : 'bad') : ''} ${sel !== null && k === q.answer ? 'right' : ''}`} onClick={() => choose(k)}>{o}</button>
           ))}
         </div>
-        <p className="muted small">Ein Fehler beendet das Spiel – gesichert bleiben die Punkte der letzten 🟡 Sicherheitsstufe (40 / 80).</p>
+        <p className="muted small">{tr('Ein Fehler beendet das Spiel – gesichert bleiben die Punkte der letzten 🟡 Sicherheitsstufe (40 / 80).')}</p>
       </div>
     </div>
   );

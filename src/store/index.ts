@@ -4,17 +4,18 @@ import { newCard, review } from '../lib/srs';
 import { ACHIEVEMENTS } from '../lib/achievements';
 import { celebrate } from '../lib/celebrate';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
+import { setUiLang, tr } from '../lib/i18n';
 import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry } from '../types';
 
 const KEY = 'loentiendo:v1';
 
 export const defaultSettings: Settings = {
-  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', sounds: true, buddy: true, learnerName: '', jokes: 'adult', micConsent: false, localVoices: false,
+  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', sounds: true, buddy: true, learnerName: '', jokes: 'adult', micConsent: false, localVoices: false, uiLang: 'de',
 };
 
 const fresh = (): ProgressState => ({
   version: 2, updatedAt: 0, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
-  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {}, dialogues: {},
+  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {}, dialogues: {}, chests: {},
   skillXp: { grammar: 0, vocab: 0, listening: 0, reading: 0, speaking: 0, writing: 0 },
   settings: defaultSettings,
 });
@@ -22,29 +23,32 @@ const fresh = (): ProgressState => ({
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
+  let s: ProgressState;
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? migrate(JSON.parse(raw)) : fresh();
-  } catch { return fresh(); }
+    s = raw ? migrate(JSON.parse(raw)) : fresh();
+  } catch { s = fresh(); }
+  setUiLang(s.settings.uiLang);
+  return s;
 }
 
 /** Erkennt Meilensteine (Stufe, Tagesziel, Serie, Erfolge) und löst Feier-Events aus. */
 function detect(prev: ProgressState, next: ProgressState): ProgressState {
   if (next.xp > prev.xp) {
     const a = levelFromXp(prev.xp).lvl, b = levelFromXp(next.xp).lvl;
-    if (b > a) celebrate({ kind: 'level', title: `Stufe ${b} erreicht!`, text: 'Du wirst immer besser.', icon: '🚀' });
+    if (b > a) celebrate({ kind: 'level', title: tr('Stufe {n} erreicht!', { n: b }), text: tr('Du wirst immer besser.'), icon: '🚀' });
     const t = todayKey(), goal = next.settings.dailyGoalXp;
-    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: 'Tagesziel geschafft!', text: `${goal} XP heute – ¡genial!`, icon: '🎯' });
+    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: tr('Tagesziel geschafft!'), text: tr('{n} XP heute – ¡genial!', { n: goal }), icon: '🎯' });
   }
-  if (next.streak > prev.streak && next.streak > 1) celebrate({ kind: 'streak', title: `${next.streak} Tage in Folge`, text: next.streak % 7 === 0 ? 'Bonus: Streak-Schutz erhalten.' : 'Bleib dran – morgen geht’s weiter.', icon: '🔥' });
+  if (next.streak > prev.streak && next.streak > 1) celebrate({ kind: 'streak', title: tr('{n} Tage in Folge', { n: next.streak }), text: next.streak % 7 === 0 ? tr('Bonus: Streak-Schutz erhalten.') : tr('Bleib dran – morgen geht’s weiter.'), icon: '🔥' });
   const ach = { ...next.achievements };
   for (const a of ACHIEVEMENTS) if (!ach[a.id] && a.test(next)) {
     ach[a.id] = Date.now();
-    celebrate({ kind: 'achievement', title: a.title, text: a.desc, icon: a.icon });
+    celebrate({ kind: 'achievement', title: tr(a.title), text: tr(a.desc), icon: a.icon });
   }
   return Object.keys(ach).length === Object.keys(next.achievements).length ? next : { ...next, achievements: ach };
 }
@@ -57,6 +61,7 @@ export const onLocalChange = (f: () => void) => (changeSubs.add(f), () => change
 function set(next: ProgressState, remote = false) {
   if (!remote) next = detect(state, next);
   state = remote ? next : { ...next, updatedAt: Date.now() };
+  setUiLang(state.settings.uiLang);
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* voll/privat */ }
   subs.forEach((f) => f());
   if (!remote) changeSubs.forEach((f) => f());
@@ -66,6 +71,11 @@ export const useProgress = () =>
   useSyncExternalStore((cb) => (subs.add(cb), () => subs.delete(cb)), () => state);
 
 export const getState = () => state;
+/** Übersetzer, der bei Sprachwechsel neu rendert */
+export function useT() {
+  const lang = useProgress().settings.uiLang;
+  return (s: string, v?: Record<string, string | number>) => tr(s, v, lang);
+}
 
 /** Aktuelles Lernniveau: Kurs-Level > Einstufungstest > A1 */
 export const levelOf = (s: ProgressState): Level => s.settings.courseLevel ?? s.placement?.level ?? 'A1';
@@ -136,6 +146,15 @@ export const actions = {
   finishDialogue(id: string, score: number) {
     const prev = state.dialogues[id]?.best ?? 0;
     set({ ...state, dialogues: { ...state.dialogues, [id]: { best: Math.max(prev, score) } } });
+  },
+  /** Schatztruhe öffnen: einmalig, Belohnung XP oder Streak-Schutz */
+  claimChest(id: string, size: 'small' | 'big' = 'small'): { xp: number; freeze: boolean } | null {
+    if (state.chests[id]) return null;
+    const freeze = state.freezes < 2 && Math.random() < (size === 'big' ? 0.5 : 0.2);
+    const xp = (size === 'big' ? 40 : 15) + Math.floor(Math.random() * (size === 'big' ? 41 : 16));
+    actions.addXp(xp, 'grammar');
+    set({ ...state, chests: { ...state.chests, [id]: Date.now() }, freezes: freeze ? state.freezes + 1 : state.freezes });
+    return { xp, freeze };
   },
   /** Übernimmt einen (zusammengeführten) Stand aus Sync/Import, ohne neuen Sync auszulösen. */
   applyRemote(next: ProgressState) { set(migrate(next), true); },
