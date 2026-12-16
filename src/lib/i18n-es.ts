@@ -784,5 +784,9 @@ export const ES: Record<string, string> = {
   "Wunsch, Zweifel, Gefühl": "deseo, duda, sentimiento",
   "Aufforderung": "orden",
   "Infinite Formen": "formas no personales",
-  "Umschreibungen": "perífrasis"
+  "Umschreibungen": "perífrasis",
+  "Lola sagt etwas": "Lola dice algo",
+  "Pointe": "Remate",
+  "Psst!": "¡Psst!",
+  "Lola schaut ab und zu vom Bildschirmrand herein": "Lola se asoma de vez en cuando por el borde de la pantalla"
 };

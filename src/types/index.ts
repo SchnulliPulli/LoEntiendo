@@ -193,6 +193,8 @@ export interface Settings {
   uiLang: 'de' | 'es';
   /** App-Tour beim ersten Öffnen gesehen */
   tourDone: boolean;
+  /** Lola lugt ab und zu vom Bildschirmrand herein */
+  lolaPeek: boolean;
 }
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)

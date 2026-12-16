@@ -36,6 +36,7 @@ export default function Settings() {
             <option value="off">{tr('Keine Witze')}</option>
           </select></label>
         <label className="check"><input type="checkbox" checked={s.buddy} onChange={(e) => actions.setSettings({ buddy: e.target.checked })} /> {tr('Lola bei Übungen einblenden')}</label>
+        <label className="check"><input type="checkbox" checked={s.lolaPeek} onChange={(e) => actions.setSettings({ lolaPeek: e.target.checked })} /> {tr('Lola schaut ab und zu vom Bildschirmrand herein')}</label>
         <label className="check"><input type="checkbox" checked={s.sounds} onChange={(e) => actions.setSettings({ sounds: e.target.checked })} /> Töne &amp; Sprachausgabe der Lernpartnerin</label>
         <p className="muted">{tr('Lola spricht mit der spanischen Stimme deines Browsers/Geräts. Fehlt eine spanische Stimme, kannst du sie in den Systemeinstellungen nachinstallieren.')}</p>
       </div>

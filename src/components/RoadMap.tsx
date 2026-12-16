@@ -104,7 +104,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
               <span className="rm-in">{u.complete ? '✓' : u.unit.n}</span>
               {u.complete && !p.chests[u.id] && <span className="rm-chest" title={t('Truhe öffnen!')}>🎁</span>}
             </button>
-            {isCur && <span className="rm-here" style={{ top: it.y - 70, left: it.x - 48 }}>📍 {t('Du bist hier')}</span>}
+            {isCur && <span className="rm-here" style={{ top: it.y - 70, left: Math.min(w - 64, Math.max(64, it.x)) }}>📍 {t('Du bist hier')}</span>}
             <span className={`rm-label ${left ? 'r' : 'l'}`} style={{ top: it.y - 18, ...(left ? { left: it.x + 42 } : { right: w - it.x + 42 }), maxWidth: left ? w - it.x - 50 : it.x - 50 }}>
               <b>{t(u.unit.title)}</b><small>{u.done}/{u.total} · {Math.round(u.pct * 100)}%</small>
             </span>

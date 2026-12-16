@@ -97,3 +97,7 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Lernleitfaden** (`src/content/guide.ts`): pro Thema `why` (Wozu?), `rule` (Merksatz), `pitfalls` (✗ falsch, ✓ richtig, Grund). Feste Seitenstruktur: Wozu → Erklärung → Merksatz → typische Fehler → Üben → Lernweg. Neues Thema = Eintrag in `course.ts` **und** `guide.ts` (Test `guide.test.ts` prüft beides).
 - **Zusatzübungen** (`src/content/grammar/extra.ts`): werden an Themen angehängt; Schwerpunkt unregelmäßige Verbformen.
 - **Verben-Mindmap** (`/verben-karte`, `src/pages/VerbMap.tsx`, Inhalte `src/content/verbmap.ts`): alle Zeiten/Modi aus `TENSES` plus Periphrasen; Desktop strahlenförmig, Handy als Baum. Detail: Gebrauch, Signalwörter, Bildung, unregelmäßige Formen, Live-Konjugation (Abweichungen vom Muster rot) und Absprung in den Verbtrainer (`/verbentrainer?t=<id>&irr=1`).
+
+## Lola lugt herein
+
+`src/components/LolaPeek.tsx`, Texte in `src/content/peek.ts` (Pools je Seite: verben, grammatik, kurs, spiele, vokabeln …, dazu idle, combo, struggle). Lola schaut von links, rechts oder kopfüber von oben herein: nach Seitenwechseln (40 %), nach 40 s Inaktivität, bei 5er/10er-Combos und nach zwei Fehlern in Folge (`lolaPeek('combo' | 'struggle')`). Mindestabstand 55 s, nie über offenen Dialogen, nur im verspielten Stil; abschaltbar in den Einstellungen (`settings.lolaPeek`).

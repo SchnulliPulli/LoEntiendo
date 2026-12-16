@@ -6,6 +6,7 @@ import { levelFromXp, todayKey } from '../lib/xp';
 import { Celebrations } from './Celebrations';
 import { NAV_GROUPS, TABBAR } from './nav';
 import { Tour } from './Tour';
+import { LolaPeek } from './LolaPeek';
 
 export function Layout() {
   const p = useProgress();
@@ -74,6 +75,7 @@ export function Layout() {
         <MicConsent />
       </div>
       <Celebrations />
+      <LolaPeek />
       {!p.settings.tourDone && loc.pathname !== '/datenschutz' && <Tour onDone={() => actions.setSettings({ tourDone: true })} />}
     </div>
   );

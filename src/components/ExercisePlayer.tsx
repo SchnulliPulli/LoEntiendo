@@ -12,6 +12,7 @@ import { BuddyBubble, type Line } from './Buddy';
 import { buddyLine, moodFor } from '../lib/buddy';
 import { requestMic } from '../lib/consent';
 import { sfx } from '../lib/sfx';
+import { lolaPeek } from '../content/peek';
 
 interface Props {
   exercises: Exercise[];
@@ -67,6 +68,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
 
   // Nächstes Eingabefeld sofort fokussieren, wenn vorher getippt wurde → Tastatur bleibt offen
   const refocus = useRef(false);
+  const wrongRun = useRef(0);
   const nextRef = useRef<() => void>(() => undefined);
   useLayoutEffect(() => {
     if (!refocus.current) return;
@@ -88,6 +90,9 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     else stats.current.wrong.push(ex.id);
     const c = res === 'correct' ? combo + 1 : 0;
     setCombo(c);
+    wrongRun.current = res === 'wrong' ? wrongRun.current + 1 : 0;
+    if (c === 5 || c === 10) lolaPeek('combo');
+    if (wrongRun.current === 2) lolaPeek('struggle');
     sfx(res);
     setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     onAnswer?.(ex, res);
