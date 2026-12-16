@@ -90,3 +90,10 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 
 - **Tour** (`src/components/Tour.tsx`, Schritte in `tourSteps.ts`): erscheint beim ersten Öffnen (`settings.tourDone`), hebt echte Bedienelemente hervor (erstes sichtbares Element aus `sel`, sonst Karte in der Mitte). Enthält Sprach- und Niveauwahl und als letzten Schritt den Hinweis, dass Daten ohne Sync nur im Browser liegen. Neustart unter Einstellungen. Neue Schritte werden vom i18n-Test erfasst.
 - **Speicherhinweis** (`StorageNote.tsx`): Dashboard-Karte, solange kein Sync-Ziel aktiv ist (ab 30 XP, wegklickbar für 14 Tage). Die Tour fragt außerdem `navigator.storage.persist()` an, damit der Browser die Daten nicht selbst aufräumt.
+
+## Roter Faden & Verben-Mindmap
+
+- **Reihenfolge**: `src/lib/sequence.ts` (`GRAMMAR_PATH`) ordnet alle Grammatikthemen nach Lernplan (Niveau → Einheit → Thema). Die Grammatikliste ist danach gegliedert; jede Themenseite zeigt „Einheit n · Thema k von m“, „Baut auf“ und „Als Nächstes“.
+- **Lernleitfaden** (`src/content/guide.ts`): pro Thema `why` (Wozu?), `rule` (Merksatz), `pitfalls` (✗ falsch, ✓ richtig, Grund). Feste Seitenstruktur: Wozu → Erklärung → Merksatz → typische Fehler → Üben → Lernweg. Neues Thema = Eintrag in `course.ts` **und** `guide.ts` (Test `guide.test.ts` prüft beides).
+- **Zusatzübungen** (`src/content/grammar/extra.ts`): werden an Themen angehängt; Schwerpunkt unregelmäßige Verbformen.
+- **Verben-Mindmap** (`/verben-karte`, `src/pages/VerbMap.tsx`, Inhalte `src/content/verbmap.ts`): alle Zeiten/Modi aus `TENSES` plus Periphrasen; Desktop strahlenförmig, Handy als Baum. Detail: Gebrauch, Signalwörter, Bildung, unregelmäßige Formen, Live-Konjugation (Abweichungen vom Muster rot) und Absprung in den Verbtrainer (`/verbentrainer?t=<id>&irr=1`).

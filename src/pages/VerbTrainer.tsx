@@ -1,5 +1,6 @@
 import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Conjugator } from '../components/Conjugator';
 import { SpeakButton } from '../components/SpeakButton';
 import { IMP_PERSONS, MOODS, TENSES, tenseById, type TenseDef } from '../content/tenses';
@@ -24,10 +25,13 @@ export default function VerbTrainer() {
   const lvl = levelOf(p);
   const upTo = (l: string) => TENSES.filter((t) => LEVELS.indexOf(t.level) <= LEVELS.indexOf(l as typeof lvl)).map((t) => t.id);
   const [mode, setMode] = useState<Mode>('blitz');
-  const [sel, setSel] = useState<string[]>(() => { try { const x = JSON.parse(localStorage.getItem(LS) ?? 'null'); if (Array.isArray(x) && x.length) return x; } catch { /* */ } return ['pres']; });
+  const [params] = useSearchParams();
+  const fromMap = params.get('t');
+  const [sel, setSel] = useState<string[]>(() => { if (fromMap && tenseById(fromMap)) return [fromMap]; try { const x = JSON.parse(localStorage.getItem(LS) ?? 'null'); if (Array.isArray(x) && x.length) return x; } catch { /* */ } return ['pres']; });
   const save = (x: string[]) => { setSel(x); try { localStorage.setItem(LS, JSON.stringify(x)); } catch { /* */ } };
   const toggle = (id: string) => save(sel.includes(id) ? (sel.length > 1 ? sel.filter((x) => x !== id) : sel) : [...sel, id]);
-  const [groups, setGroups] = useState<VerbGroup[]>(['regular', 'stem', 'irregular', 'reflexive']);
+  const [groups, setGroups] = useState<VerbGroup[]>(params.get('irr') ? ['stem', 'irregular'] : ['regular', 'stem', 'irregular', 'reflexive']);
+  const irrOnly = groups.length === 2 && groups.includes('stem') && groups.includes('irregular');
   const pool = useMemo(() => VERBS.filter((v) => groups.includes(v.group)), [groups]);
   const toggleG = (g: VerbGroup) => setGroups((x) => (x.includes(g) ? x.filter((y) => y !== g) : [...x, g]));
   const tenses = TENSES.filter((t) => sel.includes(t.id));
@@ -37,7 +41,10 @@ export default function VerbTrainer() {
 
   return (
     <>
-      <h1>{tr('Verbentrainer')}</h1>
+      <div className="page-head"><h1>{tr('Verbentrainer')}</h1><Link className="chip" to="/verben-karte">🌳 {tr('Mindmap')}</Link></div>
+      <button type="button" className={`irr-toggle ${irrOnly ? 'on' : ''}`} onClick={() => setGroups(irrOnly ? ['regular', 'stem', 'irregular', 'reflexive'] : ['stem', 'irregular'])}>
+        🔥 <span><b>{tr('Fokus: unregelmäßige Verben')}</b><small>{irrOnly ? tr('An – nur Stammwechsler und unregelmäßige Verben') : tr('Aus – alle Verbgruppen')}</small></span><i>{irrOnly ? 'ON' : 'OFF'}</i>
+      </button>
       <div className="tabs" role="tablist">
         {([['blitz', tr('⚡ Blitz')], ['table', tr('📋 Tabelle')], ['lookup', tr('🔎 Konjugator')]] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
       </div>

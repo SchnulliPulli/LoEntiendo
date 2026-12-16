@@ -26,7 +26,7 @@ export const COURSE: Partial<Record<Level, CourseUnit[]>> = {
   A2: [
     { n: 1, title: 'Sprachenlernen & Tagesablauf', topics: ['Aktivitäten zum Sprachenlernen', 'Sprachen und Länder', 'Tagesablauf', 'Verschiedenes'], grammarIds: ['a2-ser-vs-estar', 'a2-comparativos'] },
     { n: 2, title: 'Freizeit, Verabredungen & Stipendien', topics: ['Begrüßungen und Verabschiedungen', 'Freizeitaktivitäten', 'Freizeitaktivitäten – Orte', 'Freizeitaktivitäten – Verben', 'Stipendien'], grammarIds: ['a2-gerundio', 'a2-futuro-perifrastico'] },
-    { n: 3, title: 'Biografien & Lebenslauf', topics: ['Biografien', 'Historische Ereignisse', 'Stellenangebot und Lebenslauf'], grammarIds: ['a2-preterito-indefinido', 'a2-indefinido-irregular', 'a2-tiempo-hace-durante'] },
+    { n: 3, title: 'Biografien & Lebenslauf', topics: ['Biografien', 'Historische Ereignisse', 'Stellenangebot und Lebenslauf'], grammarIds: ['a2-preterito-indefinido', 'a2-indefinido-irregular', 'a2-acentos-verbos', 'a2-tiempo-hace-durante'] },
     { n: 4, title: 'Reisen, Wünsche & Bewertungen', topics: ['Höflichkeitsverben', 'Personen, Sachen und Ereignisse bewerten', 'Reisen und Erlebnisse der Vergangenheit', 'Wünsche'], grammarIds: ['a2-opinion-valoracion', 'a2-cortesia-deseos', 'a2-pronombres-od-oi'] },
     { n: 5, title: 'Früher & Argumentieren', topics: ['Argumentieren', 'Erfindungen und Entdeckungen', 'Gewohnheiten der Vergangenheit – Verben', 'Gewohnheiten der Vergangenheit', 'Historische Epochen'], grammarIds: ['a2-imperfecto', 'a2-por-para'] },
     { n: 6, title: 'Vergangenes erzählen & Gefühle', topics: ['Aus der Vergangenheit erzählen', 'Gefühle und Emotionen'], grammarIds: ['a2-indefinido-vs-imperfecto'] },
