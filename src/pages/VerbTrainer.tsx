@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { SpeakButton } from '../components/SpeakButton';
 import { GROUP_LABEL, PERSONS, TENSE_LABEL, VERBS, form, type Tense, type Verb, type VerbGroup } from '../content/verbs';
 import { checkText, shuffle } from '../lib/normalize';
-import { actions, useProgress } from '../store';
+import { actions, strictAccentsFor, useProgress } from '../store';
 
 type Mode = 'table' | 'blitz' | 'lookup';
 type Q = { v: Verb; person: number };
@@ -60,7 +60,7 @@ function Blitz({ pool, tense, weakFirst }: { pool: Verb[]; tense: Tense; weakFir
   }
   const answer = form(q.v, tense, q.person);
   const check = () => {
-    const r = checkText(val, [answer], p.settings.strictAccents);
+    const r = checkText(val, [answer], strictAccentsFor(p));
     const ok = r === 'correct';
     setRes(r === 'correct' ? 'ok' : r === 'almost' ? 'almost' : 'bad');
     if (ok) setScore(score + 1);
@@ -92,7 +92,7 @@ function Table({ pool, tense }: { pool: Verb[]; tense: Tense }) {
   const [v, setV] = useState<Verb>(() => pool[Math.floor(Math.random() * pool.length)]);
   const [vals, setVals] = useState<string[]>(Array(6).fill(''));
   const [shown, setShown] = useState(false);
-  const results = vals.map((x, i) => checkText(x, [form(v, tense, i)], p.settings.strictAccents));
+  const results = vals.map((x, i) => checkText(x, [form(v, tense, i)], strictAccentsFor(p)));
   const nextVerb = () => { setV(pool[Math.floor(Math.random() * pool.length)]); setVals(Array(6).fill('')); setShown(false); };
   const submit = () => {
     setShown(true);

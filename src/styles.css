@@ -554,3 +554,9 @@ a.ua-row:hover{background:var(--surface-2)}
 .modal h2{margin-top:0}
 .legal h2{margin-top:1.6rem}.legal h3{margin-bottom:.3rem}.legal p,.legal li{max-width:70ch}
 .legal .todo{background:#fff4d6;border:1px dashed #c99a00;color:#5a4300;border-radius:8px;padding:.1rem .4rem}
+/* Akzentkorrektur */
+.accent-fix{margin-top:.5rem;padding:.5rem .7rem;border-radius:10px;background:#fff4d6;color:#5a4300;border:1px solid #f0d27a}
+.accent-fix p{margin:.2rem 0}.accent-fix s{opacity:.7}.accent-fix .muted{color:#7a6420}
+[data-theme=dark] .accent-fix{background:#3a3115;color:#f5dd9a;border-color:#6b5a20}
+.page-load{display:grid;place-items:center;min-height:40vh}.page-load i{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);animation:bootspin .8s linear infinite}
+@keyframes bootspin{to{transform:rotate(360deg)}}

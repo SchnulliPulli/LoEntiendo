@@ -114,6 +114,24 @@ export const acentuacion: GrammarTopic = {
       body: '- **Fragewörter und Ausrufe** immer mit Tilde: *qué, quién, cuál, cómo, cuándo, dónde, cuánto.* In Aussagen ohne: *Dime qué quieres. · Creo que sí.*\n- **Hiato:** starker + schwacher Vokal getrennt gesprochen → Tilde auf dem schwachen: *día, país, río, baúl, tío.*\n- **Diakritische Tilde** (zur Unterscheidung): *él* (er) / *el* (der) · *tú* / *tu* · *mí* / *mi* · *sí* (ja) / *si* (wenn) · *más* / *mas* · *té* (Tee) / *te* · *dé* (von dar) / *de* · *sé* (ich weiß) / *se* · *aún* (noch) / *aun* (sogar).\n- Verben mit Pronomen: Tilde, wenn sich die Betonung nach Anhängen ändert (*dime* / *dímelo*).',
       table: { head: ['Wort', 'Klasse', 'Tilde?'], rows: [['canción', 'aguda auf -n', 'ja'], ['hospital', 'aguda auf -l', 'nein'], ['árbol', 'llana auf -l', 'ja'], ['examen', 'llana auf -n', 'nein'], ['teléfono', 'esdrújula', 'immer'], ['país', 'Hiato', 'ja']] },
     },
+    {
+      heading: 'So findest du die Tilde in 3 Schritten',
+      body: '1. **Silben trennen:** *a-ma-ri-llo, can-ción, ár-bol.* Zwei starke Vokale (a, e, o) bilden zwei Silben (*a-é-re-o*); schwacher + starker Vokal bilden meist einen **Diphthong** (*ciu-dad, bue-no, cau-sa*).\n2. **Betonte Silbe hören:** Sprich das Wort laut und klopfe den Rhythmus: *a-ma-RI-llo, can-CIÓN.*\n3. **Regel anwenden:** aguda → Tilde bei Vokal/-n/-s · llana → Tilde bei allen *anderen* Endungen · esdrújula/sobresdrújula → immer.\n\n**Merke:** Die Tilde steht immer auf dem **Vokal** der betonten Silbe; im Diphthong auf dem starken Vokal (*también, después, murciélago*), bei *ui/iu* auf dem zweiten (*construí, cuídate*).',
+    },
+    {
+      heading: 'Einsilbige Wörter & neue Regeln (RAE 2010)',
+      body: '- Einsilbige Wörter tragen **keine** Tilde: *fue, fui, dio, vio, ti, pie, bien, sol, mes, guion, truhan.* Ausnahme: die **diakritische Tilde** (*tú, él, mí, sí, sé, té, dé, más*).\n- ***solo*** (nur/allein) und die Demonstrativa ***este, ese, aquel*** werden heute **ohne** Tilde geschrieben (*Solo quiero esto.* · *Este es mi hermano.*). Die alten Formen *sólo/éste* sieht man noch in älteren Texten.\n- Die Konjunktion ***o*** zwischen Zahlen bekommt keine Tilde mehr: *3 o 4.*\n- **Großbuchstaben** behalten die Tilde: *África, Álvaro, ÉXITO.*',
+      examples: [{ es: 'Fue a Madrid y vio a su tía.', de: 'Er fuhr nach Madrid und sah seine Tante. (fue, vio ohne Tilde)' }, { es: 'Solo tengo un hermano.', de: 'Ich habe nur einen Bruder.' }],
+    },
+    {
+      heading: 'Wenn sich das Wort verändert',
+      body: '- **Plural:** Die Betonung bleibt auf derselben Silbe – die Tilde kann deshalb **wegfallen oder dazukommen**: *canción → canciones, alemán → alemanes, inglés → ingleses* · *joven → jóvenes, examen → exámenes, origen → orígenes.* Ausnahmen mit Betonungswechsel: *carácter → caracteres, régimen → regímenes.*\n- **Adverbien auf -mente** behalten die Tilde des Adjektivs: *fácil → fácilmente, rápido → rápidamente* – aber *lento → lentamente.*\n- **Pronomen am Verb:** Nach dem Anhängen wird neu gezählt: *compra → cómpralo, di → dímelo, explicando → explicándoselo, levanta → levántate* – aber *dame, ponlo, hazlo* (bleiben llana bzw. einsilbig).\n- **Zusammensetzungen:** Nur der letzte Teil zählt: *décimo + séptimo → decimoséptimo, cien + pies → ciempiés.*',
+      table: { head: ['Grundform', 'verändert', 'warum'], rows: [['canción', 'canciones', 'wird llana auf -s'], ['joven', 'jóvenes', 'wird esdrújula'], ['fácil', 'fácilmente', '-mente behält Tilde'], ['compra', 'cómpralo', 'wird esdrújula'], ['dime', 'dímelo', 'wird esdrújula']] },
+    },
+    {
+      heading: 'por qué, porque, porqué, por que · aun, aún',
+      body: '- **¿Por qué…?** = warum (Frage, auch indirekt): *No sé por qué llora.*\n- **porque** = weil: *Llora porque está triste.*\n- **el porqué** = der Grund (Nomen): *No entiendo el porqué.*\n- **por que** = für den/die (Präposition + Relativ): *Esa es la razón por (la) que vine.*\n- **aún** = noch (todavía): *Aún no ha llegado.* · **aun** = sogar (incluso): *Aun así, lo intentaré.*',
+    },
   ],
   exercises: [
     ch('g-b1-ac-1', 'Welches Wort braucht eine Tilde?', ['hospital', 'cancion', 'ciudad', 'hablar'], 1, 'canción – aguda auf -n'),
@@ -124,5 +142,15 @@ export const acentuacion: GrammarTopic = {
     ch('g-b1-ac-6', 'Wähle: ___ amigo vive aquí. (der)', ['Él', 'El', 'Èl', 'Ël'], 1),
     ch('g-b1-ac-7', 'Wähle: Voy a la fiesta ___ tú vienes. (wenn)', ['sí', 'si', 'sì', 'Sí'], 1),
     mt('g-b1-ac-8', 'Ordne zu.', [['tú', 'du'], ['tu', 'dein'], ['té', 'Tee'], ['te', 'dich'], ['más', 'mehr']]),
+    gap('g-b1-ac-9', 'Mit Tilde schreiben: la ___ (cancion) · las ___ (canciones)', [['canción'], ['canciones']], 'Plural: Betonung bleibt, Endung ändert sich', 'canción ist aguda auf -n → Tilde; canciones ist llana auf -s → keine Tilde.'),
+    gap('g-b1-ac-10', 'Ein Student, zwei ___ (joven → Plural)', [['jóvenes']], undefined, 'jo-ven → jó-ve-nes: aus der llana wird eine esdrújula → immer Tilde.'),
+    gap('g-b1-ac-11', 'Pronomen anhängen: (compra + lo) ___ · (di + me + lo) ___', [['cómpralo'], ['dímelo']], undefined, 'Beide werden esdrújulas → Tilde.'),
+    gap('g-b1-ac-12', '¿___ no vienes? – ___ estoy cansado.', [['Por qué'], ['Porque']], 'Frage = warum; Antwort = weil'),
+    ch('g-b1-ac-13', 'Welche Form ist nach den aktuellen Regeln korrekt?', ['Fué a casa.', 'Fue a casa.', 'Fúe a casa.', 'Fuë a casa.'], 1, 'Einsilbig → keine Tilde: fue, fui, dio, vio.'),
+    gap('g-b1-ac-14', 'Lo hizo ___ (fácil + mente).', [['fácilmente']], undefined, '-mente behält die Tilde des Adjektivs.'),
+    ch('g-b1-ac-15', '„Er ist noch nicht da.“', ['Aun no está.', 'Aún no está.', 'Aún no esta.', 'Aun no esta.'], 1, 'aún = todavía; está (Verb) mit Tilde.'),
+    gap('g-b1-ac-16', 'Mi abuela vive en un ___ (pais) lejano y bebe ___ (te) por la tarde.', [['país'], ['té']], 'Hiato · diakritische Tilde'),
+    ch('g-b1-ac-17', 'Welches Wort ist eine esdrújula?', ['examen', 'sábado', 'canción', 'reloj'], 1),
+    gap('g-b1-ac-18', '¡___ (levantar, tú, Imperativ + te) ya, que es tarde!', [['Levántate']], undefined, 'levanta + te → le-VÁN-ta-te (esdrújula).'),
   ],
 };

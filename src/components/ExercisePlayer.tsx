@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
+import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
 import { grammarById } from '../content/grammar';
-import { useProgress } from '../store';
+import { useProgress, useStrictAccents } from '../store';
 import type { AnswerResult, Exercise } from '../types';
 import { LookupPanel } from './LookupPanel';
 import { BuddyBubble, type Line } from './Buddy';
@@ -43,11 +44,14 @@ function tipsFor(ex: Exercise, gids: string[]): Tip[] {
   return t;
 }
 
-type Submit = (res: AnswerResult, shown: string) => void;
+type Slip = { wrote: string; correct: string };
+type Submit = (res: AnswerResult, shown: string, slips?: Slip[]) => void;
+/** Akzentfehler gegenüber der passenden Lösung (auch wenn sie bei A1/A2 noch als richtig zählen) */
+const slipsFor = (input: string, answers: string[]): Slip[] => { for (const a of answers) { const s = accentSlips(input, a); if (s.length) return s; } return []; };
 
 export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp }: Props) {
   const [i, setI] = useState(0);
-  const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line } | null>(null);
+  const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line; slips: Slip[] } | null>(null);
   const { settings } = useProgress();
   const playful = settings.style === 'playful' && settings.buddy;
   const stats = useRef({ correct: 0, wrong: [] as string[] });
@@ -59,14 +63,14 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   const total = exercises.length;
 
   if (!ex) return null;
-  const submit: Submit = (res, shown) => {
+  const submit: Submit = (res, shown, slips = []) => {
     if (fb) return;
     if (res !== 'wrong') stats.current.correct += res === 'correct' ? 1 : 0.5;
     else stats.current.wrong.push(ex.id);
     const c = res === 'correct' ? combo + 1 : 0;
     setCombo(c);
     sfx(res);
-    setFb({ res, shown, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
+    setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     onAnswer?.(ex, res);
   };
   const next = () => {
@@ -96,6 +100,12 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
               <BuddyBubble line={fb.line} mood={fb.res === 'correct' && combo >= 3 ? 'cheer' : moodFor[fb.res]} size={78} auto={ex.type !== 'listen' && ex.type !== 'speak'} compact />
             ) : <strong>{fb.res === 'correct' ? (combo >= 3 ? `✓ Richtig! ${combo} in Folge` : '✓ Richtig!') : fb.res === 'almost' ? '≈ Fast – achte auf Akzente' : '✗ Leider falsch'}</strong>}
             {fb.res !== 'correct' && <p>Lösung: <b>{fb.shown}</b></p>}
+            {fb.slips.length > 0 && (
+              <div className="accent-fix">
+                <b>✍️ Akzente{fb.res === 'correct' ? ' (ab B1 zählt das als Fehler)' : ''}:</b>
+                {fb.slips.map((s, k) => <p key={k}><s>{s.wrote}</s> → <b>{s.correct}</b> <small className="muted">{tildeReason(s.correct)}</small></p>)}
+              </div>
+            )}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
             <button className="btn primary" onClick={next} autoFocus>{i + 1 >= total ? 'Fertig' : 'Weiter'}</button>
           </div>
@@ -136,13 +146,13 @@ function Choice({ prompt, options, answer, locked, onSubmit, fifty }: { prompt: 
 }
 
 function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>; locked: boolean; onSubmit: Submit }) {
-  const { settings } = useProgress();
+  const strict = useStrictAccents();
   const parts = ex.text.split('___');
   const [vals, setVals] = useState<string[]>(() => ex.answers.map(() => ''));
   const check = () => {
-    const rs = ex.answers.map((a, k) => checkText(vals[k] ?? '', a, settings.strictAccents));
+    const rs = ex.answers.map((a, k) => checkText(vals[k] ?? '', a, strict));
     const res: AnswerResult = rs.every((r) => r === 'correct') ? 'correct' : rs.every((r) => r !== 'wrong') ? 'almost' : 'wrong';
-    onSubmit(res, ex.answers.map((a) => a[0]).join(' / '));
+    onSubmit(res, ex.answers.map((a) => a[0]).join(' / '), ex.answers.flatMap((a, k) => slipsFor(vals[k] ?? '', a)));
   };
   return (
     <>
@@ -165,9 +175,9 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
 }
 
 function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'translate' }>; locked: boolean; onSubmit: Submit }) {
-  const { settings } = useProgress();
+  const strict = useStrictAccents();
   const [v, setV] = useState('');
-  const check = () => onSubmit(checkText(v, ex.answers, settings.strictAccents), ex.answers[0]);
+  const check = () => onSubmit(checkText(v, ex.answers, strict), ex.answers[0], slipsFor(v, ex.answers));
   return (
     <>
       <h3 className="prompt">Übersetze ins {ex.direction === 'de-es' ? 'Spanische' : 'Deutsche'}</h3>
@@ -255,6 +265,7 @@ function Match({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'match'
 
 function Listen({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'listen' }>; locked: boolean; onSubmit: Submit }) {
   const { settings } = useProgress();
+  const strict = useStrictAccents();
   const [v, setV] = useState('');
   const [sel, setSel] = useState<number | null>(null);
   const play = (slow = false) => {
@@ -272,7 +283,7 @@ function Listen({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'liste
         <>
           <textarea className="input" rows={2} value={v} disabled={locked} spellCheck={false} onChange={(e) => setV(e.target.value)} />
           <AccentBar />
-          {!locked && <button className="btn primary" disabled={!v.trim()} onClick={() => onSubmit(checkText(v, ex.answers ?? [ex.speak], settings.strictAccents), (ex.answers ?? [ex.speak])[0])}>Prüfen</button>}
+          {!locked && <button className="btn primary" disabled={!v.trim()} onClick={() => onSubmit(checkText(v, ex.answers ?? [ex.speak], strict), (ex.answers ?? [ex.speak])[0], slipsFor(v, ex.answers ?? [ex.speak]))}>Prüfen</button>}
         </>
       ) : (
         <>

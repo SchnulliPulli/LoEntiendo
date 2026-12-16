@@ -6,7 +6,7 @@ import { checkText, shuffle } from '../lib/normalize';
 import { spanishAnswers } from '../lib/quiz';
 import { isDue, newCard, previewInterval, type Grade } from '../lib/srs';
 import { speak } from '../lib/speech';
-import { actions, useLevel, useProgress } from '../store';
+import { actions, strictAccentsFor, useLevel, useProgress } from '../store';
 import type { Level, VocabItem } from '../types';
 
 type Mode = 'flash' | 'type' | 'choice' | 'listen' | 'mixed';
@@ -134,8 +134,8 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
       <p className="muted">{Math.min(i + 1, queue.length)}/{queue.length} <button className="chip" onClick={() => finish()}>Beenden</button></p>
       <div className="meter"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
       {it.mode === 'flash' && <Flash key={i} it={it} onGrade={done} />}
-      {it.mode === 'type' && <Typed key={i} it={it} strict={p.settings.strictAccents} onGrade={done} />}
-      {it.mode === 'listen' && <Typed key={i} it={it} strict={p.settings.strictAccents} listen onGrade={done} />}
+      {it.mode === 'type' && <Typed key={i} it={it} strict={strictAccentsFor(p)} onGrade={done} />}
+      {it.mode === 'listen' && <Typed key={i} it={it} strict={strictAccentsFor(p)} listen onGrade={done} />}
       {it.mode === 'choice' && <Choice key={i} it={it} pool={pool} onGrade={done} />}
     </>
   );

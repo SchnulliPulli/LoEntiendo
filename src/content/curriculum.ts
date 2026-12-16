@@ -46,6 +46,7 @@ export const CURRICULUM: CurriculumEntry[] = [
   e('a2-posicion-espacio', 'A2', 'Wohnung & Lage: hay, estar, Ortspräpositionen', 'Satzbau'),
   e('a2-dolor-salud', 'A2', 'Gesundheit: doler, tener, Ratschläge', 'Verben'),
   e('a2-opinion-valoracion', 'A2', 'Meinung & Bewertung', 'Sonstiges'),
+  e('a2-acentos-verbos', 'A2', 'Akzente in Verbformen', 'Verben'),
   // B1
   e('b1-indefinido-vs-imperfecto', 'B1', 'Indefinido vs. Imperfecto', 'Verben'),
   e('b1-subjuntivo-presente', 'B1', 'Subjuntivo Presente: Bildung und Grundgebrauch', 'Modus'),

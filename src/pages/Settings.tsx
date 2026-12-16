@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
-import { actions, useProgress } from '../store';
+import { actions, levelOf, useProgress } from '../store';
 import { speak } from '../lib/speech';
 import { LEVELS, LEVEL_INFO } from '../types';
 
 export default function Settings() {
-  const { settings: s } = useProgress();
+  const st = useProgress();
+  const s = st.settings;
+  const b1plus = LEVELS.indexOf(levelOf(st)) >= 2;
   return (
     <>
       <h1>Einstellungen</h1>
@@ -54,7 +56,7 @@ export default function Settings() {
           <button className="chip" onClick={() => speak('Hola, ¿cómo estás? Me alegro de verte.', s)}>🔊 Test</button></label>
         <label>Tagesziel (XP)
           <select value={s.dailyGoalXp} onChange={(e) => actions.setSettings({ dailyGoalXp: +e.target.value })}>{[20, 50, 100, 200].map((n) => <option key={n}>{n}</option>)}</select></label>
-        <label className="check"><input type="checkbox" checked={s.strictAccents} onChange={(e) => actions.setSettings({ strictAccents: e.target.checked })} /> Akzente streng bewerten</label>
+        <label className="check"><input type="checkbox" checked={b1plus || s.strictAccents} disabled={b1plus} onChange={(e) => actions.setSettings({ strictAccents: e.target.checked })} /> Akzente streng bewerten{b1plus ? ' – ab B1 immer aktiv' : ' (ab B1 automatisch)'}</label>
         <label className="check"><input type="checkbox" checked={s.showDe} onChange={(e) => actions.setSettings({ showDe: e.target.checked })} /> Deutsche Übersetzungen im Wortschatz zeigen</label>
         <label>Design
           <select value={s.theme} onChange={(e) => { actions.setSettings({ theme: e.target.value as typeof s.theme }); }}>

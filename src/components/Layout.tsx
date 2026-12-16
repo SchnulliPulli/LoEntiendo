@@ -1,5 +1,5 @@
 import { MicConsent } from './MicConsent';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLevel, useProgress } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
@@ -67,7 +67,7 @@ export function Layout() {
             <NavLink to="/einstellungen" className="spill lvl" title="Mein Kurs-Level">{level}</NavLink>
           </div>
         </header>
-        <main className="content"><Outlet /></main>
+        <main className="content"><Suspense fallback={<div className="page-load" aria-label="Lädt …"><i /></div>}><Outlet /></Suspense></main>
         <MicConsent />
       </div>
       <Celebrations />

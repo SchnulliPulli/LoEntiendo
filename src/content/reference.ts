@@ -5,6 +5,11 @@ export interface Sheet extends GrammarSection { id: string; level: Level; area: 
 
 export const SHEETS: Sheet[] = [
   {
+    id: 'ref-acentos', level: 'A2', area: 'Sonstiges', heading: 'Akzente (Tilde) auf einen Blick', keywords: 'tilde acento aguda llana esdrújula hiato diacrítica',
+    body: '1. Silben trennen · 2. betonte Silbe bestimmen · 3. Regel anwenden.\n- **aguda** (letzte betont): Tilde bei Vokal, -n, -s → *café, canción, además* · sonst nicht: *hotel, reloj*\n- **llana** (vorletzte): Tilde bei allen anderen Endungen → *fácil, árbol, lápiz* · nicht: *casa, examen, lunes*\n- **esdrújula / sobresdrújula**: immer → *música, rápido, dímelo*\n- **Hiato** (betontes i/u neben a/e/o): immer → *día, país, comía, reúne*\n- **Einsilbig**: keine Tilde (*fue, dio, vio, ti*), außer diakritisch: *tú/tu · él/el · mí/mi · sí/si · sé/se · té/te · dé/de · más/mas*\n- **Fragewörter**: *qué, quién, cuál, cómo, dónde, cuándo, cuánto* – auch indirekt (*No sé dónde vive.*)\n- **Verben**: *hablé/habló* (Indefinido) · *-ía* (Imperfecto, Konditional) · Futur außer *nosotros* · Pronomen angehängt: *cómpralo, levántate*\n- **Plural**: Betonung bleibt → *canción → canciones, joven → jóvenes*',
+    table: { head: ['Wort', 'Silben', 'Klasse', 'Tilde'], rows: [['canción', 'can·CIÓN', 'aguda auf -n', '✓'], ['reloj', 're·LOJ', 'aguda auf -j', '–'], ['árbol', 'ÁR·bol', 'llana auf -l', '✓'], ['joven', 'JO·ven', 'llana auf -n', '–'], ['jóvenes', 'JÓ·ve·nes', 'esdrújula', '✓'], ['país', 'pa·ÍS', 'Hiato', '✓']] },
+  },
+  {
     id: 'ref-terminologia', level: 'A1', area: 'Sonstiges', heading: 'Grammatische Fachbegriffe (es – de)', keywords: 'terminología fachbegriffe sustantivo verbo modo tiempo oración subordinada uni',
     body: 'Die spanischen Termini, die in Lehrwerken, Uni-Kursen und DELE-Vorbereitung verwendet werden. Tipp: Lern sie mit – Dozent:innen erklären Grammatik oft auf Spanisch.',
     table: { head: ['español', 'deutsch', 'Beispiel'], rows: [

@@ -3,7 +3,7 @@ import { conjugateAll } from '../content/conjugate';
 import { PERSONS, VERBS } from '../content/verbs';
 import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
-import { useProgress } from '../store';
+import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS } from '../types';
 import { Hud, useCountdown, useFlash, useStopwatch, type GameProps } from './kit';
 import { grammarChoices, numEs, numMax, sentences, words, type W } from './pool';
@@ -181,7 +181,6 @@ export function Genero({ level, onEnd }: GameProps) {
 // ---------- Konjugations-Sprint ----------
 const TENSES_BY_LEVEL = [['Presente', 'Pretérito perfecto'], ['Pretérito indefinido', 'Pretérito imperfecto'], ['Futuro simple', 'Condicional', 'Subjuntivo presente'], ['Subjuntivo imperfecto', 'Pluscuamperfecto'], ['Futuro perfecto', 'Condicional perfecto', 'Subjuntivo perfecto'], ['Subjuntivo pluscuamperfecto']];
 export function Conjugar({ level, onEnd }: GameProps) {
-  const { settings } = useProgress();
   const tenses = TENSES_BY_LEVEL.slice(0, LEVELS.indexOf(level) + 1).flat();
   const make = () => {
     const v = VERBS[Math.floor(Math.random() * VERBS.length)];
@@ -199,7 +198,7 @@ export function Conjugar({ level, onEnd }: GameProps) {
   const { left } = useCountdown(75, () => onEnd(s.current, <Missed items={missed.current} />));
   const submit = () => {
     if (!val.trim() || left === 0) return;
-    const r = checkText(val, [q.ans], settings.strictAccents);
+    const r = checkText(val, [q.ans], strictAccentsFor(getState()));
     if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); setFb(r === 'correct' ? '✓' : `≈ ${q.ans}`); }
     else { setFb(`✗ ${q.ans}`); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); }
     setVal(''); setQ(make());

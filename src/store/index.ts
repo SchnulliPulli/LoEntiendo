@@ -4,7 +4,7 @@ import { newCard, review } from '../lib/srs';
 import { ACHIEVEMENTS } from '../lib/achievements';
 import { celebrate } from '../lib/celebrate';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
-import type { Level, ProgressState, Settings, Skill, WritingEntry } from '../types';
+import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry } from '../types';
 
 const KEY = 'loentiendo:v1';
 
@@ -70,6 +70,9 @@ export const getState = () => state;
 /** Aktuelles Lernniveau: Kurs-Level > Einstufungstest > A1 */
 export const levelOf = (s: ProgressState): Level => s.settings.courseLevel ?? s.placement?.level ?? 'A1';
 export const useLevel = (): Level => levelOf(useProgress());
+/** Akzente streng bewerten: ab B1 immer, darunter nach Einstellung */
+export const strictAccentsFor = (s: ProgressState): boolean => s.settings.strictAccents || LEVELS.indexOf(levelOf(s)) >= 2;
+export const useStrictAccents = (): boolean => strictAccentsFor(useProgress());
 
 export const actions = {
   addXp(amount: number, skill: Skill) {

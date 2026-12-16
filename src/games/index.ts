@@ -1,10 +1,15 @@
-import type { FC } from 'react';
+import { lazy, type ComponentType } from 'react';
 import type { Skill } from '../types';
-import { Escalera, Lluvia, Sopa } from './big';
 import type { GameProps } from './kit';
-import { Ahorcado, Blitz, Conjugar, Correcto, Frase, Genero, Memoria, Numeros, Revoltillo } from './small';
 
-export interface GameDef { id: string; icon: string; title: string; desc: string; kind: 'Schnell' | 'Groß'; area: 'Wortschatz' | 'Grammatik' | 'Hören'; skill: Skill; xp: (score: number) => number; Comp: FC<GameProps> }
+// Spiele werden erst beim Öffnen geladen (kleinerer Start-Download)
+type Comp = ComponentType<GameProps>;
+const small = (n: string) => lazy(() => import('./small').then((m) => ({ default: (m as unknown as Record<string, Comp>)[n] })));
+const big = (n: string) => lazy(() => import('./big').then((m) => ({ default: (m as unknown as Record<string, Comp>)[n] })));
+const Blitz = small('Blitz'), Memoria = small('Memoria'), Genero = small('Genero'), Correcto = small('Correcto'), Conjugar = small('Conjugar'), Ahorcado = small('Ahorcado'), Revoltillo = small('Revoltillo'), Frase = small('Frase'), Numeros = small('Numeros');
+const Lluvia = big('Lluvia'), Sopa = big('Sopa'), Escalera = big('Escalera');
+
+export interface GameDef { id: string; icon: string; title: string; desc: string; kind: 'Schnell' | 'Groß'; area: 'Wortschatz' | 'Grammatik' | 'Hören'; skill: Skill; xp: (score: number) => number; Comp: Comp }
 
 const cap = (n: number) => Math.max(3, Math.min(40, Math.round(n)));
 export const GAMES: GameDef[] = [
