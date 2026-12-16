@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,5 +29,17 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
+      # Solange in den Pages-Einstellungen noch „Deploy from a branch“ aktiv ist, veröffentlicht GitHub parallel den
+      # ungebauten Quellcode (→ weiße Seite). Deshalb warten wir, bis das fertig ist, und veröffentlichen danach.
+      - name: Auf GitHubs Branch-Deployment warten
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in $(seq 1 40); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=50" --jq '[.workflow_runs[] | select(.event == "dynamic" and .status != "completed")] | length' || echo err)
+            echo "offene Branch-Deployments: $n"
+            [ "$n" = "err" ] && break
+            [ "$n" = "0" ] && break
+            echo "Branch-Deployment läuft noch ($i) …"; sleep 6
+          done
       - id: d
         uses: actions/deploy-pages@v4
