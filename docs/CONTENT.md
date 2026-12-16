@@ -85,3 +85,8 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Truhen** (`src/components/Chest.tsx`, `actions.claimChest`): Tagestruhe (alle 3 Missionen), Einheiten-Truhe (Einheit 100 %), Niveau-Truhe. Belohnung: XP, mit Glück Streak-Schutz. Einmal pro ID (`progress.chests`).
 - **App-Sprache** (Einstellungen → 🇩🇪/🇪🇸): Oberfläche und Aufgabenstellungen auf Spanisch. Der deutsche Text ist der Schlüssel; Übersetzungen in `src/lib/i18n-es.ts`. In Komponenten `t('…')` (Hook `useT`) bzw. `tr('…')`, Platzhalter `{n}`. Wiederkehrende Aufgabenformeln aus Inhalten übersetzt `tp()` per Regex. Grammatik-Erklärungen und Übersetzungsaufgaben bleiben bewusst deutsch.
 - Neuer UI-Text → in `i18n-es.ts` ergänzen. `npx tsx scripts/i18n-keys.ts missing` listet fehlende Schlüssel; der Test `i18n.test.ts` schlägt sonst fehl.
+
+## App-Tour & Speicherhinweis
+
+- **Tour** (`src/components/Tour.tsx`, Schritte in `tourSteps.ts`): erscheint beim ersten Öffnen (`settings.tourDone`), hebt echte Bedienelemente hervor (erstes sichtbares Element aus `sel`, sonst Karte in der Mitte). Enthält Sprach- und Niveauwahl und als letzten Schritt den Hinweis, dass Daten ohne Sync nur im Browser liegen. Neustart unter Einstellungen. Neue Schritte werden vom i18n-Test erfasst.
+- **Speicherhinweis** (`StorageNote.tsx`): Dashboard-Karte, solange kein Sync-Ziel aktiv ist (ab 30 XP, wegklickbar für 14 Tage). Die Tour fragt außerdem `navigator.storage.persist()` an, damit der Browser die Daten nicht selbst aufräumt.

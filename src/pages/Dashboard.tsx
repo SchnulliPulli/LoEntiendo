@@ -5,6 +5,7 @@ import { buddyLine, greetLine } from '../lib/buddy';
 import { Quests, WeekStrip } from '../components/Quests';
 import { Ring } from '../components/Ring';
 import { MiniRoad } from '../components/RoadMap';
+import { StorageNote } from '../components/StorageNote';
 import { tr } from '../lib/i18n';
 import { gameOfDay } from '../games';
 import { isDue } from '../lib/srs';
@@ -84,6 +85,7 @@ export default function Dashboard() {
       </div>
 
       <Quests p={p} />
+      <StorageNote xp={p.xp} />
       {hasLevel && <p className="muted small center">{level} · {t(LEVEL_INFO[level].name)} – {t(LEVEL_INFO[level].desc)}</p>}
     </>
   );

@@ -111,8 +111,8 @@ export default function Sync() {
       <h2>{tr('Manuelle Sicherung')}</h2>
       <div className="card row">
         <button className="btn" onClick={() => download(`loentiendo-${stamp()}.json`, JSON.stringify(toEnvelope(getState(), cfg.deviceId), null, 1))}>{tr('Export (JSON)')}</button>
-        <button className="btn" onClick={() => { mode.current = 'merge'; file.current?.click(); }}>Import &amp; zusammenführen</button>
-        <button className="btn ghost" onClick={() => { mode.current = 'replace'; file.current?.click(); }}>Import &amp; ersetzen</button>
+        <button className="btn" onClick={() => { mode.current = 'merge'; file.current?.click(); }}>{tr('Import & zusammenführen')}</button>
+        <button className="btn ghost" onClick={() => { mode.current = 'replace'; file.current?.click(); }}>{tr('Import & ersetzen')}</button>
         <input ref={file} hidden type="file" accept="application/json" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importFile(f, mode.current); }} />
       </div>
       <h2>{tr('Weitere Exporte')}</h2>

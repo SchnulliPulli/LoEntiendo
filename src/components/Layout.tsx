@@ -1,10 +1,11 @@
 import { MicConsent } from './MicConsent';
 import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useLevel, useProgress, useT } from '../store';
+import { actions, useLevel, useProgress, useT } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
 import { Celebrations } from './Celebrations';
 import { NAV_GROUPS, TABBAR } from './nav';
+import { Tour } from './Tour';
 
 export function Layout() {
   const p = useProgress();
@@ -73,6 +74,7 @@ export function Layout() {
         <MicConsent />
       </div>
       <Celebrations />
+      {!p.settings.tourDone && loc.pathname !== '/datenschutz' && <Tour onDone={() => actions.setSettings({ tourDone: true })} />}
     </div>
   );
 }

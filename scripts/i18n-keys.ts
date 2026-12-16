@@ -7,6 +7,7 @@ import { ACHIEVEMENTS } from '../src/lib/achievements';
 import { LEVEL_INFO } from '../src/types';
 import { CURRICULUM } from '../src/content/curriculum';
 import { GAMES } from '../src/games';
+import { STEPS } from '../src/components/tourSteps';
 
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.tsx?$/.test(f) && !/\.test\./.test(f) ? [p] : []; });
 export function sourceKeys(root = 'src'): Set<string> {
@@ -27,6 +28,7 @@ export function dataKeys(): Set<string> {
   ACHIEVEMENTS.forEach((a) => { k.add(a.title); k.add(a.desc); });
   CURRICULUM.forEach((c) => k.add(c.area));
   GAMES.forEach((g) => { k.add(g.title); k.add(g.desc); k.add(g.area); });
+  STEPS.forEach((s) => { k.add(s.title); k.add(s.body); });
   return k;
 }
 if (process.argv[2] === 'missing') {

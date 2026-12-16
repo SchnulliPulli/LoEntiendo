@@ -191,6 +191,8 @@ export interface Settings {
   localVoices: boolean; // nur auf dem Gerät erzeugte Stimmen verwenden
   /** Sprache der Oberfläche und der Aufgabenstellungen */
   uiLang: 'de' | 'es';
+  /** App-Tour beim ersten Öffnen gesehen */
+  tourDone: boolean;
 }
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)

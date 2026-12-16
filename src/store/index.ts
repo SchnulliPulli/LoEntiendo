@@ -10,7 +10,7 @@ import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type
 const KEY = 'loentiendo:v1';
 
 export const defaultSettings: Settings = {
-  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', sounds: true, buddy: true, learnerName: '', jokes: 'adult', micConsent: false, localVoices: false, uiLang: 'de',
+  dialect: 'es-ES', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', sounds: true, buddy: true, learnerName: '', jokes: 'adult', micConsent: false, localVoices: false, uiLang: 'de', tourDone: false,
 };
 
 const fresh = (): ProgressState => ({

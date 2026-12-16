@@ -19,6 +19,7 @@ export default function Settings() {
         </div>
         <small className="muted">{tr('Menüs, Aufgabenstellungen und Rückmeldungen auf Spanisch – volle Immersion. Grammatik-Erklärungen und Übersetzungsaufgaben bleiben auf Deutsch.')}</small>
       </div>
+      <div className="row" style={{ marginTop: '.5rem' }}><button type="button" className="btn" onClick={() => { actions.setSettings({ tourDone: false }); window.scrollTo(0, 0); }}>🧭 {tr('App-Tour erneut starten')}</button></div>
       <h2>{tr('Darstellung')}</h2>
       <div className="card form">
         <label>{tr('Stil')}

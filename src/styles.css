@@ -707,3 +707,30 @@ a.ua-row:hover{background:var(--surface-2)}
   .tabbar span[aria-hidden]{font-size:1.25rem}
   .tabbar a,.tabbar button{font-size:.64rem}
 }
+/* ---------- App-Tour ---------- */
+.tour{position:fixed;inset:0;z-index:100}
+.tour-dim{position:fixed;inset:0;background:rgba(20,14,16,.62);animation:fadeIn .2s}
+.tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--brand),0 0 0 9999px rgba(20,14,16,.62);transition:all .28s cubic-bezier(.3,1.2,.5,1);pointer-events:none;animation:tourPulse 1.6s ease-in-out infinite}
+@keyframes tourPulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 55%,transparent),0 0 0 9999px rgba(20,14,16,.62)}}
+@keyframes fadeIn{from{opacity:0}}
+.tour-card{position:fixed;background:var(--surface);color:var(--ink);border-radius:20px;padding:1rem 1.1rem .85rem;box-shadow:var(--shadow-lg);border:2px solid var(--ink);animation:bubbleIn .3s cubic-bezier(.2,1.4,.4,1)}
+.tour-card.center{left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 24px));text-align:center;animation:fadeIn .25s}
+.tour-card h3{margin:.1rem 0 .35rem;font-size:1.15rem}
+.tour-card p{margin:.2rem 0 .5rem;line-height:1.45;font-size:.95rem}
+.tour-lola{display:flex;justify-content:center;margin:-.2rem 0 .1rem}
+.tour-count{font-size:.72rem!important;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0!important}
+.tour-seg{margin:.3rem 0 .4rem}
+.tour-levels{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.3rem 0 .4rem}
+.tour-levels .chip{min-width:3rem;font-weight:800}
+.tour-store{text-align:left;background:color-mix(in srgb,#f5b301 14%,var(--surface));border:1px solid color-mix(in srgb,#f5b301 45%,var(--line));border-radius:12px;padding:.5rem .7rem;margin:.3rem 0 .4rem;font-size:.88rem}
+.tour-store ul{margin:0;padding-left:1.1rem}.tour-store li{margin:.2rem 0}
+.tour-dots{display:flex;gap:5px;justify-content:center;margin:.55rem 0 .6rem}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .2s}
+.tour-dots i.done{background:color-mix(in srgb,var(--brand) 45%,var(--line))}.tour-dots i.on{background:var(--brand);width:20px;border-radius:4px}
+.tour-actions{display:flex;gap:.4rem;justify-content:flex-end;align-items:center}
+.tour-actions .ghost{margin-right:auto}
+.btn.small{padding:.4rem .8rem;font-size:.88rem;min-height:36px}
+.tour .btn.primary{width:auto!important}
+.linkish{background:none;border:0;color:var(--brand);font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:underline;padding:.2rem}
+.store-note{display:flex;gap:.6rem;align-items:center;font-size:.88rem;background:color-mix(in srgb,#f5b301 12%,var(--surface));border-color:color-mix(in srgb,#f5b301 45%,var(--line))}
+.store-note span:first-child{font-size:1.4rem}.store-note p{margin:0;flex:1}.store-note .row{gap:.3rem;flex-wrap:nowrap}
