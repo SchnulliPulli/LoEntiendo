@@ -17,7 +17,7 @@ export function GamesHub() {
         <span className="cta-body"><small>Spiel des Tages</small><b>{day.title}</b><small>{day.desc}</small></span>
         <span className="cta-go">▶</span>
       </Link>
-      <div className="tabs">{(['Alle', 'Wortschatz', 'Grammatik', 'Hören'] as const).map((a) => <button key={a} className={area === a ? 'on' : ''} onClick={() => setArea(a)}>{a}</button>)}</div>
+      <div className="tabs">{(['Alle', 'Wortschatz', 'Grammatik', 'Rechtschreibung', 'Hören'] as const).map((a) => <button key={a} className={area === a ? 'on' : ''} onClick={() => setArea(a)}>{a}</button>)}</div>
       <div className="game-grid">
         {list.map((g) => {
           const s = p.games?.[g.id];

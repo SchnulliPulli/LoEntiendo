@@ -560,3 +560,38 @@ a.ua-row:hover{background:var(--surface-2)}
 [data-theme=dark] .accent-fix{background:#3a3115;color:#f5dd9a;border-color:#6b5a20}
 .page-load{display:grid;place-items:center;min-height:40vh}.page-load i{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);animation:bootspin .8s linear infinite}
 @keyframes bootspin{to{transform:rotate(360deg)}}
+/* Verbentrainer v2 */
+.tense-pick summary{cursor:pointer;list-style:none}.tense-pick summary::-webkit-details-marker{display:none}
+.tense-pick .tabs{margin:.3rem 0 .5rem}.tense-pick .tabs button{padding:.3rem .7rem;font-size:.88rem}
+.mood-name{margin:.6rem 0 0;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tabs .lvl{font-size:.68rem;opacity:.65;font-weight:700}.tabs .pct{font-size:.68rem;color:var(--good)}.tabs button.on .pct{color:inherit}
+.tense-tag{display:flex;gap:.4rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:.2rem 0}
+.verb-fb p{margin:.3rem 0}.verb-fb.ok{color:var(--ok)}.verb-fb.almost{color:var(--gold)}.verb-fb.bad{color:var(--bad)}
+.verb-fb .accent-fix{color:#5a4300}
+.conj-row{display:grid;grid-template-columns:minmax(6rem,9rem) 1fr;gap:.5rem;align-items:center;margin:.35rem 0}.conj-sol{grid-column:2;color:var(--bad)}
+.conj-p{color:var(--muted);font-size:.92rem}
+
+/* Spiele: Tilde, Diktat */
+.syl-row{display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;margin:.5rem 0}
+.syl{font:inherit;font-size:1.6rem;font-weight:800;min-width:56px;min-height:56px;padding:.3rem .7rem;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);cursor:pointer}
+.syl:hover{background:var(--surface-2);border-color:var(--info)}
+.options.two{flex-direction:row}.options.two .opt{flex:1;text-align:center;font-size:1.15rem}
+.dict-res{font-size:1.1rem;line-height:1.6;margin:.6rem 0}.dict-res .ok{color:var(--ok)}.dict-res .bad{color:var(--bad);text-decoration:underline}.dict-res .acc{color:#b58100;text-decoration:underline wavy}
+/* Schreiben: Textprüfer */
+.char-bar{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}.char-bar .chip{min-width:40px;font-size:1.05rem;justify-content:center}
+.tc-preview{white-space:pre-wrap;line-height:1.7;background:var(--surface-2);border-radius:12px;padding:.7rem .9rem}
+.tc-preview mark{background:color-mix(in srgb,var(--bad) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px;text-decoration:underline wavy var(--bad)}
+.tc-preview mark.hint{background:color-mix(in srgb,#e0a400 22%,transparent);text-decoration-color:#e0a400}
+.tc-list{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-direction:column;gap:.5rem}
+.tc-list li{border-left:4px solid var(--bad);padding:.35rem .6rem;background:var(--surface);border-radius:0 10px 10px 0}
+.tc-list li.hint{border-color:#e0a400}.tc-list .tag{font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--muted)}
+.tc-list s{color:var(--bad)}.tc-list .chip{margin-left:.4rem;min-height:30px}
+/* Lesen / Hören / Sprechen */
+.reading p.reading-now{background:color-mix(in srgb,var(--info) 14%,transparent);border-radius:8px;box-shadow:0 0 0 6px color-mix(in srgb,var(--info) 14%,transparent)}
+.reading p{cursor:default;transition:background .3s}
+.read-tools{flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .7rem}
+.transcript p:first-child{font-size:1.05rem;line-height:1.6}
+.tongue{font-size:1.3rem;font-weight:700;line-height:1.45;margin:.6rem 0}
+.chip.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}.chip:disabled{opacity:.6;cursor:default}
+.tabs.small button{padding:.25rem .75rem;font-size:.88rem;min-height:36px}
+.tense-pick .tabs{flex-wrap:wrap!important;overflow:visible!important}.tense-pick summary .chip{margin-left:.3rem;min-height:30px;font-size:.82rem}

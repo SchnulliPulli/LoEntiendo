@@ -35,7 +35,7 @@ Größere Listen: CSV → JSON konvertieren (Skript folgt) und per `import` einb
 Eigene **Audiodateien**: in `public/audio/` ablegen und bei `listen`-Übungen `audio: './audio/datei.mp3'` setzen.
 
 ## Qualitätsregeln
-- Eindeutige IDs (Präfix: Lektion/Thema), Lösungen mit allen gültigen Varianten (Akzente werden standardmäßig tolerant geprüft).
+- Eindeutige IDs (Präfix: Lektion/Thema), Lösungen mit allen gültigen Varianten (Akzente werden bis A2 tolerant geprüft, ab B1 streng – `strictAccentsFor` im Store; Korrektur mit Begründung aus `src/lib/accent.ts`).
 - Erklärungen auf Deutsch, Beispiele auf Spanisch mit deutscher Übersetzung.
 - Region/Register markieren (`region: 'LA'`, `register: 'coloquial'`).
 
@@ -58,7 +58,7 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 
 ## Spiele, Nachschlagen, Tipps
 
-- **Spiele** (`src/games/`): 12 Lernspiele (`index.ts` = Liste). Wortquellen kommen automatisch aus Wortschatz und Grammatik (`pool.ts`) – neue Inhalte erscheinen also auch in den Spielen. Rekorde stehen in `ProgressState.games`.
+- **Spiele** (`src/games/`): 18 Lernspiele (`more.tsx`: Tilde-Jagd, ser/estar, por/para, falsche Freunde, Zeiten-Detektiv, Diktat – Sätze dort selbst geschrieben) (`index.ts` = Liste). Wortquellen kommen automatisch aus Wortschatz und Grammatik (`pool.ts`) – neue Inhalte erscheinen also auch in den Spielen. Rekorde stehen in `ProgressState.games`.
 - **Nachschlagen** (`/nachschlagen`): Spickzettel in `src/content/reference.ts`, alle Grammatikthemen, Konjugator (`src/content/conjugate.ts`, getestet in `conjugate.test.ts`).
 - **Tipps in Übungen:** gestuft automatisch erzeugt (Regel des Themas → konkreter Hinweis → 50:50). Eigener Tipp pro Lücke über `hint` in der Übung.
 - **📖 in Übungen:** öffnet die Grammatik der aktuellen Lektion bzw. des Themas (über `grammarIds`) und eine Suche über alles.
@@ -72,3 +72,9 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 - **Witze** (`content/jokes.ts`): Aufbau + Pointe (es/de) + optionale Sprachnotiz. `tag`: tonto, gramatica (harmlos), morbido, picante (nur bei Einstellung „Frech (ab 18)“). Eigene Witze bzw. verbreitete Volkswitze, keine Verlagsinhalte.
 - **Pfeile** (← → ↑ ↓ ↔ ⇒ …) kommen aus der Mini-Schrift `src/assets/arrows.woff2` (per `unicode-range`), damit sie überall groß und gleich aussehen. Neu erzeugen: `python3 scripts/make-arrow-font.py`.
 - **Datenschutz** (`pages/Privacy.tsx`, Route `/datenschutz`): Angaben zur verantwortlichen Person in `src/content/legal.ts` eintragen (leere Felder werden auf der Seite gelb markiert). Vor der ersten Spracherkennung holt `lib/consent.ts` eine Einwilligung ein; „Nur Stimmen auf dem Gerät“ (`settings.localVoices`) nutzt ausschließlich lokale Stimmen.
+
+## Akzente, Verbtrainer, Fertigkeiten
+- **Akzent-Engine** `src/lib/accent.ts`: Silben, Betonung, Tilde-Begründung (`tildeReason`), Plural/Enklitika (`pluralize`, `attach`). Grammatik: `b1-acentuacion` und `a2-acentos-verbos`, Spickzettel `ref-acentos`.
+- **Textprüfer** `src/lib/textcheck.ts` (offline): Wörterbuch aus Wortschatz, Lesetexten, Grammatikbeispielen und allen Verbformen; Regeln für Fragewörter, está, mí, al/del, ¿¡, Monate/Wochentage, RAE-2010-Tilden. `sure: false` = nur Hinweis. Neue Regeln immer mit Test in `textcheck.test.ts`.
+- **Zeiten** `src/content/tenses.ts`: alle 20 Zeiten/Modi (Indikativ, Subjuntivo inkl. -ra/-se und Futur, Imperativ bejaht/verneint, Gerundio, Participio) mit Niveau. Verbtrainer und Konjugator nutzen diese Liste.
+- **Fertigkeiten**: Hören (Training, Hörtexte aus den Lesetexten mit Tempo, Minimalpaare), Lesen (Vorlesen mit Markierung, Lesetempo, Lückentext, Glossar → Vokabeltrainer), Sprechen (Shadowing, Monolog mit Live-Transkript, Zungenbrecher), Schreiben (freies Schreiben, Entwurf-Autosave, Prüfungstimer, Textprüfer, Konnektoren-Statistik).

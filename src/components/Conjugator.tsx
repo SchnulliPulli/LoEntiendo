@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { conjugateAll, gerundio, imperativo } from '../content/conjugate';
+import { gerundio } from '../content/conjugate';
+import { IMP_PERSONS, TENSES, impAfirmativo, impNegativo, type Mood } from '../content/tenses';
 import { GROUP_LABEL, PERSONS, VERBS, makeVerb } from '../content/verbs';
 import { stripAccents } from '../lib/normalize';
 import { SpeakButton } from './SpeakButton';
 
 const P = PERSONS.map((p) => p.split('/')[0]);
 
-/** Konjugationstabellen eines Verbs */
+/** Konjugationstabellen eines Verbs (alle Modi und Zeiten) */
 export function VerbTables({ inf, compact }: { inf: string; compact?: boolean }) {
   const v = makeVerb(inf);
-  const [mood, setMood] = useState<'Indicativo' | 'Subjuntivo' | 'Zusammengesetzt' | 'Imperativo'>('Indicativo');
+  const [mood, setMood] = useState<Mood>('Indicativo');
   if (!v) return <p className="muted">„{inf}“ ist kein spanischer Infinitiv (-ar, -er, -ir).</p>;
-  const tables = conjugateAll(v).filter((t) => t.mood === mood);
-  const imp = imperativo(v);
+  const tables = TENSES.filter((t) => t.mood === mood && !t.single && t.mood !== 'Imperativo');
+  const aff = impAfirmativo(v), neg = impNegativo(v);
   return (
     <div className="conj">
       <div className="conj-head">
@@ -20,16 +21,15 @@ export function VerbTables({ inf, compact }: { inf: string; compact?: boolean })
         <span className="muted">{v.de}{v.de && ' · '}{GROUP_LABEL[v.group]} · Gerundio <b>{gerundio(v)}</b> · Partizip <b>{v.part}</b></span>
       </div>
       {v.note && <p className="muted small">ℹ️ {v.note}</p>}
-      <div className={`tabs ${compact ? 'small-tabs' : ''}`}>{(['Indicativo', 'Subjuntivo', 'Zusammengesetzt', 'Imperativo'] as const).map((m) => <button key={m} className={mood === m ? 'on' : ''} onClick={() => setMood(m)}>{m}</button>)}</div>
+      <div className={`tabs ${compact ? 'small-tabs' : ''}`}>{(['Indicativo', 'Subjuntivo', 'Imperativo'] as const).map((m) => <button key={m} className={mood === m ? 'on' : ''} onClick={() => setMood(m)}>{m}</button>)}</div>
       {mood === 'Imperativo' ? (
-        imp ? <table className="conj-t"><thead><tr><th></th><th>bejaht</th><th>verneint</th></tr></thead><tbody>{imp.map(([p, a, n]) => <tr key={p}><td className="muted">{p}</td><td><b>{a}</b></td><td>{n}</td></tr>)}</tbody></table>
-          : <p className="muted">Reflexive Verben: Pronomen wird angehängt (levántate, no te levantes) – siehe Spickzettel Imperativ.</p>
+        <table className="conj-t"><thead><tr><th></th><th>bejaht</th><th>verneint</th></tr></thead><tbody>{[1, 2, 3, 4, 5].map((i) => <tr key={i}><td className="muted">{IMP_PERSONS[i]}</td><td><b>{aff[i]}</b> <SpeakButton text={aff[i]} /></td><td>{neg[i]}</td></tr>)}</tbody></table>
       ) : (
         <div className="conj-grid">
           {tables.map((t) => (
-            <div key={t.name} className="conj-card">
-              <p className="conj-name">{t.name} <span className="badge alt">{t.level}</span></p>
-              <table className="conj-t"><tbody>{t.forms.map((f, i) => <tr key={i}><td className="muted">{P[i]}</td><td><b>{f}</b></td></tr>)}</tbody></table>
+            <div key={t.id} className="conj-card">
+              <p className="conj-name">{t.label} <span className="badge alt">{t.level}</span></p>
+              <table className="conj-t"><tbody>{t.forms(v).map((f, i) => <tr key={i}><td className="muted">{P[i]}</td><td><b>{f.join(' / ')}</b></td></tr>)}</tbody></table>
             </div>
           ))}
         </div>
