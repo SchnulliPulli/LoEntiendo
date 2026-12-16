@@ -45,7 +45,7 @@ function Training() {
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const pool = useMemo(() => buildListening(lvl), [lvl]);
   const set = useMemo(() => shuffle(pool).slice(0, 8), [pool, run]);
-  if (run !== null && !res) return <ExercisePlayer key={run} exercises={set} onFinish={({ correct, total }) => { const xp = Math.round(correct * 5) + 3; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
+  if (run !== null && !res) return <ExercisePlayer key={run} source="Hören" exercises={set} onFinish={({ correct, total }) => { const xp = Math.round(correct * 5) + 3; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
   if (res) return <Result {...res} backTo="/hoeren" backLabel="Zurück" onRetry={() => { setRes(null); setRun((run ?? 0) + 1); }} />;
   return (
     <>
@@ -78,7 +78,7 @@ function Texts() {
 
   if (cur) {
     if (res) return <Result {...res} backTo="/hoeren" backLabel="Weitere Texte" onRetry={() => { setRes(null); setQuiz(false); }} />;
-    if (quiz) return <ExercisePlayer exercises={cur.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 7) + 4; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
+    if (quiz) return <ExercisePlayer source="Hören" exercises={cur.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 7) + 4; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
     return (
       <>
         <p><button className="chip" onClick={() => { halt(); setCur(null); }}>{tr('← Texte')}</button></p>

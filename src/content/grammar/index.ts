@@ -34,9 +34,12 @@ import { conectores, estiloIndirecto, impersonal, perifrasis, relativos, sentimi
 import { cambio, conectoresB2, futPerf, pasiva, serEstarAv, subjImp, subjPerf, subordinadas } from './b2';
 import { concesivas, formal, gerPart, leismo, loNeutro, matices, nominal, perifC1 } from './c1';
 import { epist, ironia, literario, modismos, retorica } from './c2';
+import { causales, estiloIndAv, futProb, seAccidental } from './b2-mas';
+import { condAlt, marcadores, relAv } from './c1-mas';
+import { reduplicativas, regimen } from './c2-mas';
 
 /** Neue Grammatikthemen: Datei anlegen, hier eintragen – id muss in curriculum.ts stehen. */
-const BASE: GrammarTopic[] = [a1au, a1art, a1, a1set, a1pd, a1neg, a1gus, a1pi, a1rf, a1pre, a1num, a1pp, a1sp, a1mm, a1lc, a1po, a1qc, a1hf, a2, indefinido, indefinidoIrr, imperfecto, indefVsImp, gerundio, tiempo, comparativos, pronombres, porPara, futuro, cortesia, imperativo, posicion, salud, opinion, acentosVerbos, b1a, b1b, b1imp, pronombresComb, indSubjOpinion, subjDeseos, subjConectores, futuroSimple, condicional, pluscuamperfecto, acentuacion, perifrasis, conectores, siCondiciones, impersonal, estiloIndirecto, sentimiento, relativos, valoraciones, verbosPrep, b2, subjImp, subjPerf, subordinadas, pasiva, futPerf, conectoresB2, serEstarAv, cambio, matices, concesivas, perifC1, nominal, formal, loNeutro, gerPart, leismo, c2, epist, literario, modismos, ironia, retorica];
+const BASE: GrammarTopic[] = [a1au, a1art, a1, a1set, a1pd, a1neg, a1gus, a1pi, a1rf, a1pre, a1num, a1pp, a1sp, a1mm, a1lc, a1po, a1qc, a1hf, a2, indefinido, indefinidoIrr, imperfecto, indefVsImp, gerundio, tiempo, comparativos, pronombres, porPara, futuro, cortesia, imperativo, posicion, salud, opinion, acentosVerbos, b1a, b1b, b1imp, pronombresComb, indSubjOpinion, subjDeseos, subjConectores, futuroSimple, condicional, pluscuamperfecto, acentuacion, perifrasis, conectores, siCondiciones, impersonal, estiloIndirecto, sentimiento, relativos, valoraciones, verbosPrep, b2, subjImp, subjPerf, subordinadas, pasiva, futPerf, conectoresB2, serEstarAv, cambio, seAccidental, causales, estiloIndAv, futProb, matices, concesivas, perifC1, nominal, formal, loNeutro, gerPart, leismo, condAlt, relAv, marcadores, c2, epist, literario, modismos, ironia, retorica, reduplicativas, regimen];
 /** Zusatzübungen (extra.ts) werden an die Themen angehängt */
 export const GRAMMAR: GrammarTopic[] = BASE.map((g) => (EXTRA[g.id] ? { ...g, exercises: [...g.exercises, ...EXTRA[g.id]] } : g));
 export const grammarById = (id: string) => GRAMMAR.find((g) => g.id === id);

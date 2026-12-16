@@ -101,3 +101,14 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 ## Lola lugt herein
 
 `src/components/LolaPeek.tsx`, Texte in `src/content/peek.ts` (Pools je Seite: verben, grammatik, kurs, spiele, vokabeln …, dazu idle, combo, struggle). Lola schaut von links, rechts oder kopfüber von oben herein: nach Seitenwechseln (40 %), nach 40 s Inaktivität, bei 5er/10er-Combos und nach zwei Fehlern in Folge (`lolaPeek('combo' | 'struggle')`). Mindestabstand 55 s, nie über offenen Dialogen, nur im verspielten Stil; abschaltbar in den Einstellungen (`settings.lolaPeek`).
+
+## Fehlertraining & Zufallstraining
+
+- **Fehlertraining (`/fehler`)**: Jede falsch beantwortete Aufgabe (ExercisePlayer, Vokabel- und Verbtrainer) landet als Kopie in `progress.mistakes` (`logMistake`). Zweimal hintereinander richtig → `healed` (`healStep`). Einstufungstest: `track={false}`. Seiten geben über `source` die Herkunft an; `vocab:`/`verb:`-ids werden automatisch „Vokabeln“/„Verben“ zugeordnet. Höchstens 400 Einträge, Sync führt pro Eintrag den neueren Stand zusammen.
+- **Generator (`src/lib/generate.ts`)**: `vocabExercise` (6 Aufgabentypen pro Wort), `verbExercise`/`randomVerbExercise` (alle Zeiten bis zum Niveau), `mixSet` (gemischte Runde aus handgeschriebenen + generierten Aufgaben). Kürzlich gesehene ids (300, `loentiendo:recent`) kommen nach hinten.
+- **Zufallstraining (`/mix`)**: Endlosrunden à 12 Aufgaben, Filter Niveau/Bereich, optional niedrigere Niveaus zur Wiederholung.
+- Vokabeltrainer: Standard „alle Einheiten“, Aufgabentyp pro Wort zufällig, Wortauswahl mit „frisch zuerst“; Grammatikübungen werden pro Durchgang gemischt.
+
+## Wortschatz-Erweiterung
+
+`src/content/vocab/more.ts` ergänzt B1–C2 mit eigenen id-Präfixen (`b1x`, `b2y` …), damit bestehende SRS-Stände gültig bleiben. Wörter, die es (normalisiert, ohne Artikel) schon gibt, werden in `vocab/index.ts` automatisch übersprungen.

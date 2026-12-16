@@ -35,11 +35,14 @@ export default function Dashboard() {
   const [n, setN] = useState(0);
   const [joking, setJoking] = useState(false);
   const line = useMemo(() => (n > 0 ? buddyLine('facts') : goalPct >= 1 ? buddyLine('goal') : atRisk ? buddyLine('risk') : greetLine(p.settings.learnerName)), [n, goalPct >= 1, atRisk]);
+  const openMistakes = Object.values(p.mistakes).filter((m) => !m.healed).length;
   const quick = [
     { to: '/vokabeltrainer', icon: '🃏', label: t('Vokabeln'), sub: due ? t('{n} fällig', { n: due }) : t('alles erledigt'), hot: due > 0 },
     { to: `/spiele/${game.id}`, icon: game.icon, label: game.title, sub: t('Spiel des Tages') },
     { to: '/verbentrainer', icon: '🔁', label: t('Verben'), sub: t('Konjugation') },
-    { to: '/nachschlagen', icon: '🔍', label: t('Nachschlagen'), sub: t('Grammatik & Verben') },
+    openMistakes > 0
+      ? { to: '/fehler', icon: '🩹', label: t('Fehlertraining'), sub: t('{n} offen', { n: openMistakes }), hot: true }
+      : { to: '/mix', icon: '🎲', label: t('Zufallstraining'), sub: t('Endlos aus allen Pools') },
   ];
   return (
     <>

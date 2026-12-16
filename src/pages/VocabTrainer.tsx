@@ -10,12 +10,12 @@ import { speak } from '../lib/speech';
 import { actions, strictAccentsFor, useLevel, useProgress } from '../store';
 import type { Level, VocabItem } from '../types';
 import { tr } from '../lib/i18n';
+import { freshFirst, germanAnswers, remember, vocabExercise } from '../lib/generate';
 
 type Mode = 'flash' | 'type' | 'choice' | 'listen' | 'mixed';
 type Dir = 'es-de' | 'de-es' | 'both';
 type Scope = 'smart' | 'new' | 'weak' | 'all';
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-const germanAnswers = (de: string) => [...new Set(clean(de).split(/\s*[;,/]\s*/).map((x) => x.trim()).filter(Boolean).concat(clean(de)))];
 
 interface Item { v: VocabItem; mode: Exclude<Mode, 'mixed'>; dir: 'es-de' | 'de-es'; retry?: boolean }
 
@@ -23,7 +23,7 @@ export default function VocabTrainer() {
   const p = useProgress();
   const mine = useLevel();
   const [lvl, setLvl] = useState<Level | 'all'>(mine);
-  const [unit, setUnit] = useState<number | 'all'>(p.settings.courseUnit ?? 'all');
+  const [unit, setUnit] = useState<number | 'all'>('all');
   const [topic, setTopic] = useState('all');
   const [mode, setMode] = useState<Mode>('mixed');
   const [dir, setDir] = useState<Dir>('both');
@@ -46,18 +46,21 @@ export default function VocabTrainer() {
   const build = () => {
     const now = Date.now();
     let pool: VocabItem[];
-    if (scope === 'new') pool = shuffle(sel.filter((v) => !p.cards[v.id]));
+    const fresh = (xs: VocabItem[]) => freshFirst(xs, (v) => `vocab:${v.id}`);
+    if (scope === 'new') pool = fresh(sel.filter((v) => !p.cards[v.id]));
     else if (scope === 'weak') pool = sel.filter((v) => (p.cards[v.id]?.lapses ?? 0) > 0).sort((a, b) => p.cards[b.id].lapses - p.cards[a.id].lapses);
-    else if (scope === 'all') pool = shuffle(sel);
+    else if (scope === 'all') pool = fresh(sel);
     else {
       const due = sel.filter((v) => p.cards[v.id] && p.cards[v.id].due <= now).sort((a, b) => p.cards[a.id].due - p.cards[b.id].due);
-      const fresh = shuffle(sel.filter((v) => !p.cards[v.id])).slice(0, Math.max(5, Math.ceil(size / 3)));
-      pool = [...due, ...fresh];
+      const nw = fresh(sel.filter((v) => !p.cards[v.id])).slice(0, Math.max(5, Math.ceil(size / 3)));
+      // fällige zuerst, Rest mit zufälligen schon bekannten Wörtern auffüllen
+      pool = [...due, ...nw, ...fresh(sel.filter((v) => p.cards[v.id] && p.cards[v.id].due > now))];
     }
     pool = pool.slice(0, size);
+    remember(pool.map((v) => `vocab:${v.id}`));
     const modes: Exclude<Mode, 'mixed'>[] = ['flash', 'type', 'choice', 'listen'];
-    const items: Item[] = pool.map((v, i) => {
-      let m: Exclude<Mode, 'mixed'> = mode === 'mixed' ? modes[i % 4] : mode;
+    const items: Item[] = pool.map((v) => {
+      let m: Exclude<Mode, 'mixed'> = mode === 'mixed' ? modes[Math.floor(Math.random() * modes.length)] : mode;
       if (m === 'choice' && sel.length < 4) m = 'flash';
       const d = dir === 'both' ? (Math.random() < 0.5 ? 'es-de' : 'de-es') : dir;
       return { v, mode: m, dir: m === 'listen' ? 'es-de' : d };
@@ -124,7 +127,11 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
   /** result: Note 0..3; beim ersten Versuch → SRS, bei Fehlern wird das Wort ans Ende gehängt */
   const done = (grade: Grade) => {
     const ok = grade >= 2;
-    if (!it.retry) actions.gradeCard(it.v.id, grade);
+    if (!it.retry) {
+      actions.gradeCard(it.v.id, grade);
+      if (grade === 0) actions.logMistake(vocabExercise(it.v, pool), 'Vokabeln');
+      else if (ok) actions.healStep(`vocab:${it.v.id}`);
+    }
     const xp = ok ? 2 : 0;
     if (xp) actions.addXp(xp, 'vocab');
     setStat((s) => ({ ok: s.ok + (ok && !it.retry ? 1 : 0), total: s.total + (it.retry ? 0 : 1), xp: s.xp + xp }));

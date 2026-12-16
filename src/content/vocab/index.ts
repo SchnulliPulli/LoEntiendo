@@ -14,6 +14,7 @@ import kursA1 from './a1-kurs.json';
 import kursA2 from './a2-kurs.json';
 import { ADVANCED_VOCAB } from './advanced';
 import { B1_VOCAB } from './b1';
+import { MORE_VOCAB } from './more';
 
 /** Importierter Kurswortschatz (scripts/import-vocab.ts) */
 export const KURS_VOCAB = [...(kursA1 as VocabItem[]), ...(kursA2 as VocabItem[])];
@@ -65,7 +66,11 @@ const SAMPLE: VocabItem[] = [
   ]),
 ];
 
-export const VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, ...SAMPLE];
+const BASE_VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, ...SAMPLE];
+const key = (es: string) => es.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)|,.*$/g, '').replace(/^(el|la|los|las|el\/la) /, '').trim();
+const known = new Set(BASE_VOCAB.map((v) => key(v.es)));
+/** Erweiterung ohne Dubletten (Wörter, die es schon gibt, werden übersprungen) */
+export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es)))];
 
 /** Verfügbare Kurs-Einheiten je Niveau */
 export const unitsOf = (level: Level) => [...new Set(VOCAB.filter((v) => v.level === level).flatMap((v) => v.units ?? []))].sort((a, b) => a - b);

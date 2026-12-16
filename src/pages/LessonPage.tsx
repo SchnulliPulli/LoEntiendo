@@ -30,7 +30,7 @@ export default function LessonPage() {
               )}
             </div>
           ) : null}
-          <ExercisePlayer key={run} exercises={lesson.exercises} grammarIds={lesson.grammarIds} onFinish={({ correct, total }) => {
+          <ExercisePlayer key={run} source="Lektion" exercises={lesson.exercises} grammarIds={lesson.grammarIds} onFinish={({ correct, total }) => {
             const xp = Math.round(correct * 5) + 5;
             actions.addXp(xp, 'grammar'); actions.finishLesson(lesson.id, correct / total);
             actions.learnCards(vocab.map((v) => v.id));

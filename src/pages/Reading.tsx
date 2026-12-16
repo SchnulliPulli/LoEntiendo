@@ -86,8 +86,8 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
   });
 
   if (res) return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><Result {...res} backTo="/lesen" backLabel="Weitere Texte" onRetry={() => { setRes(null); }} /></>;
-  if (mode === 'quiz') return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><ExercisePlayer exercises={r.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 6) + 4; actions.addXp(xp, 'reading'); actions.finishReading(r.id, correct / total); setRes({ correct, total, xp }); }} /></>;
-  if (mode === 'cloze') return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><ExercisePlayer exercises={shuffle(cloze).slice(0, 6)} onFinish={({ correct, total }) => { const xp = Math.round(correct * 4) + 2; actions.addXp(xp, 'reading'); setRes({ correct, total, xp }); }} /></>;
+  if (mode === 'quiz') return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><ExercisePlayer source="Lesen" exercises={r.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 6) + 4; actions.addXp(xp, 'reading'); actions.finishReading(r.id, correct / total); setRes({ correct, total, xp }); }} /></>;
+  if (mode === 'cloze') return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><ExercisePlayer source="Lesen" exercises={shuffle(cloze).slice(0, 6)} onFinish={({ correct, total }) => { const xp = Math.round(correct * 4) + 2; actions.addXp(xp, 'reading'); setRes({ correct, total, xp }); }} /></>;
 
   return (
     <>

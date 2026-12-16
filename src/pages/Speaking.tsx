@@ -33,7 +33,7 @@ export default function Speaking() {
   }, [lvl]);
   const set = useMemo(() => shuffle(pool).slice(0, 6), [pool, run]);
 
-  if (run !== null && !res) return <ExercisePlayer key={run} exercises={set} onFinish={({ correct, total }) => { const xp = Math.round(correct * 6) + 3; actions.addXp(xp, 'speaking'); setRes({ correct, total, xp }); }} />;
+  if (run !== null && !res) return <ExercisePlayer key={run} source="Sprechen" exercises={set} onFinish={({ correct, total }) => { const xp = Math.round(correct * 6) + 3; actions.addXp(xp, 'speaking'); setRes({ correct, total, xp }); }} />;
   if (res) return <Result {...res} backTo="/sprechen" backLabel="Zurück" onRetry={() => { setRes(null); setRun((run ?? 0) + 1); }} />;
   return (
     <>

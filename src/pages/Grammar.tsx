@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { shuffle } from '../lib/normalize';
 import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { GrammarBody } from '../components/GrammarBody';
@@ -54,6 +55,7 @@ export function GrammarTopicPage() {
   const [mode, setMode] = useState<'read' | 'practice'>('read');
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
+  const set = useMemo(() => (g ? shuffle(g.exercises) : []), [g, run]);
   useEffect(() => { setMode('read'); setRes(null); }, [id]);
   if (!g) return <p>{t('Thema nicht gefunden.')} <Link to="/grammatik">{t('Zurück')}</Link></p>;
   const related = (g.related ?? []).map(grammarById).filter((x) => !!x);
@@ -90,7 +92,7 @@ export function GrammarTopicPage() {
           {related.length > 0 && <><p className="eyebrow mt">{t('Verwandte Themen')}</p><div className="row chips">{related.map((r) => <Link key={r.id} className="chip" to={`/grammatik/${r.id}`}>{r.title} <small className="muted">{r.level}</small></Link>)}</div></>}
         </>
       ) : !res ? (
-        <ExercisePlayer key={run} exercises={g.exercises} grammarIds={[g.id]} onFinish={({ correct, total }) => {
+        <ExercisePlayer key={run} source="Grammatik" exercises={set} grammarIds={[g.id]} onFinish={({ correct, total }) => {
           const xp = Math.round(correct * 4) + 4; actions.addXp(xp, 'grammar'); actions.finishGrammar(g.id, correct / total); setRes({ correct, total, xp });
         }} />
       ) : (

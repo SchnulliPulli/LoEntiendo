@@ -26,7 +26,7 @@ export function buildVocabQuiz(items: VocabItem[], n = 10): Exercise[] {
   const ex: Exercise[] = [];
   const distract = (v: VocabItem, key: 'de' | 'es') => pick(items.filter((x) => x.id !== v.id && x[key] !== v[key]), 3).map((x) => clean(x[key]));
   pool.slice(0, n).forEach((v, i) => {
-    const kind = i % 4;
+    const kind = (i + Math.floor(Math.random() * 4)) % 4;
     if (kind === 0 && items.length >= 4) {
       const opts = shuffle([clean(v.de), ...distract(v, 'de')]);
       ex.push({ id: `vq-${v.id}-a`, type: 'choice', prompt: `Was bedeutet „${clean(v.es)}“?`, options: opts, answer: opts.indexOf(clean(v.de)) });

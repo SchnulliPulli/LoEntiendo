@@ -78,6 +78,10 @@ export const CURRICULUM: CurriculumEntry[] = [
   e('b2-conectores', 'B2', 'Konnektoren und Textgliederung', 'Register & Stil'),
   e('b2-ser-estar-avanzado', 'B2', 'ser/estar mit Adjektiven – Bedeutungswechsel', 'Verben'),
   e('b2-verbos-cambio', 'B2', 'Verben der Veränderung (ponerse, volverse, hacerse …)', 'Verben'),
+  e('b2-se-accidental', 'B2', 'Se accidental (se me olvidó, se le cayó)', 'Pronomen'),
+  e('b2-causales-consecutivas', 'B2', 'Grund und Folge (ya que, como, de modo que, tan … que)', 'Satzbau'),
+  e('b2-estilo-indirecto-avanzado', 'B2', 'Indirekte Rede mit Zeitverschiebung', 'Satzbau'),
+  e('b2-futuro-probabilidad', 'B2', 'Futur & Konditional der Vermutung', 'Verben'),
   // C1
   e('c1-subjuntivo-matices', 'C1', 'Subjuntivo vs. Indicativo: Nuancen', 'Modus'),
   e('c1-oraciones-concesivas', 'C1', 'Konzessivsätze (aunque, por más que, a pesar de que)', 'Satzbau'),
@@ -87,6 +91,9 @@ export const CURRICULUM: CurriculumEntry[] = [
   e('c1-lo-neutro', 'C1', 'Lo neutro & Hervorhebung (cleft sentences)', 'Satzbau'),
   e('c1-gerundio-participio', 'C1', 'Gerundio, Participio, absolute Konstruktionen', 'Verben'),
   e('c1-leismo-laismo', 'C1', 'Leísmo, laísmo, loísmo', 'Pronomen'),
+  e('c1-condicionales-alternativas', 'C1', 'Bedingungen ohne si (de + Inf., como + Subj., a no ser que)', 'Satzbau'),
+  e('c1-relativos-avanzados', 'C1', 'Relativsätze: cuyo, el cual, lo cual', 'Satzbau'),
+  e('c1-marcadores-discursivos', 'C1', 'Diskursmarker (o sea, de hecho, en cambio …)', 'Register & Stil'),
   // C2
   e('c2-modalidad-epistemica', 'C2', 'Epistemische Modalität & Hedging', 'Register & Stil'),
   e('c2-estilo-literario', 'C2', 'Literarischer Stil, Tempora in der Erzählung', 'Register & Stil'),
@@ -94,4 +101,6 @@ export const CURRICULUM: CurriculumEntry[] = [
   e('c2-modismos', 'C2', 'Redewendungen, Sprichwörter, Phraseologie', 'Sonstiges'),
   e('c2-ironia-pragmatica', 'C2', 'Ironie, Implikaturen, Pragmatik', 'Register & Stil'),
   e('c2-retorica', 'C2', 'Rhetorik und Argumentationsstrategien', 'Register & Stil'),
+  e('c2-subjuntivo-reduplicativo', 'C2', 'Pase lo que pase: reduplikative Strukturen', 'Modus'),
+  e('c2-preposiciones-regimen', 'C2', 'Verben mit fester Präposition, Dequeísmo', 'Verben'),
 ];

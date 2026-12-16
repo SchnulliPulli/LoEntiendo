@@ -5,7 +5,7 @@ import { ACHIEVEMENTS } from '../lib/achievements';
 import { celebrate } from '../lib/celebrate';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
 import { setUiLang, tr } from '../lib/i18n';
-import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry } from '../types';
+import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise } from '../types';
 
 const KEY = 'loentiendo:v1';
 
@@ -15,7 +15,7 @@ export const defaultSettings: Settings = {
 
 const fresh = (): ProgressState => ({
   version: 2, updatedAt: 0, xp: 0, streak: 0, bestStreak: 0, lastDay: null, dayXp: {}, cards: {},
-  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {}, dialogues: {}, chests: {},
+  lessons: {}, grammar: {}, reading: {}, writing: [], verbs: {}, achievements: {}, dayCount: {}, freezes: 0, games: {}, dialogues: {}, chests: {}, mistakes: {},
   skillXp: { grammar: 0, vocab: 0, listening: 0, reading: 0, speaking: 0, writing: 0 },
   settings: defaultSettings,
 });
@@ -23,7 +23,7 @@ const fresh = (): ProgressState => ({
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, mistakes: p.mistakes ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
@@ -155,6 +155,27 @@ export const actions = {
     actions.addXp(xp, 'grammar');
     set({ ...state, chests: { ...state.chests, [id]: Date.now() }, freezes: freeze ? state.freezes + 1 : state.freezes });
     return { xp, freeze };
+  },
+  /** Falsche Antwort ins Fehlertraining aufnehmen */
+  logMistake(ex: Exercise, src: string) {
+    const m = state.mistakes[ex.id];
+    const next = { ...state.mistakes, [ex.id]: { ex, src: m?.src ?? src, n: (m && !m.healed ? m.n : 0) + 1, ok: 0, at: Date.now() } };
+    // höchstens 400 offene Einträge – älteste fliegen raus
+    const keys = Object.keys(next);
+    if (keys.length > 400) keys.sort((a, b) => next[a].at - next[b].at).slice(0, keys.length - 400).forEach((k) => delete next[k]);
+    set({ ...state, mistakes: next });
+  },
+  /** Richtige Antwort auf einen offenen Fehler: nach 2× richtig gilt er als geheilt */
+  healStep(id: string): boolean {
+    const m = state.mistakes[id];
+    if (!m || m.healed) return false;
+    const ok = m.ok + 1, healed = ok >= 2 ? Date.now() : undefined;
+    set({ ...state, mistakes: { ...state.mistakes, [id]: { ...m, ok, at: Date.now(), healed } } });
+    return !!healed;
+  },
+  removeMistake(id: string) {
+    const m = state.mistakes[id]; if (!m) return;
+    set({ ...state, mistakes: { ...state.mistakes, [id]: { ...m, healed: Date.now(), at: Date.now() } } });
   },
   /** Übernimmt einen (zusammengeführten) Stand aus Sync/Import, ohne neuen Sync auszulösen. */
   applyRemote(next: ProgressState) { set(migrate(next), true); },

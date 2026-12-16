@@ -35,7 +35,7 @@ export default function Vocab() {
 
   const startQuiz = () => { setQuizRes(null); setQuiz(buildVocabQuiz(list, 10)); };
   if (quiz && !quizRes) return (<><p className="muted"><button className="chip" onClick={() => setQuiz(null)}>{tr('← Abbrechen')}</button></p>
-    <ExercisePlayer exercises={quiz} onFinish={({ correct, total }) => { const xp = Math.round(correct * 3) + 2; actions.addXp(xp, 'vocab'); setQuizRes({ correct, total, xp }); }} /></>);
+    <ExercisePlayer source="Vokabeln" exercises={quiz} onFinish={({ correct, total }) => { const xp = Math.round(correct * 3) + 2; actions.addXp(xp, 'vocab'); setQuizRes({ correct, total, xp }); }} /></>);
   if (quiz && quizRes) return <Result {...quizRes} backTo="/wortschatz" backLabel="Zum Wortschatz" onRetry={startQuiz} />;
   if (session) return <Review ids={session} onDone={() => setSession(null)} />;
   return (

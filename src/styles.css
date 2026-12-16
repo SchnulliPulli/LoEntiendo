@@ -825,3 +825,8 @@ a.ua-row:hover{background:var(--surface-2)}
 .lp-actions button{font:inherit;font-size:.75rem;font-weight:700;background:var(--surface-2);border:0;border-radius:999px;padding:.2rem .55rem;cursor:pointer;color:var(--ink);min-height:30px}
 @media(max-width:760px){.lola-peek.right{bottom:calc(6.2rem + env(safe-area-inset-bottom))}.lola-peek.left{bottom:calc(7rem + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.lola-peek .lp-lola,.lp-bubble{animation:none!important}}
+/* Fehlertraining */
+.mistake-list{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-direction:column;gap:.35rem}
+.mistake-list li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:.45rem .7rem}
+.mistake-list .ml-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.mistake-list .ml-meta{display:flex;gap:.4rem;align-items:center;flex-shrink:0}

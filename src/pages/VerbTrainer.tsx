@@ -11,6 +11,7 @@ import { sfx } from '../lib/sfx';
 import { actions, levelOf, strictAccentsFor, useProgress } from '../store';
 import { LEVELS } from '../types';
 import { tr } from '../lib/i18n';
+import { verbExercise } from '../lib/generate';
 
 type Mode = 'blitz' | 'table' | 'lookup';
 type Q = { v: Verb; t: TenseDef; person: number };
@@ -109,6 +110,8 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
     sfx(r === 'correct' ? 'correct' : r === 'almost' ? 'almost' : 'wrong');
     if (r === 'correct') setScore(score + 1);
     actions.gradeVerb(`${q.v.inf}|${q.t.id}`, r === 'correct');
+    if (r === 'wrong') actions.logMistake(verbExercise(q.v, q.t, q.person), 'Verben');
+    else if (r === 'correct') actions.healStep(`verb:${q.v.inf}|${q.t.id}|${q.person}`);
   };
   const next = () => { setI(i + 1); setVal(''); setRes(null); setTimeout(() => inp.current?.focus(), 50); };
   const slips = res ? answers.map((a) => accentSlips(val, a)).find((s) => s.length) ?? [] : [];
@@ -153,6 +156,7 @@ function Table({ pool, tenses }: { pool: Verb[]; tenses: TenseDef[] }) {
     sfx(ok ? 'correct' : 'wrong');
     actions.gradeVerb(`${v.inf}|${t.id}`, ok);
     if (ok) actions.addXp(6, 'grammar');
+    results.forEach((r, k) => { if (forms[k].length) { if (r === 'wrong') actions.logMistake(verbExercise(v, t, k), 'Verben'); else if (r === 'correct') actions.healStep(`verb:${v.inf}|${t.id}|${k}`); } });
   };
   return (
     <div className="card">

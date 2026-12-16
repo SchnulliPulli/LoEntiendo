@@ -4,7 +4,7 @@ import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
 import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
 import { grammarById } from '../content/grammar';
-import { useProgress, useStrictAccents, useT } from '../store';
+import { actions, useProgress, useStrictAccents, useT } from '../store';
 import { tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
 import { LookupPanel } from './LookupPanel';
@@ -22,6 +22,10 @@ interface Props {
   grammarIds?: string[];
   /** Keine Tipps/Grammatik (z. B. Einstufungstest) */
   noHelp?: boolean;
+  /** Herkunft für das Fehlertraining (z. B. „Grammatik“); ohne Angabe: „Übung“ */
+  source?: string;
+  /** Fehler nicht ins Fehlertraining übernehmen (Einstufungstest) */
+  track?: boolean;
 }
 
 interface Tip { text: string; fifty?: boolean }
@@ -52,7 +56,7 @@ type Submit = (res: AnswerResult, shown: string, slips?: Slip[]) => void;
 /** Akzentfehler gegenüber der passenden Lösung (auch wenn sie bei A1/A2 noch als richtig zählen) */
 const slipsFor = (input: string, answers: string[]): Slip[] => { for (const a of answers) { const s = accentSlips(input, a); if (s.length) return s; } return []; };
 
-export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp }: Props) {
+export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp, source = 'Übung', track = true }: Props) {
   const [i, setI] = useState(0);
   const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line; slips: Slip[] } | null>(null);
   const { settings } = useProgress();
@@ -95,6 +99,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     if (wrongRun.current === 2) lolaPeek('struggle');
     sfx(res);
     setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
+    if (track) { if (res === 'wrong') actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
     onAnswer?.(ex, res);
   };
   const next = () => {

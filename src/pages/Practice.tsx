@@ -8,7 +8,8 @@ export default function Practice() {
   const p = useProgress();
   const t = useT();
   const due = Object.values(p.cards).filter(isDue).length;
-  const badge: Record<string, string> = { '/vokabeltrainer': due ? t('{n} fällig', { n: due }) : '' };
+  const open = Object.values(p.mistakes).filter((m) => !m.healed).length;
+  const badge: Record<string, string> = { '/vokabeltrainer': due ? t('{n} fällig', { n: due }) : '', '/fehler': open ? t('{n} offen', { n: open }) : '' };
   return (
     <>
       <h1>{t('Üben')}</h1>

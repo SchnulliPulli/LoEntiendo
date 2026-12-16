@@ -196,6 +196,15 @@ export interface Settings {
   /** Lola lugt ab und zu vom Bildschirmrand herein */
   lolaPeek: boolean;
 }
+/** Ein falsch gelöster Inhalt fürs Fehlertraining (Übung als Schnappschuss, damit sie immer wieder spielbar ist) */
+export interface Mistake {
+  ex: Exercise;
+  src: string; // Herkunft, z. B. Grammatik, Lektion, Vokabeln, Verben
+  n: number; // wie oft falsch
+  ok: number; // richtig seit dem letzten Fehler (2 = geheilt)
+  at: number; // letzte Änderung
+  healed?: number; // Zeitpunkt der Heilung
+}
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)
   updatedAt: number; // letzte lokale Änderung (ms)
@@ -217,6 +226,7 @@ export interface ProgressState {
   freezes: number; // Streak-Schutz (max. 2)
   games: Record<string, { best: number; plays: number }>; // Spiele: Rekord & Anzahl
   dialogues: Record<string, { best: number }>; // Gespräche mit der Lernpartnerin
-  chests: Record<string, number>; // geöffnete Schatztruhen (ID → Zeitpunkt)
+  chests: Record<string, number>;
+  mistakes: Record<string, Mistake>; // geöffnete Schatztruhen (ID → Zeitpunkt)
   settings: Settings;
 }

@@ -1,6 +1,7 @@
 import type { ReadingText } from '../../types';
+import { MORE_READINGS } from './more';
 
-export const READINGS: ReadingText[] = [
+const BASE_READINGS: ReadingText[] = [
   {
     id: 'r-a1-carta', level: 'A1', title: 'Una carta a mi amiga alemana',
     paragraphs: [
@@ -204,3 +205,5 @@ export const READINGS: ReadingText[] = [
     ],
   },
 ];
+
+export const READINGS: ReadingText[] = [...BASE_READINGS, ...MORE_READINGS];
