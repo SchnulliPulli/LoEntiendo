@@ -2,6 +2,7 @@ import { keepFocus } from '../lib/keepFocus';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { conjugateAll } from '../content/conjugate';
 import { PERSONS, VERBS } from '../content/verbs';
+import { accentSlips } from '../lib/accent';
 import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictAccentsFor, useProgress } from '../store';
@@ -209,7 +210,7 @@ export function Conjugar({ level, onEnd }: GameProps) {
   const submit = () => {
     if (!val.trim() || left === 0 || cor.paused) return;
     const r = checkText(val, [q.ans], strictAccentsFor(getState()));
-    if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); setFb(r === 'correct' ? '✓' : `≈ ${q.ans}`); }
+    if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); { const sl = r === 'correct' ? accentSlips(val, q.ans) : []; setFb(sl.length ? `✓ (Akzent-Info: ${q.ans})` : r === 'correct' ? '✓' : `≈ ${q.ans}`); } }
     else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); missForm(q.v.inf, q.tense, PERSONS[q.p].split('/')[0], q.ans); }
     setVal(''); setQ(make());
   };

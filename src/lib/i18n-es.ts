@@ -915,4 +915,5 @@ export const ES: Record<string, string> = {
   "Stimme": "Voz",
   "✓ Fertig": "✓ Listo",
   "↕ Anordnen": "↕ Ordenar",
+  "Akzent-Info (zählt hier noch nicht als Fehler):": "Info de tilde (aquí aún no cuenta como error):",
 };

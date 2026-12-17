@@ -9,6 +9,7 @@ import { checkText, shuffle } from '../lib/normalize';
 import { spanishAnswers } from '../lib/quiz';
 import { isDue, newCard, previewInterval, type Grade } from '../lib/srs';
 import { speak } from '../lib/speech';
+import { accentSlips } from '../lib/accent';
 import { actions, strictAccentsFor, useLevel, useProgress } from '../store';
 import type { Level, VocabItem } from '../types';
 import { tr } from '../lib/i18n';
@@ -192,6 +193,7 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: boolean; lis
           : <button type="button" className="ok-btn" aria-label={tr('Weiter')} {...keepFocus(proceed)}>→</button>}
       </div>
       {res && <p style={{ color: res === 'correct' ? 'var(--ok)' : res === 'almost' ? 'var(--gold)' : 'var(--bad)' }}>{res === 'correct' ? tr('✓ Richtig') : res === 'almost' ? tr('Fast richtig (Akzent/Tippfehler): ') : tr('✗ Richtig wäre: ')}{res !== 'correct' && <b>{answers.join(' / ')}</b>}</p>}
+      {res === 'correct' && !strict && (() => { const sl = answers.map((a) => accentSlips(val, a)).find((x) => x.length); return sl ? <p className="accent-fix">✍️ {tr('Akzent-Info (zählt hier noch nicht als Fehler):')} {sl.map((x, k) => <span key={k}><s>{x.wrote}</s> → <b>{x.correct}</b> </span>)}</p> : null; })()}
       {!res && <div className="row"><button className="btn ghost" onClick={() => setRes('wrong')}>{tr('Weiß ich nicht')}</button></div>}
       {toEs && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>}
     </div>
