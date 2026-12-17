@@ -56,7 +56,15 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
     return { items, height: y - 40, curIdx };
   }, [p, w, cur.level, cur.unit]);
 
-  useEffect(() => { here.current?.scrollIntoView({ block: 'center' }); }, []);
+  useEffect(() => {
+    const go = () => here.current?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+    go();
+    const ids = [60, 250, 700].map((ms) => window.setTimeout(go, ms));
+    const stop = () => ids.forEach(clearTimeout);
+    window.addEventListener('wheel', stop, { once: true, passive: true });
+    window.addEventListener('touchstart', stop, { once: true, passive: true });
+    return () => { stop(); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); };
+  }, []);
 
   const pts = items.map((i) => [i.x, i.y] as [number, number]);
   const road = smooth(pts);

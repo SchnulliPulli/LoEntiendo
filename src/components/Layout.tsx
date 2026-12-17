@@ -49,11 +49,38 @@ export function Layout() {
     };
     document.addEventListener('pointerdown', noFill, true);
     document.addEventListener('focusin', noFill, true);
+    const unfocus = () => window.setTimeout(() => { const el = document.activeElement as HTMLElement | null; if (el && el.closest?.('.options, .duo, .syl-row')) el.blur(); }, 60);
+    document.addEventListener('pointerup', unfocus);
+    // 3D-Neigung: Kacheln kippen leicht zum Finger/Mauszeiger
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tiltEl: HTMLElement | null = null;
+    const TILT = '.tile, .hub-tile, .game-tile, .card.hero, .here-card, .fcard, .buddy-pick button';
+    const tilt = (e: PointerEvent) => {
+      if (calm || document.documentElement.dataset.style === 'academic') return;
+      const el = (e.target as HTMLElement | null)?.closest?.(TILT) as HTMLElement | null;
+      if (tiltEl && tiltEl !== el) { tiltEl.style.transform = ''; tiltEl.classList.remove('tilting'); }
+      tiltEl = el;
+      if (!el || (e.pointerType !== 'mouse' && e.buttons === 0 && e.type === 'pointermove')) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      el.classList.add('tilting');
+      el.style.transform = `perspective(700px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 11).toFixed(2)}deg) translateZ(0) scale(1.015)`;
+    };
+    const untilt = () => { if (tiltEl) { tiltEl.style.transform = ''; tiltEl.classList.remove('tilting'); tiltEl = null; } };
+    document.addEventListener('pointermove', tilt, { passive: true });
+    document.addEventListener('pointerdown', tilt, { passive: true });
+    document.addEventListener('pointerup', untilt);
+    document.addEventListener('pointercancel', untilt);
+    document.documentElement.addEventListener('pointerleave', untilt);
     document.addEventListener('click', unstick);
     document.addEventListener('focusin', later);
     window.visualViewport?.addEventListener('resize', later);
     return () => {
       document.removeEventListener('click', unstick);
+    document.removeEventListener('pointerup', unfocus);
+    document.removeEventListener('pointermove', tilt); document.removeEventListener('pointerdown', tilt);
+    document.removeEventListener('pointerup', untilt); document.removeEventListener('pointercancel', untilt);
+    document.documentElement.removeEventListener('pointerleave', untilt);
     document.removeEventListener('pointerdown', noFill, true);
     document.removeEventListener('focusin', noFill, true);
     document.removeEventListener('focusin', later);
@@ -68,7 +95,8 @@ export function Layout() {
   const tabActive = TABBAR.some((t) => inTab(t.match));
   return (
     <div className={`shell${mini ? ' side-mini' : ''}${focus ? ` imm imm-${imm.theme} sty-${p.settings.style}` : ''}`}>
-      {focus && p.settings.style === 'playful' && <ImmersiveBg theme={imm.theme} />}
+      {focus && p.settings.style === 'playful' && imm.theme !== 'grammar' && <ImmersiveBg theme={imm.theme} />}
+      {!focus && p.settings.style === 'playful' && (p.settings.look ?? 'aurora') === 'aurora' && <div className="orbs" aria-hidden><i /><i /><i /><i /><i /></div>}
       {focus && <ImmersiveBar />}
       <aside className="side">
         <div className="side-head">

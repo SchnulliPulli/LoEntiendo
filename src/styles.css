@@ -1242,3 +1242,28 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 [data-look=aurora] .sticky-tabs{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:760px){.content .card p,.content .card li{font-size:.94rem}.content .card .big{font-size:1.4rem}}
 @media(max-width:760px){.here-card{padding:.5rem .7rem!important}.here-card h2,.here-card h3{font-size:1rem!important;margin:0!important}}
+
+/* ===== 3D-Optik: schwebende Glaskugeln, Neigung, Tasten mit Tiefe ===== */
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;display:block;border-radius:50%;opacity:.55;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 12%,transparent 30%),radial-gradient(circle at 50% 50%,var(--o1),var(--o2) 70%,var(--o3));
+  box-shadow:inset -10px -14px 28px rgba(0,0,0,.28),inset 8px 10px 22px rgba(255,255,255,.28),0 30px 50px -20px var(--o2);
+  animation:orbFloat var(--d) ease-in-out infinite;filter:saturate(1.2)}
+.orbs i:nth-child(1){--o1:#a99bff;--o2:#6c4dff;--o3:#3a22b0;--d:19s;width:9rem;height:9rem;left:-3.5rem;top:16vh}
+.orbs i:nth-child(2){--o1:#ff9fcb;--o2:#ff4f9a;--o3:#b3216a;--d:23s;width:6rem;height:6rem;right:-1.5rem;top:34vh;animation-delay:-6s}
+.orbs i:nth-child(3){--o1:#8ff0ff;--o2:#22b8e6;--o3:#0b6c97;--d:27s;width:5rem;height:5rem;left:14%;bottom:14vh;animation-delay:-11s}
+.orbs i:nth-child(4){--o1:#ffe29a;--o2:#ffb21e;--o3:#b36b00;--d:21s;width:3.4rem;height:3.4rem;right:18%;bottom:26vh;animation-delay:-3s}
+.orbs i:nth-child(5){--o1:#c8b8ff;--o2:#8b78ff;--o3:#4a35c9;--d:31s;width:4rem;height:4rem;left:46%;top:8vh;animation-delay:-15s}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}33%{transform:translate3d(14px,-26px,0) rotate(8deg) scale(1.05)}66%{transform:translate3d(-12px,18px,0) rotate(-6deg) scale(.96)}}
+.shell:not(.imm)>.main,.shell:not(.imm)>.side{position:relative;z-index:1}
+.tilting{transition:transform .08s linear!important;will-change:transform;box-shadow:var(--shadow-lg)}
+.tile,.hub-tile,.game-tile,.card.hero,.here-card,.fcard,.buddy-pick button{transition:transform .35s cubic-bezier(.2,1.2,.3,1),box-shadow .2s,border-color .15s;transform-style:preserve-3d}
+/* Tasten mit Tiefe */
+[data-look=aurora] .opt,[data-look=aurora] .btn.big{border-bottom-width:4px;border-bottom-color:color-mix(in srgb,var(--brand) 35%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 96%,#fff),color-mix(in srgb,var(--surface) 82%,var(--brand)))}
+[data-look=aurora] .opt:active,[data-look=aurora] .btn.big:active{transform:translateY(3px);border-bottom-width:1px}
+/* Seitenwechsel mit leichter 3D-Kippung */
+@keyframes pageIn{from{opacity:0;transform:perspective(900px) rotateX(7deg) translateY(14px)}}
+.options button:focus,.duo button:focus,.syl-row button:focus,.options button:focus-visible,.duo button:focus-visible{outline:none}
+.btn.big.el{border-color:#3b82f6!important;color:#3b82f6}.btn.big.la{border-color:#ec4899!important;color:#ec4899}
+@media(prefers-reduced-motion:reduce){.orbs i{animation:none}}
+[data-style=academic] .orbs{display:none}
