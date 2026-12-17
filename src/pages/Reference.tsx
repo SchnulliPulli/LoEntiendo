@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Conjugator } from '../components/Conjugator';
 import { GrammarBody } from '../components/GrammarBody';
@@ -19,6 +19,17 @@ export default function Reference() {
   const [q, setQ] = useState(sp.get('q') ?? '');
   const [lvl, setLvl] = useState<Level | 'all'>('all');
   const [open, setOpen] = useState<string | null>(sp.get('open'));
+  // Ankommen über Hinweise/Links: URL-Parameter übernehmen (auch wenn die Seite schon offen ist) und zum Eintrag springen
+  const qs = sp.toString();
+  useEffect(() => {
+    const o = sp.get('open');
+    setQ(sp.get('q') ?? '');
+    setOpen(o);
+    if (o) {
+      const id = window.setTimeout(() => document.getElementById(o)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 120);
+      return () => window.clearTimeout(id);
+    }
+  }, [qs]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = (t: Tab, extra: Record<string, string> = {}) => setSp({ tab: t, ...extra });
   const hits = lookup(q);
   const toggle = (id: string) => setOpen(open === id ? null : id);
@@ -30,7 +41,7 @@ export default function Reference() {
         <div className="list compact-list">
           {hits.length === 0 && <p className="muted">{tr('Keine Treffer für „')}{q}“.</p>}
           {hits.map((h) => (
-            <button key={h.kind + h.id} className="card row-item slim" onClick={() => { setQ(''); if (h.kind === 'verb') go('konj', { verb: h.id }); else { go(h.kind === 'sheet' ? 'spick' : 'themen'); setOpen(h.id); setLvl('all'); } }}>
+            <button key={h.kind + h.id} className="card row-item slim" onClick={() => { setQ(''); if (h.kind === 'verb') go('konj', { verb: h.id }); else { go(h.kind === 'sheet' ? 'spick' : 'themen', { open: h.id }); setLvl('all'); } }}>
               <span>{h.kind === 'verb' ? '🔁' : h.kind === 'sheet' ? '📋' : '📖'}</span>
               <div><b>{h.title}</b><div className="muted small one-line">{h.sub}</div></div>
               {h.level && <span className="badge alt">{h.level}</span>}

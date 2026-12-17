@@ -894,4 +894,5 @@ export const ES: Record<string, string> = {
   "Vollbild": "Pantalla completa",
   "Vollbild beenden": "Salir de pantalla completa",
   "Vollbild bei Spielen & Training (Handy)": "Pantalla completa en juegos y entrenamiento (móvil)",
+  'Seitlich wischen, um alle Spalten zu sehen': 'Desliza hacia los lados para ver todas las columnas',
 };

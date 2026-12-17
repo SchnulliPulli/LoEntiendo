@@ -39,7 +39,7 @@ export default function Vocab() {
   if (quiz && quizRes) return <Result {...quizRes} backTo="/wortschatz" backLabel="Zum Wortschatz" onRetry={startQuiz} />;
   if (session) return <Review ids={session} onDone={() => setSession(null)} />;
   return (
-    <>
+    <div className="vp">
       <h1>{tr('Wortschatz')}</h1>
       <div className="row">
         <button className="btn primary" disabled={!dueIds.length} onClick={() => setSession(dueIds.slice(0, 20))}>{tr('Wiederholen (')}{dueIds.length})</button>
@@ -58,7 +58,7 @@ export default function Vocab() {
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
       </div>
-      <p className="muted">{list.length} {tr('Wörter')}{unit !== 'all' ? ` · Einheit ${unit}` : ''} · {list.filter((v) => p.cards[v.id]).length} {tr('gelernt')}</p>
+      <p className="muted vp-count">{list.length} {tr('Wörter')}{unit !== 'all' ? ` · Einheit ${unit}` : ''} · {list.filter((v) => p.cards[v.id]).length} {tr('gelernt')}</p>
       <div className="row">
         <button className="btn" disabled={!unseen.length} onClick={() => { const ids = unseen.slice(0, 10).map((v) => v.id); actions.learnCards(ids); setSession(ids); }}>{tr('10 neue aus dieser Auswahl')}</button>
         <button className="btn primary" disabled={list.length < 4} onClick={startQuiz}>{tr('Quiz (10 Fragen)')}</button>
@@ -77,7 +77,7 @@ export default function Vocab() {
         ))}
       </div>
       {list.length > limit && <button className="btn" onClick={() => setLimit(limit + 100)}>{tr('Mehr anzeigen (')}{list.length - limit})</button>}
-    </>
+ </div>
   );
 }
 

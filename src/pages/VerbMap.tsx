@@ -31,15 +31,13 @@ export default function VerbMap() {
   const lvl = levelOf(p);
   const [open, setOpen] = useState<string | null>(null);
   const [mine, setMine] = useState(false);
-  const [wide, setWide] = useState(() => window.innerWidth >= 820);
-  useEffect(() => { const f = () => setWide(window.innerWidth >= 820); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const reach = (l: Level) => LEVELS.indexOf(l) <= LEVELS.indexOf(lvl);
   const dim = (l: Level) => mine && !reach(l);
 
   return (
     <>
       <div className="page-head"><h1>{t('Verben-Mindmap')}</h1><Link className="chip" to="/verbentrainer">🔁 {t('Verbentrainer')}</Link></div>
-      <p className="lead small">{t('Alle Zeiten und Modi auf einen Blick. Tippe auf eine Zeit: Gebrauch, Bildung und vor allem die unregelmäßigen Formen.')}</p>
+      <p className="lead small vm-lead">{t('Alle Zeiten und Modi auf einen Blick. Tippe auf eine Zeit: Gebrauch, Bildung und vor allem die unregelmäßigen Formen.')}</p>
       <div className="row vm-tools">
         <div className="seg">
           <button type="button" className={!mine ? 'on' : ''} onClick={() => setMine(false)}>{t('Alle')}</button>
@@ -47,7 +45,8 @@ export default function VerbMap() {
         </div>
         <span className="vm-legend">{(Object.keys(COLORS) as Branch[]).map((b) => <span key={b}><i style={{ background: COLORS[b] }} />{b}</span>)}</span>
       </div>
-      {wide ? <Radial onOpen={setOpen} dim={dim} /> : <Tree onOpen={setOpen} dim={dim} />}
+      <Board onOpen={setOpen} dim={dim} />
+      <p className="muted small vm-hint">↔ {t('Seitlich wischen, um alle Spalten zu sehen')}</p>
       <div className="card vm-key">
         <b>🧭 {t('So hängt alles zusammen')}</b>
         <ul>
@@ -68,74 +67,47 @@ const branchesOf = () => {
     { b: 'Perífrasis' as Branch, leaves: PERIPHRASES.map((x, k) => ({ id: `peri-${k}`, text: x.es, level: x.level as Level, irr: 0 })) }];
 };
 
-/** Strahlenförmige Mindmap (breite Bildschirme) */
-function Radial({ onOpen, dim }: { onOpen: (id: string) => void; dim: (l: Level) => boolean }) {
-  const nav = useNavigate();
-  const br = useMemo(branchesOf, []);
-  const W = 1300, H = 1000, cx = 650, cy = 500;
-  // Winkelbereiche je Ast (Grad, 0 = rechts, im Uhrzeigersinn)
-  const SECT: Record<Branch, [number, number]> = { Indicativo: [125, 245], Subjuntivo: [285, 345], Imperativo: [356, 368], 'Formas no personales': [20, 34], 'Perífrasis': [90, 90] };
-  const pt = (deg: number, r: number) => [cx + Math.cos((deg * Math.PI) / 180) * r, cy + Math.sin((deg * Math.PI) / 180) * r];
-  return (
-    <div className="vm-radial card">
-      <svg viewBox={`0 140 ${W} ${H - 140}`} role="img" aria-label="Mindmap">
-        <rect x={0} y={0} width={W} height={H} fill="transparent" />
-        {br.map(({ b, leaves }) => {
-          const [a0, a1] = SECT[b], mid = (a0 + a1) / 2, col = COLORS[b];
-          const peri = b === 'Perífrasis';
-          const [bx, by] = peri ? [cx, cy + 185] : pt(mid, 175);
-          return (
-            <g key={b}>
-              <path d={`M${cx},${cy} Q${pt(mid, 90).join(',')} ${bx},${by}`} stroke={col} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} />
-              {leaves.map((l, k) => {
-                const a = leaves.length === 1 ? mid : a0 + ((a1 - a0) * k) / (leaves.length - 1);
-                // Umschreibungen: senkrechte Liste unter dem Ast, sonst strahlenförmig
-                const [lx, ly] = peri ? [cx + 34, cy + 245 + k * 33] : pt(a, 330);
-                const [c1x, c1y] = peri ? [bx, by + 40] : pt(mid, 250), [c2x, c2y] = peri ? [lx - 30, ly] : pt(a, 270);
-                const left = !peri && Math.cos((a * Math.PI) / 180) < -0.05;
-                const go = () => (l.id.startsWith('peri-') ? nav(`/grammatik/${PERIPHRASES[+l.id.slice(5)].grammar}`) : onOpen(l.id));
-                return (
-                  <g key={l.id} className={`vm-leaf ${dim(l.level) ? 'dim' : ''}`} onClick={go} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && go()}>
-                    <path d={peri ? `M${bx},${by + 20} L${bx},${ly - 12} Q${bx},${ly} ${bx + 12},${ly} L${lx},${ly}` : `M${bx},${by} C${c1x},${c1y} ${c2x},${c2y} ${lx},${ly}`} stroke={col} strokeWidth={4} fill="none" opacity={0.55} />
-                    <circle cx={lx} cy={ly} r={peri ? 7 : 9} fill={col} />
-                    <text x={lx + (left ? -16 : 16)} y={ly + 7} textAnchor={left ? 'end' : 'start'} className="vm-lt">
-                      {l.text}{peri && <tspan className="vm-lv" dx={8}>{PERIPHRASES[k].de}</tspan>}<tspan className="vm-lv" dx={6}>{l.level}</tspan>{l.irr > 1 && <tspan dx={4}>🔥</tspan>}
-                    </text>
-                  </g>
-                );
-              })}
-              <g className="vm-branch">
-                <rect x={bx - 92} y={by - 24} width={184} height={48} rx={24} fill={col} />
-                <text x={bx} y={by + 7} textAnchor="middle" fill="#fff" className="vm-bt">{b === 'Formas no personales' ? 'No personales' : b}</text>
-              </g>
-            </g>
-          );
-        })}
-        <circle cx={cx} cy={cy} r={70} fill="var(--ink)" />
-        <text x={cx} y={cy - 4} textAnchor="middle" fill="var(--surface)" className="vm-ct">El verbo</text>
-        <text x={cx} y={cy + 22} textAnchor="middle" fill="var(--surface)" className="vm-cs">20 formas</text>
-      </svg>
-    </div>
-  );
-}
+const ROWS = ['Gegenwart', 'Vergangenheit', 'Zusammengesetzt', 'Zukunft & Möglichkeit'] as const;
+const ROW_ICO = ['⏺', '⏪', '🧩', '⏩'];
+const ROW_OF: Record<string, number> = { pres: 0, indef: 1, impf: 1, perf: 2, plus: 2, ant: 2, futperf: 2, condperf: 2, fut: 3, cond: 3,
+  spres: 0, simpf: 1, sperf: 2, splus: 2, sfut: 3, impa: 0, impn: 0, ger: 0, part: 0 };
 
-/** Baum-Mindmap (Handy) */
-function Tree({ onOpen, dim }: { onOpen: (id: string) => void; dim: (l: Level) => boolean }) {
+/** Systematische 2D-Mindmap: Spalten = Modi, Zeilen = Zeitstufen; seitlich scrollbar */
+function Board({ onOpen, dim }: { onOpen: (id: string) => void; dim: (l: Level) => boolean }) {
   const t = useT();
   const br = useMemo(branchesOf, []);
+  const peri = br.find((x) => x.b === 'Perífrasis')!;
+  const cols = br.filter((x) => x.b !== 'Perífrasis');
   return (
-    <div className="vm-tree">
-      <div className="vm-root">El verbo</div>
-      {br.map(({ b, leaves }) => (
-        <section key={b} className="vm-br" style={{ ['--bc' as string]: COLORS[b] }}>
-          <p className="vm-bh"><b>{b}</b><small>{t(BRANCH_DE[b])}</small></p>
-          <div className="vm-leaves">
-            {leaves.map((l) => l.id.startsWith('peri-')
-              ? <Link key={l.id} to={`/grammatik/${PERIPHRASES[+l.id.slice(5)].grammar}`} className={`vm-pill ${dim(l.level) ? 'dim' : ''}`}><span>{l.text}</span><small>{t(PERIPHRASES[+l.id.slice(5)].de)}</small><em>{l.level}</em></Link>
-              : <button key={l.id} type="button" className={`vm-pill ${dim(l.level) ? 'dim' : ''}`} onClick={() => onOpen(l.id)}><span>{l.text}{l.irr > 1 && ' 🔥'}</span><small>{t(TENSE_INFO[l.id]?.de ?? '')}</small><em>{l.level}</em></button>)}
-          </div>
-        </section>
-      ))}
+    <div className="vm-scroll card" tabIndex={0} aria-label="Mindmap">
+      <div className="vm-board" style={{ ['--nc' as string]: br.length }}>
+        <div className="vm-corner"><span className="vm-root">El verbo</span></div>
+        {br.map(({ b }) => (
+          <div key={b} className="vm-colh" style={{ ['--bc' as string]: COLORS[b] }}><b>{b === 'Formas no personales' ? 'No personales' : b}</b><small>{t(BRANCH_DE[b])}</small></div>
+        ))}
+        {ROWS.map((r, ri) => (
+          <div key={r} className="vm-rowh" style={{ gridRow: ri + 2 }}><span>{ROW_ICO[ri]}</span><b>{t(r)}</b></div>
+        ))}
+        {cols.map(({ b, leaves }, ci) => ROWS.map((_, ri) => {
+          const here = leaves.filter((l) => (ROW_OF[l.id] ?? 0) === ri);
+          return (
+            <div key={b + ri} className="vm-cell" style={{ gridRow: ri + 2, gridColumn: ci + 2, ['--bc' as string]: COLORS[b] }}>
+              {here.map((l) => (
+                <button key={l.id} type="button" className={`vm-pill ${dim(l.level) ? 'dim' : ''}`} onClick={() => onOpen(l.id)}>
+                  <span>{l.text}{l.irr > 1 && ' 🔥'}</span><small>{t(TENSE_INFO[l.id]?.de ?? '')}</small><em>{l.level}</em>
+                </button>
+              ))}
+            </div>
+          );
+        }))}
+        <div className="vm-cell vm-peri" style={{ gridRow: '2 / 6', gridColumn: br.length + 1, ['--bc' as string]: COLORS['Perífrasis'] }}>
+          {peri.leaves.map((l, k) => (
+            <Link key={l.id} to={`/grammatik/${PERIPHRASES[k].grammar}`} className={`vm-pill ${dim(l.level) ? 'dim' : ''}`}>
+              <span>{l.text}</span><small>{t(PERIPHRASES[k].de)}</small><em>{l.level}</em>
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
