@@ -1,4 +1,10 @@
 import type { Level } from '../types';
+import { LESSONS_A1, UNITS_A1 } from './ext/a1';
+import { LESSONS_A2, UNITS_A2 } from './ext/a2';
+import { LESSONS_B1, UNITS_B1 } from './ext/b1';
+import { LESSONS_B2, UNITS_B2 } from './ext/b2';
+import { LESSONS_C1, UNITS_C1 } from './ext/c1';
+import { LESSONS_C2, UNITS_C2 } from './ext/c2';
 
 export interface CourseUnit {
   n: number;
@@ -12,7 +18,7 @@ export interface CourseUnit {
  * Kursplan je Niveau. ACHTUNG: Titel und Grammatik-Zuordnung sind aus der Wortschatzliste abgeleitet –
  * bitte mit dem echten Kursplan abgleichen und hier anpassen.
  */
-export const COURSE: Partial<Record<Level, CourseUnit[]>> = {
+const BASE_COURSE: Partial<Record<Level, CourseUnit[]>> = {
   A1: [
     { n: 1, title: 'Persönliche Daten & Kurssprache', topics: ['Persönliche Daten', 'Wichtige Begriffe im Kurs', 'Zahlen', 'Essen und trinken'], grammarIds: ['a1-aussprache', 'a1-presente-regular', 'a1-numeros'] },
     { n: 2, title: 'Sich und andere vorstellen', topics: ['Berufe', 'Nationalität und Sprachen', 'Sich und eine andere Person vorstellen', 'Begründen'], grammarIds: ['a1-articulos', 'a1-ser-estar-tener', 'a1-negacion-preguntas'] },
@@ -66,3 +72,11 @@ export const COURSE: Partial<Record<Level, CourseUnit[]>> = {
     { n: 4, title: 'Die hispanische Welt', topics: ['Hispanidad & Varietäten'], grammarIds: ['c2-variedades', 'c2-preposiciones-regimen'] },
   ],
 };
+
+/** Kursplan inkl. Erweiterungs-Einheiten (src/content/ext/*.ts) */
+export const COURSE: Partial<Record<Level, CourseUnit[]>> = {
+  A1: [...(BASE_COURSE.A1 ?? []), ...UNITS_A1], A2: [...(BASE_COURSE.A2 ?? []), ...UNITS_A2], B1: [...(BASE_COURSE.B1 ?? []), ...UNITS_B1],
+  B2: [...(BASE_COURSE.B2 ?? []), ...UNITS_B2], C1: [...(BASE_COURSE.C1 ?? []), ...UNITS_C1], C2: [...(BASE_COURSE.C2 ?? []), ...UNITS_C2],
+};
+/** Lektionen der Erweiterungs-Einheiten */
+export const EXT_LESSONS = [...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2, ...LESSONS_C1, ...LESSONS_C2];

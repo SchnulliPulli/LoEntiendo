@@ -4,7 +4,9 @@ import type { Lesson } from '../../types';
  * Lernpfad. Jede Lektion: Lernziel + Übungsmix. Neue Lektion = Objekt ergänzen.
  * Reihenfolge im Array = Reihenfolge im Pfad (innerhalb des Levels nach `unit`).
  */
-export const LESSONS: Lesson[] = [
+import { EXT_LESSONS } from '../course';
+
+const BASE_LESSONS: Lesson[] = [
   {
     id: 'a1-u1-saludos', level: 'A1', unit: 1, title: 'Saludos y presentaciones',
     objective: 'Ich kann mich begrüßen, vorstellen und nach dem Namen fragen.',
@@ -606,4 +608,6 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
+/** Alle Lektionen inkl. Erweiterungs-Einheiten */
+export const LESSONS: Lesson[] = [...BASE_LESSONS, ...EXT_LESSONS];
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);

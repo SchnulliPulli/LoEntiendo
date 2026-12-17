@@ -1,4 +1,322 @@
-import type { Exercise } from '../../types';
+import type { ChoiceEx, Exercise, GapEx, MatchEx, OrderEx, TranslateEx } from '../../types';
+
+/* Kurzschreibweisen: Jede Funktion liefert einen „Bauplan“, die id wird in T() vergeben (p-<thema>-01 … 12). */
+type Mk = (id: string) => Exercise;
+const c = (prompt: string, options: string[], answer: number, explanation?: string): Mk =>
+  (id): ChoiceEx => ({ id, type: 'choice', prompt, options, answer, explanation });
+/** Lückentext: pro Lücke ein String (eine Lösung) oder ein Array (mehrere akzeptierte Lösungen) */
+const g = (text: string, answers: (string | string[])[], explanation?: string, hint?: string): Mk =>
+  (id): GapEx => ({ id, type: 'gap', text, answers: answers.map((a) => (Array.isArray(a) ? a : [a])), explanation, hint });
+const t = (prompt: string, answers: string[], explanation?: string, direction: 'de-es' | 'es-de' = 'de-es'): Mk =>
+  (id): TranslateEx => ({ id, type: 'translate', direction, prompt, answers, explanation });
+const o = (prompt: string, words: string[], explanation?: string, distractors?: string[]): Mk =>
+  (id): OrderEx => ({ id, type: 'order', prompt, words, explanation, distractors });
+const m = (prompt: string, pairs: [string, string][], explanation?: string): Mk =>
+  (id): MatchEx => ({ id, type: 'match', prompt, pairs, explanation });
+const T = (key: string, list: Mk[]): Exercise[] => list.map((f, i) => f(`p-${key}-${String(i + 1).padStart(2, '0')}`));
 
 /** Zusatz-Aufgaben (B1) für den Aufgabenpool: Schlüssel = Lektions- oder Grammatik-ID. Pro Durchgang wird zufällig daraus gezogen. */
-export const POOL_B1: Record<string, Exercise[]> = {};
+export const POOL_B1: Record<string, Exercise[]> = {
+  // ===================== Grammatikthemen =====================
+  'b1-subjuntivo-presente': T('b1-subjuntivo-presente', [
+    c('Subjuntivo von „conducir“ (yo):', ['conduzco', 'conduzca', 'conduce', 'conduzga'], 1, 'Aus der 1. Person Präsens conduzco → conduzc- + a = conduzca.'),
+    g('Mi profesora quiere que ___ (leer, nosotros) un libro al mes.', ['leamos'], 'Wunsch + Subjektwechsel → que + Subjuntivo. leo → le- + amos.'),
+    g('Espero que el tren no ___ (salir) con retraso.', ['salga'], 'salgo → salg- + a = salga.'),
+    c('Subjuntivo von „ir“ (nosotros):', ['vamos', 'vayamos', 'iremos', 'vayemos'], 1, 'ir ist unregelmäßig: vaya, vayas, vaya, vayamos, vayáis, vayan.'),
+    g('Es mejor que ___ (dormir, vosotros) bien y que no ___ (beber, vosotros) café por la noche.', ['durmáis', 'bebáis'], 'dormir: o → u in der nosotros-/vosotros-Form (durmamos, durmáis).'),
+    c('Dudo que mi vecino ___ la respuesta.', ['sabe', 'sepa', 'sabía', 'sapa'], 1, 'Zweifel → Subjuntivo; saber → sepa (unregelmäßig).'),
+    g('Ojalá ___ (haber) entradas para el concierto.', ['haya'], 'ojalá → Subjuntivo; haber → haya.'),
+    c('In welchem Satz steht zu Recht der Indikativ?', ['Creo que el museo cierra a las seis.', 'Ojalá el museo cierra a las seis.', 'Es importante que el museo cierra a las seis.', 'Quiero que el museo cierra a las seis.'], 0, 'Bejahtes „creo que“ = sichere Meinung → Indikativ. Die anderen verlangen cierre.'),
+    t('Ich hoffe, dass ihr eine gute Reise habt.', ['Espero que tengáis un buen viaje', 'Espero que (vosotros) tengáis (un) buen viaje', 'Ojalá tengáis un buen viaje'], 'esperar que + Subjuntivo: tengo → tengáis.'),
+    t('Es ist nötig, dass wir früher aufstehen.', ['Es necesario que nos levantemos antes', 'Es necesario que nos levantemos más temprano', 'Es necesario que nos levantemos más pronto', 'Hace falta que nos levantemos antes', 'Hace falta que nos levantemos más temprano', 'Hace falta que nos levantemos más pronto'], 'Unpersönlicher Ausdruck + que → Subjuntivo.'),
+    o('Ich möchte nicht, dass du traurig bist.', ['No', 'quiero', 'que', 'estés', 'triste'], 'estar → esté, estés … (mit Tilde).'),
+    m('Ordne Infinitiv und Subjuntivo (yo) zu.', [['poner', 'ponga'], ['decir', 'diga'], ['conocer', 'conozca'], ['pedir', 'pida'], ['volver', 'vuelva']]),
+  ]),
+
+  'b1-indefinido-vs-imperfecto': T('b1-indefinido-vs-imperfecto', [
+    c('Ayer ___ a mi profesor en el supermercado.', ['vi', 'veía', 'veo', 'vería'], 0, 'Einmaliges Ereignis mit „ayer“ → Indefinido.'),
+    c('Cuando era niña, mi madre siempre me ___ cuentos.', ['leyó', 'leía', 'lee', 'leerá'], 1, 'Gewohnheit in der Vergangenheit (siempre) → Imperfecto.'),
+    g('Eran las once y ___ (hacer) mucho frío cuando por fin ___ (llegar, nosotros) al hotel.', ['hacía', 'llegamos'], 'Hintergrund (Wetter) → Imperfecto; Ereignis → Indefinido.'),
+    c('„Ich erfuhr die Wahrheit erst am nächsten Tag.“', ['Sabía la verdad al día siguiente.', 'Supe la verdad al día siguiente.', 'Sé la verdad al día siguiente.', 'Sabré la verdad al día siguiente.'], 1, 'saber im Indefinido = erfahren.'),
+    g('Mi hermano no ___ (querer) venir a la boda; se negó en redondo.', ['quiso'], 'no quiso (Indefinido) = er weigerte sich.'),
+    g('De pequeños, mis primos y yo ___ (bañarse) en el río todos los veranos.', ['nos bañábamos'], 'Wiederholte Gewohnheit (todos los veranos) → Imperfecto.'),
+    c('El concierto ___ tres horas y luego fuimos a cenar.', ['duraba', 'duró', 'dura', 'durará'], 1, 'Abgeschlossener Zeitraum (tres horas) → Indefinido.'),
+    g('La casa de mis abuelos ___ (ser) grande y ___ (tener) un jardín enorme.', ['era', 'tenía'], 'Beschreibung in der Vergangenheit → Imperfecto.'),
+    t('Als ich das Telefon hörte, duschte ich gerade.', ['Cuando oí el teléfono, me estaba duchando', 'Cuando oí el teléfono, me duchaba', 'Cuando oí el teléfono, estaba duchándome', 'Me estaba duchando cuando oí el teléfono', 'Me duchaba cuando oí el teléfono', 'Estaba duchándome cuando oí el teléfono'], 'Laufende Handlung → Imperfecto (oder estaba + Gerundio); das unterbrechende Ereignis → Indefinido.'),
+    t('Letztes Jahr war ich dreimal in Barcelona.', ['El año pasado estuve tres veces en Barcelona', 'El año pasado estuve en Barcelona tres veces', 'El año pasado fui tres veces a Barcelona', 'El año pasado fui a Barcelona tres veces', 'Estuve tres veces en Barcelona el año pasado'], 'Abgeschlossener Zeitraum, gezählte Wiederholungen → Indefinido.'),
+    o('Ich kannte Ana schon, aber ihren Bruder lernte ich gestern kennen.', ['Ya', 'conocía', 'a', 'Ana,', 'pero', 'a', 'su', 'hermano', 'lo', 'conocí', 'ayer'], 'conocía = kannte (Zustand), conocí = lernte kennen.'),
+    c('Welcher Satz beschreibt eine Gewohnheit in der Vergangenheit?', ['Los domingos comíamos en casa de la abuela.', 'El domingo comimos en casa de la abuela.', 'Un domingo comimos en casa de la abuela.', 'Este domingo hemos comido en casa de la abuela.'], 0, 'los domingos + Imperfecto = jeden Sonntag (Gewohnheit).'),
+  ]),
+
+  'b1-perifrasis': T('b1-perifrasis', [
+    c('Estábamos cenando tranquilamente cuando el bebé ___ a llorar.', ['se puso', 'dejó', 'volvió', 'acabó'], 0, 'ponerse a + Infinitiv = plötzlich anfangen.'),
+    g('Después de muchas dudas, Sara ___ (acabar) aceptando el trabajo en Bilbao.', ['acabó'], 'acabar + Gerundio = schließlich (doch) etwas tun.'),
+    g('Date prisa, la película está a ___ ___ empezar.', ['punto', 'de'], 'estar a punto de + Infinitiv = kurz davor sein.'),
+    c('„Ich lerne seit sechs Monaten Gitarre.“', ['Llevo seis meses aprendiendo a tocar la guitarra.', 'Acabo de aprender a tocar la guitarra seis meses.', 'Suelo aprender a tocar la guitarra seis meses.', 'Dejo seis meses de aprender a tocar la guitarra.'], 0, 'llevar + Zeitraum + Gerundio = seit … etwas tun.'),
+    g('Mi inglés ___ (ir) mejorando poco a poco.', ['va'], 'ir + Gerundio = nach und nach.'),
+    c('De estudiante, Pablo ___ estudiar por la noche; ahora se acuesta a las diez.', ['suele', 'solía', 'suelía', 'soló'], 1, 'Frühere Gewohnheit → soler im Imperfecto: solía.'),
+    g('Después de la pelea, no ___ ___ hablar con él. (nicht wieder, yo, Indefinido)', ['volví', 'a'], 'volver a + Infinitiv = wieder tun; verneint: nicht mehr / nie wieder.'),
+    c('Welcher Satz bedeutet „Ich habe aufgehört, Zucker zu nehmen“?', ['He dejado de tomar azúcar.', 'He vuelto a tomar azúcar.', 'Acabo de tomar azúcar.', 'Sigo tomando azúcar.'], 0, 'dejar de + Infinitiv = aufhören.'),
+    t('Wir haben seit einer Woche nicht ferngesehen.', ['Llevamos una semana sin ver la tele', 'Llevamos una semana sin ver la televisión', 'Llevamos una semana sin ver tele', 'Hace una semana que no vemos la tele', 'Hace una semana que no vemos la televisión'], 'Verneint: llevar + Zeitraum + sin + Infinitiv.'),
+    t('Es regnet immer noch.', ['Sigue lloviendo', 'Todavía sigue lloviendo', 'Continúa lloviendo', 'Todavía está lloviendo', 'Aún sigue lloviendo', 'Aún está lloviendo', 'Todavía llueve', 'Aún llueve'], 'seguir / continuar + Gerundio = weiterhin.'),
+    o('Meine Schwester hat gerade ihr Studium beendet.', ['Mi', 'hermana', 'acaba', 'de', 'terminar', 'la', 'carrera'], 'acabar de + Infinitiv = gerade eben.'),
+    m('Ordne die Periphrasen den Bedeutungen zu.', [['estar a punto de', 'kurz davor sein'], ['llevar + Gerundio', 'seit … etwas tun'], ['ir + Gerundio', 'nach und nach'], ['acabar + Gerundio', 'schließlich tun'], ['seguir + Gerundio', 'weiterhin tun']]),
+  ]),
+
+  'b1-conectores': T('b1-conectores', [
+    c('Me encanta este barrio; ___, los alquileres son carísimos.', ['por eso', 'sin embargo', 'como', 'porque'], 1, 'Gegensatz → sin embargo (jedoch).'),
+    c('—¿Por qué no viniste ayer? —___ tenía que trabajar.', ['Como', 'Es que', 'Así que', 'Sino'], 1, 'es que = Erklärung/Entschuldigung im Gespräch.'),
+    g('___ el vuelo salía muy temprano, dormimos en un hotel del aeropuerto. (Da)', ['Como'], 'Grund am Satzanfang → como.'),
+    g('No estudié Derecho, ___ Periodismo.', ['sino'], 'Nach Verneinung, Korrektur: no … sino (sondern).'),
+    g('Salimos a correr ___ hacía mucho viento. (obwohl)', ['aunque'], 'aunque + Indikativ = obwohl (Tatsache).'),
+    c('Estábamos cenando en la terraza y, ___, empezó a granizar.', ['de repente', 'así que', 'sin embargo', 'como'], 0, 'de repente = plötzlich (Erzählen).'),
+    g('El museo estaba cerrado, ___ fuimos a dar un paseo por el puerto. (Folge)', [['así que', 'por eso', 'de modo que', 'de manera que', 'por lo tanto']], 'Folge: así que, por eso, de modo que …'),
+    c('Desde ___ vivo en Sevilla, hablo mucho mejor español.', ['hace', 'que', 'de', 'cuando'], 1, 'desde que + Verb (seit).'),
+    t('Obwohl ich müde war, ging ich zur Party.', ['Aunque estaba cansado, fui a la fiesta', 'Aunque estaba cansada, fui a la fiesta', 'Fui a la fiesta aunque estaba cansado', 'Fui a la fiesta aunque estaba cansada', 'Aunque estaba cansado, me fui a la fiesta', 'Aunque estaba cansada, me fui a la fiesta'], 'aunque + Indikativ für eine Tatsache.'),
+    t('Zwei Tage später rief sie mich an.', ['Dos días después me llamó', 'Dos días más tarde me llamó', 'Dos días después ella me llamó', 'Me llamó dos días después', 'Me llamó dos días más tarde'], 'Zeitbezug beim Erzählen: … después / … más tarde.'),
+    o('Da es spät war, nahmen wir ein Taxi.', ['Como', 'era', 'tarde,', 'tomamos', 'un', 'taxi'], 'como steht am Satzanfang.'),
+    m('Ordne die Konnektoren ihrer Funktion zu.', [['porque', 'Grund (Satzmitte)'], ['como', 'Grund (Satzanfang)'], ['así que', 'Folge'], ['aunque', 'Gegensatz (obwohl)'], ['mientras', 'Gleichzeitigkeit']]),
+  ]),
+
+  'b1-si-condiciones': T('b1-si-condiciones', [
+    g('Si ___ (salir, nosotros) ahora, ___ (llegar, nosotros) a tiempo.', ['salimos', ['llegaremos', 'llegamos']], 'si + Präsens; Hauptsatz im Futur oder Präsens.'),
+    c('Si te ___ el vestido, cómpratelo.', ['gusta', 'guste', 'gustará', 'gustaría'], 0, 'Nach si steht der Indikativ Präsens.'),
+    c('___ llegue a Lima, te mandaré un mensaje. (sicher, nur der Zeitpunkt ist offen)', ['Si', 'Cuando', 'Depende de si', 'Aunque'], 1, 'cuando + Subjuntivo für die Zukunft; „si llegue“ ist falsch.'),
+    g('Si no ___ (encontrar, tú) las llaves, mira en el cajón de la cocina.', ['encuentras'], 'si + Präsens, Hauptsatz im Imperativ.'),
+    g('No sé ___ podré ir a la reunión. (ob)', ['si'], 'si als indirekte Frage = ob.'),
+    c('—¿Vamos a la montaña el domingo? —Depende de si ___ buen tiempo.', ['hace', 'haga', 'hará', 'hacía'], 0, 'depende de si + Indikativ (wie nach si).'),
+    g('Si la gente ___ (usar) más el transporte público, ___ (haber) menos contaminación.', ['usa', ['habrá', 'hay']], 'la gente + Singular; si + Präsens.'),
+    c('Welcher Satz ist korrekt?', ['Si tendré tiempo, te ayudo.', 'Si tengo tiempo, te ayudaré.', 'Si tenga tiempo, te ayudaré.', 'Cuando tengo tiempo mañana, te ayudaré.'], 1, 'Nie Futur oder Subjuntivo Präsens nach si.'),
+    t('Wenn du müde bist, leg dich hin.', ['Si estás cansado, acuéstate', 'Si estás cansada, acuéstate', 'Si estás cansado, túmbate', 'Si estás cansada, túmbate'], 'si + Präsens, Hauptsatz im Imperativ (Tilde: acuéstate).'),
+    t('Wenn wir nichts tun, wird das Problem größer werden.', ['Si no hacemos nada, el problema será mayor', 'Si no hacemos nada, el problema será más grande', 'Si no hacemos nada, el problema se hará más grande', 'Si no hacemos nada, el problema va a ser mayor', 'Si no hacemos nada, el problema va a ser más grande', 'Si no hacemos nada, el problema crecerá', 'Si no hacemos nada, el problema va a crecer'], 'si + Präsens, Hauptsatz im Futur.'),
+    o('Wenn du Hunger hast, ist Suppe im Kühlschrank.', ['Si', 'tienes', 'hambre,', 'hay', 'sopa', 'en', 'la', 'nevera']),
+    m('Was passt zusammen?', [['Si llueve,', 'cogeremos el paraguas.'], ['Si tienes sed,', 'bebe agua.'], ['Cuando sea mayor,', 'seré astronauta.'], ['Depende de si', 'me dan vacaciones.']]),
+  ]),
+
+  'b1-impersonal-se': T('b1-impersonal-se', [
+    g('En esta tienda ___ ___ (reparar) bicicletas. (man, Plural)', ['se', 'reparan'], 'se + Verb richtet sich nach dem Objekt (bicicletas → Plural).'),
+    c('En mi pueblo la gente ___ muy temprano.', ['madrugan', 'madruga', 'madrugamos', 'se madrugan'], 1, 'la gente + Singular.'),
+    c('Cuando ___ se acostumbra a vivir solo, es difícil compartir piso.', ['uno', 'se', 'la', 'todo'], 0, 'Reflexives Verb: „se se“ geht nicht → uno se …'),
+    g('___ (llamar) a la puerta. ¿Abres tú? (unbekannte Person)', ['Llaman'], '3. Person Plural ohne Subjekt = jemand / man.'),
+    c('¿Cómo ___ «Handy» en español?', ['se dice', 'se dicen', 'dice se', 'uno dice se'], 0, 'Unpersönlich: se + 3. Person Singular.'),
+    g('La mayoría de los estudiantes ___ (trabajar) los fines de semana.', [['trabaja', 'trabajan']], 'la mayoría de + Plural: Verb im Singular oder Plural möglich.'),
+    g('Nadie ___ (querer) trabajar en Nochebuena.', ['quiere'], 'nadie + Singular.'),
+    c('Welcher Satz ist korrekt?', ['Todo el mundo están de acuerdo.', 'Todo el mundo está de acuerdo.', 'Todos el mundo está de acuerdo.', 'Todo el mundo estamos de acuerdo.'], 1, 'todo el mundo + Singular.'),
+    t('Man sagt, dass das Restaurant schließen wird.', ['Dicen que el restaurante va a cerrar', 'Dicen que el restaurante cerrará', 'Se dice que el restaurante va a cerrar', 'Se dice que el restaurante cerrará', 'Dicen que van a cerrar el restaurante', 'Dicen que cerrarán el restaurante'], 'Dicen que … / Se dice que … = man sagt.'),
+    t('Hier darf man nicht rauchen.', ['Aquí no se puede fumar', 'No se puede fumar aquí', 'Aquí está prohibido fumar', 'Está prohibido fumar aquí', 'Se prohíbe fumar aquí', 'Aquí se prohíbe fumar'], 'Unpersönlich mit se: no se puede …'),
+    o('In Spanien isst man um zwei Uhr zu Mittag.', ['En', 'España', 'se', 'come', 'a', 'las', 'dos']),
+    t('Se buscan voluntarios para limpiar la playa.', ['Freiwillige gesucht, um den Strand zu reinigen', 'Man sucht Freiwillige, um den Strand zu reinigen', 'Es werden Freiwillige gesucht, um den Strand zu reinigen', 'Freiwillige gesucht, um den Strand zu säubern', 'Man sucht Freiwillige, um den Strand zu säubern', 'Es werden Freiwillige gesucht, um den Strand zu säubern', 'Freiwillige für die Strandreinigung gesucht'], 'se buscan + Plural = (es werden) … gesucht.', 'es-de'),
+  ]),
+
+  'b1-estilo-indirecto': T('b1-estilo-indirecto', [
+    g('„Trabajo en un hospital.“ → Mi prima dice que ___ en un hospital.', ['trabaja'], 'Einleitung im Präsens → Zeit bleibt, Person wechselt.'),
+    g('„¿A qué hora empieza la clase?“ → Me ha preguntado a qué hora ___ la clase.', ['empieza'], 'W-Frage: Fragewort bleibt (mit Tilde).'),
+    g('„Compraré pan.“ → Luis dijo que ___ (comprar) pan.', ['compraría'], 'Futur → Condicional nach dijo que.'),
+    c('„No me gusta el café.“ → Ella dijo que no le ___ el café. (Zeitverschiebung)', ['gustaba', 'gustará', 'guste', 'gustaría'], 0, 'Präsens → Imperfecto.'),
+    g('„Ven a mi casa.“ → Mi amiga me dice que ___ a su casa.', [['vaya', 'venga']], 'Aufforderung → que + Subjuntivo; venir wird je nach Perspektive oft zu ir.'),
+    c('„¿Has visto mi móvil?“ → Me preguntó ___ su móvil.', ['si había visto', 'que había visto', 'si he visto', 'qué había visto'], 0, 'Ja/Nein-Frage → si; Perfecto → Pluscuamperfecto.'),
+    g('„Vamos a mudarnos.“ → Dijeron que ___ ___ mudarse.', ['iban', 'a'], 'ir a → iba(n) a.'),
+    c('„Aquí hace mucho calor.“ (Tage später, an einem anderen Ort erzählt) → Dijo que ___ hacía mucho calor.', ['aquí', 'allí', 'hoy', 'mañana'], 1, 'aquí → allí.'),
+    t('Er hat mich gefragt, wo ich arbeite.', ['Me ha preguntado dónde trabajo', 'Me preguntó dónde trabajaba', 'Me pregunta dónde trabajo', 'Me preguntó dónde trabajo', 'Él me ha preguntado dónde trabajo'], 'Indirekte W-Frage: dónde mit Tilde.'),
+    t('Der Arzt hat mir gesagt, dass ich mehr Sport machen soll.', ['El médico me ha dicho que haga más deporte', 'El médico me ha dicho que haga más ejercicio', 'El doctor me ha dicho que haga más deporte', 'El doctor me ha dicho que haga más ejercicio', 'El médico me dijo que hiciera más deporte', 'El médico me dijo que hiciera más ejercicio', 'El médico me dijo que hiciese más deporte'], 'Aufforderung → que + Subjuntivo.'),
+    o('Sie hat mir erzählt, dass sie ihre Arbeit verloren hatte.', ['Me', 'contó', 'que', 'había', 'perdido', 'su', 'trabajo'], 'Indefinido/Perfecto → Pluscuamperfecto.'),
+    m('Ordne zu: direkte → indirekte Rede (Vergangenheit)', [['hoy', 'aquel día'], ['mañana', 'al día siguiente'], ['ayer', 'el día anterior'], ['aquí', 'allí'], ['la semana que viene', 'la semana siguiente']]),
+  ]),
+
+  'b1-verbos-sentimiento': T('b1-verbos-sentimiento', [
+    c('A mis abuelos les ___ los programas de cocina.', ['encanta', 'encantan', 'encantas', 'encantamos'], 1, 'Das Verb richtet sich nach dem Nomen (los programas → Plural).'),
+    g('Me pone de mal humor que mis vecinos ___ (poner) la música tan alta.', ['pongan'], 'Andere Person → que + Subjuntivo.'),
+    g('A Javier le aburre ___ (esperar) en la cola del banco.', ['esperar'], 'Gleiche Person → Infinitiv.'),
+    c('Nos sorprende ___ ya. („dass ihr schon geht“)', ['que os vais', 'que os vayáis', 'os vayáis', 'iros'], 1, 'Gefühl + andere Person → que + Subjuntivo.'),
+    g('Me da pena que tu perro ___ (estar) enfermo.', ['esté'], 'me da pena que + Subjuntivo.'),
+    c('Welcher Satz ist korrekt?', ['Me enfado con mi hermano cuando miente.', 'Me enfado a mi hermano cuando miente.', 'Me enfada con mi hermano cuando miente.', 'Enfado me con mi hermano cuando miente.'], 0, 'enfadarse con alguien (reflexiv, Person = Subjekt).'),
+    g('Me fastidia ___ (tener) que trabajar el sábado.', ['tener'], 'Gleiche Person → Infinitiv.'),
+    c('„Mich interessiert Politik nicht.“', ['No me interesa la política.', 'No me interesan la política.', 'No interesa me la política.', 'No me interesa a la política.'], 0, 'interesar funktioniert wie gustar.'),
+    t('Es macht mich traurig, dass du gehst.', ['Me pone triste que te vayas', 'Me da pena que te vayas', 'Me entristece que te vayas'], 'Gefühl + que + Subjuntivo (irse → te vayas).'),
+    t('Wir haben Angst, dass das Flugzeug Verspätung hat.', ['Tenemos miedo de que el avión tenga retraso', 'Nos da miedo que el avión tenga retraso', 'Tenemos miedo de que el avión llegue tarde', 'Nos da miedo que el avión llegue tarde', 'Tenemos miedo de que el avión llegue con retraso', 'Nos da miedo que el avión llegue con retraso'], 'tener miedo de que / dar miedo que + Subjuntivo.'),
+    o('Es stört mich, dass du nicht zuhörst.', ['Me', 'molesta', 'que', 'no', 'escuches']),
+    t('Me hace mucha ilusión que vengas a mi boda.', ['Ich freue mich sehr, dass du zu meiner Hochzeit kommst', 'Es freut mich sehr, dass du zu meiner Hochzeit kommst', 'Ich freue mich sehr darüber, dass du zu meiner Hochzeit kommst'], 'hacer ilusión = sich (auf etwas) freuen.', 'es-de'),
+  ]),
+
+  'b1-relativos': T('b1-relativos', [
+    c('El edificio ___ ves al fondo es la biblioteca.', ['que', 'quien', 'donde', 'lo que'], 0, 'que = das häufigste Relativpronomen, auch für Sachen.'),
+    g('El hotel en ___ ___ nos alojamos tenía vistas al mar.', ['el', 'que'], 'Präposition + Artikel + que.'),
+    g('Necesitamos un piso que ___ (estar) cerca del metro.', ['esté'], 'Unbekannter, gesuchter Bezug → Subjuntivo.'),
+    c('___ más me gusta de Granada es la Alhambra.', ['Lo que', 'El que', 'Que', 'Cual'], 0, 'lo que = „was“ (Sachverhalt).'),
+    g('Vivo en una calle donde ___ (haber) muchos bares.', ['hay'], 'Bekannter Bezug → Indikativ.'),
+    c('La señora con ___ hablaste es mi profesora.', ['quien', 'que', 'cual', 'donde'], 0, 'Nach Präposition für Personen: quien (oder la que).'),
+    g('¿Conoces a alguien que ___ (tener) una furgoneta?', ['tenga'], 'Ob es so jemanden gibt, ist unklar → Subjuntivo.'),
+    c('Welcher Satz ist korrekt?', ['No hay ningún restaurante que abre los lunes.', 'No hay ningún restaurante que abra los lunes.', 'No hay ningún restaurante quien abra los lunes.', 'No hay ningún restaurante lo que abre los lunes.'], 1, 'Nicht existierender Bezug → Subjuntivo.'),
+    t('Das ist der Freund, mit dem ich in Peru war.', ['Este es el amigo con el que estuve en Perú', 'Este es el amigo con quien estuve en Perú', 'Ese es el amigo con el que estuve en Perú', 'Ese es el amigo con quien estuve en Perú', 'Este es el amigo con el que fui a Perú', 'Este es el amigo con quien fui a Perú'], 'Präposition + el que / quien.'),
+    t('Ich verstehe nicht, was passiert ist.', ['No entiendo lo que ha pasado', 'No entiendo lo que pasó', 'No entiendo qué ha pasado', 'No entiendo qué pasó', 'No entiendo lo que ha ocurrido', 'No entiendo lo que ocurrió'], 'lo que = was (Sachverhalt).'),
+    o('Wir suchen jemanden, der gut kochen kann.', ['Buscamos', 'a', 'alguien', 'que', 'sepa', 'cocinar', 'bien'], 'Unbekannte Person → Subjuntivo (sepa).'),
+    m('Ordne die Relativpronomen ihrer Verwendung zu.', [['que', 'Personen und Sachen (ohne Präposition)'], ['donde', 'Ort'], ['lo que', '„was“ (Sachverhalt)'], ['cuyo', 'dessen / deren'], ['quien', 'Person nach Präposition']]),
+  ]),
+
+  'b1-valoraciones': T('b1-valoraciones', [
+    g('Es una pena que el museo ___ (cerrar) los lunes.', ['cierre'], 'Wertung → Subjuntivo; cerrar: e → ie.'),
+    c('Me parece genial que ___ a estudiar a Salamanca.', ['vas', 'vayas', 'ir', 'irás'], 1, 'me parece + Wertung + que → Subjuntivo.'),
+    c('Es cierto que los jóvenes ___ cada vez menos la televisión.', ['ven', 'vean', 'verán', 'vieran'], 0, 'es cierto que = Tatsache → Indikativ.'),
+    g('No es verdad que el español ___ (ser) más fácil que el alemán.', ['sea'], 'Verneinte Tatsachenaussage → Subjuntivo.'),
+    c('___ es que el tren llega a las seis de la mañana. („Das Schlechte“)', ['Lo malo', 'El malo', 'Lo de malo', 'Malo'], 0, 'lo + Adjektiv = das …e.'),
+    g('Está bien que los niños ___ (ayudar) en casa.', ['ayuden'], 'está bien que + Subjuntivo.'),
+    g('Es fundamental ___ (reciclar) el plástico. (allgemein)', ['reciclar'], 'Allgemeine Aussage → Infinitiv.'),
+    c('¿Qué pasó con ___ tu coche? ¿Ya te lo han arreglado?', ['lo de', 'lo que', 'el de', 'de lo'], 0, 'lo de + Nomen = die Sache mit …'),
+    t('Es ist komisch, dass er nicht antwortet.', ['Es raro que no conteste', 'Es raro que no responda', 'Es extraño que no conteste', 'Es extraño que no responda', 'Es raro que él no conteste', 'Es raro que él no responda'], 'es raro que + Subjuntivo.'),
+    t('Ich finde es schrecklich, dass so viele Menschen allein leben.', ['Me parece terrible que tanta gente viva sola', 'Me parece horrible que tanta gente viva sola', 'Me parece fatal que tanta gente viva sola', 'Me parece un horror que tanta gente viva sola', 'Me parece terrible que tantas personas vivan solas', 'Me parece horrible que tantas personas vivan solas'], 'me parece + Wertung + que → Subjuntivo.'),
+    o('Das Beste an der Reise war das Essen.', ['Lo', 'mejor', 'del', 'viaje', 'fue', 'la', 'comida']),
+    t('Es ist logisch, dass die Preise steigen.', ['Es lógico que los precios suban', 'Es lógico que suban los precios'], 'es lógico que + Subjuntivo.'),
+  ]),
+
+  'b1-verbos-preposicion': T('b1-verbos-preposicion', [
+    g('Mi hijo ya ha aprendido ___ nadar.', ['a'], 'aprender a + Infinitiv.'),
+    g('Al final no me atreví ___ decirle la verdad.', ['a'], 'atreverse a = sich trauen.'),
+    c('¿Te has dado cuenta ___ que Lucía lleva gafas nuevas?', ['de', 'en', 'con', 'a'], 0, 'darse cuenta de (que) = bemerken.'),
+    g('Mañana he quedado ___ Marta para ir al cine.', ['con'], 'quedar con alguien = sich mit jemandem treffen.'),
+    c('Quedamos ___ vernos a las ocho delante del teatro. (vereinbaren)', ['en', 'con', 'de', 'a'], 0, 'quedar en + Infinitiv = vereinbaren.'),
+    c('Esta casa huele ___ pan recién hecho.', ['de', 'a', 'con', 'por'], 1, 'oler a = riechen nach.'),
+    g('Tienes que fijarte ___ los detalles.', ['en'], 'fijarse en = auf etwas achten.'),
+    c('¿Qué piensas ___ la nueva ley? (Meinung: „halten von“)', ['en', 'de', 'con', 'a'], 1, 'pensar de = halten von; pensar en = denken an.'),
+    g('Mis padres insisten ___ que estudie una carrera.', ['en'], 'Die Präposition bleibt vor que: insistir en que.'),
+    t('Ich habe vergessen, Brot zu kaufen.', ['Me he olvidado de comprar pan', 'Me olvidé de comprar pan', 'He olvidado comprar pan', 'Olvidé comprar pan', 'Se me ha olvidado comprar pan', 'Se me olvidó comprar pan'], 'olvidarse de + Infinitiv (oder olvidar ohne Präposition).'),
+    t('Kann ich auf dich zählen?', ['¿Puedo contar contigo?'], 'contar con = rechnen mit / zählen auf; con + ti = contigo.'),
+    o('Mein Bruder hat sich in eine Französin verliebt.', ['Mi', 'hermano', 'se', 'ha', 'enamorado', 'de', 'una', 'francesa'], 'enamorarse de = sich verlieben in.'),
+  ]),
+
+  'b1-imperativo': T('b1-imperativo', [
+    g('___ (poner, tú) la mesa, por favor, que ya vamos a comer.', ['Pon'], 'Unregelmäßiger Imperativ: poner → pon.'),
+    g('Niños, no ___ (correr, vosotros) por el pasillo.', ['corráis'], 'Verneint → Subjuntivo (vosotros: corráis).'),
+    c('„Kommen Sie herein!“ (usted)', ['¡Pasa!', '¡Pase!', '¡Pasad!', '¡Pasen!'], 1, 'usted → Subjuntivo-Form: pase.'),
+    c('Welche Form ist korrekt? (vosotros, ponerse los abrigos)', ['Poneos los abrigos.', 'Ponedos los abrigos.', 'Poned los abrigos os.', 'Ponéos los abrigos.'], 0, 'Reflexiv: vosotros verliert das -d → poneos.'),
+    g('___ (callarse, tú), que no oigo la tele.', ['Cállate'], 'calla + te → cállate (Tilde, weil esdrújula).'),
+    c('„Kaufen Sie es nicht!“ (das Buch, usted)', ['¡No lo compre!', '¡No cómprelo!', '¡No lo compra!', '¡No lo compres!'], 0, 'Verneint: Pronomen vor dem Verb; usted → compre.'),
+    g('Señores, ___ (tener, ustedes) paciencia, el tren saldrá pronto.', ['tengan'], 'ustedes → Subjuntivo: tengan.'),
+    g('___ (sentarse, nosotros) aquí, que hay sombra.', ['Sentémonos'], 'nosotros + nos: das -s fällt weg → sentémonos.'),
+    t('Mach bitte die Tür zu.', ['Cierra la puerta, por favor', 'Por favor, cierra la puerta', 'Cierra la puerta'], 'cerrar (e → ie) → cierra.'),
+    t('Hab keine Angst!', ['¡No tengas miedo!'], 'Verneinter Imperativ → Subjuntivo: no tengas.'),
+    o('Sei nicht so ungeduldig!', ['¡No', 'seas', 'tan', 'impaciente!'], 'ser → sé (bejaht), no seas (verneint).'),
+    m('Ordne den Imperativ (usted) zu.', [['hacer', 'haga'], ['venir', 'venga'], ['decir', 'diga'], ['ir', 'vaya'], ['salir', 'salga']]),
+  ]),
+
+  'b1-pronombres-combinados': T('b1-pronombres-combinados', [
+    g('¿Me devuelves el libro? – Sí, mañana ___ ___ devuelvo.', ['te', 'lo'], 'indirekt (te) vor direkt (lo).'),
+    g('Le he regalado unas flores a mi madre. → ___ ___ he regalado.', ['Se', 'las'], 'le + las → se las.'),
+    c('Nos enseñaron las fotos. →', ['Nos las enseñaron.', 'Las nos enseñaron.', 'Se las enseñaron.', 'Nos los enseñaron.'], 0, 'nos (indirekt) + las (las fotos).'),
+    g('¿Puedes prestarme tu bici? – Sí, puedo ___. (prestar + te + la)', ['prestártela'], 'Am Infinitiv angehängt; Tilde wegen der Betonung.'),
+    c('„Ich erkläre es euch.“', ['Os lo explico.', 'Lo os explico.', 'Se lo explico.', 'Os la explico.'], 0, 'os vor lo; „es“ als Sachverhalt → lo.'),
+    g('Estoy preparando la cena a los niños. → Estoy ___. (preparando + se + la)', ['preparándosela'], 'les + la → se la; angehängt am Gerundio mit Tilde.'),
+    c('Ana se ha puesto el abrigo. → Ana ___ ha puesto.', ['se lo', 'se la', 'le lo', 'lo se'], 0, 'Reflexiv se + lo (el abrigo).'),
+    c('„Zeig ihn uns!“ (den Weg, tú)', ['Muéstranoslo.', 'Muéstralonos.', 'Nos lo muestra.', 'Muestranoslo.'], 0, 'Bejaht angehängt, nos vor lo; Tilde auf der betonten Silbe.'),
+    t('Meine Großmutter hat es mir erzählt.', ['Mi abuela me lo ha contado', 'Mi abuela me lo contó', 'Me lo ha contado mi abuela', 'Me lo contó mi abuela', 'Mi abuela me lo ha dicho', 'Mi abuela me lo dijo'], 'me lo vor dem konjugierten Verb.'),
+    t('Ich will es dir sagen.', ['Quiero decírtelo', 'Te lo quiero decir'], 'Pronomen am Infinitiv (decírtelo) oder vor dem konjugierten Verb.'),
+    o('Hast du sie (die Schlüssel) ihnen schon gegeben?', ['¿Ya', 'se', 'las', 'has', 'dado?'], 'les + las → se las.'),
+    m('Ordne die Sätze ihrer Kurzform zu.', [['Le compro un regalo.', 'Se lo compro.'], ['Te traigo las fotos.', 'Te las traigo.'], ['Nos explican la regla.', 'Nos la explican.'], ['Les envío los paquetes.', 'Se los envío.']]),
+  ]),
+
+  'b1-indicativo-vs-subjuntivo': T('b1-indicativo-vs-subjuntivo', [
+    g('Estoy segura de que el paquete ___ (llegar) hoy.', [['llega', 'llegará', 'va a llegar']], 'Sicherheit → Indikativ.'),
+    g('No estoy seguro de que la tienda ___ (estar) abierta.', ['esté'], 'Verneinte Sicherheit → Subjuntivo.'),
+    c('Puede que ___ un poco tarde a la reunión.', ['llego', 'llegue', 'llegaré', 'llegar'], 1, 'puede que → immer Subjuntivo.'),
+    c('Seguro que Paula ___ la respuesta.', ['sepa', 'sabe', 'sabiera', 'supiera'], 1, 'seguro que → Indikativ.'),
+    g('Me parece que este restaurante ___ (ser) demasiado caro.', ['es'], 'Bejahte Meinung → Indikativ.'),
+    c('No me parece que ___ buena idea viajar en agosto.', ['es', 'sea', 'será', 'fue'], 1, 'Verneinte Meinung → Subjuntivo.'),
+    g('Supongo que tus padres ___ (venir) a la graduación.', [['vienen', 'vendrán', 'van a venir']], 'suponer que → Indikativ.'),
+    c('Welcher Satz ist korrekt?', ['Es imposible que termine hoy.', 'Es imposible que termino hoy.', 'Es evidente que termine hoy.', 'Seguro que termine hoy.'], 0, 'es imposible que → Subjuntivo; es evidente / seguro que → Indikativ.'),
+    t('Ich bezweifle, dass sie die Wahrheit sagen.', ['Dudo que digan la verdad', 'Dudo que ellos digan la verdad', 'Dudo que ellas digan la verdad'], 'dudar que → Subjuntivo (decir → digan).'),
+    t('Es ist wahrscheinlich, dass wir umziehen.', ['Es probable que nos mudemos', 'Lo más probable es que nos mudemos', 'Es probable que nos cambiemos de casa'], 'es probable que → Subjuntivo.'),
+    o('Ich glaube nicht, dass das Hotel einen Pool hat.', ['No', 'creo', 'que', 'el', 'hotel', 'tenga', 'piscina'], 'no creo que → Subjuntivo.'),
+    t('Lo más probable es que no haya clase mañana.', ['Höchstwahrscheinlich gibt es morgen keinen Unterricht', 'Wahrscheinlich gibt es morgen keinen Unterricht', 'Morgen gibt es wahrscheinlich keinen Unterricht', 'Morgen gibt es höchstwahrscheinlich keinen Unterricht', 'Höchstwahrscheinlich findet morgen kein Unterricht statt', 'Wahrscheinlich findet morgen kein Unterricht statt'], 'lo más probable es que + Subjuntivo.', 'es-de'),
+  ]),
+
+  'b1-subjuntivo-deseos-emocion': T('b1-subjuntivo-deseos-emocion', [
+    g('El médico me aconseja que ___ (caminar) media hora al día.', ['camine'], 'aconsejar que + Subjuntivo.'),
+    g('Mis padres no me dejan que ___ (volver) a casa después de las doce.', ['vuelva'], 'dejar que + Subjuntivo; volver: o → ue.'),
+    c('Te pido que no ___ a nadie lo que te he contado.', ['dices', 'digas', 'decir', 'dirás'], 1, 'pedir que + Subjuntivo.'),
+    c('Ana escribe que ___ bien. (Information: es geht ihr gut)', ['está', 'esté', 'estar', 'estaría'], 0, 'escribir/decir que + Information → Indikativ.'),
+    g('¡Que ___ (tener, tú) un buen fin de semana!', ['tengas'], 'Wunsch mit que + Subjuntivo.'),
+    g('Lamento que no ___ (poder, vosotros) quedaros más tiempo.', ['podáis'], 'lamentar que + Subjuntivo.'),
+    c('El profesor nos prohíbe que ___ el móvil en clase.', ['usamos', 'usemos', 'usar', 'usaremos'], 1, 'prohibir que + Subjuntivo.'),
+    g('Es increíble que todavía ___ (haber) gente sin agua potable.', ['haya'], 'Wertung → Subjuntivo.'),
+    t('Ich empfehle dir, den Zug zu nehmen.', ['Te recomiendo que tomes el tren', 'Te recomiendo que cojas el tren', 'Te aconsejo que tomes el tren', 'Te aconsejo que cojas el tren', 'Te recomiendo tomar el tren', 'Te recomiendo coger el tren', 'Te aconsejo tomar el tren', 'Te aconsejo coger el tren'], 'recomendar que + Subjuntivo oder + Infinitiv.'),
+    t('Gute Besserung! (Wunsch mit que)', ['¡Que te mejores!', '¡Que te mejores pronto!'], 'que + Subjuntivo als Wunsch.'),
+    o('Wir brauchen euch, damit ihr uns morgen helft. → „Wir brauchen, dass ihr uns morgen helft.“', ['Necesitamos', 'que', 'nos', 'ayudéis', 'mañana'], 'necesitar que + Subjuntivo.'),
+    m('Ordne die Wünsche den Situationen zu.', [['¡Que aproveche!', 'beim Essen'], ['¡Que descanses!', 'vor dem Schlafen'], ['¡Que tengas suerte!', 'vor einer Prüfung'], ['¡Que te mejores!', 'bei Krankheit'], ['¡Que lo pases bien!', 'vor einer Party']]),
+  ]),
+
+  'b1-subjuntivo-conectores': T('b1-subjuntivo-conectores', [
+    g('Mi madre me deja su coche con tal de que se lo ___ (devolver, yo) limpio.', ['devuelva'], 'con tal de que → immer Subjuntivo.'),
+    c('En cuanto ___ el sueldo, pagaré el alquiler.', ['cobro', 'cobre', 'cobraré', 'cobré'], 1, 'en cuanto + Zukunft → Subjuntivo.'),
+    g('Siempre se va sin que nadie lo ___ (notar).', ['note'], 'sin que → immer Subjuntivo.'),
+    c('Ahorro dinero para ___ un coche.', ['que compre', 'comprar', 'compro', 'que compro'], 1, 'Gleiches Subjekt → para + Infinitiv.'),
+    g('Cuando ___ (ser, yo) pequeña, me daban miedo los perros.', ['era'], 'cuando + Vergangenheit → Indikativ.'),
+    c('Aunque ___ mucho dinero, mi tío vive de forma muy sencilla. (Tatsache)', ['tiene', 'tenga', 'tendrá', 'tener'], 0, 'aunque + bekannte Tatsache → Indikativ.'),
+    g('Te dejo mi número para que me ___ (llamar, tú) si hay algún problema.', ['llames'], 'para que → Subjuntivo.'),
+    g('No podemos empezar hasta que ___ (llegar) todos.', ['lleguen'], 'hasta que + Zukunft → Subjuntivo.'),
+    t('Wenn ich in Rente gehe, ziehe ich ans Meer.', ['Cuando me jubile, me mudaré a la costa', 'Cuando me jubile, me iré a vivir a la costa', 'Cuando me jubile, me mudaré al mar', 'Cuando me jubile, me iré a vivir al mar', 'Cuando me jubile, me mudo a la costa', 'Cuando me jubile, me voy a vivir a la costa', 'Cuando me jubile, me voy a vivir al mar'], 'cuando + Zukunft → Subjuntivo (me jubile).'),
+    t('Ich helfe dir, damit du früher fertig bist.', ['Te ayudo para que termines antes', 'Te ayudo para que acabes antes', 'Te ayudo para que termines más pronto', 'Te ayudo para que acabes más pronto', 'Te ayudaré para que termines antes'], 'para que + Subjuntivo.'),
+    o('Ruf mich an, sobald du ankommst.', ['Llámame', 'en', 'cuanto', 'llegues'], 'en cuanto + Zukunft → Subjuntivo.'),
+    c('Welcher Satz ist falsch?', ['Mientras estés aquí, puedes usar mi bici.', 'Después de que cenemos, vemos la peli.', 'Cuando llegarás, avísame.', 'Antes de que empiece la clase, apaga el móvil.'], 2, 'Nach cuando nie Futur: Cuando llegues, avísame.'),
+  ]),
+
+  'b1-futuro-simple': T('b1-futuro-simple', [
+    g('El año que viene ___ (poner, nosotros) placas solares en el tejado.', ['pondremos'], 'poner → pondr-.'),
+    c('¿De quién es este abrigo? – No sé, ___ de Lucía. (Vermutung)', ['es', 'será', 'sea', 'fuera'], 1, 'Vermutung über die Gegenwart → Futur.'),
+    g('Tranquila, mamá, te ___ (decir, yo) la verdad.', ['diré'], 'Versprechen; decir → dir-.'),
+    c('Futur von „caber“ (ellos):', ['caberán', 'cabrán', 'cabán', 'quepan'], 1, 'caber → cabr-.'),
+    g('Dentro de diez años mis hijos ya ___ (saber) conducir.', ['sabrán'], 'saber → sabr-.'),
+    c('Hay un coche delante de casa de Pedro. – ___ visita. (Vermutung)', ['Tiene', 'Tendrá', 'Tenía', 'Tenga'], 1, 'Futur = „wird wohl …“.'),
+    g('¿Cuántos años ___ (tener) el profesor nuevo? – No sé, ___ (tener) unos cincuenta.', ['tendrá', 'tendrá'], 'Vermutung mit Futur; tener → tendr-.'),
+    c('Welcher Satz ist ein Versprechen?', ['Te lo devolveré mañana sin falta.', 'Estará en la oficina.', 'En 2100 habrá más habitantes.', 'Serán las cinco.'], 0, 'Die anderen sind Vermutungen oder Prognosen.'),
+    t('Es werden viele Leute kommen.', ['Vendrá mucha gente', 'Mucha gente vendrá', 'Vendrán muchas personas', 'Muchas personas vendrán', 'Va a venir mucha gente', 'Van a venir muchas personas'], 'venir → vendr-; mucha gente + Singular.'),
+    t('Sie ist wohl im Fitnessstudio. (Vermutung)', ['Estará en el gimnasio', 'Ella estará en el gimnasio'], 'Vermutung über die Gegenwart → Futur.'),
+    o('Morgen wird es in Galicien regnen.', ['Mañana', 'lloverá', 'en', 'Galicia']),
+    g('Si no te das prisa, ___ (perder, tú) el autobús.', ['perderás'], 'si + Präsens, Hauptsatz im Futur.'),
+  ]),
+
+  'b1-condicional': T('b1-condicional', [
+    g('¿Te ___ (importar) cerrar la ventana? Hace frío.', ['importaría'], 'Höfliche Bitte mit Condicional.'),
+    c('Yo que tú, no ___ ese coche; es demasiado viejo.', ['compro', 'compraría', 'comprara', 'compre'], 1, 'Rat: yo que tú + Condicional.'),
+    g('Nos ___ (encantar) pasar una semana en Cuba.', ['encantaría'], 'Wunsch: me/nos encantaría.'),
+    c('Höfliche Bitte: ¿___ usted decirme dónde está la estación?', ['Podría', 'Podrá', 'Pudo', 'Puedo'], 0, 'Condicional macht die Bitte höflich.'),
+    g('Mis amigos me prometieron que ___ (venir) a ayudarme con la mudanza.', ['vendrían'], 'Zukunft in der Vergangenheit → Condicional.'),
+    c('Cuando la conocí, ___ unos veinte años. (Vermutung in der Vergangenheit)', ['tenía', 'tendría', 'tendrá', 'tuvo'], 1, 'Condicional = Vermutung über die Vergangenheit.'),
+    g('Yo en tu lugar ___ (hacer) una lista de prioridades.', ['haría'], 'hacer → har-.'),
+    g('Ellos ___ (querer) hablar con el director, si es posible.', ['querrían'], 'querer → querr- (Doppel-r).'),
+    t('Ich hätte gern ein Glas Wasser.', ['Querría un vaso de agua', 'Me gustaría un vaso de agua', 'Quisiera un vaso de agua', 'Me gustaría tomar un vaso de agua'], 'Höflicher Wunsch: querría / me gustaría / quisiera.'),
+    t('Du solltest mit deiner Schwester sprechen.', ['Deberías hablar con tu hermana', 'Tendrías que hablar con tu hermana'], 'Rat: deberías / tendrías que + Infinitiv.'),
+    o('Er sagte, dass er uns am Bahnhof abholen würde.', ['Dijo', 'que', 'nos', 'recogería', 'en', 'la', 'estación'], 'Indirekte Rede: Futur → Condicional.'),
+    m('Ordne Infinitiv und Condicional (yo) zu.', [['salir', 'saldría'], ['poner', 'pondría'], ['decir', 'diría'], ['saber', 'sabría'], ['haber', 'habría']]),
+  ]),
+
+  'b1-pluscuamperfecto': T('b1-pluscuamperfecto', [
+    g('Cuando llegó el médico, el paciente ya se ___ ___ (despertar).', ['había', 'despertado'], 'había + Partizip; Reflexivpronomen davor.'),
+    c('Lena no vino a la excursión porque ___ el tobillo el día anterior.', ['se rompe', 'se había roto', 'se rompía', 'se romperá'], 1, 'Vorher passiert → Pluscuamperfecto; romper → roto.'),
+    g('Antes de vivir en Valencia, nunca ___ (probar, yo) la horchata.', ['había probado'], 'nunca + Pluscuamperfecto = hatte noch nie …'),
+    c('Partizip von „resolver“:', ['resolvido', 'resuelto', 'resolto', 'resuelvido'], 1, 'Unregelmäßig: resuelto.'),
+    g('Me di cuenta de que ___ (dejar, yo) la cartera en el bar.', ['había dejado'], 'Erst liegen gelassen, dann bemerkt.'),
+    c('„Als wir am Kino ankamen, …“ (die Karten waren schon weg)', ['… ya habían vendido todas las entradas.', '… ya venden todas las entradas.', '… ya han vendido todas las entradas.', '… ya venderán todas las entradas.'], 0, 'ya + Pluscuamperfecto = bereits vorher.'),
+    g('Los niños estaban felices porque sus abuelos les ___ ___ (traer) regalos.', ['habían', 'traído'], 'traer → traído (mit Tilde).'),
+    g('¿___ ___ (estar, vosotros) alguna vez en México antes de 2020?', ['Habíais', 'estado'], 'habíais + Partizip.'),
+    t('Ich hatte die Nachricht noch nicht gelesen.', ['Todavía no había leído el mensaje', 'Aún no había leído el mensaje', 'No había leído el mensaje todavía', 'No había leído todavía el mensaje', 'Todavía no había leído la noticia', 'Aún no había leído la noticia'], 'todavía no + Pluscuamperfecto; leído mit Tilde.'),
+    t('Sie waren schon gegangen, als ich anrief.', ['Ya se habían ido cuando llamé', 'Cuando llamé, ya se habían ido', 'Ya se habían marchado cuando llamé', 'Cuando llamé, ya se habían marchado', 'Ya habían salido cuando llamé', 'Cuando llamé, ya habían salido'], 'Vorvergangenheit + Indefinido.'),
+    o('Wir hatten so etwas noch nie erlebt.', ['Nunca', 'habíamos', 'vivido', 'algo', 'así']),
+    c('„Wir hatten es ihnen schon erklärt.“', ['Ya se lo habíamos explicado.', 'Ya habíamos se lo explicado.', 'Ya les lo habíamos explicado.', 'Ya lo se habíamos explicado.'], 0, 'Pronomen vor haber; les + lo → se lo.'),
+  ]),
+
+  'b1-acentuacion': T('b1-acentuacion', [
+    c('Welches Wort braucht eine Tilde?', ['reloj', 'arbol', 'ciudad', 'pared'], 1, 'árbol – llana auf -l → Tilde.'),
+    g('¿___ (wie) se dice „Gabel“ en español? No sé ___ (wie) se dice.', ['Cómo', 'cómo'], 'Fragewort – auch in der indirekten Frage – mit Tilde.'),
+    c('„Das ist für mich.“', ['Es para mi.', 'Es para mí.', 'Es pára mí.', 'És para mi.'], 1, 'mí (Pronomen) mit Tilde, mi (Possessiv) ohne.'),
+    g('una imagen → dos ___ · un autobús → dos ___', ['imágenes', 'autobuses'], 'i-má-ge-nes wird esdrújula (Tilde); au-to-bu-ses wird llana auf -s (keine Tilde).'),
+    c('Welche Form ist nach den aktuellen Regeln richtig?', ['Sólo tengo cinco euros.', 'Solo tengo cinco euros.', 'Sòlo tengo cinco euros.', 'Soló tengo cinco euros.'], 1, 'solo wird heute ohne Tilde geschrieben.'),
+    g('Nos saludó muy ___ (cortés + mente).', ['cortésmente'], '-mente behält die Tilde des Adjektivs.'),
+    c('Wähle: Quiero que me ___ (dar, Subjuntivo) una respuesta pronto.', ['de', 'dé', 'dè', 'dë'], 1, 'dé (von dar) mit Tilde, de = Präposition.'),
+    g('___ (explicar, tú, Imperativ + se + lo) despacio, por favor.', ['Explícaselo'], 'ex-PLI-ca-se-lo → sobresdrújula → Tilde.'),
+    t('Ich weiß nicht, warum er nicht gekommen ist.', ['No sé por qué no ha venido', 'No sé por qué no vino', 'No sé por qué él no ha venido', 'No sé por qué no ha venido él'], 'sé (ich weiß) und por qué (indirekte Frage) mit Tilde.'),
+    t('Du und er seid meine besten Freunde.', ['Tú y él sois mis mejores amigos', 'Tú y él son mis mejores amigos'], 'tú und él als Pronomen mit Tilde; mis (Possessiv) ohne.'),
+    o('Ich weiß nicht, wo er wohnt.', ['No', 'sé', 'dónde', 'vive'], 'Wähle die Formen mit der richtigen Tilde.', ['se', 'donde']),
+    m('Ordne die Wortpaare zu.', [['sé', 'ich weiß'], ['se', 'sich'], ['dé', '(dass) er gebe'], ['de', 'von'], ['aún', 'noch'], ['aun', 'sogar']]),
+  ]),
+
+  // __LESSONS__
+};

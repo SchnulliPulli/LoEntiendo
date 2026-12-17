@@ -1,0 +1,106 @@
+import type { Lesson } from '../../types';
+import type { CourseUnit } from '../course';
+
+/** Zusätzliche Kurseinheiten (C2): verlängern den Lernpfad. Jede Einheit hat 2 Lektionen (unit = CourseUnit.n). */
+export const UNITS_C2: CourseUnit[] = [
+  { n: 5, title: 'Geschichte & Erinnerung', topics: ['Geschichte & Gesellschaft'], grammarIds: ['c2-modalidad-epistemica', 'c2-estilo-literario', 'c2-subjuntivo-reduplicativo'] },
+  { n: 6, title: 'Gehobener Stil & Redewendungen', topics: ['Gehobener Ausdruck', 'Redewendungen'], grammarIds: ['c2-modismos', 'c2-preposiciones-regimen', 'c2-retorica'] },
+];
+
+export const LESSONS_C2: Lesson[] = [
+  // ===== Einheit 5: Geschichte & Erinnerung =====
+  {
+    id: 'c2-u5-memoria', level: 'C2', unit: 5, title: 'Memoria histórica y relato del pasado',
+    objective: 'Ich kann über historische Epochen und Erinnerungskultur sprechen und dabei vorsichtig und differenziert urteilen.',
+    grammarIds: ['c2-modalidad-epistemica', 'c2-estilo-literario'], vocabTopic: 'Geschichte & Gesellschaft',
+    exercises: [
+      { id: 'l-c2u5-1', type: 'choice', prompt: '„La Transición“ bezeichnet in Spanien …', options: ['den Übergang von der Diktatur zur Demokratie', 'die Rückeroberung der Iberischen Halbinsel', 'die Kolonisierung Amerikas', 'die Industrialisierung'], answer: 0, explanation: 'La Transición (ca. 1975–1982): Weg von der Franco-Diktatur zur parlamentarischen Demokratie.' },
+      { id: 'l-c2u5-2', type: 'match', prompt: 'Ordne zu.', pairs: [['la Reconquista', 'die Rückeroberung'], ['el virreinato', 'das Vizekönigreich'], ['el exilio', 'das Exil'], ['el legado', 'das Erbe'], ['la represión', 'die Unterdrückung']] },
+      { id: 'l-c2u5-3', type: 'choice', prompt: 'Welcher Ausdruck formuliert eine historische These am vorsichtigsten?', options: ['Es indiscutible que…', 'Todo parece indicar que…', 'Está más que probado que…', 'Nadie duda de que…'], answer: 1, explanation: '„Todo parece indicar que…“ = Hedging: Die Aussage wird als wahrscheinlich, nicht als sicher präsentiert.' },
+      { id: 'l-c2u5-4', type: 'gap', text: 'Es probable que muchos exiliados nunca ___ (regresar) a su tierra natal.', answers: [['regresaran', 'regresasen', 'hayan regresado']], explanation: 'Es probable que + Subjuntivo; für Vergangenes Imperfecto oder Perfecto de subjuntivo.' },
+      { id: 'l-c2u5-5', type: 'choice', prompt: 'En 1939, miles de republicanos ___ la frontera francesa camino del exilio.', options: ['cruzaron', 'cruzarán', 'crucen', 'hayan cruzado'], answer: 0, explanation: 'Abgeschlossenes Ereignis mit Zeitangabe → Indefinido.' },
+      { id: 'l-c2u5-6', type: 'gap', text: 'Nadie imaginaba entonces que aquel pacto ___ (convertirse) en la base de la Constitución de 1978.', answers: [['se convertiría', 'se convirtiera', 'se convirtiese']], hint: 'Zukunft aus Sicht der Vergangenheit', explanation: 'Futuro en el pasado → Condicional; nach verneintem „imaginar“ ist auch der Subjuntivo möglich.' },
+      { id: 'l-c2u5-7', type: 'translate', direction: 'de-es', prompt: 'Das Exil prägte eine ganze Generation.', answers: ['El exilio marcó a toda una generación', 'El exilio marcó a una generación entera', 'El exilio dejó huella en toda una generación', 'El exilio ha marcado a toda una generación'], explanation: '„toda una generación“ betont: eine ganze Generation.' },
+      { id: 'l-c2u5-8', type: 'gap', text: 'La memoria histórica no busca reabrir heridas, ___ reparar a las víctimas; ___ ello, exige reconocimiento.', answers: [['sino'], ['para', 'por']], explanation: 'no …, sino … = nicht …, sondern …; „para ello“ = dafür, „por ello“ = deshalb.' },
+      { id: 'l-c2u5-9', type: 'choice', prompt: 'La dictadura militar argentina dejó miles de ___.', options: ['desaparecidos', 'desaparecientes', 'desapareciendo', 'desaparecimientos'], answer: 0, explanation: 'los desaparecidos = die (gewaltsam) Verschwundenen.' },
+      { id: 'l-c2u5-10', type: 'listen', mode: 'dictation', speak: 'La reconciliación exige memoria, no olvido.', answers: ['La reconciliación exige memoria, no olvido'], explanation: 'Achte auf die Akzente: reconciliación.' },
+      { id: 'l-c2u5-11', type: 'translate', direction: 'de-es', prompt: 'Man kann nicht ausschließen, dass die Zahlen höher waren.', answers: ['No se puede descartar que las cifras fueran más altas', 'No se puede descartar que las cifras fuesen más altas', 'No cabe descartar que las cifras fueran más altas', 'No es descartable que las cifras fueran más altas', 'No se puede descartar que las cifras fueran mayores', 'No se puede descartar que las cifras hayan sido más altas'], explanation: 'Ausdrücke wie „no se puede descartar que“ verlangen den Subjuntivo.' },
+      { id: 'l-c2u5-12', type: 'order', prompt: 'Wer seine Geschichte nicht kennt, ist dazu verurteilt, sie zu wiederholen.', words: ['Quien', 'no', 'conoce', 'su', 'historia', 'está', 'condenado', 'a', 'repetirla'], explanation: 'Quien + Indikativ (allgemeine Aussage); Pronomen an den Infinitiv angehängt.' },
+      { id: 'l-c2u5-13', type: 'choice', prompt: 'Welcher Satz verwendet das literarisch-journalistische „imperfecto narrativo“?', options: ['En 1975 moría el dictador y comenzaba una nueva etapa.', 'En 1975 muere el dictador.', 'En 1975 murió el dictador.', 'En 1975 habrá muerto el dictador.'], answer: 0, explanation: 'Imperfecto narrativo: abgeschlossene Ereignisse im Imperfecto, typisch für Chroniken und Literatur.' },
+      { id: 'l-c2u5-14', type: 'gap', text: 'Fuera cual ___ la intención del autor, el libro reabrió el debate.', answers: [['fuera', 'fuese']], explanation: 'Reduplikative Struktur: fuera cual fuera = was auch immer … gewesen sein mag.' },
+      { id: 'l-c2u5-15', type: 'translate', direction: 'es-de', prompt: 'El franquismo dejó un legado que aún hoy divide a la sociedad.', answers: ['Der Franquismus hinterließ ein Erbe, das die Gesellschaft (auch) noch heute spaltet', 'Der Franquismus hat ein Erbe hinterlassen, das die Gesellschaft (auch) noch heute spaltet', 'Der Franquismus hinterließ ein Erbe, das die Gesellschaft bis heute spaltet', 'Das Franco-Regime hinterließ ein Erbe, das die Gesellschaft (auch) noch heute spaltet', 'Das Franco-Regime hinterließ ein Erbe, das die Gesellschaft bis heute spaltet'] },
+      { id: 'l-c2u5-16', type: 'speak', prompt: 'Sprich nach.', target: 'Sea cual sea nuestra opinión, el pasado merece ser contado con rigor.' },
+    ],
+  },
+  {
+    id: 'c2-u5b-transicion', level: 'C2', unit: 5, title: 'La Transición: consenso y Constitución',
+    objective: 'Ich kann den spanischen Weg zur Demokratie nachzeichnen und über Autonomie und Nationalismus abwägend argumentieren.',
+    grammarIds: ['c2-subjuntivo-reduplicativo', 'c2-retorica'], vocabTopic: 'Geschichte & Gesellschaft',
+    exercises: [
+      { id: 'l-c2u5b-1', type: 'choice', prompt: 'Die heute gültige spanische Verfassung stammt aus dem Jahr …', options: ['1931', '1978', '1992', '2004'], answer: 1, explanation: 'La Constitución de 1978 wurde per Referendum angenommen.' },
+      { id: 'l-c2u5b-2', type: 'match', prompt: 'Ordne zu.', pairs: [['la monarquía parlamentaria', 'die parlamentarische Monarchie'], ['la autonomía', 'die Selbstverwaltung'], ['el nacionalismo', 'der Nationalismus'], ['la reconciliación', 'die Versöhnung'], ['la dictadura militar', 'die Militärdiktatur']] },
+      { id: 'l-c2u5b-3', type: 'gap', text: 'Le ___ a quien le ___, la Transición fue un pacto entre adversarios.', answers: [['pese'], ['pese']], explanation: '„Le pese a quien le pese“ = ob es jemandem passt oder nicht (reduplikativer Subjuntivo).' },
+      { id: 'l-c2u5b-4', type: 'choice', prompt: '„Digan lo que digan, …“ bedeutet …', options: ['Was auch immer sie sagen, …', 'Sagt, was ihr wollt, …', 'Sie sagen, was sie denken, …', 'Sie sollen es sagen, …'], answer: 0, explanation: 'Verb + lo que + Verb (Subjuntivo) = egal, was …' },
+      { id: 'l-c2u5b-5', type: 'gap', text: 'El hecho de que la Constitución se ___ (aprobar) en referéndum le otorgó gran legitimidad.', answers: [['aprobara', 'aprobase']], explanation: '„El hecho de que“ steht meist mit Subjuntivo, auch wenn der Inhalt eine Tatsache ist.' },
+      { id: 'l-c2u5b-6', type: 'choice', prompt: 'Welcher Satz ist eine rhetorische Frage zur Zuspitzung?', options: ['¿Acaso alguien cree que el consenso fue gratuito?', '¿Cuándo se aprobó la Constitución?', '¿Quién era el presidente en 1977?', '¿Dónde se celebraron las primeras elecciones?'], answer: 0, explanation: '„¿Acaso…?“ erwartet keine Antwort, sondern unterstreicht die eigene Position.' },
+      { id: 'l-c2u5b-7', type: 'translate', direction: 'de-es', prompt: 'Ob man es mag oder nicht, der Konsens hat funktioniert.', answers: ['(Nos) guste o no, el consenso funcionó', '(Nos) guste o no, el consenso ha funcionado', 'Guste o no guste, el consenso funcionó', 'Te guste o no, el consenso funcionó', 'Te guste o no, el consenso ha funcionado'], explanation: '„Guste o no“ = ob es (einem) gefällt oder nicht.' },
+      { id: 'l-c2u5b-8', type: 'listen', mode: 'choice', speak: 'Tras la muerte del dictador, las fuerzas políticas optaron por el diálogo en lugar de la ruptura.', question: '¿Qué eligieron las fuerzas políticas?', options: ['El diálogo', 'La ruptura', 'El exilio'], answer: 0 },
+      { id: 'l-c2u5b-9', type: 'gap', text: 'Por mucho que se ___ (criticar) hoy, la Transición evitó un nuevo enfrentamiento.', answers: [['critique']], explanation: '„Por mucho que“ + Subjuntivo = so sehr auch …' },
+      { id: 'l-c2u5b-10', type: 'choice', prompt: 'Welche Präposition? „La Constitución reconoce el derecho ___ la autonomía de las nacionalidades y regiones.“', options: ['a', 'de', 'en', 'por'], answer: 0, explanation: 'el derecho a algo = das Recht auf etwas.' },
+      { id: 'l-c2u5b-11', type: 'translate', direction: 'de-es', prompt: 'Die Demokratie wurde nicht geschenkt, sondern erkämpft.', answers: ['La democracia no fue regalada, sino conquistada', 'La democracia no se regaló, sino que se conquistó', 'La democracia no fue un regalo, sino una conquista', 'La democracia no se regaló: se conquistó'], explanation: 'Bei zwei konjugierten Verben: „sino que“.' },
+      { id: 'l-c2u5b-12', type: 'order', prompt: 'Was auch immer geschieht, wir werden die Verfassung verteidigen.', words: ['Pase', 'lo', 'que', 'pase', 'defenderemos', 'la', 'Constitución'] },
+      { id: 'l-c2u5b-13', type: 'gap', text: 'No es que el pacto ___ (ser) perfecto, ___ que era el único posible.', answers: [['fuera', 'fuese'], ['sino']], explanation: '„No es que“ + Subjuntivo wird mit „sino que“ + Indikativ korrigiert.' },
+      { id: 'l-c2u5b-14', type: 'listen', mode: 'dictation', speak: 'Guste o no, aquel consenso cambió el rumbo del país.', answers: ['Guste o no, aquel consenso cambió el rumbo del país'] },
+      { id: 'l-c2u5b-15', type: 'translate', direction: 'es-de', prompt: 'Lejos de cerrar el debate, la ley de amnistía lo avivó.', answers: ['(An)statt die Debatte zu beenden, heizte das Amnestiegesetz sie an', '(An)statt die Debatte zu beenden, hat das Amnestiegesetz sie angeheizt', '(An)statt die Debatte zu beenden, hat das Amnestiegesetz sie angefacht', 'Weit davon entfernt, die Debatte zu beenden, hat das Amnestiegesetz sie angeheizt', 'Weit davon entfernt, die Debatte zu beenden, heizte das Amnestiegesetz sie an'], explanation: '„Lejos de + Infinitiv“ = weit davon entfernt / anstatt …' },
+      { id: 'l-c2u5b-16', type: 'choice', prompt: '„Vaya por delante que…“ dient dazu, …', options: ['eine Klarstellung oder einen Vorbehalt vorauszuschicken', 'eine Schlussfolgerung zu ziehen', 'ein Beispiel einzuleiten', 'das Thema zu wechseln'], answer: 0, explanation: 'Rhetorische Formel: „Vorweg sei gesagt, dass …“.' },
+    ],
+  },
+
+  // ===== Einheit 6: Gehobener Stil & Redewendungen =====
+  {
+    id: 'c2-u6-registro', level: 'C2', unit: 6, title: 'Registro culto: precisión y matiz',
+    objective: 'Ich kann gehobenen Wortschatz präzise einsetzen und je nach Register zwischen neutralen und gewählten Ausdrücken wechseln.',
+    grammarIds: ['c2-preposiciones-regimen', 'c2-retorica'], vocabTopic: 'Gehobener Ausdruck',
+    exercises: [
+      { id: 'l-c2u6-1', type: 'choice', prompt: '„Un informe sucinto“ ist ein Bericht, der …', options: ['knapp und präzise ist', 'weitschweifig ist', 'geheim ist', 'fehlerhaft ist'], answer: 0, explanation: 'sucinto = knapp, bündig.' },
+      { id: 'l-c2u6-2', type: 'match', prompt: 'Ordne zu.', pairs: [['soslayar', 'umgehen'], ['dilucidar', 'aufklären'], ['baladí', 'belanglos'], ['ensalzar', 'preisen'], ['avezado', 'erfahren']] },
+      { id: 'l-c2u6-3', type: 'choice', prompt: 'Das Gegenteil von „prolijo“ (weitschweifig) ist …', options: ['sucinto', 'acérrimo', 'inefable', 'perentorio'], answer: 0 },
+      { id: 'l-c2u6-4', type: 'gap', text: 'El ministro intentó ___ la pregunta incómoda cambiando de tema.', answers: [['soslayar', 'eludir', 'esquivar']], explanation: 'soslayar (gehoben) ≈ eludir, esquivar = einer Sache ausweichen.' },
+      { id: 'l-c2u6-5', type: 'choice', prompt: 'Welches Verb passt? „Es preciso ___ quién tomó la decisión.“ (klären)', options: ['dilucidar', 'denostar', 'escamotear', 'pergeñar'], answer: 0, explanation: 'denostar = schmähen, escamotear = unterschlagen, pergeñar = (grob) entwerfen.' },
+      { id: 'l-c2u6-6', type: 'gap', text: 'Logró zafarse ___ sus obligaciones con una excusa.', answers: [['de']], explanation: 'zafarse de algo = sich einer Sache entziehen.' },
+      { id: 'l-c2u6-7', type: 'translate', direction: 'de-es', prompt: 'Das ist eine belanglose Frage.', answers: ['Es una cuestión baladí', 'Es una pregunta baladí', 'Se trata de una cuestión baladí', 'Es una cuestión sin importancia'], explanation: 'baladí ist unveränderlich im Genus; Plural: baladíes.' },
+      { id: 'l-c2u6-8', type: 'choice', prompt: '„Un plazo perentorio“ ist eine Frist, die …', options: ['dringend und nicht aufschiebbar ist', 'verlängert werden kann', 'schon abgelaufen ist', 'nicht verbindlich ist'], answer: 0 },
+      { id: 'l-c2u6-9', type: 'gap', text: 'Es un ___ defensor del libre mercado, pero muy ___ en palabras cuando le preguntan por los detalles.', answers: [['acérrimo'], ['parco']], hint: 'erbitterter … / wortkarg', explanation: 'acérrimo = glühend, erbittert; parco en palabras = wortkarg.' },
+      { id: 'l-c2u6-10', type: 'listen', mode: 'dictation', speak: 'Su discurso, sucinto pero de gran enjundia, convenció a todos.', answers: ['Su discurso, sucinto pero de gran enjundia, convenció a todos'], explanation: 'enjundia = Gehalt, Substanz.' },
+      { id: 'l-c2u6-11', type: 'translate', direction: 'de-es', prompt: 'Er wurde von der Presse verunglimpft, aber vom Publikum gepriesen.', answers: ['Fue denostado por la prensa, pero ensalzado por el público', 'La prensa lo denostó, pero el público lo ensalzó', 'Fue denostado por la prensa y ensalzado por el público'] },
+      { id: 'l-c2u6-12', type: 'choice', prompt: 'Welcher Satz entspricht der Norm?', options: ['Estoy seguro de que vendrá.', 'Estoy seguro que vendrá.', 'Me di cuenta que era tarde.', 'Insistió de que fuéramos.'], answer: 0, explanation: 'estar seguro de que, darse cuenta de que (sonst Queísmo); insistir en que (sonst Dequeísmo).' },
+      { id: 'l-c2u6-13', type: 'order', prompt: 'Der erfahrene Diplomat hat das Problem geschickt umgangen.', words: ['El', 'avezado', 'diplomático', 'soslayó', 'el', 'problema', 'con', 'habilidad'] },
+      { id: 'l-c2u6-14', type: 'gap', text: 'No conviene ___ (übergehen) los detalles: a veces la enjundia está en ellos.', answers: [['obviar', 'pasar por alto']], explanation: 'obviar = übergehen, außer Acht lassen (nicht „offensichtlich machen“!).' },
+      { id: 'l-c2u6-15', type: 'translate', direction: 'es-de', prompt: 'Su esfuerzo denodado por fin dio frutos.', answers: ['Sein unermüdlicher Einsatz trug endlich Früchte', 'Ihr unermüdlicher Einsatz trug endlich Früchte', 'Sein unermüdlicher Einsatz hat endlich Früchte getragen', 'Ihr unermüdlicher Einsatz hat endlich Früchte getragen', 'Sein unerschrockener Einsatz trug endlich Früchte', 'Seine unermüdliche Anstrengung trug endlich Früchte'], explanation: 'denodado = unerschrocken, unermüdlich.' },
+      { id: 'l-c2u6-16', type: 'speak', prompt: 'Sprich nach.', target: 'Seré sucinto: el asunto no es baladí y exige una respuesta perentoria.' },
+    ],
+  },
+  {
+    id: 'c2-u6b-refranero', level: 'C2', unit: 6, title: 'Fraseología viva: hablar por los codos',
+    objective: 'Ich verstehe gängige Redewendungen und setze sie situations- und registergerecht ein.',
+    grammarIds: ['c2-modismos', 'c2-ironia-pragmatica'], vocabTopic: 'Redewendungen',
+    exercises: [
+      { id: 'l-c2u6b-1', type: 'choice', prompt: '„Hablar por los codos“ bedeutet …', options: ['ununterbrochen reden', 'flüstern', 'mit Händen und Füßen reden', 'undeutlich sprechen'], answer: 0 },
+      { id: 'l-c2u6b-2', type: 'match', prompt: 'Ordne zu.', pairs: [['dar en el clavo', 'den Nagel auf den Kopf treffen'], ['echar leña al fuego', 'Öl ins Feuer gießen'], ['por si las moscas', 'für alle Fälle'], ['ser harina de otro costal', 'ein anderes Paar Schuhe sein'], ['tirar la casa por la ventana', 'es richtig krachen lassen']] },
+      { id: 'l-c2u6b-3', type: 'choice', prompt: '„Estar entre la espada y la pared“ entspricht …', options: ['in der Zwickmühle stecken', 'auf der Hut sein', 'mit dem Kopf durch die Wand wollen', 'zwei Fliegen mit einer Klappe schlagen'], answer: 0 },
+      { id: 'l-c2u6b-4', type: 'gap', text: 'Con ese comentario no haces más que echar ___ al fuego.', answers: [['leña']] },
+      { id: 'l-c2u6b-5', type: 'gap', text: 'Llevo toda la mañana sin dar pie con ___: hoy no me concentro.', answers: [['bola']], explanation: 'no dar pie con bola = nichts auf die Reihe kriegen.' },
+      { id: 'l-c2u6b-6', type: 'choice', prompt: '—Te devuelvo el dinero mañana, te lo juro. —¡A otro perro con ese ___!', options: ['hueso', 'gato', 'collar', 'queso'], answer: 0, explanation: '„¡A otro perro con ese hueso!“ = Das kannst du einem anderen erzählen!' },
+      { id: 'l-c2u6b-7', type: 'translate', direction: 'de-es', prompt: 'Du hast den Nagel auf den Kopf getroffen.', answers: ['Has dado en el clavo', 'Diste en el clavo'] },
+      { id: 'l-c2u6b-8', type: 'choice', prompt: 'Man sagt „A buenas horas, mangas verdes“, wenn …', options: ['Hilfe zu spät kommt', 'jemand zu früh kommt', 'jemand schick gekleidet ist', 'es zu regnen beginnt'], answer: 0, explanation: 'Ironischer Kommentar: Jetzt ist es zu spät!' },
+      { id: 'l-c2u6b-9', type: 'gap', text: 'Para la boda de su hija tiraron la casa ___ la ___.', answers: [['por'], ['ventana']] },
+      { id: 'l-c2u6b-10', type: 'listen', mode: 'choice', speak: 'Mira, eso es harina de otro costal; ahora estamos hablando del presupuesto.', question: '¿Qué quiere decir el hablante?', options: ['Que se trata de otro tema', 'Que el presupuesto es excesivo', 'Que falta harina'], answer: 0 },
+      { id: 'l-c2u6b-11', type: 'choice', prompt: 'Welche Wendung passt? „Lleva una hora explicándome su plan, pero se ha ido ___.“', options: ['por los cerros de Úbeda', 'por si las moscas', 'con la suya', 'de tripas corazón'], answer: 0, explanation: 'irse por los cerros de Úbeda = vom Thema abschweifen.' },
+      { id: 'l-c2u6b-12', type: 'translate', direction: 'de-es', prompt: 'Nimm für alle Fälle einen Regenschirm mit.', answers: ['Llévate un paraguas por si las moscas', 'Lleva un paraguas por si las moscas', 'Coge un paraguas por si las moscas', 'Toma un paraguas por si las moscas', 'Por si las moscas, llévate un paraguas', 'Llévate el paraguas por si las moscas', 'Llévate un paraguas por si acaso'] },
+      { id: 'l-c2u6b-13', type: 'order', prompt: 'Am Ende hat er sich wie immer durchgesetzt.', words: ['Al', 'final', 'se', 'salió', 'con', 'la', 'suya', 'como', 'siempre'], explanation: 'salirse con la suya = seinen Kopf durchsetzen.' },
+      { id: 'l-c2u6b-14', type: 'gap', text: 'Tuvo que hacer de ___ corazón y presentarse al examen tras la mala noticia.', answers: [['tripas']], explanation: 'hacer de tripas corazón = sich ein Herz fassen, die Zähne zusammenbeißen.' },
+      { id: 'l-c2u6b-15', type: 'translate', direction: 'es-de', prompt: 'Ese plan no tiene ni pies ni cabeza.', answers: ['Dieser Plan hat weder Hand noch Fuß', 'Der Plan hat weder Hand noch Fuß', 'Dieser Plan ergibt keinen Sinn'], explanation: 'Im Deutschen „Hand und Fuß“, im Spanischen „pies y cabeza“.' },
+      { id: 'l-c2u6b-16', type: 'listen', mode: 'dictation', speak: 'Llueve sobre mojado: otra subida de precios tras un año difícil.', answers: ['Llueve sobre mojado: otra subida de precios tras un año difícil', 'Llueve sobre mojado, otra subida de precios tras un año difícil'], explanation: 'llover sobre mojado = ein Unglück kommt selten allein.' },
+    ],
+  },
+];
