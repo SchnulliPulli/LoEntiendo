@@ -147,7 +147,7 @@ async function ghCall(body: object, token: string): Promise<{ choices?: { messag
     // nur Authorization + Content-Type – so wenig Kopfzeilen wie möglich für die Browser-Freigabe (CORS)
     r = await fetch(GH_URL, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   } catch {
-    throw new AiError('network', 'Der Browser hat die Anfrage an GitHub Models blockiert (vermutlich erlaubt GitHub keine Aufrufe direkt von Webseiten) oder du bist offline.');
+    throw new AiError('network', 'Keine Verbindung zu GitHub Models. Entweder bist du offline, oder GitHub lässt Anfragen direkt aus dem Browser nicht zu.');
   }
   if (r.status === 401) throw new AiError('auth', 'Der GitHub-Token wurde abgelehnt.');
   if (r.status === 403) throw new AiError('auth', 'Dem GitHub-Token fehlt die Berechtigung „Models“ (nur lesen).');
