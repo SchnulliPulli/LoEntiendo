@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
+import { fx } from '../lib/fx';
 import { useImmersive, type ImmTheme } from '../lib/immersive';
 import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
 import { accentSlips, tildeReason } from '../lib/accent';
@@ -100,6 +101,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     if (c === 5 || c === 10) lolaPeek('combo');
     if (wrongRun.current === 2) lolaPeek('struggle');
     sfx(res);
+    if (res === 'wrong') fx('bad'); else fx(c >= 3 && c % 3 === 0 ? 'combo' : 'ok', c >= 3 ? { text: `🔥 ${c}` } : {});
     setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     if (track) { if (res === 'wrong') actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
     onAnswer?.(ex, res);

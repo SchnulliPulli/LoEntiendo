@@ -1,3 +1,4 @@
+import { fx } from '../lib/fx';
 import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
@@ -177,7 +178,7 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: boolean; lis
   const inp = useRef<HTMLInputElement>(null);
   const p = useProgress();
   const target = answers.find((a) => /^(el|la|los|las) /.test(a)) ?? answers[0];
-  const check = () => setRes(checkText(val, answers, strict));
+  const check = () => { const r = checkText(val, answers, strict); setRes(r); fx(r === 'wrong' ? 'bad' : 'ok'); };
   const proceed = () => onGrade(res === 'correct' ? 2 : res === 'almost' ? 1 : 0);
   return (
     <div className="card center">

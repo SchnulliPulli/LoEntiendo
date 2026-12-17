@@ -1,4 +1,5 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { fx } from '../lib/fx';
 import { Link, useParams } from 'react-router-dom';
 import { GAMES, gameById, gameOfDay, type GameDef } from '../games';
 import { actions, useLevel, useProgress, useT } from '../store';
@@ -37,6 +38,19 @@ export function GamesHub() {
   );
 }
 
+/** Zahl zählt in ~0,8 s hoch */
+function CountUp({ to }: { to: number }) {
+  const [v, setV] = useState(0);
+  const raf = useRef(0);
+  useEffect(() => {
+    const t0 = performance.now(), dur = Math.min(900, 200 + to * 12);
+    const step = (t: number) => { const k = Math.min(1, (t - t0) / dur); setV(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf.current = requestAnimationFrame(step); };
+    raf.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf.current);
+  }, [to]);
+  return <span className="countup">{v}</span>;
+}
+
 export function GamePage() {
   const { id = '' } = useParams();
   const g = gameById(id);
@@ -48,6 +62,7 @@ export function GamePage() {
   const [run, setRun] = useState(0);
   useImmersive('game', phase === 'play');
   const [res, setRes] = useState<{ score: number; record: boolean; xp: number; summary?: ReactNode } | null>(null);
+  useEffect(() => { if (phase === 'end' && res && (res.score > 0 || res.record)) { const id = window.setTimeout(() => fx('win', { x: innerWidth / 2, y: innerHeight * 0.3 }), 250); return () => window.clearTimeout(id); } }, [phase, res]);
   const end = useCallback((score: number, summary?: ReactNode) => {
     if (!g) return;
     const record = actions.finishGame(g.id, score);
@@ -77,7 +92,7 @@ export function GamePage() {
         <div className="card game-end center">
           <span className="gs-ico">{res.record ? '🏆' : g.icon}</span>
           <h2>{res.record ? t('Neuer Rekord!') : t('Runde vorbei')}</h2>
-          <p className="big">{res.score} {t('Punkte')}</p>
+          <p className="big"><CountUp to={res.score} /> {t('Punkte')}</p>
           <div className="gains"><span className="gain xp">+{res.xp} XP</span><span className="gain">🏆 {Math.max(res.score, best ?? 0)}</span></div>
           {res.summary}
           <div className="row center"><button className="btn primary" onClick={() => { setPhase('play'); setRun(run + 1); }}>{t('Nochmal')}</button><Link className="btn" to="/spiele">{t('Alle Spiele')}</Link></div>

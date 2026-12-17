@@ -1,3 +1,4 @@
+import { fx } from '../lib/fx';
 import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
@@ -110,6 +111,7 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
     const r = checkText(val, answers, strictAccentsFor(p));
     setRes(r === 'correct' ? 'ok' : r === 'almost' ? 'almost' : 'bad');
     sfx(r === 'correct' ? 'correct' : r === 'almost' ? 'almost' : 'wrong');
+    fx(r === 'wrong' ? 'bad' : 'ok');
     if (r === 'correct') setScore(score + 1);
     actions.gradeVerb(`${q.v.inf}|${q.t.id}`, r === 'correct');
     if (r === 'wrong') actions.logMistake(verbExercise(q.v, q.t, q.person), 'Verben');

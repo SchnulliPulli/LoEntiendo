@@ -8,6 +8,7 @@ import { NAV_GROUPS, TABBAR } from './nav';
 import { Tour } from './Tour';
 import { LolaPeek } from './LolaPeek';
 import { ImmersiveBar, ImmersiveBg } from './Immersive';
+import { FxLayer } from './FxLayer';
 import { useImmersiveState } from '../lib/immersive';
 
 export function Layout() {
@@ -86,6 +87,7 @@ export function Layout() {
         <MicConsent />
       </div>
       <Celebrations />
+      <FxLayer />
       <LolaPeek />
       {!p.settings.tourDone && loc.pathname !== '/datenschutz' && <Tour onDone={() => actions.setSettings({ tourDone: true })} />}
     </div>

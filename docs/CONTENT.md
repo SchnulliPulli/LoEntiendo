@@ -142,3 +142,10 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - `src/lib/immersive.ts` (`useImmersive(theme, on)`) + `src/components/Immersive.tsx`: Solange eine Übung, ein Spiel, die Vokabel- oder Verb-Runde läuft, blendet das Layout Navigation und Kopfzeile aus (`.shell.imm`), zeigt eine schwebende ✕/⛶-Leiste und – im verspielten Stil – einen Themen-Hintergrund mit schwebenden Emojis (pro Bereich eigene Farben), Fortschritts-Pfötchen, leuchtende/wackelnde Antwortkarte.
 - Echtes Vollbild (`requestFullscreen`) automatisch nur auf Touch-Geräten und wenn `settings.fullscreen !== false`; am Computer per ⛶-Knopf. iPhone-Safari kennt die Vollbild-API nicht – dort bleibt es beim Fokus-Layout (installiert als App ist sie ohnehin ohne Browserleiste).
 - Niveau-Auswahl (`LevelTabs`) ist ein gleich breites Segment (`.lvlseg`), nicht mehr scrollbar/abgeschnitten.
+
+## Effekte (verspielter Stil)
+
+- `src/lib/fx.ts` (`fx('ok'|'bad'|'combo'|'star'|'win', {text?})`) + `src/components/FxLayer.tsx`: Partikel-Explosionen an der Tippstelle, schwebende „+N“, kurzes Aufleuchten am Rand. Ausgelöst in Übungen, Vokabel-/Verbtrainer, allen Spielen (über `Hud`: Punkte steigen / Leben sinken) und am Rundenende (Rekord-Feuerwerk, hochzählende Punkte).
+- Weitere Animationen: Seiten gleiten herein, Spiele-Kacheln wippen, Start-Symbole schweben, Flamme in der Kopfzeile flackert, Fortschrittsbalken schimmert im Fokus-Modus.
+- Aus bei „Akademisch“ und bei `prefers-reduced-motion`.
+- Vollbild-/Schließen-Symbole sind SVG (Unicode-Zeichen wie ⛶/🗗 fehlen in vielen Handy-Schriften).
