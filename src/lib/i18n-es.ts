@@ -1011,4 +1011,10 @@ export const ES: Record<string, string> = {
   "Heute ist alles erledigt. Mach gern ein Spiel oder eine freie Wiederholung.": "Hoy está todo hecho. Juega un juego o haz un repaso libre.",
   "Schritte": "pasos",
   "Neue Themen beginnen mit einem Vortest: Raten ist erlaubt, und wer alles kann, überspringt das Thema. Das lässt sich in den Einstellungen abschalten.": "Los temas nuevos empiezan con un pretest: adivinar está permitido y quien lo sabe todo se salta el tema. Se puede desactivar en Ajustes.",
+  "Förder-Lektion": "Lección de refuerzo",
+  "Sicherheit {a} %, Gedächtnis {b} % – hier lohnt sich eine gezielte Runde.": "Seguridad {a} %, memoria {b} %: aquí vale la pena una ronda dirigida.",
+  "Förderrunde starten": "Empezar ronda de refuerzo",
+  "Komplette Erklärung öffnen": "Abrir la explicación completa",
+  "Zu Mein Weg": "A Mi ruta",
+  "Neue Sicherheit: {a} %": "Nueva seguridad: {a} %",
 };

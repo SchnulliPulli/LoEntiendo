@@ -4,6 +4,7 @@ import { useChest } from '../components/Chest';
 import { LevelTabs } from '../components/LevelTabs';
 import { RoadMap } from '../components/RoadMap';
 import { REGIONS, currentStop, levelPct, unitsOf, type UnitPlan } from '../lib/plan';
+import { fixStations } from '../lib/weg';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { LEVEL_INFO, type Level } from '../types';
 
@@ -11,6 +12,7 @@ const VKEY = 'loentiendo:pathview';
 
 export default function Path() {
   const p = useProgress();
+  const fixes = fixStations(p);
   const t = useT();
   const mine = useLevel();
   const [view, setView] = useState<'map' | 'list'>(() => (localStorage.getItem(VKEY) as 'map' | 'list') || 'map');
@@ -49,6 +51,7 @@ export default function Path() {
                   <span className="meter"><span style={{ width: `${Math.round(u.pct * 100)}%` }} /></span></span>
                 <span>›</span>
               </button>
+              {fixes.filter((z) => z.level === u.level && z.unit === u.unit.n).map((z) => <Link key={z.key} to={z.to} className="card row-item rv-row fix-row"><span className="num">🩹</span><span className="ua-title"><b>{t('Förder-Lektion')}</b><small>{z.title} · {Math.round(z.pct * 100)} %</small></span><span>›</span></Link>)}
               {u.unit.n % 2 === 0 && <Link to={`/wiederholen?level=${u.level}&upto=${u.unit.n}`} className="card row-item rv-row"><span className="num">♻️</span><span className="ua-title"><b>{t('Wiederholen')}</b><small>{t('Einheit')} 1–{u.unit.n}</small></span><span>›</span></Link>}
             </Fragment>))}
           </div>
@@ -91,6 +94,9 @@ function UnitSheet({ u, onClose, onChest }: { u: UnitPlan; onClose: () => void; 
               <span><b>{g.title}</b><small>{g.summary}</small></span>
               <span className={`g-score ${p.grammar[g.id] ? 'done' : ''}`}>{p.grammar[g.id] ? `${Math.round(p.grammar[g.id].best * 100)}%` : '›'}</span>
             </Link>
+          ))}
+          {fixStations(p).filter((z) => z.level === u.level && z.unit === u.unit.n).map((z) => (
+            <Link key={z.key} to={z.to} className="ua-row"><span className="ua-ico">🩹</span><span><b>{t('Förder-Lektion')}</b><small>{z.title}</small></span><span className="g-score">›</span></Link>
           ))}
           <Link to={`/wiederholen?level=${u.level}&upto=${u.unit.n}`} className="ua-row">
             <span className="ua-ico">♻️</span>

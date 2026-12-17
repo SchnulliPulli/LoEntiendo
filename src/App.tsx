@@ -3,6 +3,7 @@ import { setPreferredVoice } from './lib/speech';
 import { HashRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Dashboard from './pages/Dashboard';
+const Foerdern = lazy(() => import('./pages/Foerdern'));
 const MeinWeg = lazy(() => import('./pages/MeinWeg'));
 const Exams = lazy(() => import('./pages/Exams'));
 const GamePage = lazy(() => import('./pages/Games').then((m) => ({ default: m.GamePage })));
@@ -64,6 +65,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="lernpfad" element={<Path />} />
           <Route path="mein-weg" element={<MeinWeg />} />
+          <Route path="foerdern" element={<Foerdern />} />
           <Route path="lektion/:id" element={<LessonPage />} />
           <Route path="grammatik" element={<GrammarList />} />
           <Route path="grammatik/:id" element={<GrammarTopicPage />} />

@@ -2,9 +2,9 @@
 import { COURSE } from '../content/course';
 import { grammarById } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
-import type { ProgressState, Skill } from '../types';
+import { LEVELS, type Level, type ProgressState, type Skill } from '../types';
 import { levelOf } from '../store';
-import { strengths, topicHref, topicTitle } from './mastery';
+import { strengths, topicTitle } from './mastery';
 import { isDue } from './srs';
 import { tr } from './i18n';
 
@@ -17,12 +17,32 @@ const SKILL_TO: Partial<Record<Skill, { to: string; icon: string; name: string }
 
 const done = (p: ProgressState, key: string) => (key.startsWith('lesson:') ? !!p.lessons[key.slice(7)] : !!p.grammar[key.slice(8)]);
 
+export interface FixStation { key: string; level: Level; unit: number; title: string; pct: number; to: string }
+export const fixHref = (key: string) => `/foerdern?key=${encodeURIComponent(key)}`;
+const unitOf = (key: string): { level: Level; unit: number } | null => {
+  const [kind, id] = key.split(':');
+  if (kind === 'lesson') { const l = LESSONS.find((x) => x.id === id); return l ? { level: l.level, unit: l.unit } : null; }
+  for (const level of LEVELS) for (const u of COURSE[level] ?? []) if (u.grammarIds.includes(id)) return { level, unit: u.n };
+  return null;
+};
+/** Förder-Stationen für den Lernplan: Themen mit anhaltend schwacher Sicherheit, höchstens eine je Einheit */
+export function fixStations(p: ProgressState, now = Date.now()): FixStation[] {
+  const out: FixStation[] = [];
+  for (const x of strengths(p, now)) {
+    if (x.m.n < 5 || x.m.m >= 0.5 || !done(p, x.key)) continue;
+    const pos = unitOf(x.key); if (!pos || out.some((o) => o.level === pos.level && o.unit === pos.unit)) continue;
+    out.push({ key: x.key, ...pos, title: topicTitle(x.key), pct: x.m.m, to: fixHref(x.key) });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
 export function dailyPlan(p: ProgressState, now = Date.now()): Step[] {
   const out: Step[] = [];
   const st = strengths(p, now);
   // 1) Fördern: Themen, in denen es trotz mehrerer Versuche hakt
   const weak = st.find((x) => x.m.n >= 5 && x.m.m < 0.5 && done(p, x.key));
-  if (weak) out.push({ id: `fix:${weak.key}`, kind: 'fix', to: topicHref(weak.key), icon: '🎯', title: tr('Fördern: {t}', { t: topicTitle(weak.key) }), why: tr('Hier liegst du erst bei {n} % – lies die Regel noch einmal und übe gezielt.', { n: Math.round(weak.m.m * 100) }), min: 8 });
+  if (weak) out.push({ id: `fix:${weak.key}`, kind: 'fix', to: fixHref(weak.key), icon: '🎯', title: tr('Fördern: {t}', { t: topicTitle(weak.key) }), why: tr('Hier liegst du erst bei {n} % – lies die Regel noch einmal und übe gezielt.', { n: Math.round(weak.m.m * 100) }), min: 8 });
   // 2) Auffrischen: verblassende Themen
   const fading = st.filter((x) => x.fading && done(p, x.key) && x.key !== weak?.key).slice(0, 3);
   if (fading.length) out.push({ id: 'refresh', kind: 'refresh', to: `/wiederholen?focus=${fading.map((x) => x.key).join(',')}`, icon: '🧠', title: fading.length === 1 ? tr('Auffrischen: {t}', { t: topicTitle(fading[0].key) }) : tr('{n} Themen auffrischen', { n: fading.length }), why: tr('Das Gedächtnis liegt bei {n} % – jetzt festigen, bevor es verblasst.', { n: Math.round(fading[0].r * 100) }), min: 6 });

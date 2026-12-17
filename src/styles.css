@@ -1547,3 +1547,8 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
 .weg-body{display:flex;flex-direction:column;min-width:0}.weg-body b{font-size:.95rem}.weg-body small{font-size:.78rem}
 .weg-min{font-size:.75rem;color:var(--muted);font-weight:700;white-space:nowrap}
 .weg-step.fix{border-color:var(--bad,#d33)}.weg-step.refresh{border-color:var(--gold,#e0a31b)}
+
+/* Förder-Stationen im Fahrplan */
+.rm-fix{position:absolute;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#ffe1e1);border:3px solid var(--bad,#d33);font-size:1.25rem;text-decoration:none;box-shadow:0 3px 8px #0004;z-index:3;animation:rmBob 2.4s ease-in-out infinite}
+.rm-fixlabel{border-left-color:var(--bad,#d33)!important}.rm-fixlabel.l{border-right-color:var(--bad,#d33)!important}
+.fix-row{border-color:var(--bad,#d33)}

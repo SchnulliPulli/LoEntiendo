@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { fixStations } from '../lib/weg';
 import { REGIONS, currentStop, levelPct, unitsOf, type UnitPlan } from '../lib/plan';
 import { useProgress, useT } from '../store';
 import { LEVELS, LEVEL_INFO, type Level } from '../types';
@@ -8,7 +9,8 @@ type Item =
   | { kind: 'sign'; level: Level; y: number; x: number }
   | { kind: 'unit'; u: UnitPlan; y: number; x: number; idx: number }
   | { kind: 'goal'; level: Level; y: number; x: number; done: boolean }
-  | { kind: 'review'; level: Level; upto: number; y: number; x: number };
+  | { kind: 'review'; level: Level; upto: number; y: number; x: number }
+  | { kind: 'fix'; key: string; title: string; to: string; y: number; x: number };
 
 const DECOR: Record<Level, string[]> = {
   A1: ['🌻', '🏰', '🐑', '🌳'], A2: ['🍊', '⛪', '🌞', '🎸'], B1: ['🌊', '🥘', '⛵', '🎆'],
@@ -43,6 +45,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
   const { items, height, curIdx, bands } = useMemo(() => {
     const items: Item[] = [];
     const bands: { level: Level; top: number; bottom: number }[] = [];
+    const fixes = fixStations(p);
     const f = w < 520 ? 0.7 : 1; // Handy: engerer Abstand → weniger Scrollen
     let y = 56, k = 0, curIdx = 0;
     const amp = w * 0.27, mid = w / 2;
@@ -53,6 +56,11 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
         const x = mid + amp * Math.sin(i * 1.15 + li * 0.7 + 0.8);
         if (level === cur.level && u.unit.n === cur.unit) curIdx = items.length;
         items.push({ kind: 'unit', u, x, y, idx: k++ }); y += 104 * f;
+        const fx = fixes.find((z) => z.level === level && z.unit === u.unit.n);
+        if (fx) {
+          items.push({ kind: 'fix', key: fx.key, title: fx.title, to: fx.to, x: mid + amp * Math.sin((i + 0.5) * 1.15 + li * 0.7 + 0.8), y: y - 18 * f });
+          y += 62 * f;
+        }
         if (u.unit.n % 2 === 0 && i < unitsOf(p, level).length - 1) {
           items.push({ kind: 'review', level, upto: u.unit.n, x: mid + amp * Math.sin((i + 0.5) * 1.15 + li * 0.7 + 0.8), y: y - 20 * f });
           y += 34 * f;
@@ -122,6 +130,15 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
               title={it.done ? (claimed ? t('Truhe geöffnet') : t('Truhe öffnen!')) : t('Schließe alle Einheiten ab')}>
               <span>{claimed ? '🏆' : '🎁'}</span><small>{it.level} {t('geschafft')}</small>
             </button>
+          );
+        }
+        if (it.kind === 'fix') {
+          const lf = it.x < w / 2;
+          return (
+            <div key={`f${it.key}`}>
+              <Link to={it.to} className="rm-fix" style={{ top: it.y - 20, left: it.x - 20 }} title={t('Förder-Lektion')} aria-label={`${t('Förder-Lektion')}: ${it.title}`}>🩹</Link>
+              <span className={`rm-label rm-fixlabel ${lf ? 'r' : 'l'}`} style={{ top: it.y - 14, ...(lf ? { left: it.x + 28 } : { right: w - it.x + 28 }) }}><b>{t('Förder-Lektion')}</b><small>{it.title}</small></span>
+            </div>
           );
         }
         if (it.kind === 'review') {
