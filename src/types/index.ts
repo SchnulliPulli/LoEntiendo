@@ -168,6 +168,8 @@ export interface WritingEntry {
 }
 export interface Settings {
   dialect: 'es-ES' | 'es-MX' | 'es-AR';
+  skipSpeak?: boolean; // Sprechaufgaben automatisch auslassen
+  strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
   quickOrder?: string[]; // Reihenfolge der Dashboard-Kacheln
   voiceName?: string; // bevorzugte Stimme der Sprachausgabe
   ttsRate: number;

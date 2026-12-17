@@ -97,6 +97,12 @@ export default function Settings() {
             <button className="chip" onClick={() => speak('Hola, ¿cómo estás? Me alegro de verte.', s)}>{tr('🔊 Test')}</button></label>
           <label>{tr('Tagesziel (XP)')}
             <select value={s.dailyGoalXp} onChange={(e) => actions.setSettings({ dailyGoalXp: +e.target.value })}>{[20, 50, 100, 200].map((n) => <option key={n}>{n}</option>)}</select></label>
+          <label className="check"><input type="checkbox" checked={!!s.skipSpeak} onChange={(e) => actions.setSettings({ skipSpeak: e.target.checked })} /> {tr('Sprechaufgaben (Mikrofon) immer auslassen – z. B. unterwegs')}</label>
+          <label>{tr('Bewertung bei Texteingaben')}
+            <select value={s.strictness ?? 'auto'} onChange={(e) => actions.setSettings({ strictness: e.target.value as 'auto' | 'strict' })}>
+              <option value="auto">{tr('Nach Niveau (A1–A2 locker · Akzente ab B1 · Groß-/Kleinschreibung ab B2 · ¿ ¡ ab C1)')}</option>
+              <option value="strict">{tr('Immer streng (Akzente, Groß-/Kleinschreibung, Satzzeichen)')}</option>
+            </select></label>
           <label className="check"><input type="checkbox" checked={b1plus || s.strictAccents} disabled={b1plus} onChange={(e) => actions.setSettings({ strictAccents: e.target.checked })} /> {tr('Akzente streng bewerten')}{b1plus ? ' – ab B1 immer aktiv' : ' (ab B1 automatisch)'}</label>
           <label className="check"><input type="checkbox" checked={s.showDe} onChange={(e) => actions.setSettings({ showDe: e.target.checked })} /> {tr('Deutsche Übersetzungen im Wortschatz zeigen')}</label>
           <label>{tr('Design')}

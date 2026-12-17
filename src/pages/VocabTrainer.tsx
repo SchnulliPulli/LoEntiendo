@@ -5,12 +5,12 @@ import { useMemo, useRef, useState } from 'react';
 import { LevelTabs } from '../components/LevelTabs';
 import { SpeakButton } from '../components/SpeakButton';
 import { VOCAB, unitsOf } from '../content/vocab';
-import { checkText, shuffle } from '../lib/normalize';
+import { checkText, shuffle, type Strict } from '../lib/normalize';
 import { spanishAnswers } from '../lib/quiz';
 import { isDue, newCard, previewInterval, type Grade } from '../lib/srs';
 import { speak } from '../lib/speech';
 import { accentSlips } from '../lib/accent';
-import { actions, strictAccentsFor, useLevel, useProgress } from '../store';
+import { actions, strictnessFor, useLevel, useProgress } from '../store';
 import type { Level, VocabItem } from '../types';
 import { tr } from '../lib/i18n';
 import { freshFirst, germanAnswers, remember, vocabExercise } from '../lib/generate';
@@ -147,8 +147,8 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
       <p className="muted">{Math.min(i + 1, queue.length)}/{queue.length} <button className="chip" onClick={() => finish()}>{tr('Beenden')}</button></p>
       <div className="meter"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
       {it.mode === 'flash' && <Flash key={i} it={it} onGrade={done} />}
-      {it.mode === 'type' && <Typed key={i} it={it} strict={strictAccentsFor(p)} onGrade={done} />}
-      {it.mode === 'listen' && <Typed key={i} it={it} strict={strictAccentsFor(p)} listen onGrade={done} />}
+      {it.mode === 'type' && <Typed key={i} it={it} strict={strictnessFor(p)} onGrade={done} />}
+      {it.mode === 'listen' && <Typed key={i} it={it} strict={strictnessFor(p)} listen onGrade={done} />}
       {it.mode === 'choice' && <Choice key={i} it={it} pool={pool} onGrade={done} />}
     </>
   );
@@ -171,7 +171,7 @@ function Flash({ it, onGrade }: { it: Item; onGrade: (g: Grade) => void }) {
   );
 }
 
-function Typed({ it, strict, listen, onGrade }: { it: Item; strict: boolean; listen?: boolean; onGrade: (g: Grade) => void }) {
+function Typed({ it, strict, listen, onGrade }: { it: Item; strict: Strict; listen?: boolean; onGrade: (g: Grade) => void }) {
   const toEs = listen || it.dir === 'de-es';
   const answers = toEs ? spanishAnswers(it.v.es) : germanAnswers(it.v.de);
   const [val, setVal] = useState('');
@@ -179,7 +179,7 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: boolean; lis
   const inp = useRef<HTMLInputElement>(null);
   const p = useProgress();
   const target = answers.find((a) => /^(el|la|los|las) /.test(a)) ?? answers[0];
-  const check = () => { const r = checkText(val, answers, strict); setRes(r); fx(r === 'wrong' ? 'bad' : 'ok'); };
+  const check = () => { const r = checkText(val, answers, toEs ? strict : { accents: false }); setRes(r); fx(r === 'wrong' ? 'bad' : 'ok'); };
   const proceed = () => onGrade(res === 'correct' ? 2 : res === 'almost' ? 1 : 0);
   return (
     <div className="card center">

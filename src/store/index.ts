@@ -83,6 +83,13 @@ export const useLevel = (): Level => levelOf(useProgress());
 /** Akzente streng bewerten: ab B1 immer, darunter nach Einstellung */
 export const strictAccentsFor = (s: ProgressState): boolean => s.settings.strictAccents || LEVELS.indexOf(levelOf(s)) >= 2;
 export const useStrictAccents = (): boolean => strictAccentsFor(useProgress());
+/** Genauigkeit je Niveau: Akzente ab B1, Groß-/Kleinschreibung ab B2, Satzzeichen (¿ ¡) ab C1 – oder immer alles („Streng“) */
+export const strictnessFor = (s: ProgressState): { accents: boolean; caps: boolean; punct: boolean } => {
+  const i = LEVELS.indexOf(levelOf(s));
+  if (s.settings.strictness === 'strict') return { accents: true, caps: true, punct: true };
+  return { accents: strictAccentsFor(s), caps: i >= 3, punct: i >= 4 };
+};
+export const useStrictness = () => strictnessFor(useProgress());
 
 export const actions = {
   addXp(amount: number, skill: Skill) {

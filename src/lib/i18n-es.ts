@@ -916,4 +916,13 @@ export const ES: Record<string, string> = {
   "✓ Fertig": "✓ Listo",
   "↕ Anordnen": "↕ Ordenar",
   "Akzent-Info (zählt hier noch nicht als Fehler):": "Info de tilde (aquí aún no cuenta como error):",
+  "Groß-/Kleinschreibung": "Mayúsculas/minúsculas",
+  "Satzzeichen (¿ ¡ ? !)": "Signos de puntuación (¿ ¡ ? !)",
+  "Schreibweise": "Ortografía",
+  "(zählt je nach Niveau erst später als Fehler)": "(según el nivel, esto contará como error más adelante)",
+  "Bewertung bei Texteingaben": "Evaluación de textos escritos",
+  "Nach Niveau (A1–A2 locker · Akzente ab B1 · Groß-/Kleinschreibung ab B2 · ¿ ¡ ab C1)": "Según el nivel (A1–A2 flexible · tildes desde B1 · mayúsculas desde B2 · ¿ ¡ desde C1)",
+  "Immer streng (Akzente, Groß-/Kleinschreibung, Satzzeichen)": "Siempre estricto (tildes, mayúsculas, puntuación)",
+  "Gerade nicht sprechen – überspringen": "Ahora no puedo hablar – saltar",
+  "Sprechaufgaben (Mikrofon) immer auslassen – z. B. unterwegs": "Omitir siempre los ejercicios de habla (micrófono), p. ej. en la calle",
 };

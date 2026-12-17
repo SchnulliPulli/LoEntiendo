@@ -5,7 +5,7 @@ import { PERSONS, VERBS } from '../content/verbs';
 import { accentSlips } from '../lib/accent';
 import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
-import { getState, strictAccentsFor, useProgress } from '../store';
+import { getState, strictnessFor, useProgress } from '../store';
 import { LEVELS } from '../types';
 import { OrderBoard } from '../components/OrderBoard';
 import { missChoice, missForm, missGender, missWord } from './miss';
@@ -209,7 +209,7 @@ export function Conjugar({ level, onEnd }: GameProps) {
   useEffect(() => { if (wasP.current && !cor.paused) inp.current?.focus(); wasP.current = cor.paused; }, [cor.paused]);
   const submit = () => {
     if (!val.trim() || left === 0 || cor.paused) return;
-    const r = checkText(val, [q.ans], strictAccentsFor(getState()));
+    const r = checkText(val, [q.ans], strictnessFor(getState()));
     if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); { const sl = r === 'correct' ? accentSlips(val, q.ans) : []; setFb(sl.length ? `✓ (Akzent-Info: ${q.ans})` : r === 'correct' ? '✓' : `≈ ${q.ans}`); } }
     else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); missForm(q.v.inf, q.tense, PERSONS[q.p].split('/')[0], q.ans); }
     setVal(''); setQ(make());

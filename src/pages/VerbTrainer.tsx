@@ -10,7 +10,7 @@ import { GROUP_LABEL, PERSONS, VERBS, type Verb, type VerbGroup } from '../conte
 import { accentSlips, tildeReason } from '../lib/accent';
 import { checkText, shuffle } from '../lib/normalize';
 import { sfx } from '../lib/sfx';
-import { actions, levelOf, strictAccentsFor, useProgress } from '../store';
+import { actions, levelOf, strictnessFor, useProgress } from '../store';
 import { LEVELS } from '../types';
 import { tr } from '../lib/i18n';
 import { verbExercise } from '../lib/generate';
@@ -111,7 +111,7 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
   }
   const answers = q.t.forms(q.v)[q.person];
   const check = () => {
-    const r = checkText(val, answers, strictAccentsFor(p));
+    const r = checkText(val, answers, strictnessFor(p));
     setRes(r === 'correct' ? 'ok' : r === 'almost' ? 'almost' : 'bad');
     sfx(r === 'correct' ? 'correct' : r === 'almost' ? 'almost' : 'wrong');
     fx(r === 'wrong' ? 'bad' : 'ok');
@@ -158,7 +158,7 @@ function Table({ pool, tenses }: { pool: Verb[]; tenses: TenseDef[] }) {
   const { v, t } = cur;
   const forms = t.forms(v);
   const persons = personsOf(t, v);
-  const results = forms.map((a, i) => (a.length ? checkText(vals[i], a, strictAccentsFor(p)) : 'correct'));
+  const results = forms.map((a, i) => (a.length ? checkText(vals[i], a, strictnessFor(p)) : 'correct'));
   const nextVerb = () => { setCur(rnd()); setVals(Array(6).fill('')); setShown(false); };
   const submit = () => {
     setShown(true);

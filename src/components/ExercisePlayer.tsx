@@ -4,11 +4,11 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
 import { fx } from '../lib/fx';
 import { useImmersive, type ImmTheme } from '../lib/immersive';
-import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
+import { checkText, expandAnswers, norm, shownAnswer, shuffle, similarity, styleIssues, wordHits } from '../lib/normalize';
 import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
 import { grammarById } from '../content/grammar';
-import { actions, useProgress, useStrictAccents, useT } from '../store';
+import { actions, useProgress, useStrictness, useT } from '../store';
 import { tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
 import { createPortal } from 'react-dom';
@@ -59,10 +59,19 @@ function tipsFor(ex: Exercise, gids: string[]): Tip[] {
   return t;
 }
 
-type Slip = { wrote: string; correct: string };
+type Slip = { wrote: string; correct: string; note?: string };
 type Submit = (res: AnswerResult, shown: string, slips?: Slip[]) => void;
-/** Akzentfehler gegenüber der passenden Lösung (auch wenn sie bei A1/A2 noch als richtig zählen) */
-const slipsFor = (input: string, answers: string[]): Slip[] => { for (const a of answers) { const s = accentSlips(input, a); if (s.length) return s; } return []; };
+/** Schreibweise-Hinweise gegenüber der passenden Lösung (Akzente, Groß-/Kleinschreibung, Satzzeichen) – auch wenn sie bei diesem Niveau noch nicht zählen */
+const slipsFor = (input: string, answers: string[], _st?: unknown): Slip[] => {
+  const cands = expandAnswers(answers);
+  for (const a of cands) { const s = accentSlips(input, a); if (s.length) return s; }
+  const out: Slip[] = [];
+  const iss = styleIssues(input, answers);
+  const cand = cands.find((x) => norm(x, false) === norm(input, false));
+  if (cand && iss.includes('case')) out.push({ wrote: input.trim(), correct: cand, note: tr('Groß-/Kleinschreibung') });
+  if (cand && iss.includes('punct')) out.push({ wrote: input.trim(), correct: cand, note: tr('Satzzeichen (¿ ¡ ? !)') });
+  return out;
+};
 
 export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp, topLead, topInfo, source = 'Übung', track = true }: Props) {
   const [i, setI] = useState(0);
@@ -75,9 +84,11 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   const [combo, setCombo] = useState(0);
   const [tipN, setTipN] = useState(0);
   const [panel, setPanel] = useState(false);
-  const ex = exercises[i];
+  const list = useMemo(() => { const f = settings.skipSpeak ? exercises.filter((e) => e.type !== 'speak') : exercises; return f.length ? f : exercises; }, [exercises, settings.skipSpeak]);
+  const skipped = useRef(0);
+  const ex = list[i];
   const tips = useMemo(() => (ex ? tipsFor(ex, grammarIds) : []), [ex, grammarIds]);
-  const total = exercises.length;
+  const total = list.length;
 
   // Nächstes Eingabefeld sofort fokussieren, wenn vorher getippt wurde → Tastatur bleibt offen
   const refocus = useRef(false);
@@ -114,10 +125,12 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   };
   const next = () => {
     refocus.current = isTextField(document.activeElement);
-    if (i + 1 >= total) onFinish({ correct: stats.current.correct, total, wrongIds: stats.current.wrong });
+    if (i + 1 >= total) onFinish({ correct: stats.current.correct, total: Math.max(1, total - skipped.current), wrongIds: stats.current.wrong });
     else { setI(i + 1); setFb(null); setTipN(0); }
   };
   nextRef.current = next;
+  /** Sprechaufgabe auslassen (z. B. unterwegs): zählt weder als richtig noch als Fehler */
+  const skip = () => { skipped.current += 1; next(); };
 
   return (
     <div className="player">
@@ -137,6 +150,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
       <div className="card ex" key={ex.id}>
         {tipN > 0 && <div className="tipbox">{tips.slice(0, tipN).map((x, k) => <p key={k}>💡 {x.text}</p>)}</div>}
         <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} fifty={tips.slice(0, tipN).some((x) => x.fifty)} />
+        {!fb && ex.type === 'speak' && <button type="button" className="btn ghost skip-speak" onClick={skip}>🔇 {t('Gerade nicht sprechen – überspringen')}</button>}
         {fb && (
           <div className={`feedback ${fb.res}`} role="status">
             {playful ? (
@@ -145,8 +159,8 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
             {fb.res !== 'correct' && <p>{t('Lösung')}: <b>{fb.shown}</b></p>}
             {fb.slips.length > 0 && (
               <div className="accent-fix">
-                <b>✍️ {t('Akzente')}{fb.res === 'correct' ? ` ${t('(ab B1 zählt das als Fehler)')}` : ''}:</b>
-                {fb.slips.map((s, k) => <p key={k}><s>{s.wrote}</s> → <b>{s.correct}</b> <small className="muted">{tildeReason(s.correct)}</small></p>)}
+                <b>✍️ {t('Schreibweise')}{fb.res === 'correct' ? ` ${t('(zählt je nach Niveau erst später als Fehler)')}` : ''}:</b>
+                {fb.slips.map((s, k) => <p key={k}><s>{s.wrote}</s> → <b>{s.correct}</b> <small className="muted">{s.note ?? tildeReason(s.correct)}</small></p>)}
               </div>
             )}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
@@ -190,7 +204,7 @@ function Choice({ prompt, options, answer, locked, onSubmit, fifty }: { prompt: 
 }
 
 function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>; locked: boolean; onSubmit: Submit }) {
-  const strict = useStrictAccents();
+  const strict = useStrictness();
   const t = useT();
   const parts = tp(ex.text).split('___');
   const [vals, setVals] = useState<string[]>(() => ex.answers.map(() => ''));
@@ -199,7 +213,7 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
     const rs = ex.answers.map((a, k) => checkText(vals[k] ?? '', a, strict));
     setMarks(rs);
     const res: AnswerResult = rs.every((r) => r === 'correct') ? 'correct' : rs.every((r) => r !== 'wrong') ? 'almost' : 'wrong';
-    onSubmit(res, ex.answers.map((a) => a[0]).join(' / '), ex.answers.flatMap((a, k) => slipsFor(vals[k] ?? '', a)));
+    onSubmit(res, ex.answers.map((a) => shownAnswer(a)).join(' / '), ex.answers.flatMap((a, k) => slipsFor(vals[k] ?? '', a)));
   };
   return (
     <>
@@ -211,7 +225,7 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
               aria-label={`${t('Lücke')} ${k + 1}`}
               onChange={(e) => { if (!locked) setVals(vals.map((v, j) => (j === k ? e.target.value : v))); }}
               onKeyDown={(e) => { if (e.key === 'Enter' && !locked) { e.preventDefault(); e.stopPropagation(); check(); } }} />
-            {marks && marks[k] === 'wrong' && ex.answers.length > 1 && <span className="gap-fix">{ex.answers[k][0]}</span>}
+            {marks && marks[k] === 'wrong' && ex.answers.length > 1 && <span className="gap-fix">{shownAnswer(ex.answers[k])}</span>}
             {k === parts.length - 2 && !locked && <button type="button" className="ok-btn sm" aria-label={t('Prüfen')} {...keepFocus(check)}>✓</button>}</>
           )}</span>
         ))}
@@ -223,10 +237,11 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
 }
 
 function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'translate' }>; locked: boolean; onSubmit: Submit }) {
-  const strict = useStrictAccents();
+  const st = useStrictness();
+  const strict = ex.direction === 'de-es' ? st : { accents: false };
   const t = useT();
   const [v, setV] = useState('');
-  const check = () => onSubmit(checkText(v, ex.answers, strict), ex.answers[0], slipsFor(v, ex.answers));
+  const check = () => onSubmit(checkText(v, ex.answers, strict), shownAnswer(ex.answers), ex.direction === 'de-es' ? slipsFor(v, ex.answers, st) : []);
   return (
     <>
       <h3 className="prompt">{ex.direction === 'de-es' ? t('Übersetze ins Spanische') : t('Übersetze ins Deutsche')}</h3>
@@ -315,7 +330,7 @@ function Match({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'match'
 
 function Listen({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'listen' }>; locked: boolean; onSubmit: Submit }) {
   const { settings } = useProgress();
-  const strict = useStrictAccents();
+  const strict = useStrictness();
   const t = useT();
   const [v, setV] = useState('');
   const [sel, setSel] = useState<number | null>(null);
@@ -334,7 +349,7 @@ function Listen({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'liste
         <>
           <div className="inrow">
             <textarea className="input" rows={2} value={v} aria-readonly={locked} spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }} />
-            {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(() => onSubmit(checkText(v, ex.answers ?? [ex.speak], strict), (ex.answers ?? [ex.speak])[0], slipsFor(v, ex.answers ?? [ex.speak])))}>✓</button>}
+            {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(() => onSubmit(checkText(v, ex.answers ?? [ex.speak], strict), shownAnswer(ex.answers ?? [ex.speak]), slipsFor(v, ex.answers ?? [ex.speak], strict)))}>✓</button>}
           </div>
           <AccentBar />
         </>
