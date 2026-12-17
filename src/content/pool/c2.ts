@@ -25,7 +25,7 @@ export const POOL_C2: Record<string, Exercise[]> = Object.fromEntries([
   // ===================== Grammatik =====================
   topic('c2-modalidad-epistemica', [
     ch('Was bedeutet im gepflegten Stil „Debe salir antes de las seis“?', ['Er muss vor sechs Uhr losgehen (Pflicht).', 'Er geht vermutlich vor sechs Uhr.', 'Er ist vor sechs Uhr gegangen.', 'Er könnte vor sechs gehen, falls nötig.'], 0, 'deber + Infinitiv = Pflicht; deber de + Infinitiv = Vermutung (Debe de salir … = Er geht wohl …).'),
-    ch('„Difícilmente ___ a tiempo con este tráfico.“', ['lleguemos', 'llegaremos', 'llegar', 'hayamos llegado'], 1, 'Vorangestelltes „difícilmente“ steht mit Indikativ – es ist ein Adverb, kein Auslöser für den Subjuntivo.'),
+    ch('„Difícilmente ___ a tiempo con este tráfico.“', ['lleguemos', 'llegaremos', 'llegar', 'hayamos llegado'], 1, 'Vorangestelltes „difícilmente“ steht im Standard mit Indikativ – es ist ein Adverb, kein Auslöser für den Subjuntivo.'),
     ch('Welcher Satz ist grammatisch korrekt?', ['Es probable que el informe se publica mañana.', 'Es probable que el informe se publicará mañana.', 'Es probable el informe se publique mañana.', 'Es probable que el informe se publique mañana.'], 3, 'Wahrscheinlichkeitsausdrücke (es probable / posible que) verlangen den Subjuntivo – und das „que“ darf nicht fehlen.'),
     ch('„A lo mejor ___ (venir, ellos) mañana.“', ['vengan', 'vinieran', 'vienen', 'venir'], 2, '„A lo mejor“ steht im Standard immer mit Indikativ; „quizá(s)“ und „tal vez“ erlauben beide Modi.'),
     gp('Según fuentes judiciales, el alcalde ___ ___ (cobrar) comisiones ilegales durante años. (Konditional des Gerüchts, vorzeitig)', [['habría'], ['cobrado']], 'Condicional de rumor: Die Presse distanziert sich von unbestätigten Informationen – „soll … kassiert haben“.'),
@@ -69,12 +69,12 @@ export const POOL_C2: Record<string, Exercise[]> = Object.fromEntries([
   ]),
 
   topic('c2-ironia-pragmatica', [
-    ch('—¿Has terminado el informe? —Bueno, he empezado a pensar en él. Was wird angedeutet?', ['Das Informe ist fertig.', 'Er hat praktisch noch nichts gemacht.', 'Er will nicht darüber reden.', 'Er braucht Hilfe beim Schreiben.'], 1, 'Implikatur: Die Antwort bleibt bewusst unter dem Erwarteten → „nein“.'),
+    ch('—¿Has terminado el informe? —Bueno, he empezado a pensar en él. Was wird angedeutet?', ['Der Bericht ist fertig.', 'Er hat praktisch noch nichts gemacht.', 'Er will nicht darüber reden.', 'Er braucht Hilfe beim Schreiben.'], 1, 'Implikatur: Die Antwort bleibt bewusst unter dem Erwarteten → „nein“.'),
     ch('„¡Pues sí que estamos buenos!“ sagt man, wenn …', ['alles hervorragend läuft.', 'man gesund ist.', 'sich eine Lage gerade verschlechtert hat.', 'man jemanden lobt.'], 2, 'Ironischer Ausruf: „Na, das ist ja eine schöne Bescherung!“'),
     ch('Welche Bitte ist am stärksten abgeschwächt (höflichste Form)?', ['Dame el boli.', '¿Me das el boli?', 'Necesito el boli.', '¿Te importaría dejarme el boli un momentito?'], 3, 'Mehrere Abschwächungen: Konditional, „importar“-Frage und Diminutiv.'),
     ch('„Venga, nos vemos el jueves.“ – Funktion von „venga“?', ['Aufforderung zur Eile', 'Abschluss des Gesprächs', 'Überraschung', 'Widerspruch'], 1, '„Venga“ beendet häufig ein Gespräch oder eine Vereinbarung.'),
     gp('—Tu hermano es un genio. —Hombre, ___ ___ genio… es listo, nada más.', [['tanto'], ['como']], '„Hombre, tanto como …“ schwächt Widerspruch ab: „Naja, gleich ein Genie …“'),
-    gp('¡___ tráfico hay hoy! ¡Dos horas para diez kilómetros! (ironischer Ausruf)', [['Menudo', 'Vaya']], '„Menudo / vaya + Nomen“ ist fast immer ironisch-negativ.'),
+    gp('¡___ tráfico hay hoy! ¡Dos horas para diez kilómetros! (Ausruf mit menudo/vaya)', [['Menudo', 'Vaya']], '„Menudo / vaya + Nomen“ ist fast immer ironisch-negativ.'),
     gp('Perdone, ___ (querer, yo) pedirle un pequeño favor, si no es molestia. (Höflichkeitsform)', [['quería', 'querría']], 'Imperfecto de cortesía (quería) bzw. Konditional (querría) mildern die Bitte ab.'),
     gp('—¿Qué tal la película? —Bueno… no es para tirar ___.', [['cohetes']], '„No es para tirar cohetes“ = nichts Besonderes – höfliche Kritik.'),
     tr('Würde es Ihnen etwas ausmachen, das Fenster zu schließen?', alt('¿{Le importaría/Le molestaría} cerrar la ventana?', '¿Sería tan amable de cerrar la ventana?'), 'Konditional + „importar/molestar“: Standardstrategie höflicher Bitten (usted).'),
@@ -156,7 +156,7 @@ export const POOL_C2: Record<string, Exercise[]> = Object.fromEntries([
     tr('Er hat mich im Stich gelassen.', alt('Me {dejó/ha dejado} {tirado/tirada/colgado/colgada/en la estacada}'), '„Dejar tirado / en la estacada“ = im Stich lassen.'),
     tr('Wir müssen den Stier bei den Hörnern packen.', alt('{Hay que/Tenemos que} {coger/agarrar/tomar} el toro por los cuernos'), 'Gleiches Bild wie im Deutschen; in Lateinamerika eher „agarrar“ statt „coger“.'),
     od('Red nicht um den heißen Brei herum.', ['No', 'te', 'andes', 'con', 'rodeos'], '„Andarse con rodeos“ = herumdrucksen.'),
-    mt('Spanien → Lateinamerika', [['el zumo', 'el jugo'], ['el melocotón', 'el durazno'], ['las gafas', 'los anteojos'], ['la piscina', 'la pileta']]),
+    mt('Spanien → Lateinamerika', [['el zumo', 'el jugo'], ['el melocotón', 'el durazno'], ['las gafas', 'los anteojos'], ['el ordenador', 'la computadora']]),
   ]),
 
   topic('c2-k1-literatura', [
@@ -182,7 +182,7 @@ export const POOL_C2: Record<string, Exercise[]> = Object.fromEntries([
     gp('Es innegable que el debate ___ (ser) necesario.', [['es']], 'Ausdrücke der Gewissheit (es innegable, es evidente que) → Indikativ.'),
     gp('No creo que su postura ___ (sostenerse) a la luz de los datos.', [['se sostenga']], '„No creo que“ + Subjuntivo.'),
     gp('___ lo cual, paso a mi segundo argumento.', [['Dicho']], '„Dicho lo cual / dicho esto“ = nachdem dies gesagt ist – leitet den nächsten Schritt ein.'),
-    gp('Su análisis está ___ (voreingenommen): solo cita estudios que le ___ (dar) la razón.', [['sesgado'], ['dan']], 'sesgado = einseitig; Indikativ, weil die zitierten Studien konkret existieren.'),
+    gp('Su análisis está ___ (voreingenommen): solo cita estudios que le ___ (dar) la razón.', [['sesgado'], ['dan', 'den']], 'sesgado = einseitig; Indikativ (dan) für konkrete Studien, Subjuntivo (den) betont „nur solche, die zufällig zustimmen“.'),
     tr('Wir sollten das Thema ein für alle Mal abschließen.', alt('{Deberíamos/Tendríamos que/Habría que} zanjar {el tema/el asunto/la cuestión} de una vez {por todas/para siempre}'), '„Zanjar“ = endgültig erledigen.'),
     tr('Ich teile Ihre Meinung nur teilweise.', alt('{Solo comparto su opinión en parte/Comparto su opinión solo en parte/Solo en parte comparto su opinión/Comparto solo en parte su opinión/Comparto su opinión parcialmente/Solo comparto parcialmente su opinión}', '{Solo estoy de acuerdo con usted en parte/Estoy de acuerdo con usted solo en parte/Coincido con usted solo en parte}'), 'Teilweise Zustimmung als Einstieg in eine Gegenposition.'),
     od('Erlauben Sie mir, das zu präzisieren.', ['Permítame', 'que', 'lo', 'matice'], '„Permitir que“ + Subjuntivo.'),
