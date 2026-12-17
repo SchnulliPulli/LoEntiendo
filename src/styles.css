@@ -1222,3 +1222,22 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
   .gap-input{min-height:38px}
 }
 .player-info{white-space:nowrap;font-weight:700;font-size:.74rem}.player-top>.chip{min-width:38px;min-height:34px;padding:.1rem .6rem;flex:none}
+
+/* Aurora: Tab-Leisten ohne schwarzen Block; Grammatik-/Übungsseiten dichter (Handy) */
+[data-look=aurora] .sticky-tabs{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(max-width:760px){
+  .crumbs{font-size:.74rem;line-height:1.25;margin:0}
+  .topic-title{font-size:1.35rem!important;line-height:1.15}
+  .content .lead.small{font-size:.86rem;line-height:1.4}
+  .sticky-tabs{padding:.2rem 0;margin:.2rem 0;gap:.3rem}.sticky-tabs button{min-height:36px;padding:.2rem .8rem;font-size:.88rem}
+  .guide-why,.guide-rule,.guide-pit{padding:.5rem .7rem;font-size:.88rem;line-height:1.4;margin:.4rem 0}
+  .guide-builds{margin:.2rem 0;font-size:.78rem}
+  .content .card h2,.content .card h3{margin-top:.2rem}
+  .content p,.content li{line-height:1.42}
+  .content .tablewrap td,.content .tablewrap th{padding:.28rem .45rem;font-size:.86rem}
+  .content .example{padding:.4rem .6rem;margin:.35rem 0}
+  .content .eyebrow{font-size:.7rem}
+  h2{margin:1.1em 0 .4em;font-size:1.08rem}
+}
+[data-look=aurora] .sticky-tabs{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:760px){.content .card p,.content .card li{font-size:.94rem}.content .card .big{font-size:1.4rem}}
