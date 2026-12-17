@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BuddyBubble, JokeBubble } from '../components/Buddy';
 import { buddyLine, greetLine } from '../lib/buddy';
@@ -78,18 +78,67 @@ export default function Dashboard() {
 
       {hasLevel && <MiniRoad />}
 
-      <div className="quick">
-        {quick.map((q) => (
-          <Link key={q.to} to={q.to} className="hub-tile">
-            <span className="ht-ico">{q.icon}</span>
-            <span className="ht-body"><b>{q.label}</b><small className={q.hot ? 'hot' : ''}>{q.sub}</small></span>
-          </Link>
-        ))}
-      </div>
+      <SortableQuick quick={quick} order={p.settings.quickOrder} />
 
       <Quests p={p} />
       <StorageNote xp={p.xp} />
       {hasLevel && <p className="muted small center">{level} · {t(LEVEL_INFO[level].name)} – {t(LEVEL_INFO[level].desc)}</p>}
+    </>
+  );
+}
+
+type Q = { to: string; icon: ReactNode; label: string; sub: string; hot?: boolean };
+/** Dashboard-Kacheln: per „Anordnen“ lassen sie sich per Drag & Drop umsortieren (Reihenfolge wird gespeichert) */
+function SortableQuick({ quick, order }: { quick: Q[]; order?: string[] }) {
+  const t = useT();
+  const [edit, setEdit] = useState(false);
+  const sorted = useMemo(() => {
+    const idx = (to: string) => { const i = (order ?? []).indexOf(to); return i < 0 ? 999 : i; };
+    return [...quick].sort((a, b) => idx(a.to) - idx(b.to));
+  }, [quick, order]);
+  const [live, setLive] = useState<string[] | null>(null);
+  const ids = live ?? sorted.map((q) => q.to);
+  const list = ids.map((to) => quick.find((q) => q.to === to)).filter(Boolean) as Q[];
+  const grid = useRef<HTMLDivElement>(null);
+  const g = useRef<{ to: string; id: number } | null>(null);
+  const [ghost, setGhost] = useState<{ to: string; x: number; y: number; w: number; h: number; ox: number; oy: number } | null>(null);
+  const down = (e: React.PointerEvent<HTMLElement>, to: string) => {
+    if (!edit) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    g.current = { to, id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setGhost({ to, x: r.left, y: r.top, w: r.width, h: r.height, ox: e.clientX - r.left, oy: e.clientY - r.top });
+    setLive(ids);
+  };
+  const move = (e: React.PointerEvent<HTMLElement>) => {
+    const s = g.current; if (!s || !ghost) return;
+    setGhost({ ...ghost, x: e.clientX - ghost.ox, y: e.clientY - ghost.oy });
+    const kids = Array.from(grid.current?.querySelectorAll<HTMLElement>('[data-to]') ?? []);
+    const hit = kids.find((k) => { if (k.dataset.to === s.to) return false; const b = k.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+    if (hit) {
+      const cur = live ?? ids; const from = cur.indexOf(s.to), to = cur.indexOf(hit.dataset.to!);
+      const n = [...cur]; n.splice(from, 1); n.splice(to, 0, s.to);
+      setLive(n);
+    }
+  };
+  const up = () => { if (!g.current) return; g.current = null; setGhost(null); if (live) actions.setSettings({ quickOrder: live }); setLive(null); };
+  const gh = ghost ? list.find((q) => q.to === ghost.to) : null;
+  return (
+    <>
+      <div className="quick-head"><button type="button" className={`chip${edit ? ' on' : ''}`} onClick={() => setEdit(!edit)}>{edit ? t('✓ Fertig') : t('↕ Anordnen')}</button>
+        {edit && <button type="button" className="chip" onClick={() => actions.setSettings({ quickOrder: [] })}>{t('Zurücksetzen')}</button>}</div>
+      <div className={`quick${edit ? ' editing' : ''}`} ref={grid}>
+        {list.map((q) => (
+          <Link key={q.to} to={q.to} data-to={q.to} className={`hub-tile${ghost?.to === q.to ? ' ghosted' : ''}`}
+            onClick={(e) => { if (edit) e.preventDefault(); }} draggable={false}
+            onPointerDown={(e) => down(e, q.to)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+            <span className="ht-ico">{q.icon}</span>
+            <span className="ht-body"><b>{q.label}</b><small className={q.hot ? 'hot' : ''}>{q.sub}</small></span>
+            {edit && <span className="ht-grip" aria-hidden>⠿</span>}
+          </Link>
+        ))}
+      </div>
+      {ghost && gh && <div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gh.icon}</span><span className="ht-body"><b>{gh.label}</b></span></div>}
     </>
   );
 }

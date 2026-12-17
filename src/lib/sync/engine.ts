@@ -1,5 +1,5 @@
 import { actions, getState, onLocalChange } from '../../store';
-import { BACKENDS, type Backend } from './backends';
+import { BACKENDS, folderName, type Backend } from './backends';
 import { getConfig, setConfig, setStatus, type BackendId } from './config';
 import { mergeStates, parseEnvelope, stable, toEnvelope } from './format';
 
@@ -44,5 +44,16 @@ export function startAutoSync() {
   onLocalChange(() => schedule(5000));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') schedule(0); else schedule(500); });
   window.addEventListener('online', () => schedule(1000));
+  // Ordner-Zugriff: Chrome verlangt pro Sitzung einmal eine Bestätigung per Klick – beim ersten Tippen automatisch anbieten
+  let tried = false;
+  const reconnect = async () => {
+    if (tried || !getConfig().active.folder) return;
+    const b = BACKENDS.find((x) => x.id === 'folder');
+    if (!b || !b.supported()) { tried = true; return; }
+    if (!(await folderName())) { tried = true; return; }
+    tried = true;
+    if (!(await b.ready())) void syncAll(true, 'folder');
+  };
+  document.addEventListener('click', () => { void reconnect(); }, true);
   schedule(1500);
 }

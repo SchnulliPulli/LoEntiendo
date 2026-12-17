@@ -913,4 +913,6 @@ export const ES: Record<string, string> = {
   'Weiches Reiskuchen-Wesen': 'Criatura de mochi suave',
   'Pandababy': 'Bebé panda',
   "Stimme": "Voz",
+  "✓ Fertig": "✓ Listo",
+  "↕ Anordnen": "↕ Ordenar",
 };

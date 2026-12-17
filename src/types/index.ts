@@ -168,6 +168,7 @@ export interface WritingEntry {
 }
 export interface Settings {
   dialect: 'es-ES' | 'es-MX' | 'es-AR';
+  quickOrder?: string[]; // Reihenfolge der Dashboard-Kacheln
   voiceName?: string; // bevorzugte Stimme der Sprachausgabe
   ttsRate: number;
   dailyGoalXp: number;
