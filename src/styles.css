@@ -1198,3 +1198,26 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 .buddy-pick button.on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
 .buddy-pick small{font-size:.66rem;color:var(--muted);text-align:center;line-height:1.2}
 .bp-fig{height:62px;display:grid;place-items:center}.bp-lola{font-size:2.4rem}
+
+/* Aurora: Fokus-Modus ohne Rot-Töne, sicherer Abstand unter den Knöpfen */
+[data-look=aurora] .imm-grammar{--ia:#7c5cff;--ib:#38bdf8}[data-look=aurora] .imm-vocab{--ia:#10b981;--ib:#22d3ee}[data-look=aurora] .imm-verbs{--ia:#6366f1;--ib:#14b8a6}
+[data-look=aurora] .imm-game{--ia:#c026d3;--ib:#6c4dff}[data-look=aurora] .imm-listen{--ia:#3b82f6;--ib:#8b5cf6}[data-look=aurora] .imm-read{--ia:#14b8a6;--ib:#60a5fa}[data-look=aurora] .imm-speak{--ia:#ec4899;--ib:#8b5cf6}
+[data-look=aurora] .shell.imm.sty-playful{background:linear-gradient(165deg,color-mix(in srgb,var(--ia) 20%,var(--bg)),color-mix(in srgb,var(--ib) 16%,var(--bg)))}
+.shell.imm .content{padding-top:calc(3.3rem + env(safe-area-inset-top))}
+.imm-btn{width:38px;height:38px}
+.imm-bar{padding-top:calc(.4rem + env(safe-area-inset-top))}
+
+/* Übungsseiten kompakter (Handy) */
+@media(max-width:760px){
+  .player-top{margin-bottom:.4rem;gap:.35rem}
+  .player-top .help-btn,.player-top .combo{min-height:34px;padding:.1rem .55rem;font-size:.85rem}
+  .card.ex{padding:.7rem .8rem}
+  .card.ex h3{font-size:.98rem;margin:0 0 .25rem}
+  .accents{margin:.1rem 0 .25rem;gap:.3rem}.accents .chip{min-height:34px;min-width:38px;padding:.1rem .55rem}
+  .feedback{margin-top:.5rem;padding:.5rem .7rem}
+  .options{gap:.4rem;margin:.5rem 0}.opt{padding:.5rem .8rem;min-height:44px}
+  .shell.imm .content>p.row{margin:.1rem 0 .35rem}
+  .shell.imm .progressbar{height:10px}
+  .tipbox{padding:.35rem .6rem;margin-bottom:.4rem}
+  .gap-input{min-height:38px}
+}
