@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useChest } from '../components/Chest';
 import { LevelTabs } from '../components/LevelTabs';
@@ -42,14 +42,15 @@ export default function Path() {
         <>
           <LevelTabs value={lvl} onChange={(l) => { if (l !== 'all') setLvl(l); }} />
           <div className="units">
-            {unitsOf(p, lvl).map((u) => (
-              <button key={u.id} type="button" className={`card row-item unit-row ${u.level === cur.level && u.unit.n === cur.unit ? 'current' : ''}`} onClick={() => setSel(u)}>
+            {unitsOf(p, lvl).map((u) => (<Fragment key={u.id}>
+              <button type="button" className={`card row-item unit-row ${u.level === cur.level && u.unit.n === cur.unit ? 'current' : ''}`} onClick={() => setSel(u)}>
                 <span className={`num ${u.complete ? 'done' : ''}`}>{u.complete ? '✓' : u.unit.n}</span>
                 <span className="ua-title"><b>{t(u.unit.title)}</b><small>{u.done}/{u.total} {t('erledigt')} · {u.learned}/{u.words} {t('Wörter')}</small>
                   <span className="meter"><span style={{ width: `${Math.round(u.pct * 100)}%` }} /></span></span>
                 <span>›</span>
               </button>
-            ))}
+              {u.unit.n % 2 === 0 && <Link to={`/wiederholen?level=${u.level}&upto=${u.unit.n}`} className="card row-item rv-row"><span className="num">♻️</span><span className="ua-title"><b>{t('Wiederholen')}</b><small>{t('Einheit')} 1–{u.unit.n}</small></span><span>›</span></Link>}
+            </Fragment>))}
           </div>
           <p className="muted small center">{lvl} · {t(LEVEL_INFO[lvl].name)}</p>
         </>
@@ -91,6 +92,11 @@ function UnitSheet({ u, onClose, onChest }: { u: UnitPlan; onClose: () => void; 
               <span className={`g-score ${p.grammar[g.id] ? 'done' : ''}`}>{p.grammar[g.id] ? `${Math.round(p.grammar[g.id].best * 100)}%` : '›'}</span>
             </Link>
           ))}
+          <Link to={`/wiederholen?level=${u.level}&upto=${u.unit.n}`} className="ua-row">
+            <span className="ua-ico">♻️</span>
+            <span><b>{t('Wiederholen')}</b><small>{t('Alles bis einschließlich dieser Einheit auffrischen')}</small></span>
+            <span className="g-score">›</span>
+          </Link>
           {u.words > 0 && (
             <div className="ua-row static">
               <span className="ua-ico">🧠</span>

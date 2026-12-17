@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { warmups } from '../lib/review';
 import { shuffle } from '../lib/normalize';
 import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
@@ -7,7 +8,7 @@ import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
 import { CURRICULUM } from '../content/curriculum';
 import { grammarById } from '../content/grammar';
-import { actions, useLevel, useProgress, useT } from '../store';
+import { actions, getState, useLevel, useProgress, useT } from '../store';
 import type { Level } from '../types';
 import { GUIDE } from '../content/guide';
 import { GRAMMAR_PATH, pathInfo } from '../lib/sequence';
@@ -57,6 +58,9 @@ export function GrammarTopicPage() {
   const [run, setRun] = useState(0);
   const set = useMemo(() => (g ? shuffle(g.exercises) : []), [g, run]);
   useEffect(() => { setMode('read'); setRes(null); }, [id]);
+  const warm = useMemo(() => (g ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
+  const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
+  const wc = useRef(0);
   if (!g) return <p>{t('Thema nicht gefunden.')} <Link to="/grammatik">{t('Zurück')}</Link></p>;
   const related = (g.related ?? []).map(grammarById).filter((x) => !!x);
   const info = pathInfo(g.id);
@@ -92,8 +96,11 @@ export function GrammarTopicPage() {
           {related.length > 0 && <><p className="eyebrow mt">{t('Verwandte Themen')}</p><div className="row chips">{related.map((r) => <Link key={r.id} className="chip" to={`/grammatik/${r.id}`}>{r.title} <small className="muted">{r.level}</small></Link>)}</div></>}
         </>
       ) : !res ? (
-        <ExercisePlayer key={run} source="Grammatik" exercises={set} grammarIds={[g.id]} onFinish={({ correct, total }) => {
-          const xp = Math.round(correct * 4) + 4; actions.addXp(xp, 'grammar'); actions.finishGrammar(g.id, correct / total); setRes({ correct, total, xp });
+        <ExercisePlayer key={run} source="Grammatik" exercises={[...warm, ...set]} grammarIds={[g.id]}
+          onAnswer={(e, r) => { if (warmIds.has(e.id)) wc.current += r === 'correct' ? 1 : r === 'almost' ? 0.5 : 0; }}
+          onFinish={({ correct: all, total: allTotal }) => {
+          const correct = Math.max(0, all - wc.current), total = Math.max(1, allTotal - warm.length); wc.current = 0;
+          const xp = Math.round(correct * 4) + 4; actions.addXp(xp, 'grammar'); actions.finishGrammar(g.id, Math.min(1, correct / total)); setRes({ correct, total, xp });
         }} />
       ) : (
         <>

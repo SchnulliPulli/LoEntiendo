@@ -40,6 +40,7 @@ export default function Dashboard() {
   const quick = [
     { to: '/vokabeltrainer', icon: '🃏', label: t('Vokabeln'), sub: due ? t('{n} fällig', { n: due }) : t('alles erledigt'), hot: due > 0 },
     { to: `/spiele/${game.id}`, icon: game.icon, label: game.title, sub: t('Spiel des Tages') },
+    { to: '/wiederholen', icon: '♻️', label: t('Wiederholen'), sub: t('Alles Gelernte auffrischen') },
     { to: '/verbentrainer', icon: '🔁', label: t('Verben'), sub: t('Konjugation') },
     openMistakes > 0
       ? { to: '/fehler', icon: '🩹', label: t('Fehlertraining'), sub: t('{n} offen', { n: openMistakes }), hot: true }

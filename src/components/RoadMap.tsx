@@ -7,7 +7,8 @@ import { LEVELS, LEVEL_INFO, type Level } from '../types';
 type Item =
   | { kind: 'sign'; level: Level; y: number; x: number }
   | { kind: 'unit'; u: UnitPlan; y: number; x: number; idx: number }
-  | { kind: 'goal'; level: Level; y: number; x: number; done: boolean };
+  | { kind: 'goal'; level: Level; y: number; x: number; done: boolean }
+  | { kind: 'review'; level: Level; upto: number; y: number; x: number };
 
 const DECOR: Record<Level, string[]> = {
   A1: ['🌻', '🏰', '🐑', '🌳'], A2: ['🍊', '⛪', '🌞', '🎸'], B1: ['🌊', '🥘', '⛵', '🎆'],
@@ -50,6 +51,10 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
         const x = mid + amp * Math.sin(i * 1.15 + li * 0.7 + 0.8);
         if (level === cur.level && u.unit.n === cur.unit) curIdx = items.length;
         items.push({ kind: 'unit', u, x, y, idx: k++ }); y += 104 * f;
+        if (u.unit.n % 2 === 0 && i < unitsOf(p, level).length - 1) {
+          items.push({ kind: 'review', level, upto: u.unit.n, x: mid + amp * Math.sin((i + 0.5) * 1.15 + li * 0.7 + 0.8), y: y - 20 * f });
+          y += 34 * f;
+        }
       });
       items.push({ kind: 'goal', level, y: y + 6, x: mid, done: levelPct(p, level) >= 0.999 }); y += 150 * f;
     });
@@ -101,6 +106,11 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
               title={it.done ? (claimed ? t('Truhe geöffnet') : t('Truhe öffnen!')) : t('Schließe alle Einheiten ab')}>
               <span>{claimed ? '🏆' : '🎁'}</span><small>{it.level} {t('geschafft')}</small>
             </button>
+          );
+        }
+        if (it.kind === 'review') {
+          return (
+            <Link key={`r${it.level}${it.upto}`} to={`/wiederholen?level=${it.level}&upto=${it.upto}`} className="rm-review" style={{ top: it.y - 17, left: it.x - 17 }} title={t('Wiederholen')} aria-label={`${t('Wiederholen')} ${it.level} ${t('Einheit')} 1–${it.upto}`}>♻️</Link>
           );
         }
         const { u } = it;
