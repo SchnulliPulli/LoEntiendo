@@ -868,3 +868,13 @@ a.ua-row:hover{background:var(--surface-2)}
 summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 .back,a.back{display:inline-flex;align-items:center;min-height:40px}
 .mobile-brand{padding:.5rem 0}
+
+/* Einstellungen: aufklappbare Abschnitte */
+.set-sec{margin:.6rem 0}
+.set-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.set-sec>summary::-webkit-details-marker{display:none}
+.set-sec>summary h2{margin:.5em 0;flex:1}
+.set-sec>summary::after{content:'▾';font-size:1.1rem;color:var(--muted);transition:transform .2s}
+.set-sec:not([open])>summary::after{transform:rotate(-90deg)}
+.set-sec:not([open])>summary{border-bottom:1px solid var(--line)}
+@media(min-width:761px){.set-sec>summary{pointer-events:none}.set-sec>summary::after{display:none}}
