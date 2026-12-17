@@ -21,6 +21,29 @@ export function Layout() {
   const toggleSide = () => setMini((m) => { localStorage.setItem('loentiendo:side', m ? 'full' : 'mini'); return !m; });
   const loc = useLocation();
   useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
+  // Eingabefeld bleibt über der Handy-Tastatur sichtbar
+  useEffect(() => {
+    const isField = (el: Element | null): el is HTMLElement =>
+      !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') &&
+      (el as HTMLInputElement).type !== 'checkbox' && (el as HTMLInputElement).type !== 'radio';
+    let t = 0;
+    const reveal = () => {
+      const el = document.activeElement;
+      if (!isField(el)) return;
+      const vv = window.visualViewport;
+      const r = el.getBoundingClientRect();
+      const vh = vv ? vv.height : window.innerHeight;
+      if (r.bottom > vh - 70 || r.top < 60) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    const later = () => { window.clearTimeout(t); t = window.setTimeout(reveal, 280); };
+    document.addEventListener('focusin', later);
+    window.visualViewport?.addEventListener('resize', later);
+    return () => {
+      document.removeEventListener('focusin', later);
+      window.visualViewport?.removeEventListener('resize', later);
+      window.clearTimeout(t);
+    };
+  }, []);
   const { lvl } = levelFromXp(p.xp);
   const level = useLevel();
   const today = p.dayXp[todayKey()] ?? 0;
