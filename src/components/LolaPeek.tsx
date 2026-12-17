@@ -98,7 +98,7 @@ export function LolaPeek() {
   };
   return (
     <div className={`lola-peek ${side} ${out ? 'out' : ''}`} aria-live="polite">
-      <button type="button" className="lp-lola" onClick={tap} aria-label={t('Lola sagt etwas')}>
+      <button type="button" className="lp-lola" onClick={talk ? hide : tap} aria-label={t('Lola sagt etwas')}>
         <Buddy mood={line.mood} size={104} />
       </button>
       <div className={`lp-bubble ${talk ? 'open' : ''}`} onClick={talk ? undefined : tap}>
