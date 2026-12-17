@@ -1,3 +1,4 @@
+import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
 import { LevelTabs } from '../components/LevelTabs';
@@ -117,6 +118,7 @@ export default function VocabTrainer() {
 
 function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; onExit: (s: { ok: number; total: number; xp: number }) => void }) {
   const p = useProgress();
+  useImmersive('vocab');
   const [queue, setQueue] = useState(items);
   const [i, setI] = useState(0);
   const [stat, setStat] = useState({ ok: 0, total: 0, xp: 0 });

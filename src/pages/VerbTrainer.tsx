@@ -1,3 +1,4 @@
+import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -91,6 +92,7 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
     const rest = shuffle([...pool]).slice(0, 12 - wk.length).map((v) => pick(v, tenses[Math.floor(Math.random() * tenses.length)]));
     return shuffle([...wk, ...rest]);
   };
+  useImmersive('verbs');
   const [qs, setQs] = useState<Q[]>(make);
   const [i, setI] = useState(0);
   const [val, setVal] = useState('');

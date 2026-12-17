@@ -136,3 +136,9 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - Eingabefelder werden nach dem Prüfen **nicht** mehr auf `readonly` gesetzt (das schließt die Handytastatur). Stattdessen `aria-readonly` plus ignorierendes `onChange`.
 - Bestätigen-Knopf (✓, danach →) steht direkt neben dem Feld (`.inrow` / `.ok-btn`) und nimmt dem Feld per `keepFocus` den Fokus nicht.
 - Auf dem Handy sind Auswahlreihen (Tabs, Chips, Zwischenüberschriften) kompakter (`@media(max-width:760px)` am Ende von `styles.css`).
+
+## Fokus-Modus (Spiele & Training)
+
+- `src/lib/immersive.ts` (`useImmersive(theme, on)`) + `src/components/Immersive.tsx`: Solange eine Übung, ein Spiel, die Vokabel- oder Verb-Runde läuft, blendet das Layout Navigation und Kopfzeile aus (`.shell.imm`), zeigt eine schwebende ✕/⛶-Leiste und – im verspielten Stil – einen Themen-Hintergrund mit schwebenden Emojis (pro Bereich eigene Farben), Fortschritts-Pfötchen, leuchtende/wackelnde Antwortkarte.
+- Echtes Vollbild (`requestFullscreen`) automatisch nur auf Touch-Geräten und wenn `settings.fullscreen !== false`; am Computer per ⛶-Knopf. iPhone-Safari kennt die Vollbild-API nicht – dort bleibt es beim Fokus-Layout (installiert als App ist sie ohnehin ohne Browserleiste).
+- Niveau-Auswahl (`LevelTabs`) ist ein gleich breites Segment (`.lvlseg`), nicht mehr scrollbar/abgeschnitten.

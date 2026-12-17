@@ -217,10 +217,13 @@ export function Dictado({ level, onEnd }: GameProps) {
       <Hud score={score} extra={<span className="hud-pill">{tr('Satz')} {i + 1}/{list.length}</span>} />
       <div className="card center">
         <div className="row center"><button className="btn primary" onClick={() => play()}>{tr('▶ Anhören')}</button><button className="btn" onClick={() => play(true)}>{tr('🐢 Langsam')}</button></div>
-        <textarea className="input" rows={2} value={val} aria-readonly={!!res} onChange={(e) => { if (!res) setVal(e.target.value); }} placeholder={tr('Schreib, was du hörst – mit Akzenten!')} autoCapitalize="off" spellCheck={false} />
+        <div className="inrow">
+          <textarea className="input" rows={2} value={val} aria-readonly={!!res} onChange={(e) => { if (!res) setVal(e.target.value); }} placeholder={tr('Schreib, was du hörst – mit Akzenten!')} autoCapitalize="off" spellCheck={false} />
+          {!res && <button type="button" className="ok-btn" aria-label={tr('Prüfen')} disabled={!val.trim()} {...keepFocus(check)}>✓</button>}
+        </div>
         {res && <p className="dict-res">{res.map((x, k) => <span key={k} className={x.ok ? (x.acc ? 'acc' : 'ok') : 'bad'}>{x.w} </span>)}</p>}
         {res && <p className="muted small">{cur.de}</p>}
-        {!res ? <button className="btn primary" disabled={!val.trim()} {...keepFocus(check)}>{tr('Prüfen')}</button> : <button className="btn primary" {...keepFocus(next)}>{i + 1 >= list.length ? tr('Fertig') : tr('Nächster Satz')}</button>}
+        {res && <button className="btn primary" {...keepFocus(next)}>{i + 1 >= list.length ? tr('Fertig') : tr('Nächster Satz')}</button>}
       </div>
       <p className="muted small">{tr('Ein Punkt pro richtigem Wort. Gelb = Akzent fehlt/falsch')}{strictAccentsFor(getState()) ? ` ${tr('(zählt ab B1 als Fehler)')}` : ''}.</p>
     </>

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
+import { useImmersive, type ImmTheme } from '../lib/immersive';
 import { checkText, shuffle, similarity, wordHits } from '../lib/normalize';
 import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
@@ -61,6 +62,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line; slips: Slip[] } | null>(null);
   const { settings } = useProgress();
   const t = useT();
+  useImmersive(({ Grammatik: 'grammar', Lektion: 'grammar', Lesen: 'read', Hören: 'listen', Sprechen: 'speak', Vokabeln: 'vocab', Verben: 'verbs' } as Record<string, ImmTheme>)[source] ?? 'general');
   const playful = settings.style === 'playful' && settings.buddy;
   const stats = useRef({ correct: 0, wrong: [] as string[] });
   const [combo, setCombo] = useState(0);

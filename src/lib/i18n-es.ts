@@ -891,4 +891,7 @@ export const ES: Record<string, string> = {
   "Akademisch – schlicht & sachlich": "Académico: sobrio y objetivo",
   "Frech – ab 18": "Descarado (+18)",
   "Harmlos – nur albern": "Inofensivo: solo tonterías",
+  "Vollbild": "Pantalla completa",
+  "Vollbild beenden": "Salir de pantalla completa",
+  "Vollbild bei Spielen & Training (Handy)": "Pantalla completa en juegos y entrenamiento (móvil)",
 };

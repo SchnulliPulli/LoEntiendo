@@ -7,10 +7,14 @@ import { Celebrations } from './Celebrations';
 import { NAV_GROUPS, TABBAR } from './nav';
 import { Tour } from './Tour';
 import { LolaPeek } from './LolaPeek';
+import { ImmersiveBar, ImmersiveBg } from './Immersive';
+import { useImmersiveState } from '../lib/immersive';
 
 export function Layout() {
   const p = useProgress();
   const t = useT();
+  const imm = useImmersiveState();
+  const focus = imm.n > 0;
   const [more, setMore] = useState(false);
   const [mini, setMini] = useState(() => localStorage.getItem('loentiendo:side') === 'mini');
   const toggleSide = () => setMini((m) => { localStorage.setItem('loentiendo:side', m ? 'full' : 'mini'); return !m; });
@@ -22,7 +26,9 @@ export function Layout() {
   const inTab = (m: string[]) => m.some((x) => (x === '/' ? loc.pathname === '/' : loc.pathname.startsWith(x)));
   const tabActive = TABBAR.some((t) => inTab(t.match));
   return (
-    <div className={`shell${mini ? ' side-mini' : ''}`}>
+    <div className={`shell${mini ? ' side-mini' : ''}${focus ? ` imm imm-${imm.theme} sty-${p.settings.style}` : ''}`}>
+      {focus && p.settings.style === 'playful' && <ImmersiveBg theme={imm.theme} />}
+      {focus && <ImmersiveBar />}
       <aside className="side">
         <div className="side-head">
           <NavLink to="/" className="brand" title="¡LoEntiendo!">{mini ? <>¡L<b>E</b>!</> : <>¡Lo<b>Entiendo</b>!</>}</NavLink>

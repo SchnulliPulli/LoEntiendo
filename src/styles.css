@@ -913,3 +913,42 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
   .content .vstats{padding:.45rem .6rem}.vstats .grid{gap:.2rem}.vstats b{font-size:1.1rem}.vstats small{font-size:.7rem}.vstats .meter{height:5px;margin:.3rem 0 0}
 }
 @media(max-width:760px){.content>p.muted,.content>p.lead{font-size:.88rem;line-height:1.4;margin:.15rem 0 .5rem}}
+
+/* Niveau-Auswahl: gleich breite Segmente, passt immer auf eine Zeile (kein Abschneiden, kein Scrollen) */
+.lvlseg{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:3px;background:var(--surface-2);padding:3px;border-radius:14px;margin:.4rem 0 .6rem;max-width:520px}
+.lvlseg button{font:inherit;font-weight:750;font-size:.9rem;border:0;background:transparent;color:var(--muted);border-radius:11px;min-height:38px;padding:0;cursor:pointer;transition:background .12s,color .12s}
+.lvlseg button.on{background:var(--ink);color:var(--bg);box-shadow:var(--shadow)}
+.game-start .lvlseg{margin:.4rem auto .9rem;width:100%}
+
+/* ================= Fokus-Modus (Spiele & Training) ================= */
+.shell.imm{--ia:#e63946;--ib:#ffb703}
+.imm-grammar{--ia:#7c5cff;--ib:#ff7ab6}.imm-vocab{--ia:#ff9f1c;--ib:#ffd166}.imm-verbs{--ia:#12b5a6;--ib:#5ac8fa}
+.imm-game{--ia:#ff3d81;--ib:#ffb400}.imm-listen{--ia:#3a86ff;--ib:#8338ec}.imm-read{--ia:#2ec4b6;--ib:#a7c957}.imm-speak{--ia:#ef476f;--ib:#ffd166}
+.shell.imm .side,.shell.imm .tabbar,.shell.imm .top,.shell.imm .sheet,.shell.imm .scrim{display:none!important}
+.shell.imm{position:relative;min-height:100dvh}
+.shell.imm .main{width:100%}
+.shell.imm .content{position:relative;z-index:1;max-width:720px;padding:calc(3.4rem + env(safe-area-inset-top)) 1rem calc(1.4rem + env(safe-area-inset-bottom))}
+.shell.imm.sty-playful{background:linear-gradient(165deg,color-mix(in srgb,var(--ia) 16%,var(--bg)),color-mix(in srgb,var(--ib) 14%,var(--bg)))}
+.shell.imm .page-head,.shell.imm .player-top .help-btn .lbl{position:relative}
+.shell.imm .player .feedback{bottom:calc(.6rem + env(safe-area-inset-bottom))}
+.shell.imm .card{box-shadow:0 10px 30px color-mix(in srgb,var(--ia) 16%,transparent)}
+.shell.imm .progressbar{height:14px}
+.shell.imm.sty-playful .progressbar span{background:linear-gradient(90deg,var(--ia),var(--ib));position:relative}
+.shell.imm.sty-playful .progressbar span::after{content:'🐾';position:absolute;right:-.5rem;top:50%;transform:translateY(-50%);font-size:1rem}
+.shell.imm .progressbar{overflow:visible}
+.shell.imm .combo.hot{font-size:1.15rem;animation:wiggle 1.2s ease-in-out infinite}
+.imm-bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;padding:calc(.5rem + env(safe-area-inset-top)) .7rem .5rem;pointer-events:none}
+.imm-btn{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;padding:0}
+.imm-btn:active{transform:scale(.94)}
+.imm-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.imm-bg span{position:absolute;left:var(--x);bottom:-12%;font-size:var(--s);opacity:.2;animation:immFloat var(--d) linear var(--dl) infinite;will-change:transform}
+@keyframes immFloat{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,-60vh,0) rotate(180deg)}100%{transform:translate3d(-12px,-125vh,0) rotate(360deg)}}
+/* Rückmeldung: Karte leuchtet bei richtig, wackelt bei falsch */
+.shell.imm.sty-playful .card.ex:has(.feedback.correct){animation:immOk .55s ease-out}
+.shell.imm.sty-playful .card.ex:has(.feedback.wrong){animation:immNo .4s ease-in-out}
+@keyframes immOk{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}60%{box-shadow:0 0 0 14px transparent,0 10px 30px color-mix(in srgb,var(--ok) 28%,transparent)}100%{}}
+@keyframes immNo{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.imm-bg span{animation:none;bottom:auto;top:calc(var(--x) * 1.2)}.shell.imm .card.ex{animation:none!important}}
+@media(min-width:761px){.shell.imm .content{padding-top:4rem}}
+.shell.imm .page-head>p.muted{display:none}
+.shell.imm.sty-playful{background-attachment:fixed}

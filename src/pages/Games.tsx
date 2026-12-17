@@ -2,7 +2,9 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { GAMES, gameById, gameOfDay, type GameDef } from '../games';
 import { actions, useLevel, useProgress, useT } from '../store';
-import { LEVELS, type Level } from '../types';
+import { useImmersive } from '../lib/immersive';
+import { LevelTabs } from '../components/LevelTabs';
+import type { Level } from '../types';
 
 export function GamesHub() {
   const p = useProgress();
@@ -44,6 +46,7 @@ export function GamePage() {
   const [level, setLevel] = useState<Level>(mine);
   const [phase, setPhase] = useState<'start' | 'play' | 'end'>('start');
   const [run, setRun] = useState(0);
+  useImmersive('game', phase === 'play');
   const [res, setRes] = useState<{ score: number; record: boolean; xp: number; summary?: ReactNode } | null>(null);
   const end = useCallback((score: number, summary?: ReactNode) => {
     if (!g) return;
@@ -65,7 +68,7 @@ export function GamePage() {
           <p>{t(g.desc)}</p>
           {best !== undefined && <p className="muted">🏆 {t('Rekord')}: {best}</p>}
           <p className="eyebrow">{t('Niveau')}</p>
-          <div className="tabs center-tabs">{LEVELS.map((l) => <button key={l} className={level === l ? 'on' : ''} onClick={() => setLevel(l)}>{l}</button>)}</div>
+          <LevelTabs value={level} onChange={(l) => l !== 'all' && setLevel(l)} />
           <button className="btn primary wide" onClick={() => { setPhase('play'); setRun(run + 1); }}>▶ {t('Spielen')}</button>
         </div>
       )}

@@ -195,6 +195,8 @@ export interface Settings {
   tourDone: boolean;
   /** Lola lugt ab und zu vom Bildschirmrand herein */
   lolaPeek: boolean;
+  /** Echtes Vollbild bei Spielen & Training (Touch-Geräte) */
+  fullscreen?: boolean;
 }
 /** Ein falsch gelöster Inhalt fürs Fehlertraining (Übung als Schnappschuss, damit sie immer wieder spielbar ist) */
 export interface Mistake {
