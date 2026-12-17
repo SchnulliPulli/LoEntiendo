@@ -125,3 +125,8 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 ## Seitenleiste
 
 Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer Symbolleiste einklappen; die Wahl liegt geräteweise in `localStorage['loentiendo:side']`.
+
+## Layout-Pflege (Dezember)
+
+- Gucklola von oben: Die Seitenklasse heißt `above` (nicht `top`) – `top` ist die Kopfzeile der App und gab Lola deren dunklen, unscharfen Hintergrund. Auf dem WebGL-Canvas keine CSS-`filter` verwenden (schwarzer Hintergrund auf manchen Handys).
+- Größere Tippflächen (Pills, Checkboxen, `summary`), Wortlisten gehören zu „Lernen“, Roadmap-Beschriftung hat Abstand zum aktuellen Knoten.

@@ -24,15 +24,15 @@ export default function Settings() {
       <div className="card form">
         <label>{tr('Stil')}
           <select value={s.style} onChange={(e) => actions.setSettings({ style: e.target.value as typeof s.style })}>
-            <option value="playful">{tr('Verspielt – mit Lernpartnerin Lola, Tönen & Animationen')}</option>
-            <option value="academic">{tr('Akademisch – schlicht, sachlich, ohne Animationen')}</option>
+            <option value="playful">{tr('Verspielt – mit Lola & Tönen')}</option>
+            <option value="academic">{tr('Akademisch – schlicht & sachlich')}</option>
           </select></label>
         <label>{tr('Dein Name (für Lola und den Lernnachweis)')}
           <input className="input" maxLength={40} placeholder={tr('z. B. Alex')} value={s.learnerName} onChange={(e) => actions.setSettings({ learnerName: e.target.value })} /></label>
         <label>{tr('Lolas Witze')}
           <select value={s.jokes} onChange={(e) => actions.setSettings({ jokes: e.target.value as typeof s.jokes })}>
-            <option value="adult">Frech – auch schwarzer Humor &amp; zweideutig (ab 18)</option>
-            <option value="clean">Harmlos – nur alberne &amp; Grammatik-Witze</option>
+            <option value="adult">{tr('Frech – ab 18')}</option>
+            <option value="clean">{tr('Harmlos – nur albern')}</option>
             <option value="off">{tr('Keine Witze')}</option>
           </select></label>
         <label className="check"><input type="checkbox" checked={s.buddy} onChange={(e) => actions.setSettings({ buddy: e.target.checked })} /> {tr('Lola bei Übungen einblenden')}</label>

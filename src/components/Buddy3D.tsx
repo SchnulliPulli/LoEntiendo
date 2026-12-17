@@ -32,7 +32,8 @@ export default function Buddy3D({ mood, size }: { mood: Mood; size: number }) {
 
   useEffect(() => {
     const el = host.current!;
-    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true });
+    renderer.setClearColor(0x000000, 0); // wirklich durchsichtig (kein schwarzer Hintergrund)
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(size, size);
     el.appendChild(renderer.domElement);

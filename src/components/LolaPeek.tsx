@@ -6,7 +6,7 @@ import { buddySay, buddyStop } from '../lib/voice';
 import { useProgress, useT } from '../store';
 import { Buddy } from './Buddy';
 
-type Side = 'left' | 'right' | 'top';
+type Side = 'left' | 'right' | 'above';
 interface Peek { side: Side; line: PeekLine; punch?: { es: string; de: string } }
 
 const COOLDOWN = 55_000; // ms zwischen zwei Besuchen
@@ -50,7 +50,7 @@ export function LolaPeek() {
       const j = randomJoke(settings.jokes);
       if (j) { line = { es: j.setup, de: j.setupDe, mood: 'laugh' }; joke = { es: j.punch, de: j.punchDe }; }
     }
-    const side: Side = Math.random() < 0.2 ? 'top' : Math.random() < 0.5 ? 'left' : 'right';
+    const side: Side = Math.random() < 0.2 ? 'above' : Math.random() < 0.5 ? 'left' : 'right';
     setPeek({ side, line, punch: joke });
     setTalk(pool === 'combo' || pool === 'struggle');
     window.clearTimeout(hideT.current);

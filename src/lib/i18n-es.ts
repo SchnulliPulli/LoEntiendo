@@ -887,4 +887,8 @@ export const ES: Record<string, string> = {
   "ohne Erklärungen. Für Alternativen und Erklärungen: „Mit Claude erklären lassen“ (kostenlos) oder KI-Übersetzung einrichten.": "sin explicaciones. Para alternativas y explicaciones: «Que Claude lo explique» (gratis) o configura la traducción con IA.",
   "Kostenlose Online-Übersetzung (MyMemory) erlauben": "Permitir la traducción gratuita en línea (MyMemory)",
   "Wird ohne Schlüssel genutzt, wenn der Browser keinen eigenen Übersetzer hat. Text geht an Translated srl (Italien).": "Se usa sin clave cuando el navegador no tiene traductor propio. El texto se envía a Translated srl (Italia).",
+  "Verspielt – mit Lola & Tönen": "Divertido: con Lola y sonidos",
+  "Akademisch – schlicht & sachlich": "Académico: sobrio y objetivo",
+  "Frech – ab 18": "Descarado (+18)",
+  "Harmlos – nur albern": "Inofensivo: solo tonterías",
 };

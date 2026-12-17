@@ -819,14 +819,16 @@ a.ua-row:hover{background:var(--surface-2)}
 /* ---------- Lola lugt herein ---------- */
 .lola-peek{position:fixed;z-index:45;pointer-events:none;display:flex;align-items:center;gap:.3rem}
 .lola-peek>*{pointer-events:auto}
-.lp-lola{background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));-webkit-tap-highlight-color:transparent}
+.lp-lola{position:relative;background:transparent!important;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* weicher Schatten als eigenes Element – ein CSS-Filter auf dem WebGL-Canvas macht ihn auf manchen Handys schwarz */
+.lp-lola::before{content:'';position:absolute;left:12%;right:12%;bottom:2%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:-1}
 .lola-peek.right{right:0;bottom:calc(30% + env(safe-area-inset-bottom));flex-direction:row-reverse}
 .lola-peek.right .lp-lola{margin-right:-40px;transform:rotate(-22deg);animation:peekR .7s cubic-bezier(.2,1.4,.4,1) both}
 .lola-peek.left{left:0;bottom:calc(34% + env(safe-area-inset-bottom))}
 .lola-peek.left .lp-lola{margin-left:-40px;transform:rotate(22deg);animation:peekL .7s cubic-bezier(.2,1.4,.4,1) both}
-.lola-peek.top{top:calc(3.2rem + env(safe-area-inset-top));right:18%;flex-direction:column}
-.lola-peek.top .lp-lola{margin-top:-44px;transform:rotate(180deg);animation:peekT .7s cubic-bezier(.2,1.4,.4,1) both}
-.lola-peek.right.out .lp-lola{animation:peekRo .45s ease-in forwards}.lola-peek.left.out .lp-lola{animation:peekLo .45s ease-in forwards}.lola-peek.top.out .lp-lola{animation:peekTo .45s ease-in forwards}
+.lola-peek.above{top:calc(4.3rem + env(safe-area-inset-top));right:18%;flex-direction:column}
+.lola-peek.above .lp-lola{margin-top:-30px;transform:rotate(180deg);animation:peekT .7s cubic-bezier(.2,1.4,.4,1) both}
+.lola-peek.right.out .lp-lola{animation:peekRo .45s ease-in forwards}.lola-peek.left.out .lp-lola{animation:peekLo .45s ease-in forwards}.lola-peek.above.out .lp-lola{animation:peekTo .45s ease-in forwards}
 @keyframes peekRo{to{transform:translateX(130px) rotate(-22deg)}}@keyframes peekLo{to{transform:translateX(-130px) rotate(22deg)}}@keyframes peekTo{to{transform:translateY(-140px) rotate(180deg)}}
 .lola-peek.out .lp-bubble{opacity:0;transform:scale(.8)}
 @keyframes peekR{from{transform:translateX(110px) rotate(-22deg)}}
@@ -859,3 +861,10 @@ a.ua-row:hover{background:var(--surface-2)}
 .tr-verb{display:block;color:var(--muted)}
 .tr-hist button{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:.3rem 0;color:var(--ink);font:inherit;cursor:pointer;border-bottom:1px solid var(--line)}
 .tr-hist span{font-weight:600}
+
+/* Größere Tippflächen (Handy & Tablet) ohne das kompakte Aussehen zu ändern */
+.spill{position:relative}.spill::after{content:'';position:absolute;inset:-9px -3px}
+.check{min-height:44px}.check input[type=checkbox]{width:1.35rem;height:1.35rem;flex:none}
+summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
+.back,a.back{display:inline-flex;align-items:center;min-height:40px}
+.mobile-brand{padding:.5rem 0}
