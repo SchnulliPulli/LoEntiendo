@@ -3,6 +3,7 @@ import { drawSet, fullPool, SET_SIZE } from '../lib/pool';
 import { warmups } from '../lib/review';
 import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
+import { canPretest, PreTest } from '../components/PreTest';
 import { GrammarBody } from '../components/GrammarBody';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
@@ -53,11 +54,18 @@ export function GrammarTopicPage() {
   const { id = '' } = useParams();
   const t = useT();
   const g = grammarById(id);
-  const [mode, setMode] = useState<'read' | 'practice'>('read');
+  const [mode, setMode] = useState<'read' | 'practice' | 'pretest'>('read');
+  const [pre, setPre] = useState<{ correct: number; total: number } | null>(null);
+  const [tested, setTested] = useState(false);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
   const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), SET_SIZE, [], getState().mastery?.[`grammar:${g.id}`]?.m) : []), [g, run]);
-  useEffect(() => { setMode('read'); setRes(null); }, [id]);
+  useEffect(() => {
+    const st = getState();
+    const eligible = !!g && st.settings.pretest !== false && !st.grammar[g.id] && !st.mastery?.[`grammar:${g.id}`] && canPretest(fullPool(g.id, g.exercises));
+    setMode(eligible ? 'pretest' : 'read'); setRes(null); setPre(null); setTested(false);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
   const warm = useMemo(() => (g ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
   const wc = useRef(0);
@@ -74,8 +82,12 @@ export function GrammarTopicPage() {
         <button className={mode === 'read' ? 'on' : ''} onClick={() => setMode('read')}>📖 {t('Erklärung')}</button>
         <button className={mode === 'practice' ? 'on' : ''} onClick={() => { setMode('practice'); setRes(null); }}>✏️ {t('Üben')} ({fullPool(g.id, g.exercises).length})</button>
       </div>
-      {mode === 'read' ? (
+      {mode === 'pretest' ? (
+        <PreTest pool={fullPool(g.id, g.exercises)} grammarIds={[g.id]} onRead={(s) => { setPre(s ?? null); setMode('read'); }} onTestOut={(sc) => { actions.testOut(`grammar:${g.id}`, sc); setTested(true); setMode('read'); }} />
+      ) : mode === 'read' ? (
         <>
+          {tested && <div className="guide-why"><b>✓ {t('Als gelernt übernommen')}</b> <span>{t('Du kannst die Erklärung trotzdem lesen oder gleich weitergehen.')}</span></div>}
+          {pre && !tested && <div className="guide-why"><b>🧪 {t('Dein Vortest')}: {Math.round(pre.correct)}/{pre.total}</b> <span>{t('Lies jetzt gezielt: Wo lagst du daneben?')}</span></div>}
           {guide && <div className="guide-why"><b>🎯 {t('Wozu?')}</b> <span>{guide.why}</span></div>}
           {info?.prev && <p className="guide-builds muted small">🧱 {t('Baut auf')}: <Link to={`/grammatik/${info.prev.id}`}>{info.prev.topic.title}</Link></p>}
           <div className="card"><GrammarBody sections={g.sections} compact /></div>

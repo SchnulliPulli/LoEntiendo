@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
+import { canPretest, PreTest } from '../components/PreTest';
 import { Result } from '../components/Result';
 import { grammarById } from '../content/grammar';
 import { lessonById } from '../content/lessons';
@@ -14,7 +15,9 @@ export default function LessonPage() {
   const t = useT();
   const lesson = lessonById(id);
   const [run, setRun] = useState(0);
+  const [pre, setPre] = useState<'ask' | 'done'>(() => { const st = getState(); const l = lessonById(id); return l && st.settings.pretest !== false && !st.lessons[l.id] && !st.mastery?.[`lesson:${l.id}`] && canPretest(fullPool(l.id, l.exercises)) ? 'ask' : 'done'; });
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
+  useEffect(() => { const st = getState(); const l = lessonById(id); setPre(l && st.settings.pretest !== false && !st.lessons[l.id] && !st.mastery?.[`lesson:${l.id}`] && canPretest(fullPool(l.id, l.exercises)) ? 'ask' : 'done'); setRes(null); }, [id]);
   // Aufwärmen: ein paar Aufgaben aus früher Gelerntem vorweg, damit es warm bleibt
   const warm = useMemo(() => (lesson && run >= 0 ? warmups(getState(), 4, `lesson:${id}`) : []), [id, run, lesson]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
@@ -28,7 +31,9 @@ export default function LessonPage() {
       <p className="muted small lh-crumb"><Link to="/lernpfad">← {t('Kurs')}</Link></p>
       <h1 className="topic-title">{lesson.title} <span className="badge">{lesson.level}</span></h1>
       <p className="muted small lh-obj">🎯 {lesson.objective}</p>
-      {!res ? (
+      {pre === 'ask' ? (
+        <PreTest pool={fullPool(lesson.id, lesson.exercises)} grammarIds={lesson.grammarIds} onRead={() => setPre('done')} onTestOut={(sc) => { actions.testOut(`lesson:${lesson.id}`, sc); actions.learnCards(vocab.map((v) => v.id)); setRes({ correct: Math.round(sc * 10), total: 10, xp: 8 }); setPre('done'); }} />
+      ) : !res ? (
         <>
           {run === 0 && (lesson.grammarIds?.length || vocab.length) ? (
             <div className="lesson-intro">

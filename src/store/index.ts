@@ -173,6 +173,14 @@ export const actions = {
     if (keys.length > 400) keys.sort((a, b) => next[a].at - next[b].at).slice(0, keys.length - 400).forEach((k) => delete next[k]);
     set({ ...state, mistakes: next });
   },
+  /** „Testen statt lernen“: Thema nach bestandenem Vortest als gelernt übernehmen */
+  testOut(key: string, score: number) {
+    const [kind, id] = key.split(':');
+    const mastery = { ...(state.mastery ?? {}), [key]: { m: Math.max(0.8, score * 0.9), n: 3, s: 4, at: Date.now() } };
+    set({ ...state, mastery });
+    if (kind === 'grammar') actions.finishGrammar(id, score); else actions.finishLesson(id, score);
+    actions.addXp(8, 'grammar');
+  },
   /** Kompetenzmodell: Antwort auf eine Aufgabe dem Thema (Lektion/Grammatik) gutschreiben */
   recordAnswer(exId: string, res: Res) {
     const key = topicOfExercise(exId);

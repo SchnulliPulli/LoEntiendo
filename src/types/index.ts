@@ -172,6 +172,7 @@ export interface Settings {
   skipSpeak?: boolean; // Sprechaufgaben automatisch auslassen
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
   quickOrder?: string[]; // (alt) Reihenfolge der Dashboard-Kacheln
+  pretest?: boolean; // Vortest vor neuen Themen (Standard an)
   dashLayout?: string[]; // sichtbare Startseiten-Widgets in Reihenfolge
   voiceName?: string; // bevorzugte Stimme der Sprachausgabe
   ttsRate: number;

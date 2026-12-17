@@ -1536,3 +1536,14 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
 .road-mid{stroke:#ffd23f;stroke-opacity:.95;stroke-width:3;stroke-dasharray:10 12}
 .road-done{stroke-width:8;opacity:.92;filter:drop-shadow(0 0 5px #fff6)}
 .road-glow{stroke:#fff;stroke-opacity:.5;stroke-width:2;stroke-dasharray:2 14}
+
+/* Vortest & Mein Weg */
+.pretest{display:flex;flex-direction:column;gap:.6rem}
+.pretest h2{margin:.1em 0}
+.weg{display:flex;flex-direction:column;gap:.5rem;margin:.5rem 0}
+.weg-step{display:grid;grid-template-columns:1.6rem 2.2rem 1fr auto;gap:.6rem;align-items:center;text-decoration:none;color:var(--ink);padding:.7rem .8rem}
+.weg-n{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.weg-ico{font-size:1.5rem}
+.weg-body{display:flex;flex-direction:column;min-width:0}.weg-body b{font-size:.95rem}.weg-body small{font-size:.78rem}
+.weg-min{font-size:.75rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.weg-step.fix{border-color:var(--bad,#d33)}.weg-step.refresh{border-color:var(--gold,#e0a31b)}
