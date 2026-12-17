@@ -1,3 +1,4 @@
+import { OrderBoard } from './OrderBoard';
 import type { ReactNode } from 'react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
@@ -192,8 +193,10 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
   const t = useT();
   const parts = tp(ex.text).split('___');
   const [vals, setVals] = useState<string[]>(() => ex.answers.map(() => ''));
+  const [marks, setMarks] = useState<AnswerResult[] | null>(null);
   const check = () => {
     const rs = ex.answers.map((a, k) => checkText(vals[k] ?? '', a, strict));
+    setMarks(rs);
     const res: AnswerResult = rs.every((r) => r === 'correct') ? 'correct' : rs.every((r) => r !== 'wrong') ? 'almost' : 'wrong';
     onSubmit(res, ex.answers.map((a) => a[0]).join(' / '), ex.answers.flatMap((a, k) => slipsFor(vals[k] ?? '', a)));
   };
@@ -203,10 +206,11 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
       <p className="gap-text">
         {parts.map((p, k) => (
           <span key={k}>{p}{k < parts.length - 1 && (
-            <><input className="gap-input" value={vals[k] ?? ''} aria-readonly={locked} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+            <><input className={`gap-input${marks ? ` m-${marks[k]}` : ''}`} value={vals[k] ?? ''} aria-readonly={locked} autoCapitalize="off" autoCorrect="off" spellCheck={false}
               aria-label={`${t('Lücke')} ${k + 1}`}
               onChange={(e) => { if (!locked) setVals(vals.map((v, j) => (j === k ? e.target.value : v))); }}
               onKeyDown={(e) => { if (e.key === 'Enter' && !locked) { e.preventDefault(); e.stopPropagation(); check(); } }} />
+            {marks && marks[k] === 'wrong' && ex.answers.length > 1 && <span className="gap-fix">{ex.answers[k][0]}</span>}
             {k === parts.length - 2 && !locked && <button type="button" className="ok-btn sm" aria-label={t('Prüfen')} {...keepFocus(check)}>✓</button>}</>
           )}</span>
         ))}
@@ -276,12 +280,7 @@ function Order({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'order'
     <>
       <h3 className="prompt">{t('Bringe die Wörter in die richtige Reihenfolge')}</h3>
       <p className="source">{ex.prompt}</p>
-      <div className="tray" aria-label={t('Deine Antwort')}>
-        {picked.map((k) => <button key={k} className="chip big" disabled={locked} onClick={() => setPicked(picked.filter((x) => x !== k))}>{bank.find((b) => b.k === k)!.w}</button>)}
-      </div>
-      <div className="tray bank">
-        {bank.filter((b) => !picked.includes(b.k)).map((b) => <button key={b.k} className="chip big" disabled={locked} onClick={() => setPicked([...picked, b.k])}>{b.w}</button>)}
-      </div>
+      <OrderBoard toks={bank.map((x) => ({ k: x.k, t: x.w }))} picked={picked} setPicked={setPicked} disabled={locked} label={t('Deine Antwort')} />
       {!locked && <button className="btn primary" disabled={!picked.length} onClick={check}>{t('Prüfen')}</button>}
     </>
   );

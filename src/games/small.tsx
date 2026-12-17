@@ -6,6 +6,8 @@ import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS } from '../types';
+import { OrderBoard } from '../components/OrderBoard';
+import { missChoice, missForm, missGender, missWord } from './miss';
 import { Hud, useCorrection, useCountdown, useFlash, useStopwatch, type GameProps } from './kit';
 import { grammarChoices, numEs, numMax, sentences, words, type W } from './pool';
 import { locale, tr } from '../lib/i18n';
@@ -66,7 +68,7 @@ export function Blitz({ level, onEnd }: GameProps) {
   const answer = (o: W) => {
     if (left === 0 || cor.paused) return;
     if (o.id === w.id) { const st = streak + 1; setStreak(st); setScore(score + (st >= 5 ? 2 : 1)); show('ok'); }
-    else { setStreak(0); add(-3); show('bad'); missed.current.push(`${w.es} = ${w.de}`); cor.show(<><b>{w.es}</b> = {w.de}</>); }
+    else { setStreak(0); add(-3); show('bad'); missed.current.push(`${w.es} = ${w.de}`); missWord(w.es, w.de, w.id); cor.show(<><b>{w.es}</b> = {w.de}</>); }
     setI(i + 1);
   };
   return (
@@ -96,7 +98,7 @@ export function Ahorcado({ level, onEnd }: GameProps) {
     if (over || guess.includes(c)) return;
     const g = [...guess, c];
     setGuess(g);
-    if (!plain.includes(c)) { const l = lives - 1; setLives(l); if (l === 0) { setOver('lost'); missed.current.push(`${w.es} = ${w.de}`); } }
+    if (!plain.includes(c)) { const l = lives - 1; setLives(l); if (l === 0) { setOver('lost'); missed.current.push(`${w.es} = ${w.de}`); missWord(w.es, w.de, w.id); } }
     else if ([...plain].every((x) => g.includes(x))) { setOver('won'); setScore(score + 10 + lives * 2); }
   };
   const next = () => {
@@ -134,7 +136,7 @@ export function Revoltillo({ level, onEnd }: GameProps) {
   const tip = () => { if (tips >= w.es.length - 1 || res) return; setTips(tips + 1); setPicked(prefixKeys(tips + 1)); };
   const check = (ws = word) => {
     if (ws === w.es) { setRes('ok'); setScore(score + Math.max(2, 10 - tips * 3)); }
-    else if (ws.length === w.es.length) { setRes('bad'); missed.current.push(`${w.es} = ${w.de}`); }
+    else if (ws.length === w.es.length) { setRes('bad'); missed.current.push(`${w.es} = ${w.de}`); missWord(w.es, w.de, w.id); }
   };
   const tap = (k: number) => { if (res) return; const p = [...picked, k]; setPicked(p); const ws = p.map((x) => letters.find((l) => l.k === x)!.c).join(''); if (ws.length === w.es.length) check(ws); };
   const next = () => { if (i + 1 >= pool.length) return onEnd(score, <Missed items={missed.current} />); setI(i + 1); setPicked([]); setTips(0); setRes(''); };
@@ -147,7 +149,7 @@ export function Revoltillo({ level, onEnd }: GameProps) {
       {res ? (
         <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? '¡Correcto!' : `Lösung: ${w.es}`}</strong><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
       ) : (
-        <div className="row"><button className="btn" onClick={tip}>{tr('💡 Tipp (−3)')}</button><button className="btn ghost" onClick={() => setPicked([])}>{tr('Zurücksetzen')}</button><button className="btn ghost" onClick={() => { setRes('bad'); missed.current.push(`${w.es} = ${w.de}`); }}>{tr('Auflösen')}</button></div>
+        <div className="row"><button className="btn" onClick={tip}>{tr('💡 Tipp (−3)')}</button><button className="btn ghost" onClick={() => setPicked([])}>{tr('Zurücksetzen')}</button><button className="btn ghost" onClick={() => { setRes('bad'); missed.current.push(`${w.es} = ${w.de}`); missWord(w.es, w.de, w.id); }}>{tr('Auflösen')}</button></div>
       )}
     </>
   );
@@ -168,7 +170,7 @@ export function Genero({ level, onEnd }: GameProps) {
   const pick = (a: 'el' | 'la') => {
     if (left === 0 || cor.paused) return;
     const ok = a === w.art;
-    if (ok) setScore(score + 1); else { missed.current.push(`${w.art} ${w.es}`); cor.show(<><b>{w.art} {w.es}</b> ({w.de})</>); }
+    if (ok) setScore(score + 1); else { missed.current.push(`${w.art} ${w.es}`); if (w.art) missGender(w.art, w.es, w.de); cor.show(<><b>{w.art} {w.es}</b> ({w.de})</>); }
     show(ok ? 'ok' : 'bad'); setLast({ w, ok }); setI(i + 1);
   };
   return (
@@ -208,7 +210,7 @@ export function Conjugar({ level, onEnd }: GameProps) {
     if (!val.trim() || left === 0 || cor.paused) return;
     const r = checkText(val, [q.ans], strictAccentsFor(getState()));
     if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); setFb(r === 'correct' ? '✓' : `≈ ${q.ans}`); }
-    else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); }
+    else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); missForm(q.v.inf, q.tense, PERSONS[q.p].split('/')[0], q.ans); }
     setVal(''); setQ(make());
   };
   return (
@@ -231,7 +233,7 @@ export function Correcto({ level, onEnd }: GameProps) {
     const right = Math.random() < 0.5;
     const wrongOpts = e.options.filter((_, k) => k !== e.answer);
     const o = right ? e.options[e.answer] : wrongOpts[Math.floor(Math.random() * wrongOpts.length)];
-    return { text: e.prompt.replace('___', `<${o}>`), right, sol: e.prompt.replace('___', e.options[e.answer]), topic: e.topic };
+    return { text: e.prompt.replace('___', `<${o}>`), right, sol: e.prompt.replace('___', e.options[e.answer]), topic: e.topic, e };
   }), [level]);
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
@@ -247,7 +249,7 @@ export function Correcto({ level, onEnd }: GameProps) {
     if (left === 0 || cor.paused) return;
     const ok = yes === q.right;
     setScore(Math.max(0, score + (ok ? 1 : -1))); show(ok ? 'ok' : 'bad');
-    if (!ok) { missed.current.push(q.sol); cor.show(<><b>{q.sol}</b> <span className="muted">({q.topic})</span></>); }
+    if (!ok) { missed.current.push(q.sol); missChoice(`gram:${q.e.prompt}`, q.e.prompt, q.e.options, q.e.answer, q.topic); cor.show(<><b>{q.sol}</b> <span className="muted">({q.topic})</span></>); }
     setLast({ ok, sol: q.sol, topic: q.topic }); setI(i + 1);
   };
   return (
@@ -284,8 +286,7 @@ export function Frase({ level, onEnd }: GameProps) {
     <>
       <Hud score={score} extra={<span className="hud-pill">{i + 1}/{pool.length}</span>} />
       <div className="card big-q"><small>{tr('Baue den Satz:')}</small><b className="de">{q.de}</b></div>
-      <div className="tray">{picked.map((k) => <button key={k} className="chip big" disabled={!!res} onClick={() => setPicked(picked.filter((x) => x !== k))}>{toks.find((x) => x.k === k)!.t}</button>)}</div>
-      <div className="tray bank">{toks.filter((x) => !picked.includes(x.k)).map((x) => <button key={x.k} className="chip big" disabled={!!res} onClick={() => setPicked([...picked, x.k])}>{x.t}</button>)}</div>
+      <OrderBoard toks={toks} picked={picked} setPicked={setPicked} disabled={!!res} />
       {tries === 1 && !res && <p className="warn-text">{tr('Noch nicht – zweiter Versuch (halbe Punkte).')}</p>}
       {res ? <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? '¡Perfecto!' : tr('Lösung:')}</strong><p>{q.es}</p><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
         : <button className="btn primary" disabled={picked.length !== toks.length} onClick={check}>{tr('Prüfen')}</button>}

@@ -7,6 +7,7 @@ import { norm, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS, type Level } from '../types';
+import { missChoice, missTilde } from './miss';
 import { Hud, useCorrection, useCountdown, useFlash, type GameProps } from './kit';
 import { sentences, words } from './pool';
 import { tr } from '../lib/i18n';
@@ -44,7 +45,7 @@ export function Tilde({ level, onEnd }: GameProps) {
   const answer = (k: number) => {
     if (left === 0 || cor.paused) return;
     if (k === right) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.word}</span>); }
-    else { add(-3); show('bad'); missed.current.push(it.word); cor.show(<><b>{it.word}</b> – {tildeReason(it.word)}</>); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
+    else { add(-3); show('bad'); missed.current.push(it.word); missTilde(it.word); cor.show(<><b>{it.word}</b> – {tildeReason(it.word)}</>); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
     setI(i + 1);
   };
   return (
@@ -76,7 +77,7 @@ function QuickChoice({ items, onEnd, seconds = 60, label }: { items: CItem[]; on
   const pick = (ok: boolean) => {
     if (left === 0 || cor.paused) return;
     if (ok) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.why}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); cor.show(<><b>{it.opts[it.a]}</b>: {it.why}</>); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
+    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); missChoice(`gram:${it.q}`, it.q, it.opts, it.a, it.why); cor.show(<><b>{it.opts[it.a]}</b>: {it.why}</>); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
     setI(i + 1);
   };
   return (
@@ -176,7 +177,7 @@ export function Detective({ level, onEnd }: GameProps) {
   const pick = (id: string) => {
     if (left === 0 || cor.paused) return;
     if (id === q.t.id) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {q.f} = {q.t.label}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${q.f}: ${q.t.label}`); cor.show(<>{q.f} = <b>{q.t.label}</b> ({q.v.inf})</>); setLast(<span className="bad-text">✗ {q.f} ist {q.t.label} von {q.v.inf}</span>); }
+    else { add(-3); show('bad'); missed.current.push(`${q.f}: ${q.t.label}`); { const o = q.opts.map((x) => x.label); missChoice(`form:${q.v.inf}|${q.f}`, `Welche Zeit ist „${q.f}“ (${q.v.inf})?`, o, o.indexOf(q.t.label), undefined, 'Verben'); } cor.show(<>{q.f} = <b>{q.t.label}</b> ({q.v.inf})</>); setLast(<span className="bad-text">✗ {q.f} ist {q.t.label} von {q.v.inf}</span>); }
     setQ(make());
   };
   return (
