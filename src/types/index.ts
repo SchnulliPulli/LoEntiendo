@@ -168,6 +168,7 @@ export interface WritingEntry {
 }
 export interface Settings {
   dialect: 'es-ES' | 'es-MX' | 'es-AR';
+  lastReviewAt?: number; // letzte Wiederholungsrunde
   skipSpeak?: boolean; // Sprechaufgaben automatisch auslassen
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
   quickOrder?: string[]; // Reihenfolge der Dashboard-Kacheln

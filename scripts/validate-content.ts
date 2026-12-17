@@ -3,6 +3,7 @@ import { COURSE } from '../src/content/course';
 import { CURRICULUM } from '../src/content/curriculum';
 import { GRAMMAR } from '../src/content/grammar';
 import { LESSONS } from '../src/content/lessons';
+import { POOL } from '../src/content/pool';
 import { PLACEMENT } from '../src/content/placement';
 import { READINGS } from '../src/content/reading';
 import { VOCAB } from '../src/content/vocab';
@@ -29,10 +30,12 @@ function checkEx(where: string, e: Exercise) {
 const allEx: [string, Exercise][] = [
   ...LESSONS.flatMap((l) => l.exercises.map((e) => [l.id, e] as [string, Exercise])),
   ...GRAMMAR.flatMap((g) => g.exercises.map((e) => [g.id, e] as [string, Exercise])),
+  ...Object.entries(POOL).flatMap(([id, es]) => es.map((e) => [id, e] as [string, Exercise])),
   ...READINGS.flatMap((r) => r.questions.map((e) => [r.id, e] as [string, Exercise])),
 ];
 uniq('Übungen', allEx.map(([, e]) => e.id));
 allEx.forEach(([w, e]) => checkEx(w, e));
+Object.keys(POOL).forEach((k) => { if (!LESSONS.some((l) => l.id === k) && !GRAMMAR.some((g) => g.id === k)) err(`Pool: Schlüssel ${k} ist weder Lektion noch Grammatikthema`); });
 uniq('Lektionen', LESSONS.map((l) => l.id));
 uniq('Grammatik', GRAMMAR.map((g) => g.id));
 uniq('Curriculum', CURRICULUM.map((c) => c.id));

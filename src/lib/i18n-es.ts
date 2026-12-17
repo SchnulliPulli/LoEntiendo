@@ -936,4 +936,7 @@ export const ES: Record<string, string> = {
   "Themen": "temas",
   "Aufgaben pro Runde": "Ejercicios por ronda",
   "Wiederholung starten": "Empezar el repaso",
+  "Gelerntes wiederholen": "Repasar lo aprendido",
+  "Letzte Wiederholung vor {n} Tagen": "Último repaso hace {n} días",
+  "Halte {n} Themen warm": "Mantén frescos {n} temas",
 };

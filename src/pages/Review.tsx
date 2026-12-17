@@ -43,6 +43,7 @@ export default function Review() {
         topInfo={<>R{round} · {Math.round(tally.correct)}/{tally.total}</>}
         onFinish={({ correct, total }) => {
           actions.addXp(Math.round(correct * 3) + 3, 'grammar');
+          actions.setSettings({ lastReviewAt: Date.now() });
           setTally((s) => ({ correct: s.correct + correct, total: s.total + total }));
           go();
         }} />

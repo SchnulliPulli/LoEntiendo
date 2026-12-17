@@ -6,6 +6,7 @@ import { VOCAB } from '../content/vocab';
 import { LEVELS, type Exercise, type Level, type ProgressState } from '../types';
 import { randomVerbExercise, vocabExercise } from './generate';
 import { shuffle } from './normalize';
+import { fullPool } from './pool';
 import { isDue } from './srs';
 
 export interface Topic { key: string; kind: 'lesson' | 'grammar' | 'vocab'; level: Level; unit: number; title: string; best: number; n: number }
@@ -37,8 +38,8 @@ export function learnedTopics(p: ProgressState): Topic[] {
 
 const exercisesOf = (p: ProgressState, t: Topic): Exercise[] => {
   const [kind, id] = t.key.split(':');
-  if (kind === 'lesson') return LESSONS.find((l) => l.id === id)?.exercises.filter((e) => e.type !== 'speak') ?? [];
-  if (kind === 'grammar') return grammarById(id)?.exercises.filter((e) => e.type !== 'speak') ?? [];
+  if (kind === 'lesson') return fullPool(id, LESSONS.find((l) => l.id === id)?.exercises ?? []).filter((e) => e.type !== 'speak');
+  if (kind === 'grammar') return fullPool(id, grammarById(id)?.exercises ?? []).filter((e) => e.type !== 'speak');
   const [lv, n] = id.split('-');
   const u = (COURSE[lv as Level] ?? []).find((x) => x.n === +n);
   const ws = VOCAB.filter((v) => v.level === lv && u?.topics.includes(v.topic ?? '') && p.cards[v.id]);

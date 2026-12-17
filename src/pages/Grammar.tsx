@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { drawSet, fullPool, SET_SIZE } from '../lib/pool';
 import { warmups } from '../lib/review';
-import { shuffle } from '../lib/normalize';
 import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { GrammarBody } from '../components/GrammarBody';
@@ -56,7 +56,7 @@ export function GrammarTopicPage() {
   const [mode, setMode] = useState<'read' | 'practice'>('read');
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
-  const set = useMemo(() => (g ? shuffle(g.exercises) : []), [g, run]);
+  const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), SET_SIZE) : []), [g, run]);
   useEffect(() => { setMode('read'); setRes(null); }, [id]);
   const warm = useMemo(() => (g ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
@@ -72,7 +72,7 @@ export function GrammarTopicPage() {
       <p className="lead small">{g.summary}</p>
       <div className="tabs sticky-tabs">
         <button className={mode === 'read' ? 'on' : ''} onClick={() => setMode('read')}>📖 {t('Erklärung')}</button>
-        <button className={mode === 'practice' ? 'on' : ''} onClick={() => { setMode('practice'); setRes(null); }}>✏️ {t('Üben')} ({g.exercises.length})</button>
+        <button className={mode === 'practice' ? 'on' : ''} onClick={() => { setMode('practice'); setRes(null); }}>✏️ {t('Üben')} ({fullPool(g.id, g.exercises).length})</button>
       </div>
       {mode === 'read' ? (
         <>

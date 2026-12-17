@@ -10,6 +10,7 @@ import { PERSONS, VERBS, type Verb } from '../content/verbs';
 import { LEVELS, type Exercise, type Level, type VocabItem } from '../types';
 import { spanishAnswers } from './quiz';
 import { shuffle } from './normalize';
+import { POOL_BY_LEVEL } from '../content/pool';
 
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 export const germanAnswers = (de: string) => [...new Set(clean(de).split(/\s*[;,/]\s*/).map((x) => x.trim()).filter(Boolean).concat(clean(de)))];
@@ -59,7 +60,7 @@ export type MixArea = 'mix' | 'grammar' | 'vocab' | 'verbs';
 /** Handgeschriebene Übungen eines Niveaus (Grammatik + Lektionen), ohne Sprechaufgaben */
 function crafted(level: Level, review: boolean): Exercise[] {
   const lv = review ? upTo(level) : [level];
-  return [...GRAMMAR.filter((g) => lv.includes(g.level)).flatMap((g) => g.exercises), ...LESSONS.filter((l) => lv.includes(l.level)).flatMap((l) => l.exercises)].filter((e) => e.type !== 'speak');
+  return [...GRAMMAR.filter((g) => lv.includes(g.level)).flatMap((g) => g.exercises), ...LESSONS.filter((l) => lv.includes(l.level)).flatMap((l) => l.exercises), ...lv.flatMap((l) => Object.values(POOL_BY_LEVEL[l]).flat())].filter((e) => e.type !== 'speak');
 }
 
 const RECENT = 'loentiendo:recent';
