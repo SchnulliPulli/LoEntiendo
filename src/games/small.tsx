@@ -42,7 +42,7 @@ export function Memoria({ level, onEnd }: GameProps) {
       <div className={`memory m${pairs}`}>
         {cards.map((c, i) => {
           const up = open.includes(i) || found.includes(c.pair);
-          return <button key={c.k} className={`mcard ${up ? 'up' : ''} ${found.includes(c.pair) ? 'found' : ''} ${c.es ? 'es' : 'de'}`} onClick={() => flip(i)} aria-label={up ? c.t : 'verdeckte Karte'}>{up ? c.t : '?'}</button>;
+          return <button key={c.k} className={`mcard ${up ? 'up' : ''} ${found.includes(c.pair) ? 'found' : ''} ${c.es ? 'es' : 'de'}`} onClick={() => flip(i)} aria-label={up ? c.t : 'verdeckte Karte'}><span className="mc-in"><span className="mc-back">?</span><span className="mc-front">{up ? c.t : ''}</span></span></button>;
         })}
       </div>
     </>
