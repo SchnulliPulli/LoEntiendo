@@ -1,5 +1,5 @@
 import { keepFocus } from '../lib/keepFocus';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { conjugateAll } from '../content/conjugate';
 import { PERSONS, VERBS } from '../content/verbs';
 import { checkText, shuffle, stripAccents } from '../lib/normalize';
@@ -201,6 +201,9 @@ export function Conjugar({ level, onEnd }: GameProps) {
   const s = useRef(score); s.current = score;
   const cor = useCorrection();
   const { left } = useCountdown(75, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
+  const inp = useRef<HTMLInputElement>(null);
+  const wasP = useRef(false);
+  useEffect(() => { if (wasP.current && !cor.paused) inp.current?.focus(); wasP.current = cor.paused; }, [cor.paused]);
   const submit = () => {
     if (!val.trim() || left === 0 || cor.paused) return;
     const r = checkText(val, [q.ans], strictAccentsFor(getState()));
@@ -213,10 +216,10 @@ export function Conjugar({ level, onEnd }: GameProps) {
       {cor.node}<Hud time={left} score={score} />
       <div className="card big-q"><small>{q.tense}</small><b>{PERSONS[q.p].split('/')[0]} · {q.v.inf}</b><small>{q.v.de}</small></div>
       <form className="row" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <input className="input" autoFocus value={val} onChange={(e) => setVal(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Form eingeben …" />
-        <button className="btn primary">OK</button>
+        <input ref={inp} className="input" autoFocus value={val} onChange={(e) => setVal(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Form eingeben …" />
+        <button type="button" className="btn primary" {...keepFocus(submit)}>OK</button>
       </form>
-      <div className="accents">{['á', 'é', 'í', 'ó', 'ú', 'ñ'].map((c) => <button key={c} type="button" className="chip" onClick={() => setVal(val + c)}>{c}</button>)}</div>
+      <div className="accents">{['á', 'é', 'í', 'ó', 'ú', 'ñ'].map((c) => <button key={c} type="button" className="chip" {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>
       {fb && <p className={`center ${fb.startsWith('✗') ? 'bad-text' : 'ok-text'}`}>{fb}</p>}
     </>
   );
