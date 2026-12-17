@@ -6,6 +6,7 @@ import { GRAMMAR } from '../content/grammar';
 import { Hud, useStopwatch, type GameProps } from './kit';
 import { grammarChoices, words, type W } from './pool';
 import { tr } from '../lib/i18n';
+import { fx } from '../lib/fx';
 
 // ---------- Wortregen ----------
 interface Drop { id: number; w: W; x: number; y: number; v: number }
@@ -47,10 +48,20 @@ export function Lluvia({ level, onEnd }: GameProps) {
     }
   }, [lives, score, onEnd]);
   const drops = dropsRef.current;
+  const noArt = (x: string) => x.replace(/^(el|la|los|las|un|una)\s+/i, '');
+  const find = (v: string) => drops.find((d) => checkText(v, [d.w.es, d.w.art ? `${d.w.art} ${d.w.es}` : d.w.es], false) !== 'wrong' || (noArt(v).length > 2 && checkText(noArt(v), [noArt(d.w.es)], false) !== 'wrong'));
+  const [bad, setBad] = useState(false);
+  const hit = (d: Drop) => { dropsRef.current = dropsRef.current.filter((x) => x.id !== d.id); setScore(score + 1); setVal(''); setBad(false); };
+  // Auto-Treffer beim Tippen (nur exakt), Absenden mit Enter/✓ akzeptiert auch Artikel & Tippfehler-Toleranz
   const type = (v: string) => {
-    setVal(v);
-    const hit = drops.find((d) => checkText(v, [d.w.es, d.w.art ? `${d.w.art} ${d.w.es}` : d.w.es], false) !== 'wrong');
-    if (hit) { dropsRef.current = drops.filter((d) => d.id !== hit.id); setScore(score + 1); setVal(''); }
+    setVal(v); setBad(false);
+    const d = drops.find((x) => checkText(v, [x.w.es, x.w.art ? `${x.w.art} ${x.w.es}` : x.w.es], false) === 'correct');
+    if (d) hit(d);
+  };
+  const submit = () => {
+    if (!val.trim()) return;
+    const d = find(val);
+    if (d) hit(d); else { setBad(true); fx('bad'); }
   };
   return (
     <>
@@ -59,7 +70,10 @@ export function Lluvia({ level, onEnd }: GameProps) {
         {drops.map((d) => <span key={d.id} className={`drop ${d.y > 70 ? 'low' : ''}`} style={{ left: `${d.x}%`, top: `${d.y}%` }}>{d.w.de}</span>)}
         <div className="ground" />
       </div>
-      <input className="input" autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="Spanisch eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+      <form className="row" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+        <input className={`input ${bad ? 'shake' : ''}`} autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="Spanisch eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+        <button type="submit" className="ok-btn" aria-label="Absenden" disabled={!val.trim()}>✓</button>
+      </form>
       <p className="muted small">{tr('Akzente sind egal. Das Tempo steigt mit jedem Treffer.')}</p>
     </>
   );

@@ -5,13 +5,13 @@ import { BuddyBubble, JokeBubble } from '../components/Buddy';
 import { buddyLine, greetLine } from '../lib/buddy';
 import { Quests, WeekStrip } from '../components/Quests';
 import { Ring } from '../components/Ring';
-import { MiniRoad } from '../components/RoadMap';
+import { levelPct } from '../lib/plan';
 import { StorageNote } from '../components/StorageNote';
 import { tr } from '../lib/i18n';
 import { gameOfDay } from '../games';
 import { isDue } from '../lib/srs';
 import { nextUp } from '../lib/nextUp';
-import { levelFromXp, todayKey } from '../lib/xp';
+import { todayKey } from '../lib/xp';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { LEVELS, LEVEL_INFO } from '../types';
 
@@ -28,7 +28,6 @@ export default function Dashboard() {
   const due = Object.values(p.cards).filter(isDue).length;
   const today = p.dayXp[todayKey()] ?? 0;
   const goalPct = today / p.settings.dailyGoalXp;
-  const { lvl, into, span } = levelFromXp(p.xp);
   const nx = nextUp(p);
   const atRisk = p.streak > 0 && today === 0;
   const game = gameOfDay();
@@ -53,7 +52,7 @@ export default function Dashboard() {
         <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>
       </div>
 
-      {playful && (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={118}><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡 {t('Noch was?')}</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)}>😂 {t('Witz')}</button>}<Link className="b-btn" to="/lernpartner">💬 {t('Gespräch')}</Link></BuddyBubble>)}
+      {playful && (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>)}
 
       {!hasLevel ? (
         <div className="card hero">
@@ -74,17 +73,18 @@ export default function Dashboard() {
         <div className="ss goal"><Ring pct={goalPct} size={54}><b>{Math.min(100, Math.round(goalPct * 100))}%</b></Ring><span><b>{today}/{p.settings.dailyGoalXp}</b><small>{t('XP heute')}</small></span></div>
         <div className="ss"><span className="ss-big">🔥 {p.streak}</span><small>{t('Serie')}{p.freezes > 0 ? ` · 🧊${p.freezes}` : ''}</small></div>
         <div className="ss"><span className="ss-big">🃏 {due}</span><small>{t('fällig')}</small></div>
-        <div className="ss"><span className="ss-big">Lv {lvl}</span><div className="meter"><span style={{ width: `${(into / span) * 100}%` }} /></div></div>
-        <div className="ss-week"><WeekStrip p={p} /></div>
       </div>
 
-      {hasLevel && <MiniRoad />}
+      {hasLevel && <Link to="/lernpfad" className="dash-road"><span>{LEVEL_INFO[level].name ? '🗺️' : ''}</span><span className="dr-body"><b>{level} · {t('Zur Karte')}</b><span className="meter"><span style={{ width: `${Math.round(levelPct(p, level) * 100)}%` }} /></span></span><span className="dr-go">›</span></Link>}
 
       <SortableQuick quick={quick} order={p.settings.quickOrder} />
 
-      <Quests p={p} />
+      <details className="fold">
+        <summary>🎯 {t('Tagesaufgaben & Woche')}</summary>
+        <WeekStrip p={p} />
+        <Quests p={p} />
+      </details>
       <StorageNote xp={p.xp} />
-      {hasLevel && <p className="muted small center">{level} · {t(LEVEL_INFO[level].name)} – {t(LEVEL_INFO[level].desc)}</p>}
     </>
   );
 }

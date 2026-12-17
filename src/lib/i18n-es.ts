@@ -959,4 +959,5 @@ export const ES: Record<string, string> = {
   "Geschichte & Erinnerung": "Historia y memoria",
   "Gehobener Stil & Redewendungen": "Estilo culto y modismos",
   "Grammatik dazu": "Gramática relacionada",
+  "Tagesaufgaben & Woche": "Retos del día y semana",
 };
