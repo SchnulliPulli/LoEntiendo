@@ -1241,3 +1241,4 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 }
 [data-look=aurora] .sticky-tabs{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:760px){.content .card p,.content .card li{font-size:.94rem}.content .card .big{font-size:1.4rem}}
+@media(max-width:760px){.here-card{padding:.5rem .7rem!important}.here-card h2,.here-card h3{font-size:1rem!important;margin:0!important}}

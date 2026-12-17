@@ -41,16 +41,17 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
 
   const { items, height, curIdx } = useMemo(() => {
     const items: Item[] = [];
-    let y = 70, k = 0, curIdx = 0;
+    const f = w < 520 ? 0.7 : 1; // Handy: engerer Abstand → weniger Scrollen
+    let y = 56, k = 0, curIdx = 0;
     const amp = w * 0.27, mid = w / 2;
     LEVELS.forEach((level, li) => {
-      items.push({ kind: 'sign', level, y, x: mid }); y += 118;
+      items.push({ kind: 'sign', level, y, x: mid }); y += 118 * f;
       unitsOf(p, level).forEach((u, i) => {
         const x = mid + amp * Math.sin(i * 1.15 + li * 0.7 + 0.8);
         if (level === cur.level && u.unit.n === cur.unit) curIdx = items.length;
-        items.push({ kind: 'unit', u, x, y, idx: k++ }); y += 104;
+        items.push({ kind: 'unit', u, x, y, idx: k++ }); y += 104 * f;
       });
-      items.push({ kind: 'goal', level, y: y + 6, x: mid, done: levelPct(p, level) >= 0.999 }); y += 150;
+      items.push({ kind: 'goal', level, y: y + 6, x: mid, done: levelPct(p, level) >= 0.999 }); y += 150 * f;
     });
     return { items, height: y - 40, curIdx };
   }, [p, w, cur.level, cur.unit]);
