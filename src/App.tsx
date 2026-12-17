@@ -39,7 +39,7 @@ import { useProgress } from './store';
 
 export default function App() {
   const { settings } = useProgress();
-  useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.style = settings.style; }, [settings.theme, settings.style]);
+  useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.style = settings.style; document.documentElement.dataset.look = settings.look ?? 'aurora'; }, [settings.theme, settings.style, settings.look]);
   return (
     <HashRouter>
       <Routes>

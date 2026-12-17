@@ -149,3 +149,9 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - Weitere Animationen: Seiten gleiten herein, Spiele-Kacheln wippen, Start-Symbole schweben, Flamme in der Kopfzeile flackert, Fortschrittsbalken schimmert im Fokus-Modus.
 - Aus bei „Akademisch“ und bei `prefers-reduced-motion`.
 - Vollbild-/Schließen-Symbole sind SVG (Unicode-Zeichen wie ⛶/🗗 fehlen in vielen Handy-Schriften).
+
+## Design „Aurora“ & Maskottchen
+
+- Standard-Optik `look: 'aurora'` (Glas, Farbverläufe, schwebende Tab-Leiste am Handy); `classic` = altes Layout. Alles steht im Block „Aurora“ am Ende von `src/styles.css` und hängt an `[data-look=aurora]`.
+- Maskottchen: Lola (3D) oder 2D-Figuren Ajo, Pipo, Mochi, Bambú (`src/components/Buddy2D.tsx`, selbst gezeichnete SVGs, alle Stimmungen). Auswahl in den Einstellungen (`buddyKind`).
+- „Neue Version geladen“-Hinweis: `src/main.tsx` (Service-Worker `controllerchange`, wartet bis kein Fokus-Modus aktiv ist).

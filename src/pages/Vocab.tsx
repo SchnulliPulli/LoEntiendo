@@ -24,6 +24,9 @@ export default function Vocab() {
   const [quiz, setQuiz] = useState<Exercise[] | null>(null);
   const [quizRes, setQuizRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [topic, setTopic] = useState('all');
+  const [view, setViewS] = useState<'list' | 'cards'>(() => (localStorage.getItem('loentiendo:vview') === 'cards' ? 'cards' : 'list'));
+  const setView = (v: 'list' | 'cards') => { localStorage.setItem('loentiendo:vview', v); setViewS(v); };
+  const [flipped, setFlipped] = useState<Set<string>>(new Set());
   const [limit, setLimit] = useState(60);
   const [session, setSession] = useState<string[] | null>(null);
   const units = lvl === 'all' ? [] : unitsOf(lvl);
@@ -64,6 +67,23 @@ export default function Vocab() {
         <button className="btn primary" disabled={list.length < 4} onClick={startQuiz}>{tr('Quiz (10 Fragen)')}</button>
         <button className="btn ghost" disabled={!list.length} onClick={() => actions.learnCards(list.map((v) => v.id))}>{tr('Alle in Wiederholung aufnehmen')}</button>
       </div>
+      <div className="seg vp-view"><button type="button" className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>☰ {tr('Liste')}</button><button type="button" className={view === 'cards' ? 'on' : ''} onClick={() => setView('cards')}>🃏 {tr('Karteikarten')}</button></div>
+      {view === 'cards' ? (
+        <div className="fgrid">
+          {list.slice(0, limit).map((v) => {
+            const f = flipped.has(v.id);
+            return (
+              <button key={v.id} type="button" className={`fcard ${f ? 'flip' : ''}`} aria-pressed={f}
+                onClick={() => setFlipped((o) => { const n = new Set(o); if (n.has(v.id)) n.delete(v.id); else n.add(v.id); return n; })}>
+                <span className="fc-in">
+                  <span className="fc-face fc-front"><small>{v.level}</small><b>{v.es}</b><i>{tr('Tippen zum Umdrehen')}</i></span>
+                  <span className="fc-face fc-back"><b>{v.de}</b>{v.example && <em>{v.example}</em>}{v.exampleDe && <small>{v.exampleDe}</small>}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
       <div className="list">
         {list.slice(0, limit).map((v) => (
           <div key={v.id} className="card row-item">
@@ -76,6 +96,7 @@ export default function Vocab() {
           </div>
         ))}
       </div>
+      )}
       {list.length > limit && <button className="btn" onClick={() => setLimit(limit + 100)}>{tr('Mehr anzeigen (')}{list.length - limit})</button>}
  </div>
   );

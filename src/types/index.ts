@@ -181,6 +181,10 @@ export interface Settings {
   courseUnit: number | null;
   /** Darstellung: verspielt (Lernpartnerin, Animationen) oder akademisch (schlicht) */
   style: 'playful' | 'academic';
+  /** Optik: „aurora“ = modernes Glas-Design, „classic“ = bisheriges Layout */
+  look?: 'aurora' | 'classic';
+  /** Maskottchen: Lola (3D) oder eine der süßen 2D-Figuren */
+  buddyKind?: 'lola' | 'ajo' | 'pipo' | 'mochi' | 'bambu';
   sounds: boolean;
   /** Lernpartnerin in Übungen anzeigen */
   buddy: boolean;

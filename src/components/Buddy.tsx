@@ -7,6 +7,7 @@ import { tr } from '../lib/i18n';
 
 export type Mood = 'idle' | 'happy' | 'cheer' | 'sad' | 'think' | 'wow' | 'laugh';
 const Buddy3D = lazy(() => import('./Buddy3D'));
+import Buddy2D from './Buddy2D';
 
 const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 const FACE: Record<Mood, string> = { idle: '🙂', happy: '😄', cheer: '🤩', sad: '🥺', think: '🤔', wow: '😮', laugh: '😹' };
@@ -21,6 +22,8 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { er
 
 /** Die 3D-Lernpartnerin Lola */
 export function Buddy({ mood = 'idle', size = 120 }: { mood?: Mood; size?: number }) {
+  const kind = useProgress().settings.buddyKind ?? 'lola';
+  if (kind !== 'lola') return <span className="lola-here" data-lola style={{ display: 'contents' }}><Buddy2D kind={kind} mood={mood} size={size} /></span>;
   const fb = <Fallback mood={mood} size={size} />;
   // data-lola: LolaPeek erkennt daran, dass Lola schon auf der Seite steht
   return <span className="lola-here" data-lola style={{ display: 'contents' }}>{!webgl ? fb : <Guard fallback={fb}><Suspense fallback={fb}><Buddy3D mood={mood} size={size} /></Suspense></Guard>}</span>;

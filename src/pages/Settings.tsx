@@ -1,3 +1,4 @@
+import Buddy2D, { BUDDY_KINDS } from '../components/Buddy2D';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { actions, levelOf, useProgress } from '../store';
@@ -39,6 +40,11 @@ export default function Settings() {
               <option value="playful">{tr('Verspielt – mit Lola & Tönen')}</option>
               <option value="academic">{tr('Akademisch – schlicht & sachlich')}</option>
             </select></label>
+          <label>{tr('Design')}
+            <select value={s.look ?? 'aurora'} onChange={(e) => actions.setSettings({ look: e.target.value as typeof s.look })}>
+              <option value="aurora">{tr('Aurora – modern, Glas & Farbverläufe')}</option>
+              <option value="classic">{tr('Klassisch')}</option>
+            </select></label>
           <label>{tr('Dein Name (für Lola und den Lernnachweis)')}
             <input className="input" maxLength={40} placeholder={tr('z. B. Alex')} value={s.learnerName} onChange={(e) => actions.setSettings({ learnerName: e.target.value })} /></label>
           <label>{tr('Lolas Witze')}
@@ -47,6 +53,14 @@ export default function Settings() {
               <option value="clean">{tr('Harmlos – nur albern')}</option>
               <option value="off">{tr('Keine Witze')}</option>
             </select></label>
+          <div className="buddy-pick" role="radiogroup" aria-label={tr('Maskottchen')}>
+            {BUDDY_KINDS.map((k) => (
+              <button key={k.id} type="button" role="radio" aria-checked={(s.buddyKind ?? 'lola') === k.id} className={(s.buddyKind ?? 'lola') === k.id ? 'on' : ''} onClick={() => actions.setSettings({ buddyKind: k.id })}>
+                <span className="bp-fig">{k.id === 'lola' ? <span className="bp-lola">🐱</span> : <Buddy2D kind={k.id} mood="happy" size={62} />}</span>
+                <b>{k.name}</b><small>{tr(k.blurb)}</small>
+              </button>
+            ))}
+          </div>
           <label className="check"><input type="checkbox" checked={s.buddy} onChange={(e) => actions.setSettings({ buddy: e.target.checked })} /> {tr('Lola bei Übungen einblenden')}</label>
           <label className="check"><input type="checkbox" checked={s.fullscreen !== false} onChange={(e) => actions.setSettings({ fullscreen: e.target.checked })} /> {tr('Vollbild bei Spielen & Training (Handy)')}</label>
           <label className="check"><input type="checkbox" checked={s.lolaPeek} onChange={(e) => actions.setSettings({ lolaPeek: e.target.checked })} /> {tr('Lola schaut ab und zu vom Bildschirmrand herein')}</label>
