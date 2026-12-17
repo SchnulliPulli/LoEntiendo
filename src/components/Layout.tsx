@@ -12,6 +12,8 @@ export function Layout() {
   const p = useProgress();
   const t = useT();
   const [more, setMore] = useState(false);
+  const [mini, setMini] = useState(() => localStorage.getItem('loentiendo:side') === 'mini');
+  const toggleSide = () => setMini((m) => { localStorage.setItem('loentiendo:side', m ? 'full' : 'mini'); return !m; });
   const loc = useLocation();
   useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
   const { lvl } = levelFromXp(p.xp);
@@ -20,15 +22,18 @@ export function Layout() {
   const inTab = (m: string[]) => m.some((x) => (x === '/' ? loc.pathname === '/' : loc.pathname.startsWith(x)));
   const tabActive = TABBAR.some((t) => inTab(t.match));
   return (
-    <div className="shell">
+    <div className={`shell${mini ? ' side-mini' : ''}`}>
       <aside className="side">
-        <NavLink to="/" className="brand">¡Lo<b>Entiendo</b>!</NavLink>
+        <div className="side-head">
+          <NavLink to="/" className="brand" title="¡LoEntiendo!">{mini ? <>¡L<b>E</b>!</> : <>¡Lo<b>Entiendo</b>!</>}</NavLink>
+          <button type="button" className="side-toggle" onClick={toggleSide} aria-expanded={!mini} aria-label={mini ? t('Navigation ausklappen') : t('Navigation einklappen')} title={mini ? t('Navigation ausklappen') : t('Navigation einklappen')}>{mini ? '»' : '«'}</button>
+        </div>
         <nav aria-label={t('Hauptnavigation')} className="side-nav">
           {NAV_GROUPS.map((g, gi) => (
             <div key={gi} className="nav-group">
               {g.title && <p className="nav-title">{t(g.title)}</p>}
               {g.items.map(([to, icon, label]) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
+                <NavLink key={to} to={to} end={to === '/'} title={mini ? t(label) : undefined} className={({ isActive }) => (isActive ? 'active' : '')}>
                   <span aria-hidden>{icon}</span><span>{t(label)}</span>
                 </NavLink>
               ))}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SpeakButton } from '../components/SpeakButton';
 import { analyze, type WordInfo } from '../lib/analyze';
-import { AI_MODELS, AiError, aiTranslate, clearAi, detectLang, deviceTranslate, deviceTranslatorAvailable, loadAi, saveAi, type AiConfig, type AiModel, type AiResult, type Lang, type Region, type Tone } from '../lib/translate';
+import { AI_MODELS, AiError, aiTranslate, claudeLink, clearAi, detectLang, deviceTranslate, deviceTranslatorAvailable, freeAllowed, freeTranslate, loadAi, saveAi, setFreeAllowed, type AiConfig, type AiModel, type AiResult, type Lang, type Region, type Tone } from '../lib/translate';
 import { useLevel, useProgress, useT } from '../store';
 
 interface HistItem { at: number; text: string; from: Lang; out: string }
@@ -29,6 +29,9 @@ export default function Translator() {
   const [words, setWords] = useState<WordInfo[]>([]);
   const [hist, setHist] = useState<HistItem[]>(loadHist);
   const [copied, setCopied] = useState(false);
+  const [free, setFree] = useState(freeAllowed);
+  const [engine, setEngine] = useState('');
+  const [askFree, setAskFree] = useState(false);
   const ta = useRef<HTMLTextAreaElement>(null);
 
   const from: Lang = dir === 'auto' ? detectLang(text) : dir === 'es-de' ? 'es' : 'de';
@@ -42,7 +45,8 @@ export default function Translator() {
     setHist(next); localStorage.setItem(HIST, JSON.stringify(next));
   };
 
-  const go = async () => {
+  const deviceDead = useRef(false);
+  const go = async (allowFree = free) => {
     const s = text.trim();
     if (!s) return;
     setErr(''); setRes(null); setQuick(null);
@@ -56,11 +60,19 @@ export default function Translator() {
         setErr(e instanceof AiError ? t(e.message) : String(e));
         if (e instanceof AiError && e.kind === 'auth') setShowKey(true);
       } finally { setBusy(false); }
-    } else if (device) {
+    } else {
+      // ohne Schlüssel: erst auf dem Gerät, dann (nach Zustimmung) kostenlos online
       setBusy(true);
-      const out = await deviceTranslate(s, from, to);
-      setBusy(false);
-      if (out) { setQuick(out); remember(out); } else setErr(t('Die Übersetzung auf dem Gerät ist hier nicht verfügbar.'));
+      const out = device && !deviceDead.current ? await deviceTranslate(s, from, to) : null;
+      if (device && !out) deviceDead.current = true; // nicht jedes Mal erneut warten
+      if (out) { setQuick(out); setEngine(t('Übersetzung auf dem Gerät')); remember(out); setBusy(false); return; }
+      if (!allowFree) { setAskFree(true); setBusy(false); return; }
+      try {
+        const o2 = await freeTranslate(s, from, to);
+        setQuick(o2); setEngine('MyMemory'); remember(o2);
+      } catch (e) {
+        setErr(`${t('Die kostenlose Online-Übersetzung ist gerade nicht erreichbar (Tageslimit: ca. 5.000 Zeichen).')} ${e instanceof Error ? e.message : ''}`);
+      } finally { setBusy(false); }
     }
   };
 
@@ -88,7 +100,7 @@ export default function Translator() {
         <textarea ref={ta} className="input" rows={4} value={text} placeholder={from === 'es' ? 'Escribe aquí…' : t('Text eingeben …')}
           lang={from} spellCheck autoCapitalize="sentences"
           onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go(); }} />
+          onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void go(); }} />
         {from === 'es' && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => setText(text + c)}>{c}</button>)}</div>}
         <details className="tr-opts">
           <summary>{t('Ton, Region & Situation')}</summary>
@@ -97,12 +109,24 @@ export default function Translator() {
           <input className="input" value={ctx} onChange={(e) => setCtx(e.target.value)} placeholder={t('Situation, z. B. „E-Mail an die Vermieterin“ oder „Chat mit Freunden“')} />
         </details>
         <div className="row">
-          <button className="btn primary" disabled={!text.trim() || busy || (!ai.key && !device)} onClick={go}>{busy ? t('Übersetze …') : t('Übersetzen')}</button>
+          <button className="btn primary" disabled={!text.trim() || busy} onClick={() => void go()}>{busy ? t('Übersetze …') : t('Übersetzen')}</button>
           {text && <button className="btn ghost" onClick={() => { setText(''); ta.current?.focus(); }}>{t('Leeren')}</button>}
+          {text.trim() && <a className="btn ghost" href={claudeLink(text, { from, to, tone, region, level, context: ctx })} target="_blank" rel="noopener noreferrer">✨ {t('Mit Claude erklären lassen')}</a>}
         </div>
-        <p className="muted small">{ai.key ? `🤖 ${AI_MODELS.find((m) => m.id === ai.model)?.label} · ` : device ? `📱 ${t('Übersetzung auf dem Gerät')} · ` : ''}{t('Wortanalyse offline')}</p>
+        <p className="muted small">{ai.key ? `🤖 ${AI_MODELS.find((m) => m.id === ai.model)?.label}` : device ? `📱 ${t('Übersetzung auf dem Gerät')}${free ? ' / MyMemory' : ''}` : free ? `🌍 MyMemory (${t('kostenlos')})` : `⚪ ${t('Noch kein Übersetzungsdienst gewählt')}`} · {t('Wortanalyse offline')}</p>
       </div>
 
+      {askFree && (
+        <div className="card tr-fix">
+          <p><b>{t('Kostenlos übersetzen?')}</b></p>
+          <p className="small">{t('Dein Browser hat keinen eingebauten Übersetzer. Kostenlos geht es über den Dienst MyMemory (Translated srl, Italien): Dein Text wird dafür dorthin gesendet. Ohne Konto, ca. 5.000 Zeichen pro Tag, Qualität ähnlich wie Google – ohne Erklärungen.')}</p>
+          <p className="small muted">{t('Für Übersetzungen mit Erklärungen ebenfalls kostenlos: „Mit Claude erklären lassen“ öffnet claude.ai mit fertigem Auftrag (kostenloses claude.ai-Konto nötig).')}</p>
+          <div className="row">
+            <button className="btn primary" onClick={() => { setFreeAllowed(true); setFree(true); setAskFree(false); void go(true); }}>{t('Erlauben & übersetzen')}</button>
+            <button className="btn ghost" onClick={() => setAskFree(false)}>{t('Nein danke')}</button>
+          </div>
+        </div>
+      )}
       {err && <p className="card" style={{ color: 'var(--bad)' }}>{err}</p>}
 
       {main && (
@@ -113,7 +137,7 @@ export default function Translator() {
             {to === 'es' && <SpeakButton text={main} />}
             <button className="chip" onClick={() => copy(main)}>{copied ? `✓ ${t('Kopiert')}` : `📋 ${t('Kopieren')}`}</button>
           </div>
-          {quick && !res && <p className="muted small">{t('Schnelle Übersetzung auf dem Gerät – ohne Erklärungen. Für Alternativen und Erklärungen KI-Übersetzung einrichten.')}</p>}
+          {quick && !res && <p className="muted small">{engine} · {t('ohne Erklärungen. Für Alternativen und Erklärungen: „Mit Claude erklären lassen“ (kostenlos) oder KI-Übersetzung einrichten.')}</p>}
         </div>
       )}
 
@@ -144,7 +168,7 @@ export default function Translator() {
           <div className="row"><input className="input" type="password" autoComplete="off" value={keyDraft} onChange={(e) => setKeyDraft(e.target.value)} placeholder="sk-ant-…" /><button className="btn" disabled={!keyDraft.trim()} onClick={saveKey}>{t('Speichern')}</button></div>
         )}
         <div className="tabs">{AI_MODELS.map((m) => <button key={m.id} className={ai.model === m.id ? 'on' : ''} onClick={() => setModel(m.id)}>{m.label}<small> · {t(m.note)}</small></button>)}</div>
-        {!ai.key && !device && <p className="small muted">{t('Ohne Schlüssel und ohne Geräte-Übersetzung (z. B. in neueren Chrome-Versionen) zeigt der Übersetzer nur die Wortanalyse.')}</p>}
+        <label className="irr-toggle"><input type="checkbox" checked={free} onChange={(e) => { setFreeAllowed(e.target.checked); setFree(e.target.checked); }} /> <span>{t('Kostenlose Online-Übersetzung (MyMemory) erlauben')}<small>{t('Wird ohne Schlüssel genutzt, wenn der Browser keinen eigenen Übersetzer hat. Text geht an Translated srl (Italien).')}</small></span></label>
       </details>
 
       {hist.length > 0 && (

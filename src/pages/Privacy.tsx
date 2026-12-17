@@ -48,6 +48,7 @@ export default function Privacy() {
           <tr><td>Sync: Google Drive</td><td>Sicherungsdatei übertragen</td><td>dein Google-Konto</td></tr>
           <tr><td>🌐 Übersetzer: KI (optional)</td><td>eingegebener Text → Übersetzung</td><td>Anthropic (USA), nur mit deinem eigenen API-Schlüssel</td></tr>
           <tr><td>🌐 Übersetzer: Gerät / Wortanalyse</td><td>Übersetzung bzw. Wortsuche</td><td>nur dein Gerät</td></tr>
+          <tr><td>🌐 Übersetzer: kostenlos online (optional)</td><td>eingegebener Text → Übersetzung</td><td>Translated srl (Italien, Dienst MyMemory), nur nach deiner Zustimmung</td></tr>
         </tbody></table></div>
       </div>
 
@@ -93,6 +94,8 @@ export default function Privacy() {
         <li><b>Wortanalyse:</b> läuft komplett auf deinem Gerät mit dem Wortschatz der App.</li>
         <li><b>Übersetzung auf dem Gerät:</b> Bietet dein Browser eine eingebaute Übersetzung an (z. B. neuere Chrome-Versionen), wird das Sprachmodell einmalig vom Browser-Anbieter heruntergeladen; die Übersetzung selbst läuft dann lokal.</li>
         <li><b>KI-Übersetzung (optional):</b> Nur wenn du einen eigenen API-Schlüssel von Anthropic hinterlegst, wird der eingegebene Text – zusammen mit Ton, Region, deinem Niveau und der optionalen Situationsangabe – direkt von deinem Browser an die Anthropic PBC (USA) gesendet und dort übersetzt. Es gelten die Bedingungen deines Anthropic-Kontos. Der Schlüssel wird nur in diesem Browser gespeichert, nicht im Backup und nicht im Sync; du kannst ihn jederzeit entfernen. Gib keine vertraulichen oder personenbezogenen Daten Dritter ein. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (deine Entscheidung, die Funktion zu nutzen); Übermittlung in die USA auf Grundlage deiner Einwilligung bzw. des Vertrags mit Anthropic.</li>
+        <li><b>Kostenlose Online-Übersetzung (optional):</b> Hat dein Browser keinen eigenen Übersetzer und hast du keinen Schlüssel hinterlegt, kannst du die kostenlose Übersetzung über den Dienst MyMemory der Translated srl (Rom, Italien) erlauben. Dann sendet dein Browser den eingegebenen Text (in Stücken bis 450 Zeichen) und das Sprachpaar direkt dorthin; dabei werden wie bei jedem Abruf deine IP-Adresse und Browserdaten übertragen. Die App sendet keine E-Mail-Adresse und keine Kennung. Die Zustimmung kannst du im Übersetzer jederzeit wieder abwählen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO.</li>
+        <li><b>„Mit Claude erklären lassen“:</b> Dieser Knopf öffnet nur einen Link zu claude.ai mit deinem Text als vorbereitetem Auftrag. Erst dort, mit deinem eigenen Konto und nach den Bedingungen von Anthropic, wird etwas verarbeitet.</li>
         <li><b>Verlauf:</b> Die letzten 30 Übersetzungen speichert die App nur auf deinem Gerät; du kannst sie im Übersetzer löschen.</li>
       </ul>
 

@@ -143,10 +143,57 @@ export const deviceTranslatorAvailable = () => !!T();
 export async function deviceTranslate(text: string, from: Lang, to: Lang): Promise<string | null> {
   const api = T();
   if (!api) return null;
+  // Die Browser-API kann hängen (z. B. während das Sprachpaket lädt) → mit Zeitlimit, danach Ausweichweg
+  const within = <X,>(p: Promise<X>, ms: number) => Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
   try {
-    const a = await api.availability({ sourceLanguage: from, targetLanguage: to });
-    if (a === 'unavailable') return null;
-    const tr = await api.create({ sourceLanguage: from, targetLanguage: to });
-    return await tr.translate(text);
+    const a = await within(api.availability({ sourceLanguage: from, targetLanguage: to }), 3000);
+    if (!a || a === 'unavailable') return null;
+    const tr = await within(api.create({ sourceLanguage: from, targetLanguage: to }), a === 'available' ? 5000 : 20000);
+    if (!tr) return null;
+    return (await within(tr.translate(text), 15000)) || null;
   } catch { return null; }
+}
+
+/* ---------- Kostenlose Online-Übersetzung (MyMemory, ohne Konto) ---------- */
+const FREE = 'loentiendo:free-mt';
+export const freeAllowed = () => localStorage.getItem(FREE) === '1';
+export const setFreeAllowed = (on: boolean) => (on ? localStorage.setItem(FREE, '1') : localStorage.removeItem(FREE));
+
+/** Text in Stücke ≤ 450 Zeichen an Satzgrenzen teilen (Limit des Dienstes: 500) */
+function chunks(s: string, max = 450): string[] {
+  const parts = s.match(/[^.!?\n]+[.!?]*\s*|\n+/g) ?? [s];
+  const out: string[] = [];
+  let cur = '';
+  for (const p of parts) {
+    if ((cur + p).length > max && cur) { out.push(cur); cur = ''; }
+    if (p.length > max) { for (let i = 0; i < p.length; i += max) out.push(p.slice(i, i + max)); } else cur += p;
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+
+export async function freeTranslate(text: string, from: Lang, to: Lang): Promise<string> {
+  const res: string[] = [];
+  for (const c of chunks(text)) {
+    if (!c.trim()) { res.push(c); continue; }
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(c.trim())}&langpair=${from}|${to}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = await r.json() as { responseStatus: number | string; responseData?: { translatedText?: string }; responseDetails?: string };
+    if (Number(j.responseStatus) !== 200 || !j.responseData?.translatedText) throw new Error(j.responseDetails || 'Keine Übersetzung');
+    res.push(j.responseData.translatedText + (/\s$/.test(c) ? ' ' : ''));
+  }
+  return res.join('').trim();
+}
+
+/** Link zu claude.ai mit fertigem Auftrag – kostenlos mit eigenem claude.ai-Konto */
+export function claudeLink(text: string, o: TrOptions): string {
+  const lang = (l: Lang) => (l === 'es' ? 'Spanisch' : 'Deutsch');
+  const p = [
+    `Übersetze den folgenden Text von ${lang(o.from)} nach ${lang(o.to)} – sinngemäß und idiomatisch, nicht Wort für Wort.`,
+    `Spanische Varietät: ${REGION[o.region]}. Ton: ${TONE[o.tone]}.${o.level ? ` Ich lerne Spanisch auf Niveau ${o.level}.` : ''}${o.context?.trim() ? ` Situation: ${o.context.trim()}.` : ''}`,
+    'Gib mir danach kurz auf Deutsch: 1) 1–3 Alternativen mit Nuance, 2) tú/usted- oder Regionalvarianten, falls sie sich unterscheiden, 3) die wichtigsten Wörter mit Grundform, 4) die Grammatik dahinter, 5) typische Fehler von Deutschsprachigen.' + (o.from === 'es' ? ' Wenn mein Spanisch Fehler hat, korrigiere sie mit Erklärung.' : ''),
+    '',
+    text.trim(),
+  ].join('\n');
+  return `https://claude.ai/new?q=${encodeURIComponent(p)}`;
 }
