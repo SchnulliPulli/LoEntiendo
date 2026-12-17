@@ -17,9 +17,9 @@ export default function LessonPage() {
   const vocab = VOCAB.filter((v) => lesson.vocabTopic && v.topic === lesson.vocabTopic && v.level === lesson.level);
   return (
     <>
-      <p className="muted small"><Link to="/lernpfad">← {t('Kurs')}</Link></p>
+      <p className="muted small lh-crumb"><Link to="/lernpfad">← {t('Kurs')}</Link></p>
       <h1 className="topic-title">{lesson.title} <span className="badge">{lesson.level}</span></h1>
-      <p className="muted small">🎯 {lesson.objective}</p>
+      <p className="muted small lh-obj">🎯 {lesson.objective}</p>
       {!res ? (
         <>
           {run === 0 && (lesson.grammarIds?.length || vocab.length) ? (
