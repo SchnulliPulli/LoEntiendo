@@ -116,7 +116,6 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 ## Übersetzer (`/uebersetzer`)
 
 - **KI-Übersetzung** (`src/lib/translate.ts`): Claude über das offizielle SDK direkt aus dem Browser (`dangerouslyAllowBrowser`), mit dem **eigenen API-Schlüssel** der Nutzerin/des Nutzers. Schlüssel und Modellwahl liegen in `localStorage['loentiendo:ai']` – bewusst **nicht** im Lernstand, damit sie nie in Backup/Sync landen. Antwort als strukturiertes JSON (`output_config.format`): Übersetzung, Alternativen, Register-/Regionalvarianten, Schlüsselwörter, Grammatik, Redewendungen, typische Fehler, Korrektur des eigenen Spanisch. Standardmodell Claude Opus 5.5 (Effort `medium`), wählbar Sonnet 5.5 / Haiku 5.5; bei Opus/Sonnet serverseitiger Fallback bei Ablehnungen.
-- **GitHub Models** (`gh:openai/gpt-4.1`, `gh:openai/gpt-4.1-mini`): OpenAI-kompatibler Endpunkt `models.github.ai/inference/chat/completions` mit Fine-grained-Token (nur „Models: read“), gleiches JSON-Schema per `response_format`. Token in `loentiendo:ai.gh`. Ob GitHub Browser-Anfragen (CORS) zulässt, zeigt der Knopf „Verbindung testen“.
 - **Gerät**: Chrome-Translator-API, wenn vorhanden (ohne Erklärungen).
 - **Kostenlos online** (opt-in, `localStorage['loentiendo:free-mt']`): MyMemory-API, wenn kein Schlüssel und keine Geräte-Übersetzung da sind; Text in Stücken ≤ 450 Zeichen, **ohne** `de=`-E-Mail-Parameter.
 - **„Mit Claude erklären lassen“**: Link `claude.ai/new?q=…` mit fertigem Auftrag (Niveau, Region, Ton, Situation) – kostenlos mit eigenem claude.ai-Konto.

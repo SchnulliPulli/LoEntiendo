@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SpeakButton } from '../components/SpeakButton';
 import { analyze, type WordInfo } from '../lib/analyze';
-import { AI_MODELS, AiError, activeKey, ghTest, providerOf, aiTranslate, claudeLink, clearAi, detectLang, deviceTranslate, deviceTranslatorAvailable, freeAllowed, freeTranslate, loadAi, saveAi, setFreeAllowed, type AiConfig, type AiModel, type AiResult, type Lang, type Region, type Tone } from '../lib/translate';
+import { AI_MODELS, AiError, aiTranslate, claudeLink, clearAi, detectLang, deviceTranslate, deviceTranslatorAvailable, freeAllowed, freeTranslate, loadAi, saveAi, setFreeAllowed, type AiConfig, type AiModel, type AiResult, type Lang, type Region, type Tone } from '../lib/translate';
 import { useLevel, useProgress, useT } from '../store';
 
 interface HistItem { at: number; text: string; from: Lang; out: string }
@@ -51,7 +51,7 @@ export default function Translator() {
     if (!s) return;
     setErr(''); setRes(null); setQuick(null);
     setWords(analyze(s, from));
-    if (activeKey(ai)) {
+    if (ai.key) {
       setBusy(true);
       try {
         const r = await aiTranslate(s, { from, to, tone, region, level, context: ctx }, ai);
@@ -77,15 +77,7 @@ export default function Translator() {
   };
 
   const copy = async (s: string) => { try { await navigator.clipboard.writeText(s); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* */ } };
-  const prov = providerOf(ai.model);
-  const saveKey = () => { const c = prov === 'github' ? { ...ai, gh: keyDraft.trim() } : { ...ai, key: keyDraft.trim() }; saveAi(c); setAi(c); setKeyDraft(''); setShowKey(false); setTest(''); if (prov === 'github') void runTest(c.gh); };
-  const removeKey = () => { const c = prov === 'github' ? { ...ai, gh: '' } : { ...ai, key: '' }; if (!c.key && !c.gh) { clearAi(); setAi(loadAi()); } else { saveAi(c); setAi(c); } setTest(''); };
-  const [test, setTest] = useState('');
-  const runTest = async (tok = ai.gh) => {
-    setTest(t('Teste …'));
-    try { await ghTest(tok, ai.model); setTest(`✅ ${t('Verbindung klappt – GitHub Models ist bereit.')}`); }
-    catch (e) { setTest(`❌ ${e instanceof AiError ? t(e.message) : String(e)}`); }
-  };
+  const saveKey = () => { const c = { ...ai, key: keyDraft.trim() }; saveAi(c); setAi(c); setKeyDraft(''); setShowKey(false); };
   const setModel = (m: AiModel) => { const c = { ...ai, model: m }; saveAi(c); setAi(c); };
   const swap = () => { const out = res?.translation ?? quick; if (out) { setText(out); setDir(to === 'es' ? 'es-de' : 'de-es'); } else setDir(from === 'es' ? 'de-es' : 'es-de'); };
   const main = res?.translation ?? quick;
@@ -121,7 +113,7 @@ export default function Translator() {
           {text && <button className="btn ghost" onClick={() => { setText(''); ta.current?.focus(); }}>{t('Leeren')}</button>}
           {text.trim() && <a className="btn ghost" href={claudeLink(text, { from, to, tone, region, level, context: ctx })} target="_blank" rel="noopener noreferrer">✨ {t('Mit Claude erklären lassen')}</a>}
         </div>
-        <p className="muted small">{activeKey(ai) ? `🤖 ${AI_MODELS.find((m) => m.id === ai.model)?.label}` : device ? `📱 ${t('Übersetzung auf dem Gerät')}${free ? ' / MyMemory' : ''}` : free ? `🌍 MyMemory (${t('kostenlos')})` : `⚪ ${t('Noch kein Übersetzungsdienst gewählt')}`} · {t('Wortanalyse offline')}</p>
+        <p className="muted small">{ai.key ? `🤖 ${AI_MODELS.find((m) => m.id === ai.model)?.label}` : device ? `📱 ${t('Übersetzung auf dem Gerät')}${free ? ' / MyMemory' : ''}` : free ? `🌍 MyMemory (${t('kostenlos')})` : `⚪ ${t('Noch kein Übersetzungsdienst gewählt')}`} · {t('Wortanalyse offline')}</p>
       </div>
 
       {askFree && (
@@ -166,32 +158,16 @@ export default function Translator() {
         </div>
       )}
 
-      <details className="card" open={!activeKey(ai) || showKey || !!test}>
-        <summary><b>🤖 {t('KI-Übersetzung einrichten')}</b> {activeKey(ai) ? <small className="muted">· {t('aktiv')}</small> : null}</summary>
-        <div className="tabs">
-          <button className={prov === 'anthropic' ? 'on' : ''} onClick={() => prov !== 'anthropic' && setModel('claude-opus-5-5')}>Claude (Anthropic)</button>
-          <button className={prov === 'github' ? 'on' : ''} onClick={() => prov !== 'github' && setModel('gh:openai/gpt-4.1')}>GitHub Models</button>
-        </div>
-        {prov === 'anthropic' ? (<>
-          <p className="small">{t('Die beste Qualität liefert die KI-Übersetzung mit Claude (Anthropic). Dafür brauchst du einen eigenen API-Schlüssel von console.anthropic.com – die Kosten pro Übersetzung liegen je nach Modell bei Bruchteilen eines Cents (Haiku) bis wenigen Cent (Opus) und werden über dein Anthropic-Konto abgerechnet.')}</p>
-          <p className="small muted">{t('Dein Schlüssel bleibt nur in diesem Browser gespeichert – nicht im Backup und nicht im Sync. Übersetzte Texte gehen direkt an Anthropic, sonst an niemanden. Gib keine vertraulichen Daten ein.')} <Link to="/datenschutz">{t('Datenschutz')}</Link></p>
-        </>) : (<>
-          <p className="small">{t('Kostenlos mit deinem GitHub-Konto (mit Tageslimit, mit Copilot-Abo höher). Ein Copilot-Abo hat selbst keinen API-Schlüssel – du brauchst einen persönlichen GitHub-Token:')}</p>
-          <ol className="small tr-steps">
-            <li>{t('Auf github.com: Settings → Developer settings → Personal access tokens → Fine-grained tokens → „Generate new token“.')} <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">{t('Direkt öffnen')} ↗</a></li>
-            <li>{t('Name z. B. „LoEntiendo“, Ablaufdatum setzen, „Repository access“: Public repositories (read-only).')}</li>
-            <li>{t('Unter „Permissions“ → „Account permissions“ nur „Models“ auf „Read-only“ stellen – sonst nichts.')}</li>
-            <li>{t('Token erzeugen, kopieren (beginnt mit github_pat_) und hier einfügen.')}</li>
-          </ol>
-          <p className="small muted">{t('Der Token bleibt nur in diesem Browser – nicht im Backup und nicht im Sync. Mit nur der Berechtigung „Models“ kann er nichts an deinem GitHub-Konto ändern. Übersetzte Texte gehen an GitHub (Microsoft, USA).')} <Link to="/datenschutz">{t('Datenschutz')}</Link></p>
-        </>)}
-        {activeKey(ai) && !showKey ? (
-          <div className="row"><span className="badge">🔑 …{activeKey(ai).slice(-4)}</span><button className="chip" onClick={() => setShowKey(true)}>{t('Ändern')}</button><button className="chip" onClick={removeKey}>{t('Entfernen')}</button>{prov === 'github' && <button className="chip" onClick={() => void runTest()}>{t('Verbindung testen')}</button>}</div>
+      <details className="card" open={!ai.key || showKey}>
+        <summary><b>🤖 {t('KI-Übersetzung einrichten')}</b> {ai.key ? <small className="muted">· {t('aktiv')}</small> : null}</summary>
+        <p className="small">{t('Die beste Qualität liefert die KI-Übersetzung mit Claude (Anthropic). Dafür brauchst du einen eigenen API-Schlüssel von console.anthropic.com – die Kosten pro Übersetzung liegen je nach Modell bei Bruchteilen eines Cents (Haiku) bis wenigen Cent (Opus) und werden über dein Anthropic-Konto abgerechnet.')}</p>
+        <p className="small muted">{t('Dein Schlüssel bleibt nur in diesem Browser gespeichert – nicht im Backup und nicht im Sync. Übersetzte Texte gehen direkt an Anthropic, sonst an niemanden. Gib keine vertraulichen Daten ein.')} <Link to="/datenschutz">{t('Datenschutz')}</Link></p>
+        {ai.key && !showKey ? (
+          <div className="row"><span className="badge">🔑 …{ai.key.slice(-4)}</span><button className="chip" onClick={() => setShowKey(true)}>{t('Ändern')}</button><button className="chip" onClick={() => { clearAi(); setAi(loadAi()); }}>{t('Entfernen')}</button></div>
         ) : (
-          <div className="row"><input className="input" type="password" autoComplete="off" value={keyDraft} onChange={(e) => setKeyDraft(e.target.value)} placeholder={prov === 'github' ? 'github_pat_…' : 'sk-ant-…'} /><button className="btn" disabled={!keyDraft.trim()} onClick={saveKey}>{t('Speichern')}</button></div>
+          <div className="row"><input className="input" type="password" autoComplete="off" value={keyDraft} onChange={(e) => setKeyDraft(e.target.value)} placeholder="sk-ant-…" /><button className="btn" disabled={!keyDraft.trim()} onClick={saveKey}>{t('Speichern')}</button></div>
         )}
-        {test && <p className="small" role="status">{test}</p>}
-        <div className="tabs">{AI_MODELS.filter((m) => m.provider === prov).map((m) => <button key={m.id} className={ai.model === m.id ? 'on' : ''} onClick={() => setModel(m.id)}>{m.label}<small> · {t(m.note)}</small></button>)}</div>
+        <div className="tabs">{AI_MODELS.map((m) => <button key={m.id} className={ai.model === m.id ? 'on' : ''} onClick={() => setModel(m.id)}>{m.label}<small> · {t(m.note)}</small></button>)}</div>
         <label className="irr-toggle"><input type="checkbox" checked={free} onChange={(e) => { setFreeAllowed(e.target.checked); setFree(e.target.checked); }} /> <span>{t('Kostenlose Online-Übersetzung (MyMemory) erlauben')}<small>{t('Wird ohne Schlüssel genutzt, wenn der Browser keinen eigenen Übersetzer hat. Text geht an Translated srl (Italien).')}</small></span></label>
       </details>
 
