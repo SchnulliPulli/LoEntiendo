@@ -171,7 +171,7 @@ export function Genero({ level, onEnd }: GameProps) {
   const pick = (a: 'el' | 'la') => {
     if (left === 0 || cor.paused) return;
     const ok = a === w.art;
-    if (ok) setScore(score + 1); else { missed.current.push(`${w.art} ${w.es}`); if (w.art) missGender(w.art, w.es, w.de); cor.show(<><b>{w.art} {w.es}</b> ({w.de})</>); }
+    if (ok) setScore(score + 1); else { missed.current.push(`${w.art} ${w.es}`); if (w.art) missGender(w.art, w.es, w.de); cor.show(<><b>{w.art} {w.es}</b> ({w.de})</>, { ids: ['a1-articulos'] }); }
     show(ok ? 'ok' : 'bad'); setLast({ w, ok }); setI(i + 1);
   };
   return (
@@ -211,7 +211,7 @@ export function Conjugar({ level, onEnd }: GameProps) {
     if (!val.trim() || left === 0 || cor.paused) return;
     const r = checkText(val, [q.ans], strictnessFor(getState()));
     if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); { const sl = r === 'correct' ? accentSlips(val, q.ans) : []; setFb(sl.length ? `✓ (Akzent-Info: ${q.ans})` : r === 'correct' ? '✓' : `≈ ${q.ans}`); } }
-    else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); missForm(q.v.inf, q.tense, PERSONS[q.p].split('/')[0], q.ans); }
+    else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>, { q: `${q.tense} präsens` }); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); missForm(q.v.inf, q.tense, PERSONS[q.p].split('/')[0], q.ans); }
     setVal(''); setQ(make());
   };
   return (
@@ -250,7 +250,7 @@ export function Correcto({ level, onEnd }: GameProps) {
     if (left === 0 || cor.paused) return;
     const ok = yes === q.right;
     setScore(Math.max(0, score + (ok ? 1 : -1))); show(ok ? 'ok' : 'bad');
-    if (!ok) { missed.current.push(q.sol); missChoice(`gram:${q.e.prompt}`, q.e.prompt, q.e.options, q.e.answer, q.topic); cor.show(<><b>{q.sol}</b> <span className="muted">({q.topic})</span></>); }
+    if (!ok) { missed.current.push(q.sol); missChoice(`gram:${q.e.prompt}`, q.e.prompt, q.e.options, q.e.answer, q.topic); cor.show(<><b>{q.sol}</b> <span className="muted">({q.topic})</span></>, { q: q.topic }); }
     setLast({ ok, sol: q.sol, topic: q.topic }); setI(i + 1);
   };
   return (

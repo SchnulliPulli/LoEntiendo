@@ -8,6 +8,7 @@ import { checkText, expandAnswers, norm, shownAnswer, shuffle, similarity, style
 import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
 import { grammarById } from '../content/grammar';
+import { GrammarDrop } from '../games/kit';
 import { actions, useProgress, useStrictness, useT } from '../store';
 import { tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
@@ -164,6 +165,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
               </div>
             )}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
+            {fb.res !== 'correct' && grammarIds.length > 0 && <GrammarDrop ids={grammarIds} />}
             <button className="btn primary" {...keepFocus(next)} autoFocus={!isTextField(document.activeElement)}>{i + 1 >= total ? t('Fertig') : t('Weiter')}</button>
           </div>
         )}

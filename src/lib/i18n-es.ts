@@ -958,4 +958,5 @@ export const ES: Record<string, string> = {
   "Rezensieren, Abwägen & präziser Stil": "Reseñar, sopesar y estilo preciso",
   "Geschichte & Erinnerung": "Historia y memoria",
   "Gehobener Stil & Redewendungen": "Estilo culto y modismos",
+  "Grammatik dazu": "Gramática relacionada",
 };

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Level } from '../types';
 import { fx } from '../lib/fx';
 import { tr } from '../lib/i18n';
+import { GRAMMAR, grammarById } from '../content/grammar';
+import { GrammarBody } from '../components/GrammarBody';
 
 export interface GameProps { level: Level; onEnd: (score: number, summary?: ReactNode) => void }
 
@@ -52,19 +54,36 @@ export function useFlash() {
 
 export const pickN = <T,>(arr: T[], n: number) => arr.slice(0, n);
 
+/** Passenden Grammatikausschnitt (aufklappbar) finden: per ID oder per Stichwort im Titel */
+export function GrammarDrop({ ids, q }: { ids?: string[]; q?: string }) {
+  const g = (ids ?? []).map(grammarById).find(Boolean)
+    ?? (q ? GRAMMAR.find((x) => { const t = `${x.title} ${x.id}`.toLowerCase(); return q.toLowerCase().split(/[\s/,;|]+/).filter((w) => w.length > 2).some((w) => t.includes(w)); }) : undefined);
+  if (!g) return null;
+  return (
+    <details className="cor-gram">
+      <summary>📖 {tr('Grammatik dazu')}: {g.title}</summary>
+      <p className="muted small">{g.summary}</p>
+      <GrammarBody sections={g.sections.slice(0, 2)} compact />
+    </details>
+  );
+}
+
+export interface GramRef { ids?: string[]; q?: string }
+
 /** Korrektur-Popup bei falscher Antwort: Zeit pausiert, bis bestätigt wird */
 export function useCorrection() {
-  const [msg, setMsg] = useState<ReactNode>(null);
+  const [msg, setMsg] = useState<{ m: ReactNode; g?: GramRef } | null>(null);
   const node = msg ? (
     <div className="cor-scrim" role="alertdialog" aria-live="assertive">
       <div className="cor-box">
         <span className="cor-ico" aria-hidden>✗</span>
         <p className="cor-t">{tr('Richtig wäre:')}</p>
-        <p className="cor-m">{msg}</p>
+        <p className="cor-m">{msg.m}</p>
+        {msg.g && <GrammarDrop {...msg.g} />}
         <button type="button" className="btn primary" autoFocus onClick={() => setMsg(null)}>{tr('Weiter')}</button>
         <small className="muted">{tr('Zeit pausiert')}</small>
       </div>
     </div>
   ) : null;
-  return { paused: msg !== null, show: (m: ReactNode) => setMsg(m), node };
+  return { paused: msg !== null, show: (m: ReactNode, g?: GramRef) => setMsg({ m, g }), node };
 }

@@ -40,12 +40,14 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
   }, []);
   const cur = currentStop(p);
 
-  const { items, height, curIdx } = useMemo(() => {
+  const { items, height, curIdx, bands } = useMemo(() => {
     const items: Item[] = [];
+    const bands: { level: Level; top: number; bottom: number }[] = [];
     const f = w < 520 ? 0.7 : 1; // Handy: engerer Abstand → weniger Scrollen
     let y = 56, k = 0, curIdx = 0;
     const amp = w * 0.27, mid = w / 2;
     LEVELS.forEach((level, li) => {
+      const bandTop = y - 52;
       items.push({ kind: 'sign', level, y, x: mid }); y += 118 * f;
       unitsOf(p, level).forEach((u, i) => {
         const x = mid + amp * Math.sin(i * 1.15 + li * 0.7 + 0.8);
@@ -57,8 +59,9 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
         }
       });
       items.push({ kind: 'goal', level, y: y + 6, x: mid, done: levelPct(p, level) >= 0.999 }); y += 150 * f;
+      bands.push({ level, top: bandTop, bottom: y - 34 });
     });
-    return { items, height: y - 40, curIdx };
+    return { items, height: y - 40, curIdx, bands };
   }, [p, w, cur.level, cur.unit]);
 
   useEffect(() => {
@@ -82,11 +85,24 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
 
   return (
     <div className="roadmap" ref={box} style={{ height }}>
+      {bands.map((b) => (
+        <div key={`b${b.level}`} className={`rm-band ${LEVELS.indexOf(b.level) > curRank ? 'ahead' : ''}`} style={{ top: b.top, height: b.bottom - b.top, ['--rc' as string]: REGIONS[b.level].color }} aria-hidden>
+          {DECOR[b.level].flatMap((d, k) => [0, 1].map((j) => (
+            <span key={`${k}${j}`} className="rm-float" style={{ top: `${((k * 2 + j) * 13 + 9) % 92}%`, left: j ? `${86 - (k % 3) * 4}%` : `${3 + (k % 3) * 4}%`, animationDelay: `${(k * 0.7 + j * 1.3) % 4}s`, fontSize: `${1.3 + ((k + j) % 3) * 0.35}rem` }}>{d}</span>
+          )))}
+        </div>
+      ))}
       <svg width={w} height={height} className="road-svg" aria-hidden>
+        <defs>
+          <linearGradient id="rm-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={height}>
+            {bands.map((b) => <stop key={b.level} offset={`${Math.round(((b.top + b.bottom) / 2 / height) * 100)}%`} stopColor={REGIONS[b.level].color} />)}
+          </linearGradient>
+        </defs>
         <path d={road} className="road-edge" />
         <path d={road} className="road-base" />
         <path d={road} className="road-mid" />
-        <path d={done} className="road-done" />
+        <path d={done} className="road-done" stroke="url(#rm-grad)" />
+        <path d={done} className="road-glow" />
       </svg>
       {items.map((it, i) => {
         if (it.kind === 'sign') {
@@ -125,6 +141,8 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
               style={{ top: it.y - (isCur ? 36 : 29), left: it.x - (isCur ? 36 : 29), ['--pct' as string]: `${Math.round(u.pct * 100)}%`, ['--rc' as string]: REGIONS[u.level].color }}
               aria-label={`${u.level} ${t('Einheit')} ${u.unit.n}: ${u.unit.title}`}>
               <span className="rm-in">{u.complete ? '✓' : u.unit.n}</span>
+              {u.complete && <span className="rm-stars" aria-hidden>★★★</span>}
+              {isCur && <><span className="rm-spark s1" aria-hidden>✨</span><span className="rm-spark s2" aria-hidden>✦</span></>}
               {u.complete && !p.chests[u.id] && <span className="rm-chest" title={t('Truhe öffnen!')}>🎁</span>}
             </button>
             {isCur && <span className="rm-here" style={{ top: it.y - 70, left: Math.min(w - 64, Math.max(64, it.x)) }}>📍 {t('Du bist hier')}</span>}
