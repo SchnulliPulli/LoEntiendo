@@ -1221,3 +1221,4 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
   .tipbox{padding:.35rem .6rem;margin-bottom:.4rem}
   .gap-input{min-height:38px}
 }
+.player-info{white-space:nowrap;font-weight:700;font-size:.74rem}.player-top>.chip{min-width:38px;min-height:34px;padding:.1rem .6rem;flex:none}

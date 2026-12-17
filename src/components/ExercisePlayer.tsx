@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
 import { fx } from '../lib/fx';
@@ -24,6 +25,9 @@ interface Props {
   grammarIds?: string[];
   /** Keine Tipps/Grammatik (z. B. Einstufungstest) */
   noHelp?: boolean;
+  /** Optional: Knopf links und Kurzinfo rechts in der Fortschrittszeile (z. B. „Beenden“ / Rundenstand) */
+  topLead?: ReactNode;
+  topInfo?: ReactNode;
   /** Herkunft für das Fehlertraining (z. B. „Grammatik“); ohne Angabe: „Übung“ */
   source?: string;
   /** Fehler nicht ins Fehlertraining übernehmen (Einstufungstest) */
@@ -58,7 +62,7 @@ type Submit = (res: AnswerResult, shown: string, slips?: Slip[]) => void;
 /** Akzentfehler gegenüber der passenden Lösung (auch wenn sie bei A1/A2 noch als richtig zählen) */
 const slipsFor = (input: string, answers: string[]): Slip[] => { for (const a of answers) { const s = accentSlips(input, a); if (s.length) return s; } return []; };
 
-export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp, source = 'Übung', track = true }: Props) {
+export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp, topLead, topInfo, source = 'Übung', track = true }: Props) {
   const [i, setI] = useState(0);
   const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line; slips: Slip[] } | null>(null);
   const { settings } = useProgress();
@@ -116,9 +120,11 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   return (
     <div className="player">
       <div className="player-top">
+        {topLead}
         <div className="progressbar" role="progressbar" aria-valuenow={i} aria-valuemax={total}>
           <span style={{ width: `${((i + (fb ? 1 : 0)) / total) * 100}%` }} />
         </div>
+        {topInfo && <small className="player-info muted">{topInfo}</small>}
         <span className={`combo ${combo >= 3 ? 'hot' : ''}`} title={t('Richtig in Folge')}>{combo >= 3 ? '🔥' : '✓'} {combo}</span>
         {!noHelp && <>
           <button type="button" className="help-btn" disabled={!!fb || tipN >= tips.length} onClick={() => setTipN(tipN + 1)} title={t('Tipp anzeigen')}>💡<span className="lbl"> {t('Tipp')}</span>{tips.length - tipN > 0 && !fb && <small>{tips.length - tipN}</small>}</button>

@@ -26,11 +26,9 @@ export default function Mix() {
   if (set) {
     return (
       <>
-        <p className="row" style={{ justifyContent: 'space-between' }}>
-          <button className="chip" onClick={() => setSet(null)}>{t('← Beenden')}</button>
-          <small className="muted">{t('Runde')} {round} · {Math.round(tally.correct)}/{tally.total} ✓ · +{tally.xp} XP</small>
-        </p>
-        <ExercisePlayer key={round} source="Grammatik" exercises={set} onFinish={({ correct, total }) => {
+        <ExercisePlayer key={round} source="Grammatik" exercises={set}
+          topLead={<button type="button" className="chip" onClick={() => setSet(null)} aria-label={t('Beenden')} title={t('Beenden')}>←</button>}
+          topInfo={<>R{round} · {Math.round(tally.correct)}/{tally.total}</>} onFinish={({ correct, total }) => {
           const xp = Math.round(correct * 4) + 3;
           actions.addXp(xp, area === 'vocab' ? 'vocab' : 'grammar');
           setTally((s) => ({ correct: s.correct + correct, total: s.total + total, xp: s.xp + xp }));
