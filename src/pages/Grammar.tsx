@@ -56,7 +56,7 @@ export function GrammarTopicPage() {
   const [mode, setMode] = useState<'read' | 'practice'>('read');
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
-  const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), SET_SIZE) : []), [g, run]);
+  const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), SET_SIZE, [], getState().mastery?.[`grammar:${g.id}`]?.m) : []), [g, run]);
   useEffect(() => { setMode('read'); setRes(null); }, [id]);
   const warm = useMemo(() => (g ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);

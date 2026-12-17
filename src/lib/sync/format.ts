@@ -56,6 +56,7 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     dialogues: mergeMap(a.dialogues ?? {}, b.dialogues ?? {}, best),
     chests: mergeMap(a.chests ?? {}, b.chests ?? {}, Math.min),
     mistakes: mergeMap(a.mistakes ?? {}, b.mistakes ?? {}, (x, y) => (y.at > x.at ? y : x)),
+    mastery: mergeMap(a.mastery ?? {}, b.mastery ?? {}, (x, y) => (y.at > x.at ? y : x)),
     games: mergeMap(a.games ?? {}, b.games ?? {}, (x, y) => ({ best: Math.max(x.best, y.best), plays: Math.max(x.plays, y.plays) })),
     skillXp: Object.fromEntries(skills.map((k) => [k, Math.max(a.skillXp[k], b.skillXp[k])])) as ProgressState['skillXp'],
     placement: (a.placement?.at ?? 0) >= (b.placement?.at ?? 0) ? a.placement ?? b.placement : b.placement,

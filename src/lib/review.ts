@@ -8,6 +8,7 @@ import { randomVerbExercise, vocabExercise } from './generate';
 import { shuffle } from './normalize';
 import { fullPool } from './pool';
 import { isDue } from './srs';
+import { strength } from './mastery';
 
 export interface Topic { key: string; kind: 'lesson' | 'grammar' | 'vocab'; level: Level; unit: number; title: string; best: number; n: number }
 
@@ -53,7 +54,9 @@ export function reviewSet(p: ProgressState, keys: string[] | null, n = 15, avoid
   const seen = new Set(avoid);
   const push = (e: Exercise | undefined) => { if (e && !seen.has(e.id)) { seen.add(e.id); out.push(e); } };
   // Themen gewichtet nach Schwäche (niedriger Bestwert → öfter)
-  const bag = topics.flatMap((t) => Array(t.best < 0.6 ? 3 : t.best < 0.85 ? 2 : 1).fill(t) as Topic[]);
+  // Gewicht aus dem Kompetenzmodell (Sicherheit × Abrufwahrscheinlichkeit); ohne Daten aus dem Bestwert
+  const weight = (t: Topic) => { const m = p.mastery?.[t.key]; const s = m ? strength(m) : t.best; return 1 + Math.round(4 * (1 - Math.min(1, s))); };
+  const bag = topics.flatMap((t) => Array(weight(t)).fill(t) as Topic[]);
   const pools = new Map<string, Exercise[]>();
   for (const t of topics) pools.set(t.key, shuffle(exercisesOf(p, t)));
   const open = shuffle(Object.values(p.mistakes).filter((m) => !m.healed).map((m) => m.ex));

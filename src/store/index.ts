@@ -3,6 +3,7 @@ import type { Grade } from '../lib/srs';
 import { newCard, review } from '../lib/srs';
 import { ACHIEVEMENTS } from '../lib/achievements';
 import { celebrate } from '../lib/celebrate';
+import { topicOfExercise, updateMastery, type Res } from '../lib/mastery';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
 import { setUiLang, tr } from '../lib/i18n';
 import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise } from '../types';
@@ -23,7 +24,7 @@ const fresh = (): ProgressState => ({
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, mistakes: p.mistakes ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, mistakes: p.mistakes ?? {}, mastery: p.mastery ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
@@ -171,6 +172,13 @@ export const actions = {
     const keys = Object.keys(next);
     if (keys.length > 400) keys.sort((a, b) => next[a].at - next[b].at).slice(0, keys.length - 400).forEach((k) => delete next[k]);
     set({ ...state, mistakes: next });
+  },
+  /** Kompetenzmodell: Antwort auf eine Aufgabe dem Thema (Lektion/Grammatik) gutschreiben */
+  recordAnswer(exId: string, res: Res) {
+    const key = topicOfExercise(exId);
+    if (!key) return;
+    const mastery = state.mastery ?? {};
+    set({ ...state, mastery: { ...mastery, [key]: updateMastery(mastery[key], res) } });
   },
   /** Richtige Antwort auf einen offenen Fehler: nach 2× richtig gilt er als geheilt */
   healStep(id: string): boolean {

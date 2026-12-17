@@ -217,6 +217,9 @@ export interface Mistake {
   at: number; // letzte Änderung
   healed?: number; // Zeitpunkt der Heilung
 }
+/** Kompetenzmodell je Thema: Sicherheit m (0–1), Anzahl Antworten n, Stabilität s (Tage bis ~90 % Abrufwahrscheinlichkeit), letzter Zeitpunkt */
+export interface Mastery { m: number; n: number; s: number; at: number }
+
 export interface ProgressState {
   version: number; // Schema-Version (aktuell 2)
   updatedAt: number; // letzte lokale Änderung (ms)
@@ -241,4 +244,5 @@ export interface ProgressState {
   chests: Record<string, number>;
   mistakes: Record<string, Mistake>; // geöffnete Schatztruhen (ID → Zeitpunkt)
   settings: Settings;
+  mastery?: Record<string, Mastery>; // Schlüssel wie bei Wiederholungs-Themen: lesson:<id> / grammar:<id>
 }

@@ -19,7 +19,7 @@ export default function LessonPage() {
   const warm = useMemo(() => (lesson && run >= 0 ? warmups(getState(), 4, `lesson:${id}`) : []), [id, run, lesson]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
   const wc = useRef(0);
-  const mine = useMemo(() => (lesson ? drawSet(fullPool(lesson.id, lesson.exercises), SET_SIZE, lessonVocab(lesson)) : []), [lesson, run]);
+  const mine = useMemo(() => (lesson ? drawSet(fullPool(lesson.id, lesson.exercises), SET_SIZE, lessonVocab(lesson), getState().mastery?.[`lesson:${lesson.id}`]?.m) : []), [lesson, run]);
   const exs = useMemo(() => [...warm, ...mine], [warm, mine]);
   if (!lesson) return <p>{t('Lektion nicht gefunden.')} <Link to="/lernpfad">{t('Zurück')}</Link></p>;
   const vocab = VOCAB.filter((v) => lesson.vocabTopic && v.topic === lesson.vocabTopic && v.level === lesson.level);

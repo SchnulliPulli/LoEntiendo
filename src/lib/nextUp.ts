@@ -4,6 +4,7 @@ import { LESSONS } from '../content/lessons';
 import type { ProgressState } from '../types';
 import { levelOf } from '../store';
 import { isDue } from './srs';
+import { strengths, topicTitle } from './mastery';
 import { tr } from './i18n';
 
 export interface NextUp { to: string; icon: string; title: string; sub: string }
@@ -16,6 +17,9 @@ export function nextUp(p: ProgressState): NextUp {
   const units = COURSE[level] ?? [];
   const start = Math.max(0, units.findIndex((u) => u.n === p.settings.courseUnit));
   const gid = [...units.slice(start), ...units.slice(0, start)].flatMap((u) => u.grammarIds).find((g) => grammarById(g) && !p.grammar[g]);
+  // Kompetenzmodell: ein verblassendes Thema zuerst auffrischen
+  const fade = strengths(p).find((x) => x.fading && (x.key.startsWith('lesson:') ? !!p.lessons[x.key.slice(7)] : !!p.grammar[x.key.slice(8)]));
+  if (fade && due < 5) return { to: `/wiederholen?focus=${fade.key}`, icon: '🧠', title: tr('Auffrischen: {t}', { t: topicTitle(fade.key) }), sub: tr('Gedächtnis bei {n} % – jetzt festigen', { n: Math.round(fade.r * 100) }) };
   // Gelerntes warm halten: nach ein paar abgeschlossenen Themen alle ~3 Tage eine Wiederholung vorschlagen
   const finished = Object.keys(p.lessons).length + Object.keys(p.grammar).length;
   const since = Date.now() - (p.settings.lastReviewAt ?? 0);

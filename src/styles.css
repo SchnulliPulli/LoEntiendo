@@ -1518,3 +1518,21 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
 .dw-x{position:absolute;top:-8px;right:-6px;z-index:5;width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);background:var(--bad,#d33);color:#fff;font-size:.85rem;font-weight:900;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
 .dw-grip{position:absolute;bottom:2px;right:8px;color:var(--muted);font-size:1.05rem;z-index:4;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dgrid.editing .dw{animation:none}}
+
+/* Kompetenzmodell */
+.mastery{display:flex;flex-direction:column;gap:.6rem}
+.ms-list{display:flex;flex-direction:column;gap:.45rem}
+.ms-row{display:grid;grid-template-columns:1fr 84px 2.6rem;gap:.6rem;align-items:center;text-decoration:none;color:var(--ink);padding:.3rem 0;border-bottom:1px solid var(--line)}
+.ms-t{display:flex;flex-direction:column;min-width:0}.ms-t b{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms-t small{color:var(--muted);font-size:.72rem}
+.ms-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.ms-bar span{display:block;height:100%;border-radius:99px;background:var(--ok,#2a9d6f)}
+.ms-bar .low{background:var(--bad,#d33)}.ms-bar .mid{background:var(--gold,#e0a31b)}
+.ms-pct{font-weight:800;font-size:.85rem;text-align:right}
+
+/* Lernplan: Teerstraße statt weißer Weg */
+.road-edge{stroke:#1d1e22;stroke-width:40}
+.road-base{stroke:#4b4d54;stroke-width:32}
+:root[data-theme=dark] .road-base{stroke:#3e4046}
+.road-mid{stroke:#ffd23f;stroke-opacity:.95;stroke-width:3;stroke-dasharray:10 12}
+.road-done{stroke-width:8;opacity:.92;filter:drop-shadow(0 0 5px #fff6)}
+.road-glow{stroke:#fff;stroke-opacity:.5;stroke-width:2;stroke-dasharray:2 14}

@@ -122,6 +122,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     if (res === 'wrong') fx('bad'); else fx(c >= 3 && c % 3 === 0 ? 'combo' : 'ok', c >= 3 ? { text: `🔥 ${c}` } : {});
     setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     if (track) { if (res === 'wrong') actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
+    if (track) actions.recordAnswer(ex.id, res);
     onAnswer?.(ex, res);
   };
   const next = () => {

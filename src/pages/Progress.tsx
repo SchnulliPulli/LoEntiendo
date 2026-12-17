@@ -8,6 +8,7 @@ import { GRAMMAR } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
 import { VOCAB } from '../content/vocab';
 import { ACHIEVEMENTS } from '../lib/achievements';
+import { MasteryPanel } from '../components/MasteryPanel';
 import { todayKey } from '../lib/xp';
 import { useLevel, useProgress } from '../store';
 import { LEVEL_INFO, LEVELS, type Level, type ProgressState, type Skill } from '../types';
@@ -51,6 +52,8 @@ export default function Progress() {
     <>
       <div className="row no-print"><h1 style={{ flex: 1, margin: 0 }}>{tr('Fortschritt')}</h1><button className="btn" title={tr('Lernnachweis drucken oder als PDF speichern')} onClick={() => window.print()}>{tr('🖨️ Lernnachweis')}</button></div>
       <Certificate p={p} />
+      <h2 className="no-print">{tr('Wie sicher bist du?')}</h2>
+      <div className="no-print"><MasteryPanel /></div>
       <h2>{tr('Kompetenzprofil (GER)')}</h2>
       <div className="tabs lvl-tabs no-print">{LEVELS.map((l) => <button key={l} className={l === lv ? 'on' : ''} onClick={() => setLv(l)}>{l}</button>)}</div>
       <div className="card cando no-print">

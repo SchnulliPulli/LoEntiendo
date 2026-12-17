@@ -4,6 +4,7 @@ import { VOCAB } from '../content/vocab';
 import type { Exercise, Lesson } from '../types';
 import { freshFirst, remember, vocabExercise } from './generate';
 import { shuffle } from './normalize';
+import { hardnessOf, targetHardness } from './mastery';
 
 /** Alle Aufgaben eines Themas (Basis + Zusatzpool), ohne Doppelte */
 export function fullPool(id: string, base: Exercise[]): Exercise[] {
@@ -19,9 +20,13 @@ export function lessonVocab(l: Lesson, n = 6): Exercise[] {
 }
 
 /** n Aufgaben ziehen: Neues vor Kürzlich-Gesehenem, nie dreimal derselbe Aufgabentyp hintereinander */
-export function drawSet(pool: Exercise[], n: number, extra: Exercise[] = []): Exercise[] {
+export function drawSet(pool: Exercise[], n: number, extra: Exercise[] = [], mastery?: number): Exercise[] {
   const all = freshFirst([...pool, ...extra], (e) => e.id);
-  const pick = all.slice(0, n);
+  // Zielzone: aus den frischesten 2n Kandidaten passen die Typen zur Sicherheit (unsicher → leichter, sicher → schwerer)
+  const cand = all.slice(0, Math.max(n, n * 2));
+  const tgt = targetHardness(mastery);
+  const pick = (mastery === undefined ? cand : [...cand].sort((a, b) => Math.abs(hardnessOf(a) - tgt) - Math.abs(hardnessOf(b) - tgt))).slice(0, n);
+  if (mastery !== undefined) pick.sort(() => Math.random() - 0.5);
   // Typen auflockern: auf drei gleiche folgt ein anderer
   for (let i = 2; i < pick.length; i++) {
     if (pick[i].type === pick[i - 1].type && pick[i].type === pick[i - 2].type) {

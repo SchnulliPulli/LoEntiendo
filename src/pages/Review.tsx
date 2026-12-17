@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { learnedTopics, reviewSet, type Topic } from '../lib/review';
+import { strength } from '../lib/mastery';
 import { actions, useProgress, useT } from '../store';
 import { LEVELS, type Exercise, type Level } from '../types';
 
@@ -13,9 +14,13 @@ export default function Review() {
   const t = useT();
   const [sp] = useSearchParams();
   const topics = useMemo(() => learnedTopics(p), [p]);
+  const sc = (x: Topic) => { const m = p.mastery?.[x.key]; return m ? strength(m) : x.best; };
   const lvParam = sp.get('level') as Level | null;
   const upto = Number(sp.get('upto') ?? 0);
+  const focus = (sp.get('focus') ?? '').split(',').filter(Boolean);
   const preset = useMemo(() => {
+    const f = topics.filter((x) => focus.includes(x.key)).map((x) => x.key);
+    if (f.length) return f;
     if (!lvParam) return topics.map((x) => x.key);
     const li = LEVELS.indexOf(lvParam);
     return topics.filter((x) => LEVELS.indexOf(x.level) < li || (x.level === lvParam && (!upto || x.unit <= upto))).map((x) => x.key);
@@ -61,7 +66,7 @@ export default function Review() {
           <div className="card rv-top">
             <div className="row tight">
               <button type="button" className="chip" onClick={() => setSel(topics.map((x) => x.key))}>{t('Alles')}</button>
-              <button type="button" className="chip" onClick={() => setSel(topics.filter((x) => x.best < 0.85).map((x) => x.key))}>{t('Nur Schwächeres')}</button>
+              <button type="button" className="chip" onClick={() => setSel(topics.filter((x) => { const m = p.mastery?.[x.key]; return m ? strength(m) < 0.75 : x.best < 0.85; }).map((x) => x.key))}>{t('Nur Schwächeres')}</button>
               <button type="button" className="chip" onClick={() => setSel([])}>{t('Nichts')}</button>
               <span className="muted small">{sel.length}/{topics.length} {t('Themen')}</span>
             </div>
@@ -78,7 +83,7 @@ export default function Review() {
                     <input type="checkbox" checked={sel.includes(x.key)} onChange={() => toggle(x.key)} />
                     <span className="rv-ico">{ICON[x.kind]}</span>
                     <span className="rv-t"><b>{x.title}</b><small>{x.kind === 'vocab' ? `${x.n} ${t('Wörter')}` : `${x.n} ${t('Aufgaben')}`}{x.unit ? ` · ${t('Einheit')} ${x.unit}` : ''}</small></span>
-                    <span className={`g-score ${x.best >= 0.85 ? 'done' : ''}`}>{Math.round(x.best * 100)}%</span>
+                    <span className={`g-score ${sc(x) >= 0.85 ? 'done' : ''}`}>{Math.round(sc(x) * 100)}%</span>
                   </label>
                 ))}
               </div>
