@@ -1267,3 +1267,30 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 .btn.big.el{border-color:#3b82f6!important;color:#3b82f6}.btn.big.la{border-color:#ec4899!important;color:#ec4899}
 @media(prefers-reduced-motion:reduce){.orbs i{animation:none}}
 [data-style=academic] .orbs{display:none}
+
+html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
+
+/* ===== Spiele in 3D: Karten mit Tiefe, Flip bei Antwort, Kacheln ===== */
+[data-style=playful] .imm-game .main,[data-style=playful] .shell.imm-game .main{perspective:1100px}
+[data-style=playful] .shell.imm-game .big-q,[data-style=playful] .shell.imm-game .card.ex{
+  transform-style:preserve-3d;border-radius:22px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 92%,#fff),color-mix(in srgb,var(--surface) 80%,var(--brand)));
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 22px 40px -18px rgba(20,10,60,.55),0 6px 0 -1px color-mix(in srgb,var(--brand) 45%,#000);
+  animation:cardDeal .5s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes cardDeal{from{opacity:0;transform:perspective(900px) rotateY(-70deg) translateX(-30px) scale(.9)}to{opacity:1;transform:none}}
+.flashwrap.ok .big-q{animation:cardOk .5s ease both!important}
+.flashwrap.bad .big-q{animation:shake .35s,cardBad .5s ease both!important}
+@keyframes cardOk{0%{transform:perspective(800px) rotateX(0)}45%{transform:perspective(800px) rotateX(-14deg) translateZ(30px) scale(1.04)}100%{transform:none}}
+@keyframes cardBad{0%{transform:perspective(800px) rotateY(0)}30%{transform:perspective(800px) rotateY(12deg)}60%{transform:perspective(800px) rotateY(-8deg)}100%{transform:none}}
+.shell.imm-game .options button,.shell.imm-game .duo button{animation:keyIn .45s cubic-bezier(.2,1.2,.3,1) both}
+.shell.imm-game .options button:nth-child(2){animation-delay:.05s}.shell.imm-game .options button:nth-child(3){animation-delay:.1s}.shell.imm-game .options button:nth-child(4){animation-delay:.15s}
+@keyframes keyIn{from{opacity:0;transform:perspective(600px) rotateX(-50deg) translateY(16px)}to{opacity:1;transform:none}}
+.game-tile{position:relative;overflow:hidden}
+.game-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.game-tile:hover::after{transform:translateX(120%)}
+.game-tile .gt-ico{filter:drop-shadow(0 8px 6px rgba(0,0,0,.3));animation:icoBob 3.6s ease-in-out infinite}
+.game-tile:nth-child(even) .gt-ico{animation-delay:-1.6s}
+@keyframes icoBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+.hud-pill{box-shadow:0 3px 0 color-mix(in srgb,var(--line) 80%,#000)}
+@media(prefers-reduced-motion:reduce){.shell.imm-game .big-q,.shell.imm-game .options button,.game-tile .gt-ico{animation:none!important}}
+[data-style=academic] .game-tile::after{display:none}

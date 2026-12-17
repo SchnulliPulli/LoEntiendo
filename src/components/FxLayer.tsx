@@ -4,11 +4,11 @@ import { useProgress } from '../store';
 
 interface Item { id: number; kind: FxDetail['kind']; x: number; y: number; text?: string; parts: { e: string; dx: number; dy: number; r: number; d: number; s: number }[] }
 const SETS: Record<FxDetail['kind'], { e: string[]; n: number; dist: number; up?: boolean }> = {
-  ok: { e: ['✨', '⭐', '💚', '🎉'], n: 9, dist: 90 },
-  combo: { e: ['🔥', '✨', '⚡', '🔥'], n: 14, dist: 130 },
+  ok: { e: ['✨', '⭐', '💚', '🎉'], n: 14, dist: 120 },
+  combo: { e: ['🔥', '✨', '⚡', '🔥'], n: 20, dist: 160 },
   bad: { e: ['💨', '💥', '💫'], n: 5, dist: 60 },
   star: { e: ['⭐'], n: 0, dist: 0 },
-  win: { e: ['🎉', '🏆', '⭐', '🎊', '✨', '🌟'], n: 26, dist: 260 },
+  win: { e: ['🎉', '🏆', '⭐', '🎊', '✨', '🌟'], n: 36, dist: 300 },
 };
 let seq = 0;
 

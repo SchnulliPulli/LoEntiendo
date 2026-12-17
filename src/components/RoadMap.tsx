@@ -57,7 +57,11 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
   }, [p, w, cur.level, cur.unit]);
 
   useEffect(() => {
-    const go = () => here.current?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+    const go = () => {
+      const el = here.current; if (!el) return;
+      const r = el.getBoundingClientRect();
+      window.scrollTo({ left: 0, top: Math.max(0, window.scrollY + r.top - window.innerHeight / 2 + r.height / 2), behavior: 'instant' as ScrollBehavior });
+    };
     go();
     const ids = [60, 250, 700].map((ms) => window.setTimeout(go, ms));
     const stop = () => ids.forEach(clearTimeout);
@@ -136,7 +140,7 @@ export function MiniRoad() {
   const next = LEVELS[LEVELS.indexOf(cur.level) + 1];
   const left = us.filter((u) => !u.complete).length;
   const scroller = useRef<HTMLDivElement>(null);
-  useEffect(() => { const el = scroller.current?.querySelector('.mr-dot.cur') as HTMLElement | null; el?.scrollIntoView({ inline: 'center', block: 'nearest' }); }, []);
+  useEffect(() => { const el = scroller.current?.querySelector('.mr-dot.cur') as HTMLElement | null; const sc = scroller.current; if (el && sc) sc.scrollLeft = el.offsetLeft - sc.clientWidth / 2 + el.offsetWidth / 2; }, []);
   if (!us.length) return null;
   return (
     <Link to="/lernpfad" className="card miniroad" style={{ ['--rc' as string]: r.color }}>
