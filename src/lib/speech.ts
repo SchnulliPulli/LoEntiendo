@@ -5,10 +5,14 @@ export const ttsText = (s: string) =>
   s.replace(/\([^)]*\)/g, ' ').replace(/,\s*-\w+/g, '').replace(/,\s*(el|la|los|las)\b/g, '').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
 
 /** Stimme wählen; mit `localOnly` nur Stimmen, die auf dem Gerät erzeugt werden (keine Übertragung). null = keine erlaubte Stimme. */
+let preferred = '';
+export const setPreferredVoice = (n?: string) => { preferred = n ?? ''; };
 export function pickVoice(lang: string, localOnly: boolean): SpeechSynthesisVoice | null | undefined {
   const all = window.speechSynthesis.getVoices().filter((x) => x.lang.replace('_', '-').startsWith('es'));
   const voices = localOnly ? all.filter((x) => x.localService) : all;
   if (localOnly && all.length && !voices.length) return null;
+  const pv = preferred && voices.find((x) => x.name === preferred);
+  if (pv) return pv;
   return voices.find((x) => x.lang.replace('_', '-') === lang && x.localService) ?? voices.find((x) => x.lang.replace('_', '-') === lang) ?? voices.find((x) => x.localService) ?? voices[0];
 }
 /** Spanische Stimmen mit Angabe, ob sie lokal laufen */

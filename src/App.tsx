@@ -1,4 +1,5 @@
 import { lazy, useEffect } from 'react';
+import { setPreferredVoice } from './lib/speech';
 import { HashRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Dashboard from './pages/Dashboard';
@@ -39,6 +40,7 @@ import { useProgress } from './store';
 
 export default function App() {
   const { settings } = useProgress();
+  useEffect(() => { setPreferredVoice(settings.voiceName); }, [settings.voiceName]);
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.style = settings.style; document.documentElement.dataset.look = settings.look ?? 'aurora';
     // Statusleiste/Browser-Leiste passend zur Seitenfarbe (Hell/Dunkel, Aurora/Klassisch)
     const paint = () => {

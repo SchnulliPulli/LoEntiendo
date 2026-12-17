@@ -1,9 +1,9 @@
 import Buddy2D, { BUDDY_KINDS } from '../components/Buddy2D';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { actions, levelOf, useProgress } from '../store';
-import { speak } from '../lib/speech';
-import { LEVELS, LEVEL_INFO } from '../types';
+import { speak, spanishVoices, ttsSupported, setPreferredVoice } from '../lib/speech';
+import { LEVELS, LEVEL_INFO, type Settings } from '../types';
 import { tr } from '../lib/i18n';
 
 /** Aufklappbarer Abschnitt: am PC offen, am Handy zugeklappt (außer `open`) */
@@ -91,6 +91,7 @@ export default function Settings() {
             <select value={s.dialect} onChange={(e) => actions.setSettings({ dialect: e.target.value as typeof s.dialect })}>
               <option value="es-ES">{tr('Español de España')}</option><option value="es-MX">{tr('Español de México')}</option><option value="es-AR">{tr('Español rioplatense (AR)')}</option>
             </select></label>
+          <VoicePick s={s} />
           <label>{tr('Sprechtempo:')} {s.ttsRate.toFixed(2)}×
             <input type="range" min="0.5" max="1.3" step="0.05" value={s.ttsRate} onChange={(e) => actions.setSettings({ ttsRate: +e.target.value })} />
             <button className="chip" onClick={() => speak('Hola, ¿cómo estás? Me alegro de verte.', s)}>{tr('🔊 Test')}</button></label>
@@ -118,5 +119,24 @@ export default function Settings() {
       </Sec>
       <p className="muted">Export/Import, lokaler Ordner, NAS (WebDAV) und Google Drive findest du unter „Datensicherung &amp; Sync“.</p>
     </>
+  );
+}
+
+function VoicePick({ s }: { s: Settings }) {
+  const [list, setList] = useState<SpeechSynthesisVoice[]>(() => spanishVoices());
+  useEffect(() => {
+    if (!ttsSupported()) return;
+    const up = () => setList(spanishVoices());
+    up(); window.speechSynthesis.addEventListener('voiceschanged', up);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', up);
+  }, []);
+  const shown = s.localVoices ? list.filter((v) => v.localService) : list;
+  if (!ttsSupported() || !shown.length) return null;
+  return (
+    <label>{tr('Stimme')}
+      <select value={s.voiceName ?? ''} onChange={(e) => { actions.setSettings({ voiceName: e.target.value }); setPreferredVoice(e.target.value); window.setTimeout(() => speak('Hola, ¿cómo estás? Me alegro de verte.', s), 50); }}>
+        <option value="">{tr('Automatisch')}</option>
+        {shown.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang}){v.localService ? '' : ' ☁'}</option>)}
+      </select></label>
   );
 }

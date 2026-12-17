@@ -912,4 +912,5 @@ export const ES: Record<string, string> = {
   'Flauschiges Küken': 'Pollito esponjoso',
   'Weiches Reiskuchen-Wesen': 'Criatura de mochi suave',
   'Pandababy': 'Bebé panda',
+  "Stimme": "Voz",
 };
