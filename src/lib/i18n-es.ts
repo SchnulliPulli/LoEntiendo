@@ -960,4 +960,11 @@ export const ES: Record<string, string> = {
   "Gehobener Stil & Redewendungen": "Estilo culto y modismos",
   "Grammatik dazu": "Gramática relacionada",
   "Tagesaufgaben & Woche": "Retos del día y semana",
+  "Lola": "Lola",
+  "Heute & Serie": "Hoy y racha",
+  "Kursweg": "Ruta del curso",
+  "Hinzufügen": "Añadir",
+  "↕ Anpassen": "↕ Personalizar",
+  "Alles ist schon auf der Startseite.": "Todo está ya en la página de inicio.",
+  "im verspielten Stil": "en el estilo lúdico",
 };

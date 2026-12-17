@@ -171,7 +171,8 @@ export interface Settings {
   lastReviewAt?: number; // letzte Wiederholungsrunde
   skipSpeak?: boolean; // Sprechaufgaben automatisch auslassen
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
-  quickOrder?: string[]; // Reihenfolge der Dashboard-Kacheln
+  quickOrder?: string[]; // (alt) Reihenfolge der Dashboard-Kacheln
+  dashLayout?: string[]; // sichtbare Startseiten-Widgets in Reihenfolge
   voiceName?: string; // bevorzugte Stimme der Sprachausgabe
   ttsRate: number;
   dailyGoalXp: number;

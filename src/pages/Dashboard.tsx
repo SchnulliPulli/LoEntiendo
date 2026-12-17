@@ -13,12 +13,15 @@ import { isDue } from '../lib/srs';
 import { nextUp } from '../lib/nextUp';
 import { todayKey } from '../lib/xp';
 import { actions, useLevel, useProgress, useT } from '../store';
-import { LEVELS, LEVEL_INFO } from '../types';
+import { NAV_GROUPS } from '../components/nav';
+import { LEVELS } from '../types';
 
 function greeting() {
   const h = new Date().getHours();
   return h < 6 ? tr('Noch wach?') : h < 12 ? '¡Buenos días!' : h < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
 }
+
+const DEFAULT_LAYOUT = ['lola', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 't:/mix', 't:/fehler', 'quests'];
 
 export default function Dashboard() {
   const p = useProgress();
@@ -36,25 +39,18 @@ export default function Dashboard() {
   const [joking, setJoking] = useState(false);
   const line = useMemo(() => (n > 0 ? buddyLine('facts') : goalPct >= 1 ? buddyLine('goal') : atRisk ? buddyLine('risk') : greetLine(p.settings.learnerName)), [n, goalPct >= 1, atRisk]);
   const openMistakes = Object.values(p.mistakes).filter((m) => !m.healed).length;
-  const quick = [
-    { to: '/vokabeltrainer', icon: '🃏', label: t('Vokabeln'), sub: due ? t('{n} fällig', { n: due }) : t('alles erledigt'), hot: due > 0 },
-    { to: `/spiele/${game.id}`, icon: game.icon, label: game.title, sub: t('Spiel des Tages') },
-    { to: '/wiederholen', icon: '♻️', label: t('Wiederholen'), sub: t('Alles Gelernte auffrischen') },
-    { to: '/verbentrainer', icon: '🔁', label: t('Verben'), sub: t('Konjugation') },
-    openMistakes > 0
-      ? { to: '/fehler', icon: '🩹', label: t('Fehlertraining'), sub: t('{n} offen', { n: openMistakes }), hot: true }
-      : { to: '/mix', icon: '🎲', label: t('Zufallstraining'), sub: t('Endlos aus allen Pools') },
-  ];
-  return (
-    <div className="dash">
-      <div className="page-head">
-        <h1 className="greet">{playful ? greeting() : t('Übersicht')}</h1>
-        <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>
-      </div>
 
-      {playful && (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>)}
-
-      {!hasLevel ? (
+  type Widget = { id: string; icon: ReactNode; label: string; wide?: boolean; render: () => ReactNode };
+  const tile = (to: string, icon: ReactNode, label: string, sub?: string, hot?: boolean) => (
+    <Link to={to} className="hub-tile" draggable={false}>
+      <span className="ht-ico">{icon}</span>
+      <span className="ht-body"><b>{label}</b>{sub && <small className={hot ? 'hot' : ''}>{sub}</small>}</span>
+    </Link>
+  );
+  const registry = useMemo(() => {
+    const w: Widget[] = [
+      { id: 'lola', icon: '🐱', label: t('Lola'), wide: true, render: () => playful ? (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>) : null },
+      { id: 'next', icon: '▶️', label: t('Weiter lernen'), wide: true, render: () => !hasLevel ? (
         <div className="card hero">
           <h2>{t('In welchem Spanischkurs bist du?')}</h2>
           <p>{t('Wähle dein Kurs-Niveau – die App zeigt dir dann passende Inhalte.')}</p>
@@ -62,85 +58,127 @@ export default function Dashboard() {
           <p><Link className="hero-link" to="/einstufung">{t('Unsicher? Einstufungstest →')}</Link></p>
         </div>
       ) : (
-        <Link to={nx.to} className="card hero cta">
+        <Link to={nx.to} className="card hero cta" draggable={false}>
           <span className="cta-ico">{nx.icon}</span>
           <span className="cta-body"><small>{atRisk ? t('🔥 Rette deine {n}-Tage-Serie', { n: p.streak }) : t('Weiter lernen')}</small><b>{t(nx.title)}</b><small>{t(nx.sub)}</small></span>
           <span className="cta-go">▶</span>
         </Link>
-      )}
+      ) },
+      { id: 'stats', icon: '📈', label: t('Heute & Serie'), wide: true, render: () => (
+        <div className="card statstrip">
+          <div className="ss goal"><Ring pct={goalPct} size={54}><b>{Math.min(100, Math.round(goalPct * 100))}%</b></Ring><span><b>{today}/{p.settings.dailyGoalXp}</b><small>{t('XP heute')}</small></span></div>
+          <div className="ss"><span className="ss-big">🔥 {p.streak}</span><small>{t('Serie')}{p.freezes > 0 ? ` · 🧊${p.freezes}` : ''}</small></div>
+          <div className="ss"><span className="ss-big">🃏 {due}</span><small>{t('fällig')}</small></div>
+        </div>
+      ) },
+      { id: 'road', icon: '🗺️', label: t('Kursweg'), wide: true, render: () => (
+        <Link to="/lernpfad" className="dash-road" draggable={false}><span>🗺️</span><span className="dr-body"><b>{level} · {t('Zur Karte')}</b><span className="meter"><span style={{ width: `${Math.round(levelPct(p, level) * 100)}%` }} /></span></span><span className="dr-go">›</span></Link>
+      ) },
+      { id: 'quests', icon: '🎯', label: t('Tagesaufgaben & Woche'), wide: true, render: () => (
+        <details className="fold">
+          <summary>🎯 {t('Tagesaufgaben & Woche')}</summary>
+          <WeekStrip p={p} />
+          <Quests p={p} />
+        </details>
+      ) },
+      { id: 'gotd', icon: game.icon, label: game.title, render: () => tile(`/spiele/${game.id}`, game.icon, game.title, t('Spiel des Tages')) },
+    ];
+    for (const g of NAV_GROUPS) for (const [to, icon, label, sub] of g.items) {
+      if (to === '/') continue;
+      const hot = (to === '/vokabeltrainer' && due > 0) || (to === '/fehler' && openMistakes > 0);
+      const s2 = to === '/vokabeltrainer' ? (due ? t('{n} fällig', { n: due }) : t('alles erledigt')) : to === '/fehler' && openMistakes > 0 ? t('{n} offen', { n: openMistakes }) : sub ? t(sub) : undefined;
+      w.push({ id: `t:${to}`, icon, label: t(label), render: () => tile(to, icon, t(label), s2, hot) });
+    }
+    return w;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, p.streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp]);
 
-      <div className="card statstrip">
-        <div className="ss goal"><Ring pct={goalPct} size={54}><b>{Math.min(100, Math.round(goalPct * 100))}%</b></Ring><span><b>{today}/{p.settings.dailyGoalXp}</b><small>{t('XP heute')}</small></span></div>
-        <div className="ss"><span className="ss-big">🔥 {p.streak}</span><small>{t('Serie')}{p.freezes > 0 ? ` · 🧊${p.freezes}` : ''}</small></div>
-        <div className="ss"><span className="ss-big">🃏 {due}</span><small>{t('fällig')}</small></div>
+  const byId = (id: string) => registry.find((x) => x.id === id);
+  const layout = (p.settings.dashLayout ?? DEFAULT_LAYOUT).filter((id) => !!byId(id));
+  const hidden = registry.filter((x) => !layout.includes(x.id));
+  const save = (l: string[]) => actions.setSettings({ dashLayout: l });
+
+  return (
+    <div className="dash">
+      <div className="page-head">
+        <h1 className="greet">{playful ? greeting() : t('Übersicht')}</h1>
+        <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>
       </div>
-
-      {hasLevel && <Link to="/lernpfad" className="dash-road"><span>{LEVEL_INFO[level].name ? '🗺️' : ''}</span><span className="dr-body"><b>{level} · {t('Zur Karte')}</b><span className="meter"><span style={{ width: `${Math.round(levelPct(p, level) * 100)}%` }} /></span></span><span className="dr-go">›</span></Link>}
-
-      <SortableQuick quick={quick} order={p.settings.quickOrder} />
-
-      <details className="fold">
-        <summary>🎯 {t('Tagesaufgaben & Woche')}</summary>
-        <WeekStrip p={p} />
-        <Quests p={p} />
-      </details>
+      <WidgetGrid layout={layout} byId={byId} hidden={hidden} onChange={save} onReset={() => actions.setSettings({ dashLayout: undefined })} />
       <StorageNote xp={p.xp} />
     </div>
   );
 }
 
-type Q = { to: string; icon: ReactNode; label: string; sub: string; hot?: boolean };
-/** Dashboard-Kacheln: per „Anordnen“ lassen sie sich per Drag & Drop umsortieren (Reihenfolge wird gespeichert) */
-function SortableQuick({ quick, order }: { quick: Q[]; order?: string[] }) {
+/** Startseiten-Widgets: im „Anpassen“-Modus per Drag & Drop sortieren, entfernen und hinzufügen */
+function WidgetGrid({ layout, byId, hidden, onChange, onReset }: {
+  layout: string[];
+  byId: (id: string) => { id: string; icon: ReactNode; label: string; wide?: boolean; render: () => ReactNode } | undefined;
+  hidden: { id: string; icon: ReactNode; label: string }[];
+  onChange: (l: string[]) => void;
+  onReset: () => void;
+}) {
   const t = useT();
   const [edit, setEdit] = useState(false);
-  const sorted = useMemo(() => {
-    const idx = (to: string) => { const i = (order ?? []).indexOf(to); return i < 0 ? 999 : i; };
-    return [...quick].sort((a, b) => idx(a.to) - idx(b.to));
-  }, [quick, order]);
+  const [adding, setAdding] = useState(false);
   const [live, setLive] = useState<string[] | null>(null);
-  const ids = live ?? sorted.map((q) => q.to);
-  const list = ids.map((to) => quick.find((q) => q.to === to)).filter(Boolean) as Q[];
+  const ids = live ?? layout;
   const grid = useRef<HTMLDivElement>(null);
-  const g = useRef<{ to: string; id: number } | null>(null);
-  const [ghost, setGhost] = useState<{ to: string; x: number; y: number; w: number; h: number; ox: number; oy: number } | null>(null);
-  const down = (e: React.PointerEvent<HTMLElement>, to: string) => {
-    if (!edit) return;
+  const g = useRef<{ id: string } | null>(null);
+  const [ghost, setGhost] = useState<{ id: string; x: number; y: number; w: number; h: number; ox: number; oy: number } | null>(null);
+  const down = (e: React.PointerEvent<HTMLElement>, id: string) => {
+    if (!edit || (e.target as HTMLElement).closest('.dw-x')) return;
     const r = e.currentTarget.getBoundingClientRect();
-    g.current = { to, id: e.pointerId };
+    g.current = { id };
     e.currentTarget.setPointerCapture(e.pointerId);
-    setGhost({ to, x: r.left, y: r.top, w: r.width, h: r.height, ox: e.clientX - r.left, oy: e.clientY - r.top });
+    setGhost({ id, x: r.left, y: r.top, w: r.width, h: Math.min(r.height, 90), ox: e.clientX - r.left, oy: e.clientY - r.top });
     setLive(ids);
   };
   const move = (e: React.PointerEvent<HTMLElement>) => {
     const s = g.current; if (!s || !ghost) return;
     setGhost({ ...ghost, x: e.clientX - ghost.ox, y: e.clientY - ghost.oy });
-    const kids = Array.from(grid.current?.querySelectorAll<HTMLElement>('[data-to]') ?? []);
-    const hit = kids.find((k) => { if (k.dataset.to === s.to) return false; const b = k.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+    const kids = Array.from(grid.current?.querySelectorAll<HTMLElement>('[data-id]') ?? []);
+    const hit = kids.find((k) => { if (k.dataset.id === s.id) return false; const b = k.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
     if (hit) {
-      const cur = live ?? ids; const from = cur.indexOf(s.to), to = cur.indexOf(hit.dataset.to!);
-      const n = [...cur]; n.splice(from, 1); n.splice(to, 0, s.to);
-      setLive(n);
+      const cur = live ?? ids; const from = cur.indexOf(s.id), to = cur.indexOf(hit.dataset.id!);
+      const nn = [...cur]; nn.splice(from, 1); nn.splice(to, 0, s.id);
+      setLive(nn);
     }
   };
-  const up = () => { if (!g.current) return; g.current = null; setGhost(null); if (live) actions.setSettings({ quickOrder: live }); setLive(null); };
-  const gh = ghost ? list.find((q) => q.to === ghost.to) : null;
+  const up = () => { if (!g.current) return; g.current = null; setGhost(null); if (live) onChange(live); setLive(null); };
+  const remove = (id: string) => onChange(layout.filter((x) => x !== id));
+  const gw = ghost ? byId(ghost.id) : null;
   return (
     <div className="quick-wrap">
-      <div className="quick-head"><button type="button" className={`chip${edit ? ' on' : ''}`} onClick={() => setEdit(!edit)}>{edit ? t('✓ Fertig') : t('↕ Anordnen')}</button>
-        {edit && <button type="button" className="chip" onClick={() => actions.setSettings({ quickOrder: [] })}>{t('Zurücksetzen')}</button>}</div>
-      <div className={`quick${edit ? ' editing' : ''}`} ref={grid}>
-        {list.map((q) => (
-          <Link key={q.to} to={q.to} data-to={q.to} className={`hub-tile${ghost?.to === q.to ? ' ghosted' : ''}`}
-            onClick={(e) => { if (edit) e.preventDefault(); }} draggable={false}
-            onPointerDown={(e) => down(e, q.to)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-            <span className="ht-ico">{q.icon}</span>
-            <span className="ht-body"><b>{q.label}</b><small className={q.hot ? 'hot' : ''}>{q.sub}</small></span>
-            {edit && <span className="ht-grip" aria-hidden>⠿</span>}
-          </Link>
-        ))}
+      {edit && (
+        <div className="dash-bar">
+          <button type="button" className="chip on" onClick={() => { setEdit(false); setAdding(false); }}>{t('✓ Fertig')}</button>
+          <button type="button" className={`chip${adding ? ' on' : ''}`} onClick={() => setAdding(!adding)}>＋ {t('Hinzufügen')} ({hidden.length})</button>
+          <button type="button" className="chip" onClick={onReset}>{t('Zurücksetzen')}</button>
+        </div>
+      )}
+      {edit && adding && (
+        <div className="dash-add">
+          {hidden.length === 0 && <small className="muted">{t('Alles ist schon auf der Startseite.')}</small>}
+          {hidden.map((h) => <button key={h.id} type="button" className="chip" onClick={() => onChange([...layout, h.id])}>＋ {h.icon} {h.label}</button>)}
+        </div>
+      )}
+      <div className={`dgrid${edit ? ' editing' : ''}`} ref={grid}>
+        {ids.map((id) => {
+          const w = byId(id); if (!w) return null;
+          const node = w.render(); if (!node && !edit) return null;
+          return (
+            <div key={id} data-id={id} className={`dw${w.wide ? ' wide' : ''}${ghost?.id === id ? ' ghosted' : ''}`}
+              onPointerDown={(e) => down(e, id)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+              {node ?? <div className="card muted small center">{w.icon} {w.label} ({t('im verspielten Stil')})</div>}
+              {edit && <button type="button" className="dw-x" aria-label={t('Entfernen')} onClick={() => remove(id)}>✕</button>}
+              {edit && <span className="dw-grip" aria-hidden>⠿</span>}
+            </div>
+          );
+        })}
       </div>
-      {ghost && gh && createPortal(<div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gh.icon}</span><span className="ht-body"><b>{gh.label}</b></span></div>, document.body)}
+      {!edit && <div className="quick-head"><button type="button" className="chip" onClick={() => setEdit(true)}>{t('↕ Anpassen')}</button></div>}
+      {ghost && gw && createPortal(<div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gw.icon}</span><span className="ht-body"><b>{gw.label}</b></span></div>, document.body)}
     </div>
   );
 }
