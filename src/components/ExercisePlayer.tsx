@@ -11,6 +11,7 @@ import { grammarById } from '../content/grammar';
 import { actions, useProgress, useStrictAccents, useT } from '../store';
 import { tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
+import { createPortal } from 'react-dom';
 import { LookupPanel } from './LookupPanel';
 import { BuddyBubble, type Line } from './Buddy';
 import { buddyLine, moodFor } from '../lib/buddy';
@@ -132,7 +133,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
           <button type="button" className="help-btn" onClick={() => setPanel(true)} title={t('Grammatik nachschlagen')}>📖<span className="lbl"> {t('Grammatik')}</span></button>
         </>}
       </div>
-      {panel && <><div className="panel-scrim" onClick={() => setPanel(false)} /><aside className="side-panel" role="dialog" aria-label={t('Grammatik')}><LookupPanel grammarIds={grammarIds} onClose={() => setPanel(false)} /></aside></>}
+      {panel && createPortal(<><div className="panel-scrim" onClick={() => setPanel(false)} /><aside className="side-panel" role="dialog" aria-label={t('Grammatik')}><LookupPanel grammarIds={grammarIds} onClose={() => setPanel(false)} /></aside></>, document.body)}
       <div className="card ex" key={ex.id}>
         {tipN > 0 && <div className="tipbox">{tips.slice(0, tipN).map((x, k) => <p key={k}>💡 {x.text}</p>)}</div>}
         <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} fifty={tips.slice(0, tipN).some((x) => x.fifty)} />
