@@ -39,7 +39,20 @@ import { useProgress } from './store';
 
 export default function App() {
   const { settings } = useProgress();
-  useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.style = settings.style; document.documentElement.dataset.look = settings.look ?? 'aurora'; }, [settings.theme, settings.style, settings.look]);
+  useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.style = settings.style; document.documentElement.dataset.look = settings.look ?? 'aurora';
+    // Statusleiste/Browser-Leiste passend zur Seitenfarbe (Hell/Dunkel, Aurora/Klassisch)
+    const paint = () => {
+      const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      if (!bg) return;
+      let m = document.querySelector('meta[name="theme-color"]');
+      if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'theme-color'); document.head.appendChild(m); }
+      m.setAttribute('content', bg);
+    };
+    paint();
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', paint);
+    return () => mq.removeEventListener('change', paint);
+  }, [settings.theme, settings.style, settings.look]);
   return (
     <HashRouter>
       <Routes>
