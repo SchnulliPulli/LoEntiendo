@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 interface Tok { k: number; t: string }
 interface Props { toks: Tok[]; picked: number[]; setPicked: (p: number[]) => void; disabled?: boolean; label?: string }
@@ -70,7 +71,7 @@ export function OrderBoard({ toks, picked, setPicked, disabled, label }: Props) 
     <>
       <div className="tray" ref={trayRef} aria-label={label}>{picked.map((k) => chip(k, 'tray'))}</div>
       <div className="tray bank">{toks.filter((x) => !picked.includes(x.k)).map((x) => chip(x.k, 'bank'))}</div>
-      {drag && <div className="chip big drag-ghost" style={{ left: drag.x, top: drag.y, width: drag.w, height: drag.h }}>{text(drag.k)}</div>}
+      {drag && createPortal(<div className="chip big drag-ghost" style={{ left: drag.x, top: drag.y, width: drag.w, height: drag.h }}>{text(drag.k)}</div>, document.body)}
     </>
   );
 }

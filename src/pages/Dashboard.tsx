@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { BuddyBubble, JokeBubble } from '../components/Buddy';
 import { buddyLine, greetLine } from '../lib/buddy';
@@ -138,7 +139,7 @@ function SortableQuick({ quick, order }: { quick: Q[]; order?: string[] }) {
           </Link>
         ))}
       </div>
-      {ghost && gh && <div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gh.icon}</span><span className="ht-body"><b>{gh.label}</b></span></div>}
+      {ghost && gh && createPortal(<div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gh.icon}</span><span className="ht-body"><b>{gh.label}</b></span></div>, document.body)}
     </>
   );
 }
