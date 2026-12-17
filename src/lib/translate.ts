@@ -5,18 +5,29 @@
 import type Anthropic from '@anthropic-ai/sdk';
 
 export type Lang = 'es' | 'de';
-export type AiModel = 'claude-opus-5-5' | 'claude-sonnet-5-5' | 'claude-haiku-5-5';
-export const AI_MODELS: { id: AiModel; label: string; note: string }[] = [
-  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', note: 'beste Qualität (Standard)' },
-  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5', note: 'schnell, günstiger' },
-  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', note: 'am günstigsten' },
+export type AiModel = 'claude-opus-5-5' | 'claude-sonnet-5-5' | 'claude-haiku-5-5' | 'gh:openai/gpt-4.1' | 'gh:openai/gpt-4.1-mini';
+export type AiProvider = 'anthropic' | 'github';
+export const AI_MODELS: { id: AiModel; label: string; note: string; provider: AiProvider }[] = [
+  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', note: 'beste Qualität (Standard)', provider: 'anthropic' },
+  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5', note: 'schnell, günstiger', provider: 'anthropic' },
+  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', note: 'am günstigsten', provider: 'anthropic' },
+  { id: 'gh:openai/gpt-4.1', label: 'GPT-4.1 (GitHub)', note: 'kostenlos mit Tageslimit', provider: 'github' },
+  { id: 'gh:openai/gpt-4.1-mini', label: 'GPT-4.1 mini (GitHub)', note: 'kostenlos, höheres Tageslimit', provider: 'github' },
 ];
+export const providerOf = (m: AiModel): AiProvider => (m.startsWith('gh:') ? 'github' : 'anthropic');
 
 const KEY = 'loentiendo:ai';
-export interface AiConfig { key: string; model: AiModel }
+/** key = Anthropic-Schlüssel, gh = GitHub-Token (nur Berechtigung „Models“) */
+export interface AiConfig { key: string; gh: string; model: AiModel }
 export function loadAi(): AiConfig {
-  try { const c = JSON.parse(localStorage.getItem(KEY) ?? '{}'); return { key: c.key ?? '', model: c.model ?? 'claude-opus-5-5' }; } catch { return { key: '', model: 'claude-opus-5-5' }; }
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+    const model: AiModel = AI_MODELS.some((m) => m.id === c.model) ? c.model : 'claude-opus-5-5';
+    return { key: c.key ?? '', gh: c.gh ?? '', model };
+  } catch { return { key: '', gh: '', model: 'claude-opus-5-5' }; }
 }
+/** Schlüssel des gewählten Anbieters (leer = nicht eingerichtet) */
+export const activeKey = (c: AiConfig) => (providerOf(c.model) === 'github' ? c.gh : c.key);
 export function saveAi(c: AiConfig) { localStorage.setItem(KEY, JSON.stringify(c)); }
 export function clearAi() { localStorage.removeItem(KEY); }
 
@@ -81,11 +92,9 @@ async function client(key: string): Promise<Anthropic> {
 
 export class AiError extends Error { constructor(public kind: 'auth' | 'rate' | 'refusal' | 'network' | 'other', msg: string) { super(msg); } }
 
-export async function aiTranslate(text: string, o: TrOptions, cfg: AiConfig): Promise<AiResult> {
-  const A = (await import('@anthropic-ai/sdk')).default;
-  const c = await client(cfg.key);
+function buildPrompt(text: string, o: TrOptions): string {
   const lang = (l: Lang) => (l === 'es' ? 'Spanisch' : 'Deutsch');
-  const prompt = [
+  return [
     `Übersetze von ${lang(o.from)} nach ${lang(o.to)}.`,
     `Zielvarietät des Spanischen: ${REGION[o.region]}.`,
     `Ton: ${TONE[o.tone]}.`,
@@ -96,6 +105,13 @@ export async function aiTranslate(text: string, o: TrOptions, cfg: AiConfig): Pr
     text,
     '</text>',
   ].filter((l) => l !== '').join('\n');
+}
+
+export async function aiTranslate(text: string, o: TrOptions, cfg: AiConfig): Promise<AiResult> {
+  if (providerOf(cfg.model) === 'github') return ghTranslate(text, o, cfg);
+  const A = (await import('@anthropic-ai/sdk')).default;
+  const c = await client(cfg.key);
+  const prompt = buildPrompt(text, o);
   try {
     const params = {
       model: cfg.model,
@@ -121,6 +137,46 @@ export async function aiTranslate(text: string, o: TrOptions, cfg: AiConfig): Pr
     if (e instanceof A.APIError) throw new AiError('other', `Fehler ${e.status ?? ''}: ${e.message}`);
     throw new AiError('other', e instanceof Error ? e.message : String(e));
   }
+}
+
+/* ---------- GitHub Models (OpenAI-kompatibel, mit GitHub-Token) ---------- */
+const GH_URL = 'https://models.github.ai/inference/chat/completions';
+async function ghCall(body: object, token: string): Promise<{ choices?: { message?: { content?: string; refusal?: string | null }; finish_reason?: string }[] }> {
+  let r: Response;
+  try {
+    // nur Authorization + Content-Type – so wenig Kopfzeilen wie möglich für die Browser-Freigabe (CORS)
+    r = await fetch(GH_URL, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch {
+    throw new AiError('network', 'Keine Verbindung zu GitHub Models. Entweder bist du offline, oder GitHub lässt Anfragen direkt aus dem Browser nicht zu.');
+  }
+  if (r.status === 401) throw new AiError('auth', 'Der GitHub-Token wurde abgelehnt.');
+  if (r.status === 403) throw new AiError('auth', 'Dem GitHub-Token fehlt die Berechtigung „Models“ (nur lesen).');
+  if (r.status === 429) throw new AiError('rate', 'Tageslimit von GitHub Models erreicht – morgen wieder oder kleineres Modell wählen.');
+  if (!r.ok) {
+    let m = ''; try { const j = await r.json(); m = j?.error?.message ?? j?.message ?? ''; } catch { /* egal */ }
+    throw new AiError('other', `Fehler ${r.status}${m ? `: ${m}` : ''}`);
+  }
+  return r.json();
+}
+
+async function ghTranslate(text: string, o: TrOptions, cfg: AiConfig): Promise<AiResult> {
+  const j = await ghCall({
+    model: cfg.model.slice(3),
+    temperature: 0.3,
+    max_tokens: 4000,
+    messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: buildPrompt(text, o) }],
+    response_format: { type: 'json_schema', json_schema: { name: 'uebersetzung', strict: true, schema: SCHEMA } },
+  }, cfg.gh);
+  const ch = j.choices?.[0];
+  if (ch?.message?.refusal) throw new AiError('refusal', 'Die KI hat diese Übersetzung abgelehnt.');
+  if (ch?.finish_reason === 'length') throw new AiError('other', 'Der Text ist zu lang – bitte kürzer übersetzen.');
+  if (!ch?.message?.content) throw new AiError('other', 'Keine Antwort erhalten.');
+  try { return JSON.parse(ch.message.content) as AiResult; } catch { throw new AiError('other', 'Antwort war kein gültiges Format.'); }
+}
+
+/** Kurzer Verbindungstest für den GitHub-Token */
+export async function ghTest(token: string, model: AiModel): Promise<void> {
+  await ghCall({ model: (providerOf(model) === 'github' ? model : 'gh:openai/gpt-4.1-mini').slice(3), max_tokens: 5, messages: [{ role: 'user', content: 'Di "hola".' }] }, token);
 }
 
 /** Grobe Spracherkennung Spanisch/Deutsch */
