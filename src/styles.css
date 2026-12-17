@@ -1406,3 +1406,11 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
   .shell.imm .accents button,.shell.imm .accents .chip{min-width:38px;min-height:38px;padding:.1rem .4rem}
   .shell.imm h2{font-size:1.2rem;margin:.2rem 0}
 }
+
+/* Handy, Vollbild: Abbrechen in der Kopfzeile; ohne Tastatur alles mittig */
+@media(max-width:760px){
+  .shell.imm .page-head{position:fixed;top:calc(.95rem + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;margin:0}
+  .shell.imm .page-head .chip{padding:.3rem .9rem;font-size:.85rem}
+  html:not(.kb) .shell.imm .content{width:100%;box-sizing:border-box;min-height:100dvh;display:flex;align-items:stretch;flex-direction:column;justify-content:center;padding-top:calc(3.4rem + env(safe-area-inset-top));padding-bottom:calc(3.4rem + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){.shell.imm .game-area{width:100%}}

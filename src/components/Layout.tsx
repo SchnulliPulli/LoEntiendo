@@ -35,6 +35,8 @@ export function Layout() {
       const vh = vv ? vv.height : window.innerHeight;
       if (r.bottom > vh - 70 || r.top < 60) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
+    const kbFlag = () => window.setTimeout(() => document.documentElement.classList.toggle('kb', isField(document.activeElement)), 30);
+    document.addEventListener('focusin', kbFlag); document.addEventListener('focusout', kbFlag);
     const later = () => { window.clearTimeout(t); t = window.setTimeout(reveal, 280); };
     // Antwort-Buttons nicht „hängen“ lassen (Fokus/Hover-Zustand nach dem Tippen)
     const unstick = (e: MouseEvent) => { const b = (e.target as HTMLElement | null)?.closest('.options button, .duo button, .syl-row button, .opt'); if (b) (b as HTMLElement).blur(); };
@@ -76,7 +78,8 @@ export function Layout() {
     document.addEventListener('focusin', later);
     window.visualViewport?.addEventListener('resize', later);
     return () => {
-      document.removeEventListener('click', unstick);
+      document.removeEventListener('focusin', kbFlag); document.removeEventListener('focusout', kbFlag);
+    document.removeEventListener('click', unstick);
     document.removeEventListener('pointerup', unfocus);
     document.removeEventListener('pointermove', tilt); document.removeEventListener('pointerdown', tilt);
     document.removeEventListener('pointerup', untilt); document.removeEventListener('pointercancel', untilt);
