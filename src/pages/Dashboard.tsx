@@ -46,7 +46,7 @@ export default function Dashboard() {
       : { to: '/mix', icon: '🎲', label: t('Zufallstraining'), sub: t('Endlos aus allen Pools') },
   ];
   return (
-    <>
+    <div className="dash">
       <div className="page-head">
         <h1 className="greet">{playful ? greeting() : t('Übersicht')}</h1>
         <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>
@@ -85,7 +85,7 @@ export default function Dashboard() {
         <Quests p={p} />
       </details>
       <StorageNote xp={p.xp} />
-    </>
+    </div>
   );
 }
 
@@ -126,7 +126,7 @@ function SortableQuick({ quick, order }: { quick: Q[]; order?: string[] }) {
   const up = () => { if (!g.current) return; g.current = null; setGhost(null); if (live) actions.setSettings({ quickOrder: live }); setLive(null); };
   const gh = ghost ? list.find((q) => q.to === ghost.to) : null;
   return (
-    <>
+    <div className="quick-wrap">
       <div className="quick-head"><button type="button" className={`chip${edit ? ' on' : ''}`} onClick={() => setEdit(!edit)}>{edit ? t('✓ Fertig') : t('↕ Anordnen')}</button>
         {edit && <button type="button" className="chip" onClick={() => actions.setSettings({ quickOrder: [] })}>{t('Zurücksetzen')}</button>}</div>
       <div className={`quick${edit ? ' editing' : ''}`} ref={grid}>
@@ -141,6 +141,6 @@ function SortableQuick({ quick, order }: { quick: Q[]; order?: string[] }) {
         ))}
       </div>
       {ghost && gh && createPortal(<div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gh.icon}</span><span className="ht-body"><b>{gh.label}</b></span></div>, document.body)}
-    </>
+    </div>
   );
 }

@@ -1478,3 +1478,29 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
 .fold[open]>summary::after{content:'▴'}
 .fold[open]{padding-bottom:.6rem}
 .statstrip{grid-template-columns:1.4fr 1fr 1fr}
+
+/* Startseite Handy hochkant: alles ohne Scrollen */
+.quick-wrap{display:flex;flex-direction:column}
+@media (max-width:760px) and (orientation:portrait){
+  .dash .page-head{margin-bottom:.15rem}
+  .dash .buddy-row{margin:0 0 .35rem}
+  .dash .buddy-row>.buddy3d,.dash .buddy-row>.buddy-fallback,.dash .buddy-row>.lola-here>.buddy3d,.dash .buddy-row>.lola-here>.buddy-fallback{width:60px!important;height:60px!important}
+  .dash .bubble{padding:.35rem .6rem;font-size:.85rem}
+  .dash .b-es{margin:0;font-size:.88rem;line-height:1.25}
+  .dash .b-actions{margin-top:.2rem}
+  .dash .b-actions .b-btn:nth-child(-n+2){display:none}
+  .dash .b-btn{min-height:26px;padding:.05rem .5rem}
+  .dash .hero.cta{padding:.6rem .8rem;margin:.35rem 0;gap:.6rem}
+  .dash .cta-ico{width:2.4rem;height:2.4rem;font-size:1.3rem}
+  .dash .cta-body small:last-child{display:none}
+  .dash .cta-body b{font-size:.98rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dash .cta-go{width:2.4rem;height:2.4rem}
+  .dash .statstrip{padding:.45rem .7rem;margin:.35rem 0}
+  .dash .dash-road{display:none}
+  .dash .quick-head{order:2;justify-content:center;margin:.1rem 0}
+  .dash .quick{order:1;gap:.4rem;margin:.35rem 0}
+  .dash .hub-tile{padding:.45rem .55rem;min-height:0}
+  .dash .hub-tile small{display:none}
+  .dash .fold{margin:.35rem 0}
+  .dash .fold>summary{padding:.4rem 0;font-size:.88rem}
+}
