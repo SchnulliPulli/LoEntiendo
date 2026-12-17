@@ -1,0 +1,193 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SpeakButton } from '../components/SpeakButton';
+import { analyze, type WordInfo } from '../lib/analyze';
+import { AI_MODELS, AiError, aiTranslate, clearAi, detectLang, deviceTranslate, deviceTranslatorAvailable, loadAi, saveAi, type AiConfig, type AiModel, type AiResult, type Lang, type Region, type Tone } from '../lib/translate';
+import { useLevel, useProgress, useT } from '../store';
+
+interface HistItem { at: number; text: string; from: Lang; out: string }
+const HIST = 'loentiendo:tr-history';
+const loadHist = (): HistItem[] => { try { return JSON.parse(localStorage.getItem(HIST) ?? '[]'); } catch { return []; } };
+
+/** Übersetzer: KI mit Erklärungen (eigener Schlüssel), Gerät-Übersetzung und Offline-Wortanalyse */
+export default function Translator() {
+  const p = useProgress();
+  const t = useT();
+  const level = useLevel();
+  const [text, setText] = useState('');
+  const [dir, setDir] = useState<'auto' | 'es-de' | 'de-es'>('auto');
+  const [tone, setTone] = useState<Tone>('neutral');
+  const [region, setRegion] = useState<Region>(p.settings.dialect);
+  const [ctx, setCtx] = useState('');
+  const [ai, setAi] = useState<AiConfig>(loadAi);
+  const [showKey, setShowKey] = useState(false);
+  const [keyDraft, setKeyDraft] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [res, setRes] = useState<AiResult | null>(null);
+  const [quick, setQuick] = useState<string | null>(null);
+  const [words, setWords] = useState<WordInfo[]>([]);
+  const [hist, setHist] = useState<HistItem[]>(loadHist);
+  const [copied, setCopied] = useState(false);
+  const ta = useRef<HTMLTextAreaElement>(null);
+
+  const from: Lang = dir === 'auto' ? detectLang(text) : dir === 'es-de' ? 'es' : 'de';
+  const to: Lang = from === 'es' ? 'de' : 'es';
+  const device = useMemo(deviceTranslatorAvailable, []);
+
+  useEffect(() => { setRes(null); setQuick(null); setErr(''); }, [text, dir]);
+
+  const remember = (out: string) => {
+    const next = [{ at: Date.now(), text: text.trim(), from, out }, ...hist.filter((h) => h.text !== text.trim())].slice(0, 30);
+    setHist(next); localStorage.setItem(HIST, JSON.stringify(next));
+  };
+
+  const go = async () => {
+    const s = text.trim();
+    if (!s) return;
+    setErr(''); setRes(null); setQuick(null);
+    setWords(analyze(s, from));
+    if (ai.key) {
+      setBusy(true);
+      try {
+        const r = await aiTranslate(s, { from, to, tone, region, level, context: ctx }, ai);
+        setRes(r); remember(r.translation);
+      } catch (e) {
+        setErr(e instanceof AiError ? t(e.message) : String(e));
+        if (e instanceof AiError && e.kind === 'auth') setShowKey(true);
+      } finally { setBusy(false); }
+    } else if (device) {
+      setBusy(true);
+      const out = await deviceTranslate(s, from, to);
+      setBusy(false);
+      if (out) { setQuick(out); remember(out); } else setErr(t('Die Übersetzung auf dem Gerät ist hier nicht verfügbar.'));
+    }
+  };
+
+  const copy = async (s: string) => { try { await navigator.clipboard.writeText(s); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* */ } };
+  const saveKey = () => { const c = { ...ai, key: keyDraft.trim() }; saveAi(c); setAi(c); setKeyDraft(''); setShowKey(false); };
+  const setModel = (m: AiModel) => { const c = { ...ai, model: m }; saveAi(c); setAi(c); };
+  const swap = () => { const out = res?.translation ?? quick; if (out) { setText(out); setDir(to === 'es' ? 'es-de' : 'de-es'); } else setDir(from === 'es' ? 'de-es' : 'es-de'); };
+  const main = res?.translation ?? quick;
+  const flag = (l: Lang) => (l === 'es' ? '🇪🇸 Español' : '🇩🇪 Deutsch');
+
+  return (
+    <>
+      <h1>🌐 {t('Übersetzer')}</h1>
+      <p className="muted">{t('Übersetzt sinngemäß statt Wort für Wort – mit Alternativen, Register, Regionalvarianten und Erklärungen, damit du dabei lernst.')}</p>
+
+      <div className="tr-dir">
+        <button className="chip" onClick={() => setDir(dir === 'auto' ? 'es-de' : dir === 'es-de' ? 'de-es' : 'auto')}>
+          {dir === 'auto' ? `🔎 ${t('Automatisch')}: ${flag(from)}` : flag(from)}
+        </button>
+        <button className="chip tr-swap" onClick={swap} aria-label={t('Richtung tauschen')}>⇄</button>
+        <span className="chip static">{flag(to)}</span>
+      </div>
+
+      <div className="card tr-box">
+        <textarea ref={ta} className="input" rows={4} value={text} placeholder={from === 'es' ? 'Escribe aquí…' : t('Text eingeben …')}
+          lang={from} spellCheck autoCapitalize="sentences"
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go(); }} />
+        {from === 'es' && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => setText(text + c)}>{c}</button>)}</div>}
+        <details className="tr-opts">
+          <summary>{t('Ton, Region & Situation')}</summary>
+          <div className="tabs">{([['neutral', t('Neutral')], ['formal', t('Formell (usted)')], ['casual', t('Locker (tú)')]] as [Tone, string][]).map(([k, l]) => <button key={k} className={tone === k ? 'on' : ''} onClick={() => setTone(k)}>{l}</button>)}</div>
+          <div className="tabs">{([['es-ES', '🇪🇸 España'], ['es-MX', '🇲🇽 Latinoamérica'], ['es-AR', '🇦🇷 Río de la Plata']] as [Region, string][]).map(([k, l]) => <button key={k} className={region === k ? 'on' : ''} onClick={() => setRegion(k)}>{l}</button>)}</div>
+          <input className="input" value={ctx} onChange={(e) => setCtx(e.target.value)} placeholder={t('Situation, z. B. „E-Mail an die Vermieterin“ oder „Chat mit Freunden“')} />
+        </details>
+        <div className="row">
+          <button className="btn primary" disabled={!text.trim() || busy || (!ai.key && !device)} onClick={go}>{busy ? t('Übersetze …') : t('Übersetzen')}</button>
+          {text && <button className="btn ghost" onClick={() => { setText(''); ta.current?.focus(); }}>{t('Leeren')}</button>}
+        </div>
+        <p className="muted small">{ai.key ? `🤖 ${AI_MODELS.find((m) => m.id === ai.model)?.label} · ` : device ? `📱 ${t('Übersetzung auf dem Gerät')} · ` : ''}{t('Wortanalyse offline')}</p>
+      </div>
+
+      {err && <p className="card" style={{ color: 'var(--bad)' }}>{err}</p>}
+
+      {main && (
+        <div className="card tr-out">
+          <p className="eyebrow">{flag(to)}</p>
+          <p className="tr-main" lang={to}>{main}</p>
+          <div className="row">
+            {to === 'es' && <SpeakButton text={main} />}
+            <button className="chip" onClick={() => copy(main)}>{copied ? `✓ ${t('Kopiert')}` : `📋 ${t('Kopieren')}`}</button>
+          </div>
+          {quick && !res && <p className="muted small">{t('Schnelle Übersetzung auf dem Gerät – ohne Erklärungen. Für Alternativen und Erklärungen KI-Übersetzung einrichten.')}</p>}
+        </div>
+      )}
+
+      {res && <AiDetails r={res} to={to} />}
+
+      {words.some((w) => w.vocab.length || w.verbs.length) && (
+        <div className="card">
+          <p className="eyebrow">{t('Wörter im Text')} <small className="muted">· {t('aus dem App-Wortschatz')}</small></p>
+          <ul className="tr-words">
+            {words.filter((w) => w.vocab.length || w.verbs.length).map((w) => (
+              <li key={w.word}>
+                <b lang={from}>{w.word}</b>
+                {w.vocab.slice(0, 2).map((v) => <span key={v.id}> {from === 'es' ? v.de : v.es} <small className="badge">{v.level}</small></span>)}
+                {w.verbs.slice(0, 2).map((h, i) => <small key={i} className="tr-verb">🔁 <Link to={`/verbentrainer`}>{h.inf}</Link>{h.de && !h.de.startsWith('(in:') ? ` (${h.de})` : ''} · {h.tense}{h.person ? ` · ${h.person}` : ''}{h.irregular ? ' · ⚠️ ' + t('unregelmäßig') : ''}</small>)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <details className="card" open={!ai.key || showKey}>
+        <summary><b>🤖 {t('KI-Übersetzung einrichten')}</b> {ai.key ? <small className="muted">· {t('aktiv')}</small> : null}</summary>
+        <p className="small">{t('Die beste Qualität liefert die KI-Übersetzung mit Claude (Anthropic). Dafür brauchst du einen eigenen API-Schlüssel von console.anthropic.com – die Kosten pro Übersetzung liegen je nach Modell bei Bruchteilen eines Cents (Haiku) bis wenigen Cent (Opus) und werden über dein Anthropic-Konto abgerechnet.')}</p>
+        <p className="small muted">{t('Dein Schlüssel bleibt nur in diesem Browser gespeichert – nicht im Backup und nicht im Sync. Übersetzte Texte gehen direkt an Anthropic, sonst an niemanden. Gib keine vertraulichen Daten ein.')} <Link to="/datenschutz">{t('Datenschutz')}</Link></p>
+        {ai.key && !showKey ? (
+          <div className="row"><span className="badge">🔑 …{ai.key.slice(-4)}</span><button className="chip" onClick={() => setShowKey(true)}>{t('Ändern')}</button><button className="chip" onClick={() => { clearAi(); setAi(loadAi()); }}>{t('Entfernen')}</button></div>
+        ) : (
+          <div className="row"><input className="input" type="password" autoComplete="off" value={keyDraft} onChange={(e) => setKeyDraft(e.target.value)} placeholder="sk-ant-…" /><button className="btn" disabled={!keyDraft.trim()} onClick={saveKey}>{t('Speichern')}</button></div>
+        )}
+        <div className="tabs">{AI_MODELS.map((m) => <button key={m.id} className={ai.model === m.id ? 'on' : ''} onClick={() => setModel(m.id)}>{m.label}<small> · {t(m.note)}</small></button>)}</div>
+        {!ai.key && !device && <p className="small muted">{t('Ohne Schlüssel und ohne Geräte-Übersetzung (z. B. in neueren Chrome-Versionen) zeigt der Übersetzer nur die Wortanalyse.')}</p>}
+      </details>
+
+      {hist.length > 0 && (
+        <details className="card">
+          <summary><b>🕘 {t('Verlauf')}</b> <small className="muted">({hist.length})</small></summary>
+          <ul className="tr-hist">{hist.map((h) => <li key={h.at}><button className="linklike" onClick={() => { setText(h.text); setDir(h.from === 'es' ? 'es-de' : 'de-es'); }}><span>{h.text}</span><small className="muted">→ {h.out}</small></button></li>)}</ul>
+          <button className="chip" onClick={() => { setHist([]); localStorage.removeItem(HIST); }}>{t('Verlauf löschen')}</button>
+        </details>
+      )}
+      {!text && !words.length && <p className="muted small">{t('Tipp: Strg/⌘ + Enter übersetzt sofort.')}</p>}
+    </>
+  );
+}
+
+function AiDetails({ r, to }: { r: AiResult; to: Lang }) {
+  const t = useT();
+  return (
+    <>
+      {r.correction.corrected && (
+        <div className="card tr-fix">
+          <p className="eyebrow">✍️ {t('Dein Spanisch – korrigiert')}</p>
+          <p className="tr-main" lang="es">{r.correction.corrected}</p>
+          <ul>{r.correction.explanations.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        </div>
+      )}
+      {(r.alternatives.length > 0 || r.variants.length > 0) && (
+        <div className="card">
+          {r.alternatives.length > 0 && <><p className="eyebrow">{t('Alternativen')}</p><ul className="tr-alt">{r.alternatives.map((a, i) => <li key={i}><b lang={to}>{a.text}</b>{to === 'es' && <SpeakButton text={a.text} />}<br /><small className="muted">{a.note}</small></li>)}</ul></>}
+          {r.variants.length > 0 && <><p className="eyebrow mt">{t('Register & Regionen')}</p><ul className="tr-alt">{r.variants.map((v, i) => <li key={i}><small className="badge">{v.label}</small> <span lang={to}>{v.text}</span></li>)}</ul></>}
+        </div>
+      )}
+      {(r.words.length > 0 || r.idioms.length > 0) && (
+        <div className="card">
+          {r.words.length > 0 && <><p className="eyebrow">{t('Wichtige Wörter')}</p><ul className="tr-words">{r.words.map((w, i) => <li key={i}><b>{w.source}</b> → {w.target}{w.note && <><br /><small className="muted">{w.note}</small></>}</li>)}</ul></>}
+          {r.idioms.length > 0 && <><p className="eyebrow mt">{t('Redewendungen')}</p><ul className="tr-words">{r.idioms.map((w, i) => <li key={i}><b>{w.expression}</b> – {w.meaning}</li>)}</ul></>}
+        </div>
+      )}
+      {(r.grammar.length > 0 || r.pitfalls.length > 0) && (
+        <div className="card">
+          {r.grammar.length > 0 && <><p className="eyebrow">📖 {t('Grammatik dahinter')}</p><ul className="tr-words">{r.grammar.map((g, i) => <li key={i}><b>{g.point}</b><br /><small>{g.explanation}</small></li>)}</ul><Link className="chip" to="/grammatik">{t('Zur Grammatik')} →</Link></>}
+          {r.pitfalls.length > 0 && <><p className="eyebrow mt">⚠️ {t('Typische Fehler')}</p><ul>{r.pitfalls.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+        </div>
+      )}
+    </>
+  );
+}

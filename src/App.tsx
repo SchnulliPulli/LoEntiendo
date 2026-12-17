@@ -23,6 +23,7 @@ const Sync = lazy(() => import('./pages/Sync'));
 const VerbTrainer = lazy(() => import('./pages/VerbTrainer'));
 const Mistakes = lazy(() => import('./pages/Mistakes'));
 const Mix = lazy(() => import('./pages/Mix'));
+const Translator = lazy(() => import('./pages/Translator'));
 const VerbMap = lazy(() => import('./pages/VerbMap'));
 const Vocab = lazy(() => import('./pages/Vocab'));
 const VocabTrainer = lazy(() => import('./pages/VocabTrainer'));
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="verbentrainer" element={<VerbTrainer />} />
           <Route path="fehler" element={<Mistakes />} />
           <Route path="mix" element={<Mix />} />
+          <Route path="uebersetzer" element={<Translator />} />
           <Route path="verben-karte" element={<VerbMap />} />
           <Route path="einstellungen" element={<Settings />} />
           <Route path="spiele" element={<GamesHub />} />

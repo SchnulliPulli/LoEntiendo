@@ -5,4 +5,4 @@ export const OPERATOR = {
   city: '',
   email: '',
 };
-export const PRIVACY_UPDATED = '15.12.2026';
+export const PRIVACY_UPDATED = '17.12.2026';

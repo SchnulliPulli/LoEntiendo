@@ -46,6 +46,8 @@ export default function Privacy() {
           <tr><td>Sync: lokaler Ordner</td><td>Sicherungsdatei schreiben</td><td>nur dein Gerät</td></tr>
           <tr><td>Sync: NAS / WebDAV</td><td>Sicherungsdatei übertragen</td><td>dein eigener Server</td></tr>
           <tr><td>Sync: Google Drive</td><td>Sicherungsdatei übertragen</td><td>dein Google-Konto</td></tr>
+          <tr><td>🌐 Übersetzer: KI (optional)</td><td>eingegebener Text → Übersetzung</td><td>Anthropic (USA), nur mit deinem eigenen API-Schlüssel</td></tr>
+          <tr><td>🌐 Übersetzer: Gerät / Wortanalyse</td><td>Übersetzung bzw. Wortsuche</td><td>nur dein Gerät</td></tr>
         </tbody></table></div>
       </div>
 
@@ -84,6 +86,14 @@ export default function Privacy() {
         <li><b>Lokaler Ordner:</b> Die App schreibt eine Sicherungsdatei in einen Ordner, den du auswählst. Es wird nichts übertragen.</li>
         <li><b>NAS / WebDAV:</b> Die Sicherungsdatei wird direkt an den von dir angegebenen Server (z. B. Nextcloud, Synology) gesendet. Verantwortlich für diesen Server bist du bzw. dein Anbieter.</li>
         <li><b>Google Drive:</b> Erst wenn du die Verbindung einrichtest, wird die Anmeldebibliothek von Google (accounts.google.com) geladen. Die App erhält nur Zugriff auf einen versteckten App-Ordner in deinem eigenen Drive (Berechtigung „drive.appdata“), nicht auf deine übrigen Dateien. Es gelten die Datenschutzbestimmungen von Google. Rechtsgrundlage: Art. 6 Abs. 1 lit. a/b DSGVO (deine Entscheidung, den Dienst zu nutzen).</li>
+      </ul>
+
+      <h2>6a. Übersetzer 🌐</h2>
+      <ul>
+        <li><b>Wortanalyse:</b> läuft komplett auf deinem Gerät mit dem Wortschatz der App.</li>
+        <li><b>Übersetzung auf dem Gerät:</b> Bietet dein Browser eine eingebaute Übersetzung an (z. B. neuere Chrome-Versionen), wird das Sprachmodell einmalig vom Browser-Anbieter heruntergeladen; die Übersetzung selbst läuft dann lokal.</li>
+        <li><b>KI-Übersetzung (optional):</b> Nur wenn du einen eigenen API-Schlüssel von Anthropic hinterlegst, wird der eingegebene Text – zusammen mit Ton, Region, deinem Niveau und der optionalen Situationsangabe – direkt von deinem Browser an die Anthropic PBC (USA) gesendet und dort übersetzt. Es gelten die Bedingungen deines Anthropic-Kontos. Der Schlüssel wird nur in diesem Browser gespeichert, nicht im Backup und nicht im Sync; du kannst ihn jederzeit entfernen. Gib keine vertraulichen oder personenbezogenen Daten Dritter ein. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (deine Entscheidung, die Funktion zu nutzen); Übermittlung in die USA auf Grundlage deiner Einwilligung bzw. des Vertrags mit Anthropic.</li>
+        <li><b>Verlauf:</b> Die letzten 30 Übersetzungen speichert die App nur auf deinem Gerät; du kannst sie im Übersetzer löschen.</li>
       </ul>
 
       <h2>7. Deine Rechte</h2>
