@@ -15,7 +15,13 @@ export const AI_MODELS: { id: AiModel; label: string; note: string }[] = [
 const KEY = 'loentiendo:ai';
 export interface AiConfig { key: string; model: AiModel }
 export function loadAi(): AiConfig {
-  try { const c = JSON.parse(localStorage.getItem(KEY) ?? '{}'); return { key: c.key ?? '', model: c.model ?? 'claude-opus-5-5' }; } catch { return { key: '', model: 'claude-opus-5-5' }; }
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+    const model = AI_MODELS.some((m) => m.id === c.model) ? c.model : 'claude-opus-5-5';
+    // Reste der entfernten GitHub-Anbindung (Token) aus dem Browser löschen
+    if ('gh' in c) { delete c.gh; c.model = model; if (c.key) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); }
+    return { key: c.key ?? '', model };
+  } catch { return { key: '', model: 'claude-opus-5-5' }; }
 }
 export function saveAi(c: AiConfig) { localStorage.setItem(KEY, JSON.stringify(c)); }
 export function clearAi() { localStorage.removeItem(KEY); }
