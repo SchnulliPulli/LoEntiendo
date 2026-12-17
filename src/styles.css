@@ -878,3 +878,38 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 .set-sec:not([open])>summary::after{transform:rotate(-90deg)}
 .set-sec:not([open])>summary{border-bottom:1px solid var(--line)}
 @media(min-width:761px){.set-sec>summary{pointer-events:none}.set-sec>summary::after{display:none}}
+
+/* Eingabefeld mit Bestätigen-Knopf direkt daneben (Handytastatur bleibt offen) */
+.inrow{display:flex;gap:.5rem;align-items:stretch;margin:.4rem 0}
+.inrow>.input{flex:1;min-width:0;margin:0}
+.ok-btn{flex:none;min-width:54px;border:0;border-radius:14px;background:var(--brand);color:#fff;font:800 1.5rem/1 var(--display,inherit);cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--brand) 60%,#000);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ok-btn:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.ok-btn:disabled{opacity:.4;box-shadow:none;cursor:default}
+.ok-btn.sm{min-width:40px;height:40px;font-size:1.2rem;border-radius:12px;vertical-align:middle;margin-left:.2rem}
+.inrow>.ok-btn{min-height:48px}
+[aria-readonly=true]{caret-color:transparent}
+
+/* ---------- Handy: Auswahl-Menüs & Einstellungsleisten kompakter ---------- */
+@media(max-width:760px){
+  .content .tabs{gap:.3rem;margin:.25rem 0 .4rem}
+  .content .tabs button,.content .tabs.small button,.content .tense-pick .tabs button{min-height:34px;padding:.2rem .75rem;font-size:.84rem;font-weight:650}
+  .content .tabs .lvl,.content .tabs .pct{font-size:.62rem}
+  .content .chip{min-height:34px;font-size:.84rem;padding:.15rem .7rem}
+  .content .chip.big{min-height:44px;font-size:1rem}
+  .content .accents .chip,.content .char-bar .chip{min-height:38px}
+  /* Zwischenüberschriften über Auswahlreihen → kleine Beschriftung */
+  .content h3{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:.65rem 0 .1rem}
+  .content .prompt{text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem;margin:.2rem 0 .5rem}
+  .content select{min-height:38px;padding:.2rem .6rem;font-size:15px}
+  .content .card{padding:.7rem .85rem}
+  .content .stats-mini,.content .vstats{padding:.5rem .6rem}
+  .content h2{margin:1em 0 .4em;font-size:1.1rem}
+  .content h1{font-size:1.45rem;margin:.3rem 0 .4rem}
+  .content .btn{min-height:42px;padding:.5rem 1rem}
+  .content .hub-grid,.content .quick{gap:.4rem}
+  .content label>select,.content label>.input{margin-top:.2rem}
+}
+@media(max-width:760px){
+  .content .vstats{padding:.45rem .6rem}.vstats .grid{gap:.2rem}.vstats b{font-size:1.1rem}.vstats small{font-size:.7rem}.vstats .meter{height:5px;margin:.3rem 0 0}
+}
+@media(max-width:760px){.content>p.muted,.content>p.lead{font-size:.88rem;line-height:1.4;margin:.15rem 0 .5rem}}

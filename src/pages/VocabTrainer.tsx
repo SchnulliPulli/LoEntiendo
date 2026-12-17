@@ -86,7 +86,7 @@ export default function VocabTrainer() {
         <option value="all">{tr('Alle Themen (')}{base.length})</option>
         {topics.map((t) => <option key={t} value={t}>{t}</option>)}
       </select>
-      <div className="card">
+      <div className="card vstats">
         <div className="grid" style={{ gridTemplateColumns: 'repeat(4,1fr)', textAlign: 'center' }}>
           <div><b>{stats.nw}</b><br /><small className="muted">{tr('neu')}</small></div>
           <div><b>{stats.learning}</b><br /><small className="muted">{tr('in Arbeit')}</small></div>
@@ -182,11 +182,14 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: boolean; lis
       {listen
         ? <><p className="muted">{tr('Höre zu und schreibe das Wort')}</p><button className="btn" onClick={() => speak(target, p.settings)}>{tr('🔊 Anhören')}</button></>
         : <><p className="muted">{toEs ? 'Auf Spanisch:' : 'Auf Deutsch:'}</p><p className="big">{toEs ? it.v.de : it.v.es}</p>{!toEs && <SpeakButton text={it.v.es} />}</>}
-      <input ref={inp} autoFocus className="input" value={val} readOnly={!!res} autoCapitalize="off" autoCorrect="off" spellCheck={false}
-        onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') (res ? proceed() : val.trim() && check()); }} />
+      <div className="inrow">
+        <input ref={inp} autoFocus className="input" value={val} aria-readonly={!!res} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+          onChange={(e) => { if (!res) setVal(e.target.value); }} onKeyDown={(e) => { if (e.key === 'Enter') (res ? proceed() : val.trim() && check()); }} />
+        {!res ? <button type="button" className="ok-btn" aria-label={tr('Prüfen')} disabled={!val.trim()} {...keepFocus(check)}>✓</button>
+          : <button type="button" className="ok-btn" aria-label={tr('Weiter')} {...keepFocus(proceed)}>→</button>}
+      </div>
       {res && <p style={{ color: res === 'correct' ? 'var(--ok)' : res === 'almost' ? 'var(--gold)' : 'var(--bad)' }}>{res === 'correct' ? tr('✓ Richtig') : res === 'almost' ? tr('Fast richtig (Akzent/Tippfehler): ') : tr('✗ Richtig wäre: ')}{res !== 'correct' && <b>{answers.join(' / ')}</b>}</p>}
-      <div className="row">{!res ? <button className="btn primary" disabled={!val.trim()} {...keepFocus(check)}>{tr('Prüfen')}</button> : <button className="btn primary" {...keepFocus(proceed)}>{tr('Weiter')}</button>}
-        {!res && <button className="btn ghost" onClick={() => setRes('wrong')}>{tr('Weiß ich nicht')}</button>}</div>
+      {!res && <div className="row"><button className="btn ghost" onClick={() => setRes('wrong')}>{tr('Weiß ich nicht')}</button></div>}
       {toEs && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>}
     </div>
   );

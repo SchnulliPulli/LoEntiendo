@@ -77,7 +77,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   useLayoutEffect(() => {
     if (!refocus.current) return;
     refocus.current = false;
-    document.querySelector<HTMLElement>('.player .card.ex input:not([readonly]), .player .card.ex textarea:not([readonly])')?.focus({ preventScroll: true });
+    document.querySelector<HTMLElement>('.player .card.ex input:not([aria-readonly=true]), .player .card.ex textarea:not([aria-readonly=true])')?.focus({ preventScroll: true });
   }, [i]);
   // Enter im (schreibgeschützten) Feld nach dem Prüfen = Weiter
   useLayoutEffect(() => {
@@ -193,16 +193,16 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
       <p className="gap-text">
         {parts.map((p, k) => (
           <span key={k}>{p}{k < parts.length - 1 && (
-            <input className="gap-input" value={vals[k] ?? ''} readOnly={locked} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+            <><input className="gap-input" value={vals[k] ?? ''} aria-readonly={locked} autoCapitalize="off" autoCorrect="off" spellCheck={false}
               aria-label={`${t('Lücke')} ${k + 1}`}
-              onChange={(e) => setVals(vals.map((v, j) => (j === k ? e.target.value : v)))}
+              onChange={(e) => { if (!locked) setVals(vals.map((v, j) => (j === k ? e.target.value : v))); }}
               onKeyDown={(e) => { if (e.key === 'Enter' && !locked) { e.preventDefault(); e.stopPropagation(); check(); } }} />
+            {k === parts.length - 2 && !locked && <button type="button" className="ok-btn sm" aria-label={t('Prüfen')} {...keepFocus(check)}>✓</button>}</>
           )}</span>
         ))}
       </p>
       {ex.hint && <p className="muted">{t('Tipp')}: {tp(ex.hint)}</p>}
       <AccentBar />
-      {!locked && <button className="btn primary" {...keepFocus(check)}>{t('Prüfen')}</button>}
     </>
   );
 }
@@ -217,10 +217,12 @@ function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'tr
       <h3 className="prompt">{ex.direction === 'de-es' ? t('Übersetze ins Spanische') : t('Übersetze ins Deutsche')}</h3>
       <p className="source">{ex.prompt}</p>
       {ex.direction === 'es-de' && <SrcSpeak text={ex.prompt} />}
-      <textarea className="input" rows={2} value={v} readOnly={locked} spellCheck={false} onChange={(e) => setV(e.target.value)}
-        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !locked) { e.preventDefault(); e.stopPropagation(); check(); } }} />
+      <div className="inrow">
+        <textarea className="input" rows={2} value={v} aria-readonly={locked} spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !locked) { e.preventDefault(); e.stopPropagation(); check(); } }} />
+        {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(check)}>✓</button>}
+      </div>
       {ex.direction === 'de-es' && <AccentBar />}
-      {!locked && <button className="btn primary" disabled={!v.trim()} {...keepFocus(check)}>{t('Prüfen')}</button>}
     </>
   );
 }
@@ -320,9 +322,11 @@ function Listen({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'liste
       ) : <p className="muted">{t('Audio wird von diesem Browser nicht unterstützt.')} Text: <i>{ex.speak}</i></p>}
       {ex.mode === 'dictation' ? (
         <>
-          <textarea className="input" rows={2} value={v} readOnly={locked} spellCheck={false} onChange={(e) => setV(e.target.value)} />
+          <div className="inrow">
+            <textarea className="input" rows={2} value={v} aria-readonly={locked} spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }} />
+            {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(() => onSubmit(checkText(v, ex.answers ?? [ex.speak], strict), (ex.answers ?? [ex.speak])[0], slipsFor(v, ex.answers ?? [ex.speak])))}>✓</button>}
+          </div>
           <AccentBar />
-          {!locked && <button className="btn primary" disabled={!v.trim()} {...keepFocus(() => onSubmit(checkText(v, ex.answers ?? [ex.speak], strict), (ex.answers ?? [ex.speak])[0], slipsFor(v, ex.answers ?? [ex.speak])))}>{t('Prüfen')}</button>}
         </>
       ) : (
         <>

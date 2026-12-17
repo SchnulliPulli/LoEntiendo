@@ -130,3 +130,9 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 
 - Gucklola von oben: Die Seitenklasse heißt `above` (nicht `top`) – `top` ist die Kopfzeile der App und gab Lola deren dunklen, unscharfen Hintergrund. Auf dem WebGL-Canvas keine CSS-`filter` verwenden (schwarzer Hintergrund auf manchen Handys).
 - Größere Tippflächen (Pills, Checkboxen, `summary`), Wortlisten gehören zu „Lernen“, Roadmap-Beschriftung hat Abstand zum aktuellen Knoten.
+
+## Texteingabe am Handy
+
+- Eingabefelder werden nach dem Prüfen **nicht** mehr auf `readonly` gesetzt (das schließt die Handytastatur). Stattdessen `aria-readonly` plus ignorierendes `onChange`.
+- Bestätigen-Knopf (✓, danach →) steht direkt neben dem Feld (`.inrow` / `.ok-btn`) und nimmt dem Feld per `keepFocus` den Fokus nicht.
+- Auf dem Handy sind Auswahlreihen (Tabs, Chips, Zwischenüberschriften) kompakter (`@media(max-width:760px)` am Ende von `styles.css`).
