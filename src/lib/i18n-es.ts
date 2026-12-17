@@ -899,7 +899,7 @@ export const ES: Record<string, string> = {
   "Verbindung testen": "Probar la conexión",
   "kostenlos mit Tageslimit": "gratis con límite diario",
   "kostenlos, höheres Tageslimit": "gratis, límite diario más alto",
-  "Keine Verbindung zu GitHub Models. Entweder bist du offline, oder GitHub lässt Anfragen direkt aus dem Browser nicht zu.": "No hay conexión con GitHub Models. O no tienes conexión, o GitHub no admite peticiones directas desde el navegador.",
+  "Der Browser hat die Anfrage an GitHub Models blockiert (vermutlich erlaubt GitHub keine Aufrufe direkt von Webseiten) oder du bist offline.": "El navegador ha bloqueado la petición a GitHub Models (probablemente GitHub no admite llamadas directas desde páginas web) o no tienes conexión.",
   "Der GitHub-Token wurde abgelehnt.": "GitHub ha rechazado el token.",
   "Dem GitHub-Token fehlt die Berechtigung „Models“ (nur lesen).": "Al token de GitHub le falta el permiso «Models» (solo lectura).",
   "Tageslimit von GitHub Models erreicht – morgen wieder oder kleineres Modell wählen.": "Has alcanzado el límite diario de GitHub Models: vuelve mañana o elige un modelo más pequeño.",
