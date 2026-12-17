@@ -45,6 +45,8 @@ export default function VerbTrainer() {
   return (
     <>
       <div className="page-head"><h1>{tr('Verbentrainer')}</h1><Link className="chip" to="/verben-karte">🌳 {tr('Mindmap')}</Link></div>
+      <details className="vt-setup">
+        <summary>⚙ <b>{tr('Einstellungen')}</b> <span className="muted">· {irrOnly ? '🔥 ' : ''}{mode === 'blitz' ? '⚡' : mode === 'table' ? '📋' : '🔎'} · {tenses.length} {tr('Zeiten')}</span></summary>
       <button type="button" className={`irr-toggle ${irrOnly ? 'on' : ''}`} onClick={() => setGroups(irrOnly ? ['regular', 'stem', 'irregular', 'reflexive'] : ['stem', 'irregular'])}>
         🔥 <span><b>{tr('Fokus: unregelmäßige Verben')}</b><small>{irrOnly ? tr('An – nur Stammwechsler und unregelmäßige Verben') : tr('Aus – alle Verbgruppen')}</small></span><i>{irrOnly ? 'ON' : 'OFF'}</i>
       </button>
@@ -76,6 +78,7 @@ export default function VerbTrainer() {
           <div className="tabs">{(Object.keys(GROUP_LABEL) as VerbGroup[]).map((g) => <button key={g} className={groups.includes(g) ? 'on' : ''} onClick={() => toggleG(g)}>{GROUP_LABEL[g]}</button>)}</div>
         </details>
       )}
+      </details>
       {mode !== 'lookup' && weak.length > 0 && <p className="muted small">{tr('Schwächen:')} {weak.map((w) => `${w.v.inf} (${w.t.short})`).join(' · ')}</p>}
       {mode === 'lookup' ? <Conjugator />
         : pool.length === 0 ? <p>{tr('Wähle mindestens eine Verbgruppe.')}</p>

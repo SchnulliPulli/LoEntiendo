@@ -901,4 +901,5 @@ export const ES: Record<string, string> = {
   'Alle Beispiele zu': 'Cerrar todos los ejemplos',
   'Alle Beispiele auf': 'Abrir todos los ejemplos',
   'Beispiel': 'Ejemplo',
+  'Zeiten': 'tiempos',
 };

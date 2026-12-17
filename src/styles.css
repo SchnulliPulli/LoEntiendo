@@ -1064,3 +1064,13 @@ summary{min-height:44px;display:flex;align-items:center;gap:.4rem}
 .cor-t{margin:0;color:var(--muted);font-size:.8rem;font-weight:700}.cor-m{margin:0;font-size:1.15rem;line-height:1.35}
 .cor-box .btn{width:100%;margin-top:.3rem}
 .vm-ex-in b{font-size:.88rem}.vm-ex-in .icon-btn{width:28px;height:28px;min-height:28px;font-size:.8rem;vertical-align:middle}
+
+/* Verbentrainer: Einstellungen eingeklappt, Frage steht oben */
+.vt-setup{margin:.2rem 0 .5rem}
+.vt-setup>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;min-height:40px;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;width:max-content;max-width:100%}
+.vt-setup>summary::-webkit-details-marker{display:none}
+.vt-setup[open]>summary{margin-bottom:.5rem}
+.tense-pick>summary{display:block;line-height:1.35}
+.tense-pick>summary .chip{display:inline-block;margin-left:.3rem}
+.shell.imm .vt-setup{margin-top:0}
+.shell.imm .vt-setup~p.muted.small{display:none}
