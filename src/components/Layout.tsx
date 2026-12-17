@@ -36,10 +36,27 @@ export function Layout() {
       if (r.bottom > vh - 70 || r.top < 60) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
     const later = () => { window.clearTimeout(t); t = window.setTimeout(reveal, 280); };
+    // Antwort-Buttons nicht „hängen“ lassen (Fokus/Hover-Zustand nach dem Tippen)
+    const unstick = (e: MouseEvent) => { const b = (e.target as HTMLElement | null)?.closest('.options button, .duo button, .syl-row button, .opt'); if (b) (b as HTMLElement).blur(); };
+    // Keine Autofill-Leiste (Passwörter/Zahlung/Adresse) über der Tastatur
+    const noFill = (e: Event) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && (el as HTMLInputElement).type !== 'password' && !el.dataset.nofill) {
+        el.dataset.nofill = '1';
+        el.setAttribute('autocomplete', 'off');
+        el.setAttribute('data-lpignore', 'true'); el.setAttribute('data-1p-ignore', 'true'); el.setAttribute('data-form-type', 'other');
+      }
+    };
+    document.addEventListener('pointerdown', noFill, true);
+    document.addEventListener('focusin', noFill, true);
+    document.addEventListener('click', unstick);
     document.addEventListener('focusin', later);
     window.visualViewport?.addEventListener('resize', later);
     return () => {
-      document.removeEventListener('focusin', later);
+      document.removeEventListener('click', unstick);
+    document.removeEventListener('pointerdown', noFill, true);
+    document.removeEventListener('focusin', noFill, true);
+    document.removeEventListener('focusin', later);
       window.visualViewport?.removeEventListener('resize', later);
       window.clearTimeout(t);
     };

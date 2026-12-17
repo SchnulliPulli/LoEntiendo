@@ -895,4 +895,10 @@ export const ES: Record<string, string> = {
   "Vollbild beenden": "Salir de pantalla completa",
   "Vollbild bei Spielen & Training (Handy)": "Pantalla completa en juegos y entrenamiento (móvil)",
   'Seitlich wischen, um alle Spalten zu sehen': 'Desliza hacia los lados para ver todas las columnas',
+  'Richtig wäre:': 'Lo correcto sería:',
+  'Zeit pausiert': 'Tiempo en pausa',
+  'Beispiel aufklappen': 'desplegar ejemplo',
+  'Alle Beispiele zu': 'Cerrar todos los ejemplos',
+  'Alle Beispiele auf': 'Abrir todos los ejemplos',
+  'Beispiel': 'Ejemplo',
 };

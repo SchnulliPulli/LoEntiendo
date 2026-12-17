@@ -6,7 +6,7 @@ import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS } from '../types';
-import { Hud, useCountdown, useFlash, useStopwatch, type GameProps } from './kit';
+import { Hud, useCorrection, useCountdown, useFlash, useStopwatch, type GameProps } from './kit';
 import { grammarChoices, numEs, numMax, sentences, words, type W } from './pool';
 import { locale, tr } from '../lib/i18n';
 
@@ -58,19 +58,20 @@ export function Blitz({ level, onEnd }: GameProps) {
   const missed = useRef<string[]>([]);
   const { flash, show } = useFlash();
   const s = useRef(score); s.current = score;
-  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   const w = pool[i % pool.length];
   const toDe = i % 2 === 0;
   const opts = useMemo(() => shuffle([w, ...shuffle(pool.filter((x) => x.id !== w.id && x.de !== w.de)).slice(0, 3)]), [w, pool]);
   const answer = (o: W) => {
-    if (left === 0) return;
+    if (left === 0 || cor.paused) return;
     if (o.id === w.id) { const st = streak + 1; setStreak(st); setScore(score + (st >= 5 ? 2 : 1)); show('ok'); }
-    else { setStreak(0); add(-3); show('bad'); missed.current.push(`${w.es} = ${w.de}`); }
+    else { setStreak(0); add(-3); show('bad'); missed.current.push(`${w.es} = ${w.de}`); cor.show(<><b>{w.es}</b> = {w.de}</>); }
     setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
-      <Hud time={left} score={score} extra={streak >= 5 ? <span className="hud-pill hot">🔥 x2</span> : null} />
+      {cor.node}<Hud time={left} score={score} extra={streak >= 5 ? <span className="hud-pill hot">🔥 x2</span> : null} />
       <div className="card big-q"><small>{toDe ? tr('Was bedeutet …') : tr('Auf Spanisch:')}</small><b>{toDe ? w.es : w.de}</b></div>
       <div className="options two">{opts.map((o) => <button key={o.id} className="opt" onClick={() => answer(o)}>{toDe ? o.de : o.es}</button>)}</div>
       <p className="muted small">{tr('Falsch kostet 3 Sekunden · ab 5 in Folge doppelte Punkte')}</p>
@@ -160,18 +161,19 @@ export function Genero({ level, onEnd }: GameProps) {
   const [last, setLast] = useState<{ w: W; ok: boolean } | null>(null);
   const missed = useRef<string[]>([]);
   const s = useRef(score); s.current = score;
-  const { left } = useCountdown(45, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left } = useCountdown(45, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   const { flash, show } = useFlash();
   const w = pool[i % pool.length];
   const pick = (a: 'el' | 'la') => {
-    if (left === 0) return;
+    if (left === 0 || cor.paused) return;
     const ok = a === w.art;
-    if (ok) setScore(score + 1); else missed.current.push(`${w.art} ${w.es}`);
+    if (ok) setScore(score + 1); else { missed.current.push(`${w.art} ${w.es}`); cor.show(<><b>{w.art} {w.es}</b> ({w.de})</>); }
     show(ok ? 'ok' : 'bad'); setLast({ w, ok }); setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
-      <Hud time={left} score={score} />
+      {cor.node}<Hud time={left} score={score} />
       <div className="card big-q"><small>{w.de}</small><b>… {w.es}</b></div>
       <div className="row duo"><button className="btn big el" onClick={() => pick('el')}>el</button><button className="btn big la" onClick={() => pick('la')}>la</button></div>
       {last && <p className={`center ${last.ok ? 'ok-text' : 'bad-text'}`}>{last.ok ? '✓' : '✗'} {last.w.art} {last.w.es}</p>}
@@ -197,17 +199,18 @@ export function Conjugar({ level, onEnd }: GameProps) {
   const [fb, setFb] = useState<string>('');
   const missed = useRef<string[]>([]);
   const s = useRef(score); s.current = score;
-  const { left } = useCountdown(75, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left } = useCountdown(75, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   const submit = () => {
-    if (!val.trim() || left === 0) return;
+    if (!val.trim() || left === 0 || cor.paused) return;
     const r = checkText(val, [q.ans], strictAccentsFor(getState()));
     if (r !== 'wrong') { setScore(score + (r === 'correct' ? 2 : 1)); setFb(r === 'correct' ? '✓' : `≈ ${q.ans}`); }
-    else { setFb(`✗ ${q.ans}`); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); }
+    else { setFb(`✗ ${q.ans}`); cor.show(<b>{q.ans}</b>); missed.current.push(`${q.v.inf}, ${q.tense}, ${PERSONS[q.p]}: ${q.ans}`); }
     setVal(''); setQ(make());
   };
   return (
     <>
-      <Hud time={left} score={score} />
+      {cor.node}<Hud time={left} score={score} />
       <div className="card big-q"><small>{q.tense}</small><b>{PERSONS[q.p].split('/')[0]} · {q.v.inf}</b><small>{q.v.de}</small></div>
       <form className="row" onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <input className="input" autoFocus value={val} onChange={(e) => setVal(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Form eingeben …" />
@@ -232,20 +235,21 @@ export function Correcto({ level, onEnd }: GameProps) {
   const [last, setLast] = useState<{ ok: boolean; sol: string; topic: string } | null>(null);
   const missed = useRef<string[]>([]);
   const s = useRef(score); s.current = score;
-  const { left } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   const { flash, show } = useFlash();
   const q = pool[i % pool.length];
   const [a, mark, b] = q.text.split(/[<>]/);
   const say = (yes: boolean) => {
-    if (left === 0) return;
+    if (left === 0 || cor.paused) return;
     const ok = yes === q.right;
     setScore(Math.max(0, score + (ok ? 1 : -1))); show(ok ? 'ok' : 'bad');
-    if (!ok) missed.current.push(q.sol);
+    if (!ok) { missed.current.push(q.sol); cor.show(<><b>{q.sol}</b> <span className="muted">({q.topic})</span></>); }
     setLast({ ok, sol: q.sol, topic: q.topic }); setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
-      <Hud time={left} score={score} />
+      {cor.node}<Hud time={left} score={score} />
       <div className="card big-q sentence"><small>{tr('Ist der Satz grammatisch richtig?')}</small><span>{a}<mark>{mark}</mark>{b}</span></div>
       <div className="row duo"><button className="btn big yes" onClick={() => say(true)}>{tr('✓ Richtig')}</button><button className="btn big no" onClick={() => say(false)}>{tr('✗ Falsch')}</button></div>
       {last && !last.ok && <p className="bad-text small">{tr('Richtig wäre: ')}<b>{last.sol}</b> <span className="muted">({last.topic})</span></p>}

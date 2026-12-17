@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Level } from '../types';
 import { fx } from '../lib/fx';
+import { tr } from '../lib/i18n';
 
 export interface GameProps { level: Level; onEnd: (score: number, summary?: ReactNode) => void }
 
 /** Countdown in Sekunden; ruft onDone einmal bei 0. `add` erlaubt Bonus-/Strafzeit. */
-export function useCountdown(seconds: number, onDone: () => void) {
+export function useCountdown(seconds: number, onDone: () => void, paused = false) {
   const [left, setLeft] = useState(seconds);
   const done = useRef(onDone); done.current = onDone;
+  const pz = useRef(paused); pz.current = paused;
   useEffect(() => {
-    const t = setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000);
+    const t = setInterval(() => { if (!pz.current) setLeft((l) => Math.max(0, l - 1)); }, 1000);
     return () => clearInterval(t);
   }, []);
   useEffect(() => { if (left === 0) done.current(); }, [left]);
@@ -53,3 +55,20 @@ export function useFlash() {
 }
 
 export const pickN = <T,>(arr: T[], n: number) => arr.slice(0, n);
+
+/** Korrektur-Popup bei falscher Antwort: Zeit pausiert, bis bestätigt wird */
+export function useCorrection() {
+  const [msg, setMsg] = useState<ReactNode>(null);
+  const node = msg ? (
+    <div className="cor-scrim" role="alertdialog" aria-live="assertive">
+      <div className="cor-box">
+        <span className="cor-ico" aria-hidden>✗</span>
+        <p className="cor-t">{tr('Richtig wäre:')}</p>
+        <p className="cor-m">{msg}</p>
+        <button type="button" className="btn primary" autoFocus onClick={() => setMsg(null)}>{tr('Weiter')}</button>
+        <small className="muted">{tr('Zeit pausiert')}</small>
+      </div>
+    </div>
+  ) : null;
+  return { paused: msg !== null, show: (m: ReactNode) => setMsg(m), node };
+}

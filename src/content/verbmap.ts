@@ -248,13 +248,13 @@ export const TENSE_INFO: Record<string, TenseInfo> = {
 };
 
 /** Zusätzliche Äste ohne eigene Konjugation: Periphrasen als „Zeit-Ersatz“ */
-export const PERIPHRASES: { es: string; de: string; level: string; grammar: string }[] = [
-  { es: 'ir a + Inf.', de: 'werden (Plan)', level: 'A1', grammar: 'a2-futuro-perifrastico' },
-  { es: 'estar + Gerundio', de: 'gerade tun', level: 'A2', grammar: 'a2-gerundio' },
-  { es: 'acabar de + Inf.', de: 'gerade getan haben', level: 'B1', grammar: 'b1-perifrasis' },
-  { es: 'volver a + Inf.', de: 'wieder tun', level: 'B1', grammar: 'b1-perifrasis' },
-  { es: 'soler + Inf.', de: 'gewöhnlich tun', level: 'B1', grammar: 'b1-perifrasis' },
-  { es: 'llevar + Zeit + Ger.', de: 'seit … tun', level: 'B1', grammar: 'b1-perifrasis' },
-  { es: 'dejar de + Inf.', de: 'aufhören', level: 'B1', grammar: 'b1-perifrasis' },
-  { es: 'echarse a + Inf.', de: 'plötzlich anfangen', level: 'C1', grammar: 'c1-perifrasis-avanzadas' },
+export const PERIPHRASES: { es: string; de: string; level: string; grammar: string; ex: [string, string] }[] = [
+  { es: 'ir a + Inf.', de: 'werden (Plan)', level: 'A1', grammar: 'a2-futuro-perifrastico', ex: ['Mañana voy a visitar a mi abuela.', 'Morgen besuche ich meine Oma.'] },
+  { es: 'estar + Gerundio', de: 'gerade tun', level: 'A2', grammar: 'a2-gerundio', ex: ['Estoy estudiando para el examen.', 'Ich lerne gerade für die Prüfung.'] },
+  { es: 'acabar de + Inf.', de: 'gerade getan haben', level: 'B1', grammar: 'b1-perifrasis', ex: ['Acabo de llegar a casa.', 'Ich bin gerade nach Hause gekommen.'] },
+  { es: 'volver a + Inf.', de: 'wieder tun', level: 'B1', grammar: 'b1-perifrasis', ex: ['Ayer volví a llamarla.', 'Gestern habe ich sie wieder angerufen.'] },
+  { es: 'soler + Inf.', de: 'gewöhnlich tun', level: 'B1', grammar: 'b1-perifrasis', ex: ['Suelo desayunar a las ocho.', 'Ich frühstücke gewöhnlich um acht.'] },
+  { es: 'llevar + Zeit + Ger.', de: 'seit … tun', level: 'B1', grammar: 'b1-perifrasis', ex: ['Llevo tres años aprendiendo español.', 'Ich lerne seit drei Jahren Spanisch.'] },
+  { es: 'dejar de + Inf.', de: 'aufhören', level: 'B1', grammar: 'b1-perifrasis', ex: ['Dejé de fumar el año pasado.', 'Ich habe letztes Jahr aufgehört zu rauchen.'] },
+  { es: 'echarse a + Inf.', de: 'plötzlich anfangen', level: 'C1', grammar: 'c1-perifrasis-avanzadas', ex: ['Al oír la noticia, se echó a llorar.', 'Als sie die Nachricht hörte, brach sie in Tränen aus.'] },
 ];

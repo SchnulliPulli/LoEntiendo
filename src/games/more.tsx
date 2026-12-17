@@ -7,7 +7,7 @@ import { norm, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictAccentsFor, useProgress } from '../store';
 import { LEVELS, type Level } from '../types';
-import { Hud, useCountdown, useFlash, type GameProps } from './kit';
+import { Hud, useCorrection, useCountdown, useFlash, type GameProps } from './kit';
 import { sentences, words } from './pool';
 import { tr } from '../lib/i18n';
 
@@ -36,19 +36,20 @@ export function Tilde({ level, onEnd }: GameProps) {
   const missed = useRef<string[]>([]);
   const { flash, show } = useFlash();
   const s = useRef(score); s.current = score;
-  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   const it = pool[i % pool.length];
   const syl = syllables(it.word);
   const right = syl.findIndex((x) => hasTilde(x)); // -1 = keine Tilde
   const answer = (k: number) => {
-    if (left === 0) return;
+    if (left === 0 || cor.paused) return;
     if (k === right) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.word}</span>); }
-    else { add(-3); show('bad'); missed.current.push(it.word); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
+    else { add(-3); show('bad'); missed.current.push(it.word); cor.show(<><b>{it.word}</b> – {tildeReason(it.word)}</>); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
     setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
-      <Hud time={left} score={score} />
+      {cor.node}<Hud time={left} score={score} />
       <div className="card big-q"><small>{tr('Wo gehört die Tilde hin?')}</small>
         <div className="syl-row">{syl.map((x, k) => <button key={k} className="syl" onClick={() => answer(k)}>{plain(x)}</button>)}</div>
         <small className="muted">{it.hint}</small></div>
@@ -69,17 +70,18 @@ function QuickChoice({ items, onEnd, seconds = 60, label }: { items: CItem[]; on
   const missed = useRef<string[]>([]);
   const { flash, show } = useFlash();
   const s = useRef(score); s.current = score;
-  const { left, add } = useCountdown(seconds, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left, add } = useCountdown(seconds, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   const it = pool[i % pool.length];
   const pick = (ok: boolean) => {
-    if (left === 0) return;
+    if (left === 0 || cor.paused) return;
     if (ok) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.why}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
+    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); cor.show(<><b>{it.opts[it.a]}</b>: {it.why}</>); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
     setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
-      <Hud time={left} score={score} />
+      {cor.node}<Hud time={left} score={score} />
       <div className="card big-q"><small>{label}</small><b>{it.q}</b>{it.sub && <small className="muted">{it.sub}</small>}</div>
       <div className={`options ${it.o.length === 2 ? 'two' : ''}`}>{it.o.map((o) => <button key={o.t} className="opt" onClick={() => pick(o.ok)}>{o.t}</button>)}</div>
       {last && <p className="small center">{last}</p>}
@@ -168,17 +170,18 @@ export function Detective({ level, onEnd }: GameProps) {
   const missed = useRef<string[]>([]);
   const { flash, show } = useFlash();
   const s = useRef(score); s.current = score;
-  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />));
+  const cor = useCorrection();
+  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
   if (!q) return <p>{tr('Keine Formen gefunden.')}</p>;
   const pick = (id: string) => {
-    if (left === 0) return;
+    if (left === 0 || cor.paused) return;
     if (id === q.t.id) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {q.f} = {q.t.label}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${q.f}: ${q.t.label}`); setLast(<span className="bad-text">✗ {q.f} ist {q.t.label} von {q.v.inf}</span>); }
+    else { add(-3); show('bad'); missed.current.push(`${q.f}: ${q.t.label}`); cor.show(<>{q.f} = <b>{q.t.label}</b> ({q.v.inf})</>); setLast(<span className="bad-text">✗ {q.f} ist {q.t.label} von {q.v.inf}</span>); }
     setQ(make());
   };
   return (
     <div className={`flashwrap ${flash}`}>
-      <Hud time={left} score={score} />
+      {cor.node}<Hud time={left} score={score} />
       <div className="card big-q"><small>{tr('Welche Zeit / welcher Modus?')}</small><b>{q.f}</b><small className="muted">{q.v.inf} · {q.v.de}</small></div>
       <div className="options">{q.opts.map((o) => <button key={o.id} className="opt" onClick={() => pick(o.id)}>{o.label.replace(/ \(.*\)$/, '')}</button>)}</div>
       {last && <p className="small center">{last}</p>}

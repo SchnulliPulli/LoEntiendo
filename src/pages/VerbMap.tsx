@@ -46,7 +46,7 @@ export default function VerbMap() {
         <span className="vm-legend">{(Object.keys(COLORS) as Branch[]).map((b) => <span key={b}><i style={{ background: COLORS[b] }} />{b}</span>)}</span>
       </div>
       <Board onOpen={setOpen} dim={dim} />
-      <p className="muted small vm-hint">↔ {t('Seitlich wischen, um alle Spalten zu sehen')}</p>
+      <p className="muted small vm-hint">↔ {t('Seitlich wischen, um alle Spalten zu sehen')} · ▾ {t('Beispiel aufklappen')}</p>
       <div className="card vm-key">
         <b>🧭 {t('So hängt alles zusammen')}</b>
         <ul>
@@ -72,43 +72,63 @@ const ROW_ICO = ['⏺', '⏪', '🧩', '⏩'];
 const ROW_OF: Record<string, number> = { pres: 0, indef: 1, impf: 1, perf: 2, plus: 2, ant: 2, futperf: 2, condperf: 2, fut: 3, cond: 3,
   spres: 0, simpf: 1, sperf: 2, splus: 2, sfut: 3, impa: 0, impn: 0, ger: 0, part: 0 };
 
-/** Systematische 2D-Mindmap: Spalten = Modi, Zeilen = Zeitstufen; seitlich scrollbar */
+/** Systematische Mindmap: eine Spalte je Modus, darin Zeitstufen; jeder Punkt klappt ein Beispiel auf; seitlich scrollbar */
 function Board({ onOpen, dim }: { onOpen: (id: string) => void; dim: (l: Level) => boolean }) {
   const t = useT();
   const br = useMemo(branchesOf, []);
-  const peri = br.find((x) => x.b === 'Perífrasis')!;
-  const cols = br.filter((x) => x.b !== 'Perífrasis');
+  const [ex, setEx] = useState<Set<string>>(new Set());
+  const flip = (id: string) => setEx((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const allOpen = ex.size > 0;
+  const allIds = useMemo(() => br.flatMap((x) => x.leaves.map((l) => l.id)), [br]);
   return (
-    <div className="vm-scroll card" tabIndex={0} aria-label="Mindmap">
-      <div className="vm-board" style={{ ['--nc' as string]: br.length }}>
-        <div className="vm-corner"><span className="vm-root">El verbo</span></div>
-        {br.map(({ b }) => (
-          <div key={b} className="vm-colh" style={{ ['--bc' as string]: COLORS[b] }}><b>{b === 'Formas no personales' ? 'No personales' : b}</b><small>{t(BRANCH_DE[b])}</small></div>
-        ))}
-        {ROWS.map((r, ri) => (
-          <div key={r} className="vm-rowh" style={{ gridRow: ri + 2 }}><span>{ROW_ICO[ri]}</span><b>{t(r)}</b></div>
-        ))}
-        {cols.map(({ b, leaves }, ci) => ROWS.map((_, ri) => {
-          const here = leaves.filter((l) => (ROW_OF[l.id] ?? 0) === ri);
-          return (
-            <div key={b + ri} className="vm-cell" style={{ gridRow: ri + 2, gridColumn: ci + 2, ['--bc' as string]: COLORS[b] }}>
-              {here.map((l) => (
-                <button key={l.id} type="button" className={`vm-pill ${dim(l.level) ? 'dim' : ''}`} onClick={() => onOpen(l.id)}>
-                  <span>{l.text}{l.irr > 1 && ' 🔥'}</span><small>{t(TENSE_INFO[l.id]?.de ?? '')}</small><em>{l.level}</em>
-                </button>
-              ))}
-            </div>
-          );
-        }))}
-        <div className="vm-cell vm-peri" style={{ gridRow: '2 / 6', gridColumn: br.length + 1, ['--bc' as string]: COLORS['Perífrasis'] }}>
-          {peri.leaves.map((l, k) => (
-            <Link key={l.id} to={`/grammatik/${PERIPHRASES[k].grammar}`} className={`vm-pill ${dim(l.level) ? 'dim' : ''}`}>
-              <span>{l.text}</span><small>{t(PERIPHRASES[k].de)}</small><em>{l.level}</em>
-            </Link>
+    <>
+      <div className="row vm-exall"><button type="button" className="chip" onClick={() => setEx(allOpen ? new Set() : new Set(allIds))}>{allOpen ? '▴ ' + t('Alle Beispiele zu') : '▾ ' + t('Alle Beispiele auf')}</button></div>
+      <div className="vm-scroll" tabIndex={0} aria-label="Mindmap">
+        <div className="vm-board">
+          {br.map(({ b, leaves }) => (
+            <section key={b} className="vm-col" style={{ ['--bc' as string]: COLORS[b] }}>
+              <header className="vm-colh"><b>{b === 'Formas no personales' ? 'No personales' : b}</b><small>{t(BRANCH_DE[b])}</small></header>
+              {b === 'Perífrasis' ? (
+                <div className="vm-cell">{leaves.map((l, k) => {
+                  const P = PERIPHRASES[k], o = ex.has(l.id);
+                  return (
+                    <div key={l.id} className={`vm-item ${o ? 'open' : ''} ${dim(l.level) ? 'dim' : ''}`}>
+                      <div className="vm-ih">
+                        <Link to={`/grammatik/${P.grammar}`} className="vm-name"><span>{l.text}</span><small>{t(P.de)}</small></Link>
+                        <em>{l.level}</em>
+                        <button type="button" className="vm-tg" aria-expanded={o} aria-label={t('Beispiel')} onClick={() => flip(l.id)}>{o ? '▴' : '▾'}</button>
+                      </div>
+                      {o && <p className="vm-ex-in"><b>{P.ex[0]}</b> <SpeakButton text={P.ex[0]} /><br /><small className="muted">{P.ex[1]}</small></p>}
+                    </div>
+                  );
+                })}</div>
+              ) : ROWS.map((r, ri) => {
+                const here = leaves.filter((l) => (ROW_OF[l.id] ?? 0) === ri);
+                if (!here.length) return null;
+                return (
+                  <div key={r} className="vm-cell">
+                    <p className="vm-grp">{ROW_ICO[ri]} {t(r)}</p>
+                    {here.map((l) => {
+                      const o = ex.has(l.id), info = TENSE_INFO[l.id];
+                      return (
+                        <div key={l.id} className={`vm-item ${o ? 'open' : ''} ${dim(l.level) ? 'dim' : ''}`}>
+                          <div className="vm-ih">
+                            <button type="button" className="vm-name" onClick={() => onOpen(l.id)}><span>{l.text}{l.irr > 1 && ' 🔥'}</span><small>{t(info?.de ?? '')}</small></button>
+                            <em>{l.level}</em>
+                            <button type="button" className="vm-tg" aria-expanded={o} aria-label={t('Beispiel')} onClick={() => flip(l.id)}>{o ? '▴' : '▾'}</button>
+                          </div>
+                          {o && info && <p className="vm-ex-in"><b>{info.ex[0]}</b> <SpeakButton text={info.ex[0]} /><br /><small className="muted">{info.ex[1]}</small><br /><small className="vm-form">{info.form}</small></p>}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </section>
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
