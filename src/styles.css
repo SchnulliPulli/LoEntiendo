@@ -1590,3 +1590,47 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
 @media (max-width:760px) and (orientation:portrait){
   .content:has(>.dash),.content:has(.dash){padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
 }
+
+/* ===== Kompaktere Listen auf dem Handy (alle Seiten) ===== */
+@media (max-width:760px){
+  .list{gap:.25rem}
+  .list>.card,.list>a.card,.list>li{margin:0;padding:.5rem .65rem}
+  .grid{gap:.35rem}
+  .grid .card{padding:.5rem .65rem}
+  .card{margin:.35rem 0}
+  .card h2,.card h3{margin:.1rem 0 .25rem}
+  .card p{margin:.2rem 0}
+  .lead{margin:.2rem 0 .4rem}
+  .page-head{margin-bottom:.3rem}
+  h2{margin:.7rem 0 .3rem}
+  .weg{gap:.3rem;margin:.3rem 0}
+  .weg-step{padding:.45rem .6rem;gap:.5rem;grid-template-columns:1.4rem 1.8rem 1fr auto}
+  .weg-n{width:1.3rem;height:1.3rem;font-size:.72rem}
+  .weg-ico{font-size:1.25rem}
+  .weg-body b{font-size:.9rem;line-height:1.2}
+  .weg-body small{font-size:.74rem;line-height:1.25}
+  .ua-head{padding:.45rem .7rem;gap:.6rem}
+  .ua-row{padding:.35rem .4rem;gap:.55rem}
+  .ua-body{padding:.2rem .4rem .35rem}
+  .ms-row{padding:.2rem 0}
+  .ms-list{gap:.2rem}
+  .tile{padding:.55rem .7rem}
+  .fold{margin:.3rem 0}
+  .fold>summary{padding:.4rem 0}
+  .row{gap:.4rem}
+  .mist-row,.cando-row,.conj-row,.vm-item,.gpath-item{padding-block:.3rem}
+}
+@media (max-width:760px){
+  .weg>.card,.list>.card,.ms-list>*{margin:0}
+  .gpath-unit{margin:.5rem 0 0}
+  .gpath-item{padding:.3rem .6rem .3rem .4rem}
+  .gpath-dot{width:1.4rem;height:1.4rem}
+  .gpath-body b{font-size:.9rem;line-height:1.2}
+}
+@media (max-width:760px){
+  .row-item{gap:.55rem}
+  .list>.row-item.card,.list>a.row-item.card{padding:.4rem .6rem;border-radius:12px}
+  .row-item b{font-size:.93rem;line-height:1.25}
+  .row-item .muted{font-size:.8rem;line-height:1.25}
+  .row-item .badge{font-size:.65rem;padding:.05rem .4rem}
+}
