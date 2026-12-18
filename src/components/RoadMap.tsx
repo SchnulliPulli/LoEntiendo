@@ -72,11 +72,29 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
     return { items, height: y - 40, curIdx, bands };
   }, [p, w, cur.level, cur.unit]);
 
+  // Nur sichtbare Elemente rendern (Virtualisierung): schnelleres Laden und flüssigeres Scrollen
+  const [range, setRange] = useState<[number, number]>([-1e9, 1e9]);
+  useEffect(() => {
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const el = box.current; if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const lo = window.scrollY - top - 500, hi = window.scrollY - top + window.innerHeight + 500;
+      setRange((r) => (Math.abs(r[0] - lo) < 160 && Math.abs(r[1] - hi) < 160 ? r : [lo, hi]));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    upd();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  const curY = items[curIdx]?.y ?? 0;
   useEffect(() => {
     const go = () => {
-      const el = here.current; if (!el) return;
-      const r = el.getBoundingClientRect();
-      window.scrollTo({ left: 0, top: Math.max(0, window.scrollY + r.top - window.innerHeight / 2 + r.height / 2), behavior: 'instant' as ScrollBehavior });
+      const el = box.current; if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ left: 0, top: Math.max(0, top + curY - window.innerHeight / 2), behavior: 'instant' as ScrollBehavior });
     };
     go();
     const ids = [60, 250, 700].map((ms) => window.setTimeout(go, ms));
@@ -93,7 +111,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
 
   return (
     <div className="roadmap" ref={box} style={{ height }}>
-      {bands.map((b) => (
+      {bands.filter((b) => b.bottom > range[0] && b.top < range[1]).map((b) => (
         <div key={`b${b.level}`} className={`rm-band ${LEVELS.indexOf(b.level) > curRank ? 'ahead' : ''}`} style={{ top: b.top, height: b.bottom - b.top, ['--rc' as string]: REGIONS[b.level].color }} aria-hidden>
           {DECOR[b.level].flatMap((d, k) => [0, 1].map((j) => (
             <span key={`${k}${j}`} className="rm-float" style={{ top: `${((k * 2 + j) * 13 + 9) % 92}%`, left: j ? `${86 - (k % 3) * 4}%` : `${3 + (k % 3) * 4}%`, animationDelay: `${(k * 0.7 + j * 1.3) % 4}s`, fontSize: `${1.3 + ((k + j) % 3) * 0.35}rem` }}>{d}</span>
@@ -113,6 +131,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
         <path d={done} className="road-glow" />
       </svg>
       {items.map((it, i) => {
+        if (i !== curIdx && (it.y < range[0] || it.y > range[1])) return null;
         if (it.kind === 'sign') {
           const r = REGIONS[it.level];
           const lp = Math.round(levelPct(p, it.level) * 100);

@@ -1552,3 +1552,16 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
 .rm-fix{position:absolute;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#ffe1e1);border:3px solid var(--bad,#d33);font-size:1.25rem;text-decoration:none;box-shadow:0 3px 8px #0004;z-index:3;animation:rmBob 2.4s ease-in-out infinite}
 .rm-fixlabel{border-left-color:var(--bad,#d33)!important}.rm-fixlabel.l{border-right-color:var(--bad,#d33)!important}
 .fix-row{border-color:var(--bad,#d33)}
+
+/* Lernplan: ruhig & flüssig – kaum Bewegung, keine teuren Effekte */
+.rm-node,.rm-goal.done,.rm-review,.rm-here,.rm-fix,.rm-float,.road-glow{animation:none!important}
+.road-glow{display:none}
+.rm-float{filter:none}
+.road-done{filter:none}
+.rm-label{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
+.rm-band{contain:paint}
+.rm-sign{animation:rmWiggle 6s ease-in-out infinite!important}
+@keyframes rmWiggle{0%,100%{transform:translateX(-50%) rotate(-.8deg)}50%{transform:translateX(-50%) rotate(.8deg)}}
+.rm-sign-ico{animation:none}
+.roadmap{contain:layout style}
+.rm-node,.rm-fix,.rm-review,.rm-goal{touch-action:manipulation}
