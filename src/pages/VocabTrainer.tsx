@@ -1,4 +1,5 @@
 import { fx } from '../lib/fx';
+import { useSearchParams } from 'react-router-dom';
 import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState } from 'react';
@@ -25,12 +26,13 @@ interface Item { v: VocabItem; mode: Exclude<Mode, 'mixed'>; dir: 'es-de' | 'de-
 export default function VocabTrainer() {
   const p = useProgress();
   const mine = useLevel();
-  const [lvl, setLvl] = useState<Level | 'all'>(mine);
+  const [sp] = useSearchParams();
+  const [lvl, setLvl] = useState<Level | 'all'>(sp.get('scope') === 'weak' ? 'all' : mine);
   const [unit, setUnit] = useState<number | 'all'>('all');
   const [topic, setTopic] = useState('all');
   const [mode, setMode] = useState<Mode>('mixed');
   const [dir, setDir] = useState<Dir>('both');
-  const [scope, setScope] = useState<Scope>('smart');
+  const [scope, setScope] = useState<Scope>(sp.get('scope') === 'weak' ? 'weak' : 'smart');
   const [size, setSize] = useState(15);
   const [run, setRun] = useState<Item[] | null>(null);
   const [summary, setSummary] = useState<{ ok: number; total: number; xp: number } | null>(null);

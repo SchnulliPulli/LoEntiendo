@@ -1017,4 +1017,10 @@ export const ES: Record<string, string> = {
   "Komplette Erklärung öffnen": "Abrir la explicación completa",
   "Zu Mein Weg": "A Mi ruta",
   "Neue Sicherheit: {a} %": "Nueva seguridad: {a} %",
+  "Gleich nochmal – diesmal sitzt es!": "Otra vez: ¡esta vez sí!",
+  "Aufwärmen": "Calentamiento",
+  "6 Fragen quer durch alles": "6 preguntas de todo",
+  "6 Fragen quer durch alles Gelernte, mit Fokus auf Schwaches – aktiviert das Gedächtnis für den Tag.": "6 preguntas de todo lo aprendido, con foco en lo débil: activa la memoria para el día.",
+  "Problemwörter": "Palabras difíciles",
+  "{n} Wörter wollen nicht hängen bleiben – kurz mit Beispiel und Abstand üben.": "{n} palabras no se quedan: practícalas brevemente con ejemplos y espaciado.",
 };

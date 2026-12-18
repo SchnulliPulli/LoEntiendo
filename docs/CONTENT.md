@@ -155,3 +155,34 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - Standard-Optik `look: 'aurora'` (Glas, Farbverläufe, schwebende Tab-Leiste am Handy); `classic` = altes Layout. Alles steht im Block „Aurora“ am Ende von `src/styles.css` und hängt an `[data-look=aurora]`.
 - Maskottchen: Lola (3D) oder 2D-Figuren Ajo, Pipo, Mochi, Bambú (`src/components/Buddy2D.tsx`, selbst gezeichnete SVGs, alle Stimmungen). Auswahl in den Einstellungen (`buddyKind`).
 - „Neue Version geladen“-Hinweis: `src/main.tsx` (Service-Worker `controllerchange`, wartet bis kein Fokus-Modus aktiv ist).
+
+## Aufgabenpool (`src/content/pool/`)
+
+- Jede Lektion und jedes Grammatikthema hat neben den Basis-Übungen einen **Zusatzpool**: `pool/<a1…c2>.ts` (`POOL_X: Record<string, Exercise[]>`, Schlüssel = Lektions- bzw. Grammatik-ID). Für die Erweiterungseinheiten (s. u.) gibt es `pool/ext-<a1…c2>.ts` (`POOL_EXT_X`, Schlüssel = Lektions-ID). `pool/index.ts` führt alles zu `POOL_BY_LEVEL`/`POOL`/`poolOf` zusammen.
+- Pro Thema 12 Zusatzaufgaben mit IDs `p-<themaid>-01 … -12` (Mischung ca. 4–5 choice, 3–4 gap, 2 translate, 1 order, 1 match; keine listen/speak). `npm run validate:content` prüft doppelte IDs, Antwortbereiche und ob jeder Schlüssel eine existierende Lektion/ein Grammatikthema ist.
+- **Ziehen** (`src/lib/pool.ts`): `fullPool(id, basis)` = Basis + Pool; `drawSet(pool, n, extra, mastery?)` zieht 10 Aufgaben pro Durchgang – „frisch zuerst“, nie dreimal derselbe Typ hintereinander, und (mit Kompetenzwert) nach Zielzone: unsichere Themen bekommen zuerst leichtere Typen (choice/match), sichere zuerst Lücken/Übersetzungen. `lessonVocab` ergänzt Wortschatzaufgaben zum Lektionsthema.
+- Alle Lösungsvarianten stehen im `answers`-Array (Synonyme, Spanien/Lateinamerika, mit/ohne Pronomen). `(optional)` kennzeichnet weglassbare Teile, ` | ` trennt **ganze** Antworten (nie Satzteile). Lösungen mit Akzenten/Großschreibung/¿¡ korrekt schreiben – die Prüfung wird nach Niveau strenger (A1–A2 locker, Akzente ab B1, Groß-/Kleinschreibung ab B2, Satzzeichen ab C1; `src/lib/normalize.ts`).
+- `order`-Aufgaben akzeptieren nur die hinterlegte Wortfolge – Sätze mit eindeutiger Stellung wählen.
+
+## Erweiterungseinheiten (`src/content/ext/`)
+
+- Zusätzliche Einheiten für den Lernpfad: `ext/<a1…c2>.ts` exportiert `UNITS_X: CourseUnit[]` und `LESSONS_X: Lesson[]`. `course.ts` führt sie mit `BASE_COURSE` zu `COURSE` zusammen, `lessons/index.ts` mit den Basis-Lektionen zu `LESSONS`.
+- Stand: A1 +4 (Einheiten 9–12), A2 +4 (9–12), B1 +4 (10–13), B2 +3 (7–9), C1 +3 (6–8), C2 +2 (5–6). Jede Einheit = 2 Lektionen mit je 16 Übungen; IDs `<lvl>-u<n>-<slug>` / `<lvl>-u<n>b-<slug>`, Übungs-IDs `l-<lvl>u<n>-<k>` / `l-<lvl>u<n>b-<k>`.
+- Vokabelthemen (`topics`) und Grammatik-IDs (`grammarIds`) müssen bereits existieren. Einheitentitel gehören in `src/lib/i18n-es.ts` (Test `i18n.test.ts` schlägt sonst an; fehlende Schlüssel: `npx tsx scripts/i18n-keys.ts missing`).
+
+## Kompetenzmodell (`src/lib/mastery.ts`)
+
+- Nach jeder Antwort in ExercisePlayer (Lektion, Grammatik, Wiederholung, Förderrunde; nicht im Vortest/Einstufungstest) schreibt `actions.recordAnswer(exId, res)` dem Thema Punkte gut. Aufgabe → Thema über `topicOfExercise` (Index aus Lektionen, Grammatik und Pool; Schlüssel `lesson:<id>` / `grammar:<id>`). Zustand: `progress.mastery[key] = { m, n, s, at }`.
+- **Sicherheit `m`** (0–1): gleitender Mittelwert (richtig 1, fast 0,6, falsch 0; anfangs schnelle Anpassung, später ≥ 0,12). **Stabilität `s`** (Tage): wächst bei richtig nach ≥ 4 h Abstand (×1,5–2,3), kaum bei Dauerfeuer, halbiert sich bei Fehlern. **Gedächtnis** `R = 0,9^(Tage/s)`, **Stärke** `m·R`. Ein Thema „verblasst“ ab 3 Antworten und `R < 0,85`.
+- Genutzt in: Aufgabenauswahl (`drawSet`, Zielzone), Wiederholungsmodus (Gewichtung schwächerer Themen, „Nur Schwächeres“), `nextUp` (Weiter lernen), Fortschritt-Seite (Panel „Wie sicher bist du?“, `components/MasteryPanel.tsx`), Mein Weg. Sync: `mastery` wird per `at` pro Schlüssel zusammengeführt (`sync/format.ts`). Tests: `mastery.test.ts`.
+
+## Lerntechniken im Kurs
+
+- **Vortest (Abrufen vor Erklären)**: `components/PreTest.tsx`. Neue Grammatikthemen/Lektionen (nicht abgeschlossen, kein Kompetenzwert) starten mit 4 Fragen; falsche Versuche zählen nicht (`track={false}`). ≥ 75 % → „Als gelernt übernehmen“ (`actions.testOut`: Thema abgeschlossen, Kompetenz ≥ 0,8). Abschaltbar in den Einstellungen (`settings.pretest`).
+- **Mein Weg (`/mein-weg`, `src/lib/weg.ts`)**: `dailyPlan(p)` baut bis zu 6 Schritte: Aufwärmen → Fördern (n ≥ 5, m < 0,5) → Auffrischen (verblassend) → Fällige Karten → Problemwörter (≥ 3 Karten mit ≥ 3 Patzern) → Fehlertraining → nächstes neues Thema (mit Vortest) → am seltensten geübte Fertigkeit. „Weiter lernen“ auf der Startseite nimmt Fördern/Auffrischen zuerst.
+- **Förder-Lektionen (`/foerdern?key=…`)**: Regel/Merksatz/typische Fehler kurz erneut, dann 12 Aufgaben (leichtere Typen zuerst). Im Fahrplan als 🩹-Station (Karte, Listenansicht, Einheiten-Sheet) via `fixStations(p)` (höchstens eine je Einheit, insgesamt vier).
+- **Aufwärmen (`/aufwaermen`)**: täglich 6 Abruffragen aus allem Gelernten, gewichtet nach Schwäche (`settings.warmupDay`).
+- **Successive Relearning** (ExercisePlayer): falsch beantwortete Aufgaben kommen im selben Durchgang nach ~3 anderen einmal wieder („Gleich nochmal“, zählt nicht in die Wertung, wirkt aber auf Kompetenz und Fehlerheilung).
+- **Wiederholungsmodus (`/wiederholen`)**: alle gelernten Themen wählbar, Stationen ♻️ im Fahrplan, Aufwärmaufgaben am Anfang von Lektionen/Grammatik (`review.ts`: `learnedTopics`, `reviewSet`, `warmups`).
+- **Bewertung nach Niveau**: s. Pool; Einstellung „Immer streng“ möglich. Mehrere richtige Antworten bei Freitext (`expandAnswers`).
+- **Startseite**: Widgets frei anordnen/entfernen/hinzufügen (`settings.dashLayout`), Standard passt auf ein Handy-Hochkant-Display ohne Scrollen.

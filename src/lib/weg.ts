@@ -6,9 +6,10 @@ import { LEVELS, type Level, type ProgressState, type Skill } from '../types';
 import { levelOf } from '../store';
 import { strengths, topicTitle } from './mastery';
 import { isDue } from './srs';
+import { todayKey } from './xp';
 import { tr } from './i18n';
 
-export interface Step { id: string; kind: 'fix' | 'refresh' | 'vocab' | 'errors' | 'new' | 'skill'; to: string; icon: string; title: string; why: string; min: number }
+export interface Step { id: string; kind: 'warmup' | 'fix' | 'refresh' | 'leech' | 'vocab' | 'errors' | 'new' | 'skill'; to: string; icon: string; title: string; why: string; min: number }
 
 const SKILL_TO: Partial<Record<Skill, { to: string; icon: string; name: string }>> = {
   listening: { to: '/hoeren', icon: '🎧', name: 'Hören' }, reading: { to: '/lesen', icon: '📰', name: 'Lesen' },
@@ -40,6 +41,8 @@ export function fixStations(p: ProgressState, now = Date.now()): FixStation[] {
 export function dailyPlan(p: ProgressState, now = Date.now()): Step[] {
   const out: Step[] = [];
   const st = strengths(p, now);
+  // 0) Tages-Aufwärmen: erst abrufen, was schon da ist (Retrieval Practice)
+  if (p.settings.warmupDay !== todayKey() && (Object.keys(p.lessons).length + Object.keys(p.grammar).length) >= 1) out.push({ id: 'warmup', kind: 'warmup', to: '/aufwaermen', icon: '☀️', title: tr('Aufwärmen'), why: tr('6 Fragen quer durch alles Gelernte, mit Fokus auf Schwaches – aktiviert das Gedächtnis für den Tag.'), min: 2 });
   // 1) Fördern: Themen, in denen es trotz mehrerer Versuche hakt
   const weak = st.find((x) => x.m.n >= 5 && x.m.m < 0.5 && done(p, x.key));
   if (weak) out.push({ id: `fix:${weak.key}`, kind: 'fix', to: fixHref(weak.key), icon: '🎯', title: tr('Fördern: {t}', { t: topicTitle(weak.key) }), why: tr('Hier liegst du erst bei {n} % – lies die Regel noch einmal und übe gezielt.', { n: Math.round(weak.m.m * 100) }), min: 8 });
@@ -49,6 +52,9 @@ export function dailyPlan(p: ProgressState, now = Date.now()): Step[] {
   // 3) Fällige Karten
   const due = Object.values(p.cards).filter((c) => isDue(c)).length;
   if (due > 0) out.push({ id: 'vocab', kind: 'vocab', to: '/vokabeltrainer', icon: '🃏', title: tr('{n} Karten wiederholen', { n: due }), why: tr('Genau jetzt, kurz vor dem Vergessen, bleibt am meisten hängen.'), min: Math.max(2, Math.min(10, Math.ceil(due / 6))) });
+  // 3b) Problemwörter: Karten, die immer wieder falsch waren
+  const leech = Object.values(p.cards).filter((c) => c.lapses >= 3 && c.interval < 21).length;
+  if (leech >= 3) out.push({ id: 'leech', kind: 'leech', to: '/vokabeltrainer?scope=weak', icon: '🧲', title: tr('Problemwörter'), why: tr('{n} Wörter wollen nicht hängen bleiben – kurz mit Beispiel und Abstand üben.', { n: leech }), min: 4 });
   // 4) Offene Fehler
   const open = Object.values(p.mistakes).filter((m) => !m.healed).length;
   if (open >= 3) out.push({ id: 'errors', kind: 'errors', to: '/fehler', icon: '🩹', title: tr('Fehlertraining'), why: tr('{n} offene Fehler – zweimal richtig, dann sind sie geheilt.', { n: open }), min: 5 });
@@ -63,5 +69,5 @@ export function dailyPlan(p: ProgressState, now = Date.now()): Step[] {
   // 6) Fertigkeit, die am wenigsten geübt wurde
   const sk = (Object.keys(SKILL_TO) as Skill[]).sort((a, b) => p.skillXp[a] - p.skillXp[b])[0];
   if (sk && out.length < 5) out.push({ id: `skill:${sk}`, kind: 'skill', to: SKILL_TO[sk]!.to, icon: SKILL_TO[sk]!.icon, title: tr(SKILL_TO[sk]!.name), why: tr('Diese Fertigkeit kam bei dir bisher am seltensten dran – für ein rundes Niveau.'), min: 8 });
-  return out.slice(0, 5);
+  return out.slice(0, 6);
 }

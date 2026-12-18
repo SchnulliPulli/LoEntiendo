@@ -1,6 +1,6 @@
 import { OrderBoard } from './OrderBoard';
 import type { ReactNode } from 'react';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
 import { fx } from '../lib/fx';
 import { useImmersive, type ImmTheme } from '../lib/immersive';
@@ -85,11 +85,17 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   const [combo, setCombo] = useState(0);
   const [tipN, setTipN] = useState(0);
   const [panel, setPanel] = useState(false);
-  const list = useMemo(() => { const f = settings.skipSpeak ? exercises.filter((e) => e.type !== 'speak') : exercises; return f.length ? f : exercises; }, [exercises, settings.skipSpeak]);
+  const base = useMemo(() => { const f = settings.skipSpeak ? exercises.filter((e) => e.type !== 'speak') : exercises; return f.length ? f : exercises; }, [exercises, settings.skipSpeak]);
+  // Successive Relearning: falsch beantwortete Aufgaben kommen im selben Durchgang noch einmal (nach ~3 anderen) – zählt nicht in die Wertung
+  const [list, setList] = useState<Exercise[]>(base);
+  const baseSig = base.map((e) => e.id).join('|');
+  useEffect(() => { setList(base); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [baseSig]);
+  const retryObjs = useRef(new WeakSet<Exercise>());
   const skipped = useRef(0);
   const ex = list[i];
   const tips = useMemo(() => (ex ? tipsFor(ex, grammarIds) : []), [ex, grammarIds]);
-  const total = list.length;
+  const total = base.length;
+  const isRetry = !!ex && retryObjs.current.has(ex);
 
   // Nächstes Eingabefeld sofort fokussieren, wenn vorher getippt wurde → Tastatur bleibt offen
   const refocus = useRef(false);
@@ -111,8 +117,20 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   if (!ex) return null;
   const submit: Submit = (res, shown, slips = []) => {
     if (fb) return;
+    if (isRetry) {
+      // Wiederholungsversuch: nur Gedächtnismodell & Heilung, keine Wertung
+      sfx(res); fx(res === 'wrong' ? 'bad' : 'ok');
+      setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? 'correct' : res) });
+      if (track) { actions.recordAnswer(ex.id, res); if (res === 'correct') actions.healStep(ex.id); }
+      return;
+    }
     if (res !== 'wrong') stats.current.correct += res === 'correct' ? 1 : 0.5;
     else stats.current.wrong.push(ex.id);
+    if (res === 'wrong' && track && ex.type !== 'speak') {
+      const copy = { ...ex } as Exercise; retryObjs.current.add(copy);
+      const at = Math.min(list.length, i + 4);
+      setList((l) => [...l.slice(0, at), copy, ...l.slice(at)]);
+    }
     const c = res === 'correct' ? combo + 1 : 0;
     setCombo(c);
     wrongRun.current = res === 'wrong' ? wrongRun.current + 1 : 0;
@@ -127,7 +145,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   };
   const next = () => {
     refocus.current = isTextField(document.activeElement);
-    if (i + 1 >= total) onFinish({ correct: stats.current.correct, total: Math.max(1, total - skipped.current), wrongIds: stats.current.wrong });
+    if (i + 1 >= list.length) onFinish({ correct: stats.current.correct, total: Math.max(1, total - skipped.current), wrongIds: stats.current.wrong });
     else { setI(i + 1); setFb(null); setTipN(0); }
   };
   nextRef.current = next;
@@ -139,7 +157,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
       <div className="player-top">
         {topLead}
         <div className="progressbar" role="progressbar" aria-valuenow={i} aria-valuemax={total}>
-          <span style={{ width: `${((i + (fb ? 1 : 0)) / total) * 100}%` }} />
+          <span style={{ width: `${((i + (fb ? 1 : 0)) / list.length) * 100}%` }} />
         </div>
         {topInfo && <small className="player-info muted">{topInfo}</small>}
         <span className={`combo ${combo >= 3 ? 'hot' : ''}`} title={t('Richtig in Folge')}>{combo >= 3 ? '🔥' : '✓'} {combo}</span>
@@ -149,7 +167,8 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
         </>}
       </div>
       {panel && createPortal(<><div className="panel-scrim" onClick={() => setPanel(false)} /><aside className="side-panel" role="dialog" aria-label={t('Grammatik')}><LookupPanel grammarIds={grammarIds} onClose={() => setPanel(false)} /></aside></>, document.body)}
-      <div className="card ex" key={ex.id}>
+      <div className="card ex" key={`${ex.id}${isRetry ? '-r' : ''}`}>
+        {isRetry && <p className="retry-tag">🔁 {t('Gleich nochmal – diesmal sitzt es!')}</p>}
         {tipN > 0 && <div className="tipbox">{tips.slice(0, tipN).map((x, k) => <p key={k}>💡 {x.text}</p>)}</div>}
         <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} fifty={tips.slice(0, tipN).some((x) => x.fifty)} />
         {!fb && ex.type === 'speak' && <button type="button" className="btn ghost skip-speak" onClick={skip}>🔇 {t('Gerade nicht sprechen – überspringen')}</button>}
