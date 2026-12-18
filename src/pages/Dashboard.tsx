@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { BuddyBubble, JokeBubble } from '../components/Buddy';
@@ -97,9 +97,10 @@ export default function Dashboard() {
   const layout = (p.settings.dashLayout ?? DEFAULT_LAYOUT).filter((id) => !!byId(id));
   const hidden = registry.filter((x) => !layout.includes(x.id));
   const save = (l: string[]) => actions.setSettings({ dashLayout: l });
+  const fit = useFitHeight();
 
   return (
-    <div className="dash">
+    <div className="dash" ref={fit}>
       <div className="page-head">
         <h1 className="greet">{playful ? greeting() : t('Übersicht')}</h1>
         <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>
@@ -181,4 +182,23 @@ function WidgetGrid({ layout, byId, hidden, onChange, onReset }: {
       {ghost && gw && createPortal(<div className="hub-tile drag-tile" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}><span className="ht-ico">{gw.icon}</span><span className="ht-body"><b>{gw.label}</b></span></div>, document.body)}
     </div>
   );
+}
+
+/** Startseite füllt auf dem Handy genau den sichtbaren Bereich (kein Scrollen, keine Leerfläche): setzt --dash-h */
+function useFitHeight() {
+  const el = useRef<HTMLDivElement | null>(null);
+  const apply = () => {
+    const d = el.current; if (!d) return;
+    const bar = document.querySelector('.tabbar');
+    const limit = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : window.innerHeight;
+    const h = limit - d.getBoundingClientRect().top - 6;
+    d.style.setProperty('--dash-h', `${Math.max(0, Math.floor(h))}px`);
+  };
+  useEffect(() => {
+    apply();
+    window.addEventListener('resize', apply);
+    const t = window.setTimeout(apply, 300);
+    return () => { window.removeEventListener('resize', apply); clearTimeout(t); };
+  });
+  return (n: HTMLDivElement | null) => { el.current = n; };
 }

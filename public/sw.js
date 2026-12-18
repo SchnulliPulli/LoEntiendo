@@ -1,6 +1,6 @@
 // Offline-Cache. HTML immer zuerst aus dem Netz (damit nach einem Update nie eine alte/kaputte Seite hängen bleibt),
 // gehashte Dateien (assets/…) aus dem Cache, Rest stale-while-revalidate.
-const CACHE = 'loentiendo-v69';
+const CACHE = 'loentiendo-v70';
 const SHELL = ['./', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
