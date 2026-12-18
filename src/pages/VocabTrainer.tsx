@@ -1,4 +1,5 @@
 import { fx } from '../lib/fx';
+import { Merkhilfe } from '../components/Merkhilfe';
 import { useSearchParams } from 'react-router-dom';
 import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
@@ -166,7 +167,7 @@ function Flash({ it, onGrade }: { it: Item; onGrade: (g: Grade) => void }) {
     <>
       <div className="card flash" onClick={() => setFlip(true)}>
         <p className="big">{front}</p>{it.dir === 'es-de' && <SpeakButton text={it.v.es} />}
-        {flip ? <><hr /><p className="big">{back}</p>{it.dir === 'de-es' && <SpeakButton text={it.v.es} />}{it.v.example && <p className="muted"><i>{it.v.example}</i><br />{it.v.exampleDe}</p>}</> : <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
+        {flip ? <><hr /><p className="big">{back}</p>{it.dir === 'de-es' && <SpeakButton text={it.v.es} />}{it.v.example && <p className="muted"><i>{it.v.example}</i><br />{it.v.exampleDe}</p>}<Merkhilfe v={it.v} /></> : <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
       </div>
       {flip && <div className="row grades">{([['Nochmal', 0], ['Schwer', 1], ['Gut', 2], ['Leicht', 3]] as [string, Grade][]).map(([l, g]) => <button key={g} className={`btn g${g}`} onClick={() => onGrade(g)}>{l}<small>{previewInterval(card, g)}</small></button>)}</div>}
     </>
@@ -196,6 +197,7 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: Strict; list
       </div>
       {res && <p style={{ color: res === 'correct' ? 'var(--ok)' : res === 'almost' ? 'var(--gold)' : 'var(--bad)' }}>{res === 'correct' ? tr('✓ Richtig') : res === 'almost' ? tr('Fast richtig (Akzent/Tippfehler): ') : tr('✗ Richtig wäre: ')}{res !== 'correct' && <b>{answers.join(' / ')}</b>}</p>}
       {res === 'correct' && !strict && (() => { const sl = answers.map((a) => accentSlips(val, a)).find((x) => x.length); return sl ? <p className="accent-fix">✍️ {tr('Akzent-Info (zählt hier noch nicht als Fehler):')} {sl.map((x, k) => <span key={k}><s>{x.wrote}</s> → <b>{x.correct}</b> </span>)}</p> : null; })()}
+      {res && <Merkhilfe v={it.v} />}
       {!res && <div className="row"><button className="btn ghost" onClick={() => setRes('wrong')}>{tr('Weiß ich nicht')}</button></div>}
       {toEs && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>}
     </div>
@@ -218,6 +220,7 @@ function Choice({ it, pool, onGrade }: { it: Item; pool: VocabItem[]; onGrade: (
       <div className="options">
         {opts.map((o, k) => <button key={o} disabled={pick !== null} className={`opt ${pick !== null ? (o === correct ? 'right' : k === pick ? 'bad' : '') : ''}`} onClick={() => setPick(k)}>{o}</button>)}
       </div>
+      {pick !== null && <Merkhilfe v={it.v} />}
       {pick !== null && <div className="row"><button className="btn primary" onClick={() => onGrade(opts[pick] === correct ? 2 : 0)}>{tr('Weiter')}</button></div>}
     </div>
   );

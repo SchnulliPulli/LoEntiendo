@@ -43,6 +43,8 @@ export interface OrderEx extends ExBase {
   prompt: string; // deutsche Vorlage
   words: string[]; // korrekte Reihenfolge; wird gemischt
   distractors?: string[];
+  /** weitere gültige Wortfolgen (z. B. Zeitangabe vorn/hinten) */
+  alts?: string[][];
 }
 export interface MatchEx extends ExBase {
   type: 'match';
@@ -173,6 +175,7 @@ export interface Settings {
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
   quickOrder?: string[]; // (alt) Reihenfolge der Dashboard-Kacheln
   warmupDay?: string; // Tag des letzten Tages-Aufwärmens
+  confidence?: boolean; // vor jeder Antwort die eigene Sicherheit einschätzen
   pretest?: boolean; // Vortest vor neuen Themen (Standard an)
   dashLayout?: string[]; // sichtbare Startseiten-Widgets in Reihenfolge
   voiceName?: string; // bevorzugte Stimme der Sprachausgabe
@@ -246,5 +249,7 @@ export interface ProgressState {
   chests: Record<string, number>;
   mistakes: Record<string, Mistake>; // geöffnete Schatztruhen (ID → Zeitpunkt)
   settings: Settings;
+  notes?: Record<string, { t: string; at: number }>; // eigene Eselsbrücken je Vokabel-ID
+  calib?: Record<'guess' | 'mid' | 'sure', [number, number]>; // Selbsteinschätzung: [richtig, gesamt]
   mastery?: Record<string, Mastery>; // Schlüssel wie bei Wiederholungs-Themen: lesson:<id> / grammar:<id>
 }

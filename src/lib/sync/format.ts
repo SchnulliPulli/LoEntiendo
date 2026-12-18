@@ -56,10 +56,18 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     dialogues: mergeMap(a.dialogues ?? {}, b.dialogues ?? {}, best),
     chests: mergeMap(a.chests ?? {}, b.chests ?? {}, Math.min),
     mistakes: mergeMap(a.mistakes ?? {}, b.mistakes ?? {}, (x, y) => (y.at > x.at ? y : x)),
+    ...(a.notes || b.notes ? { notes: mergeMap(a.notes ?? {}, b.notes ?? {}, (x, y) => (y.at > x.at ? y : x)) } : {}),
+    ...(a.calib || b.calib ? { calib: mergeCalib(a.calib, b.calib) } : {}),
     mastery: mergeMap(a.mastery ?? {}, b.mastery ?? {}, (x, y) => (y.at > x.at ? y : x)),
     games: mergeMap(a.games ?? {}, b.games ?? {}, (x, y) => ({ best: Math.max(x.best, y.best), plays: Math.max(x.plays, y.plays) })),
     skillXp: Object.fromEntries(skills.map((k) => [k, Math.max(a.skillXp[k], b.skillXp[k])])) as ProgressState['skillXp'],
     placement: (a.placement?.at ?? 0) >= (b.placement?.at ?? 0) ? a.placement ?? b.placement : b.placement,
     settings: newer.settings,
   };
+}
+
+function mergeCalib(a: ProgressState['calib'], b: ProgressState['calib']): ProgressState['calib'] {
+  if (!a || !b) return a ?? b;
+  const m = (k: 'guess' | 'mid' | 'sure'): [number, number] => [Math.max(a[k][0], b[k][0]), Math.max(a[k][1], b[k][1])];
+  return { guess: m('guess'), mid: m('mid'), sure: m('sure') };
 }

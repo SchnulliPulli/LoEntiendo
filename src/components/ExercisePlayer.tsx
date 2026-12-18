@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isTextField, keepFocus } from '../lib/keepFocus';
 import { fx } from '../lib/fx';
+import { isValidOrder } from '../lib/order';
 import { useImmersive, type ImmTheme } from '../lib/immersive';
 import { checkText, expandAnswers, norm, shownAnswer, shuffle, similarity, styleIssues, wordHits } from '../lib/normalize';
 import { accentSlips, tildeReason } from '../lib/accent';
@@ -76,7 +77,8 @@ const slipsFor = (input: string, answers: string[], _st?: unknown): Slip[] => {
 
 export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [], noHelp, topLead, topInfo, source = 'Übung', track = true }: Props) {
   const [i, setI] = useState(0);
-  const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line; slips: Slip[] } | null>(null);
+  const [fb, setFb] = useState<{ res: AnswerResult; shown: string; line: Line; slips: Slip[]; calib?: 'over' | 'lucky' } | null>(null);
+  const [conf, setConf] = useState<'guess' | 'mid' | 'sure' | null>(null);
   const { settings } = useProgress();
   const t = useT();
   useImmersive(({ Grammatik: 'grammar', Lektion: 'grammar', Lesen: 'read', Hören: 'listen', Sprechen: 'speak', Vokabeln: 'vocab', Verben: 'verbs' } as Record<string, ImmTheme>)[source] ?? 'general');
@@ -117,6 +119,8 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   if (!ex) return null;
   const submit: Submit = (res, shown, slips = []) => {
     if (fb) return;
+    const cal = !isRetry && conf && ex.type !== 'speak' ? (conf === 'sure' && res === 'wrong' ? 'over' : conf === 'guess' && res === 'correct' ? 'lucky' : undefined) : undefined;
+    if (!isRetry && conf && ex.type !== 'speak' && track) actions.recordCalib(conf, res === 'correct');
     if (isRetry) {
       // Wiederholungsversuch: nur Gedächtnismodell & Heilung, keine Wertung
       sfx(res); fx(res === 'wrong' ? 'bad' : 'ok');
@@ -128,7 +132,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     else stats.current.wrong.push(ex.id);
     if (res === 'wrong' && track && ex.type !== 'speak') {
       const copy = { ...ex } as Exercise; retryObjs.current.add(copy);
-      const at = Math.min(list.length, i + 4);
+      const at = Math.min(list.length, i + (cal === 'over' ? 2 : 4)); // überzeugter Fehler → früher wiederholen
       setList((l) => [...l.slice(0, at), copy, ...l.slice(at)]);
     }
     const c = res === 'correct' ? combo + 1 : 0;
@@ -138,15 +142,15 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     if (wrongRun.current === 2) lolaPeek('struggle');
     sfx(res);
     if (res === 'wrong') fx('bad'); else fx(c >= 3 && c % 3 === 0 ? 'combo' : 'ok', c >= 3 ? { text: `🔥 ${c}` } : {});
-    setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
+    setFb({ res, shown, slips, calib: cal, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     if (track) { if (res === 'wrong') actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
-    if (track) actions.recordAnswer(ex.id, res);
+    if (track) actions.recordAnswer(ex.id, cal === 'lucky' ? 'almost' : res); // geraten + richtig = noch nicht gefestigt
     onAnswer?.(ex, res);
   };
   const next = () => {
     refocus.current = isTextField(document.activeElement);
     if (i + 1 >= list.length) onFinish({ correct: stats.current.correct, total: Math.max(1, total - skipped.current), wrongIds: stats.current.wrong });
-    else { setI(i + 1); setFb(null); setTipN(0); }
+    else { setI(i + 1); setFb(null); setTipN(0); setConf(null); }
   };
   nextRef.current = next;
   /** Sprechaufgabe auslassen (z. B. unterwegs): zählt weder als richtig noch als Fehler */
@@ -170,6 +174,12 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
       <div className="card ex" key={`${ex.id}${isRetry ? '-r' : ''}`}>
         {isRetry && <p className="retry-tag">🔁 {t('Gleich nochmal – diesmal sitzt es!')}</p>}
         {tipN > 0 && <div className="tipbox">{tips.slice(0, tipN).map((x, k) => <p key={k}>💡 {x.text}</p>)}</div>}
+        {settings.confidence && !fb && !isRetry && ex.type !== 'speak' && (
+          <div className="conf" role="radiogroup" aria-label={t('Wie sicher bist du?')}>
+            <small className="muted">{t('Wie sicher bist du?')}</small>
+            {([['guess', '🎲', 'geraten'], ['mid', '🤔', 'ziemlich'], ['sure', '😎', 'sicher']] as const).map(([k, e, l]) => <button key={k} type="button" role="radio" aria-checked={conf === k} className={`chip ${conf === k ? 'on' : ''}`} onClick={() => setConf(conf === k ? null : k)}>{e} {t(l)}</button>)}
+          </div>
+        )}
         <ExerciseView ex={ex} locked={!!fb} onSubmit={submit} fifty={tips.slice(0, tipN).some((x) => x.fifty)} />
         {!fb && ex.type === 'speak' && <button type="button" className="btn ghost skip-speak" onClick={skip}>🔇 {t('Gerade nicht sprechen – überspringen')}</button>}
         {fb && (
@@ -177,6 +187,8 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
             {playful ? (
               <BuddyBubble line={fb.line} mood={fb.res === 'correct' && combo >= 3 ? 'cheer' : moodFor[fb.res]} size={78} auto={ex.type !== 'listen' && ex.type !== 'speak'} compact />
             ) : <strong>{fb.res === 'correct' ? (combo >= 3 ? t('✓ Richtig! {n} in Folge', { n: combo }) : t('✓ Richtig!')) : fb.res === 'almost' ? t('≈ Fast – achte auf Akzente') : t('✗ Leider falsch')}</strong>}
+            {fb.calib === 'over' && <p className="conf-note">⚡ {t('Du warst dir sicher – genau solche Fehler merkst du dir jetzt am besten. Gleich nochmal!')}</p>}
+            {fb.calib === 'lucky' && <p className="conf-note">🍀 {t('Richtig geraten – aber noch nicht gefestigt, das Thema kommt wieder.')}</p>}
             {fb.res !== 'correct' && <p>{t('Lösung')}: <b>{fb.shown}</b></p>}
             {fb.slips.length > 0 && (
               <div className="accent-fix">
@@ -186,7 +198,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
             )}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
             {fb.res !== 'correct' && grammarIds.length > 0 && <GrammarDrop ids={grammarIds} />}
-            <button className="btn primary" {...keepFocus(next)} autoFocus={!isTextField(document.activeElement)}>{i + 1 >= total ? t('Fertig') : t('Weiter')}</button>
+            <button className="btn primary" {...keepFocus(next)} autoFocus={!isTextField(document.activeElement)}>{i + 1 >= list.length ? t('Fertig') : t('Weiter')}</button>
           </div>
         )}
       </div>
@@ -312,7 +324,7 @@ function Order({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'order'
   const t = useT();
   const check = () => {
     const out = picked.map((k) => bank.find((b) => b.k === k)!.w);
-    onSubmit(out.join(' ') === ex.words.join(' ') ? 'correct' : 'wrong', ex.words.join(' '));
+    onSubmit(isValidOrder(out, ex.words, ex.alts) ? 'correct' : 'wrong', ex.words.join(' '));
   };
   return (
     <>

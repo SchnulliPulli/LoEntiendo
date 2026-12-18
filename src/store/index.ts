@@ -188,6 +188,17 @@ export const actions = {
     const mastery = state.mastery ?? {};
     set({ ...state, mastery: { ...mastery, [key]: updateMastery(mastery[key], res) } });
   },
+  setNote(id: string, text: string) {
+    const notes = { ...(state.notes ?? {}) };
+    if (text.trim()) notes[id] = { t: text.trim(), at: Date.now() }; else delete notes[id];
+    set({ ...state, notes });
+  },
+  /** Selbsteinschätzung vs. Ergebnis (Kalibrierung) */
+  recordCalib(c: 'guess' | 'mid' | 'sure', ok: boolean) {
+    const cal = state.calib ?? { guess: [0, 0], mid: [0, 0], sure: [0, 0] };
+    const cur = cal[c];
+    set({ ...state, calib: { ...cal, [c]: [cur[0] + (ok ? 1 : 0), cur[1] + 1] } });
+  },
   /** Richtige Antwort auf einen offenen Fehler: nach 2× richtig gilt er als geheilt */
   healStep(id: string): boolean {
     const m = state.mistakes[id];

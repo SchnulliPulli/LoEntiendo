@@ -9,6 +9,8 @@ export function MasteryPanel({ limit = 8 }: { limit?: number }) {
   const all = strengths(p);
   if (!all.length) return <div className="card"><p className="muted">{t('Sobald du Aufgaben löst, misst die App hier, wie sicher du in jedem Thema bist – und wann es Zeit zum Auffrischen ist.')}</p></div>;
   const fading = all.filter((x) => x.fading);
+  const cal = p.calib;
+  const pct = (k: 'guess' | 'mid' | 'sure') => (cal && cal[k][1] >= 3 ? `${Math.round((cal[k][0] / cal[k][1]) * 100)} %` : '–');
   return (
     <div className="card mastery">
       {fading.length > 0 && <Link className="btn primary wide" to={`/wiederholen?focus=${fading.slice(0, 6).map((x) => x.key).join(',')}`}>♻️ {t('{n} Themen auffrischen', { n: Math.min(6, fading.length) })}</Link>}
@@ -22,6 +24,7 @@ export function MasteryPanel({ limit = 8 }: { limit?: number }) {
         ))}
       </div>
       {all.length > limit && <small className="muted">{t('… und {n} weitere Themen', { n: all.length - limit })}</small>}
+      {cal && cal.guess[1] + cal.mid[1] + cal.sure[1] >= 5 && <p className="muted">🎯 {t('Dein Gespür')}: 🎲 {pct('guess')} · 🤔 {pct('mid')} · 😎 {pct('sure')} {t('richtig')} — {t('je weiter rechts höher, desto besser schätzt du dich ein.')}</p>}
       <small className="muted">{t('Sicherheit × Gedächtnis: Das Gedächtnis sinkt mit der Zeit und stabilisiert sich, je öfter du ein Thema mit Abstand richtig löst.')}</small>
     </div>
   );

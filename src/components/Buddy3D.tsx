@@ -24,7 +24,8 @@ function toonGradient() {
   return t;
 }
 
-export default function Buddy3D({ mood, size }: { mood: Mood; size: number }) {
+export default function Buddy3D({ mood, size, onLost }: { mood: Mood; size: number; onLost?: () => void }) {
+  const lostRef = useRef(onLost); lostRef.current = onLost;
   const host = useRef<HTMLDivElement>(null);
   const moodRef = useRef(mood);
   const moodAt = useRef(performance.now());
@@ -32,7 +33,12 @@ export default function Buddy3D({ mood, size }: { mood: Mood; size: number }) {
 
   useEffect(() => {
     const el = host.current!;
-    const renderer = new WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true });
+    let renderer: WebGLRenderer;
+    try { renderer = new WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true }); } catch { lostRef.current?.(); return; }
+    const gl = renderer.getContext();
+    if (!gl || gl.isContextLost()) { renderer.dispose(); lostRef.current?.(); return; }
+    const lost = (e: Event) => { e.preventDefault(); lostRef.current?.(); };
+    renderer.domElement.addEventListener('webglcontextlost', lost);
     renderer.setClearColor(0x000000, 0); // wirklich durchsichtig (kein schwarzer Hintergrund)
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(size, size);
@@ -228,7 +234,7 @@ export default function Buddy3D({ mood, size }: { mood: Mood; size: number }) {
     };
     raf = requestAnimationFrame(loop);
     return () => {
-      cancelAnimationFrame(raf); io.disconnect();
+      cancelAnimationFrame(raf); io.disconnect(); renderer.domElement.removeEventListener('webglcontextlost', lost);
       window.removeEventListener('pointermove', onMove); el.removeEventListener('pointerdown', onTap);
       geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); grad.dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();

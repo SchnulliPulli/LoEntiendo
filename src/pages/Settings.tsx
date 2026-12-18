@@ -97,6 +97,7 @@ export default function Settings() {
             <button className="chip" onClick={() => speak('Hola, ¿cómo estás? Me alegro de verte.', s)}>{tr('🔊 Test')}</button></label>
           <label>{tr('Tagesziel (XP)')}
             <select value={s.dailyGoalXp} onChange={(e) => actions.setSettings({ dailyGoalXp: +e.target.value })}>{[20, 50, 100, 200].map((n) => <option key={n}>{n}</option>)}</select></label>
+          <label className="check"><input type="checkbox" checked={!!s.confidence} onChange={(e) => actions.setSettings({ confidence: e.target.checked })} /> {tr('Selbsteinschätzung vor jeder Antwort (geraten / ziemlich / sicher) – trainiert dein Gespür fürs eigene Wissen')}</label>
           <label className="check"><input type="checkbox" checked={s.pretest !== false} onChange={(e) => actions.setSettings({ pretest: e.target.checked })} /> {tr('Vortest vor neuen Themen (erst selbst probieren, dann lesen)')}</label>
           <label className="check"><input type="checkbox" checked={!!s.skipSpeak} onChange={(e) => actions.setSettings({ skipSpeak: e.target.checked })} /> {tr('Sprechaufgaben (Mikrofon) immer auslassen – z. B. unterwegs')}</label>
           <label>{tr('Bewertung bei Texteingaben')}
