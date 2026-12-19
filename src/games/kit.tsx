@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Level } from '../types';
 import { fx } from '../lib/fx';
@@ -73,7 +74,7 @@ export interface GramRef { ids?: string[]; q?: string }
 /** Korrektur-Popup bei falscher Antwort: Zeit pausiert, bis bestätigt wird */
 export function useCorrection() {
   const [msg, setMsg] = useState<{ m: ReactNode; g?: GramRef } | null>(null);
-  const node = msg ? (
+  const node = msg ? createPortal(
     <div className="cor-scrim" role="alertdialog" aria-live="assertive">
       <div className="cor-box">
         <span className="cor-ico" aria-hidden>✗</span>
@@ -83,7 +84,7 @@ export function useCorrection() {
         <button type="button" className="btn primary" autoFocus onClick={() => setMsg(null)}>{tr('Weiter')}</button>
         <small className="muted">{tr('Zeit pausiert')}</small>
       </div>
-    </div>
+    </div>, document.body
   ) : null;
   return { paused: msg !== null, show: (m: ReactNode, g?: GramRef) => setMsg({ m, g }), node };
 }

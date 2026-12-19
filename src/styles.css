@@ -1675,3 +1675,13 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
   .card>p.muted{font-size:.88rem;line-height:1.35}
   .card.row{gap:.5rem}
 }
+/* Korrektur-Popup mit aufgeklapptem Grammatikausschnitt: Box wächst, scrollt als Ganzes, Tabellen laufen nicht heraus */
+.cor-box{box-sizing:border-box;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+.cor-box:has(.cor-gram[open]){max-width:min(34rem,100%)}
+.cor-gram{width:100%;box-sizing:border-box;min-width:0;max-height:none;overflow:visible}
+.cor-gram .gbody,.cor-gram .gsec{min-width:0;max-width:100%}
+.cor-gram .tablewrap{max-width:100%;overflow-x:auto}
+.cor-gram table{font-size:.82rem;width:100%}
+.cor-gram td,.cor-gram th{padding:.3rem .4rem;overflow-wrap:anywhere;word-break:normal}
+.cor-gram .gbody p,.cor-gram .gbody li{text-align:left}
+.cor-box>.btn.primary{position:sticky;bottom:-.2rem;z-index:2;box-shadow:0 -10px 14px -6px var(--surface)}
