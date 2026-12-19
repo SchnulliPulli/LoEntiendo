@@ -169,7 +169,7 @@ const REACCIONAR: Exercise[] = [
   rea.ch(1, 'Jemand geht zu einem Vorstellungsgespräch. Du sagst: …', ['¡Mucha suerte!', '¡Que aproveche!', '¡Qué pena!', '¡Que te mejores!'], 0, '¡Mucha suerte! = Viel Glück! ¡Que aproveche! sagt man beim Essen.'),
   rea.ch(2, 'Es verdad que ___ mucho trabajo, pero no te preocupes.', ['tenemos', 'tengamos', 'tuviéramos', 'tendríamos'], 0, 'Feststellung (es verdad que) → Indikativ.'),
   rea.ch(3, 'No es verdad que ___ enfadado contigo.', ['esté', 'estoy', 'estaré', 'estaba'], 0, 'Verneinte Gewissheit (no es verdad que) → Subjuntivo.'),
-  rea.ch(4, '¡Qué bien que ___ aprobado el examen!', ['hayas', 'has', 'habrás', 'habías'], 0, 'Bewertung einer abgeschlossenen Handlung → Subjuntivo Perfekt: hayas aprobado.'),
+  rea.ch(4, '¡Qué bien que ___ tan buen tiempo este fin de semana!', ['haga', 'hace', 'hará', 'hacía'], 0, 'Bewertung (¡Qué bien que …!) → Subjuntivo Präsens: haga.'),
   rea.ch(5, 'Ein Freund hat seine Arbeit verloren. Welche Reaktion passt?', ['¡Vaya, cuánto lo siento!', '¡Qué suerte!', '¡Felicidades!', '¡Qué alivio!'], 0, '¡Cuánto lo siento! = Das tut mir so leid! ¡Vaya! drückt Überraschung oder Bedauern aus.'),
   rea.gp(6, '¡Que lo ___ (pasar, vosotros) bien en la fiesta!', [['paséis']], 'Wunsch: ¡Que + Subjuntivo! pasarlo bien = Spaß haben.'),
   rea.gp(7, 'Es mejor que ___ (descansar, tú) un poco y que no ___ (pensar, tú) tanto en el problema.', [['descanses'], ['pienses']], 'es mejor que + Subjuntivo; pensar (e → ie): pienses.'),

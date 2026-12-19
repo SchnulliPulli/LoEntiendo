@@ -9,6 +9,7 @@ export default function Practice() {
   const t = useT();
   const due = Object.values(p.cards).filter(isDue).length;
   const open = Object.values(p.mistakes).filter((m) => !m.healed).length;
+  /* Spiele stehen in der Tab-Leiste, die Verben-Mindmap ist im Verbentrainer verlinkt */
   const badge: Record<string, string> = { '/vokabeltrainer': due ? t('{n} fällig', { n: due }) : '', '/fehler': open ? t('{n} offen', { n: open }) : '' };
   return (
     <>
@@ -17,7 +18,7 @@ export default function Practice() {
         <section key={g.title} className="hub-group">
           <p className="eyebrow">{t(g.title!)}</p>
           <div className="hub-grid">
-            {g.items.map(([to, icon, label, sub]) => (
+            {g.items.filter(([to]) => to !== '/spiele' && to !== '/verben-karte').map(([to, icon, label, sub]) => (
               <Link key={to} to={to} className="hub-tile">
                 <span className="ht-ico">{icon}</span>
                 <span className="ht-body"><b>{t(label)}</b>{(badge[to] || sub) && <small className={badge[to] ? 'hot' : ''}>{badge[to] || t(sub!)}</small>}</span>

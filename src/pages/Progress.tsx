@@ -54,7 +54,7 @@ export default function Progress() {
       <Certificate p={p} />
       <h2 className="no-print">{tr('Wie sicher bist du?')}</h2>
       <div className="no-print"><MasteryPanel /></div>
-      <h2>{tr('Kompetenzprofil (GER)')}</h2>
+      <details className="fold"><summary><h2>{tr('Kompetenzprofil (GER)')}</h2></summary>
       <div className="tabs lvl-tabs no-print">{LEVELS.map((l) => <button key={l} className={l === lv ? 'on' : ''} onClick={() => setLv(l)}>{l}</button>)}</div>
       <div className="card cando no-print">
         <p className="muted small">{lv} · {LEVEL_INFO[lv].name} {tr('– Status ergibt sich aus deinen erledigten Lektionen, Texten, Gesprächen und Grammatik-Ergebnissen.')}</p>
@@ -62,25 +62,29 @@ export default function Progress() {
           <div key={a} className={`cando-row ${cls}`}><span className="cando-ico" title={txt}>{ico}</span><div><b>{AREA_LABEL[a]}</b><p>{CAN_DO[lv][a]}</p></div><span className="cando-pct">{Math.round(r * 100)} %</span></div>
         ); })}
       </div>
+      </details>
       <div className="grid">
         <div className="card"><h3>{tr('XP gesamt')}</h3><p className="big">{p.xp}</p></div>
         <div className="card"><h3>{tr('Serie')}</h3><p className="big">🔥 {p.streak}</p><p className="muted">{tr('Rekord')} {p.bestStreak}</p></div>
         <div className="card"><h3>{tr('Wörter')}</h3><p className="big">{Object.keys(p.cards).length}</p><p className="muted">{mature} {tr('gefestigt (≥ 21 Tage)')}</p></div>
         <div className="card"><h3>{tr('Texte')}</h3><p className="big">{p.writing.length}</p></div>
       </div>
-      <h2>{tr('Erfolge')} <span className="pill">{Object.keys(p.achievements).length}/{ACHIEVEMENTS.length}</span></h2>
+      <details className="fold"><summary><h2>{tr('Erfolge')} <span className="pill">{Object.keys(p.achievements).length}/{ACHIEVEMENTS.length}</span></h2></summary>
       <div className="trophies">{ACHIEVEMENTS.map((a) => (
         <div key={a.id} className={`trophy ${p.achievements[a.id] ? 'got' : ''}`} title={a.desc}>
           <span className="t-ico">{p.achievements[a.id] ? a.icon : '🔒'}</span><b>{a.title}</b><small>{a.desc}</small>
         </div>
       ))}</div>
-      <h2>{tr('Fertigkeiten')}</h2>
+      </details>
+      <details className="fold" open><summary><h2>{tr('Fertigkeiten')}</h2></summary>
       <div className="card">{(Object.keys(SKILLS()) as Skill[]).map((s) => (
         <div key={s} className="barrow"><span>{SKILLS()[s]}</span><div className="meter"><span style={{ width: `${(p.skillXp[s] / maxSkill) * 100}%` }} /></div><span>{p.skillXp[s]}</span></div>
       ))}</div>
-      <h2>{tr('Letzte 28 Tage')}</h2>
+      </details>
+      <details className="fold" open><summary><h2>{tr('Letzte 28 Tage')}</h2></summary>
       <div className="card"><div className="spark" role="img" aria-label={tr('XP pro Tag')}>{days.map((d) => <span key={d} title={`${d}: ${p.dayXp[d] ?? 0} XP`} style={{ height: `${Math.max(4, ((p.dayXp[d] ?? 0) / maxDay) * 100)}%` }} />)}</div></div>
-      <h2>{tr('Abdeckung nach Niveau')}</h2>
+      </details>
+      <details className="fold"><summary><h2>{tr('Abdeckung nach Niveau')}</h2></summary>
       <div className="tablewrap"><table><thead><tr><th>{tr('Niveau')}</th><th>{tr('Lektionen')}</th><th>{tr('Grammatik')}</th><th>{tr('Wörter')}</th></tr></thead><tbody>
         {LEVELS.map((l) => {
           const ls = LESSONS.filter((x) => x.level === l); const gs = GRAMMAR.filter((x) => x.level === l); const vs = VOCAB.filter((x) => x.level === l);
@@ -89,6 +93,7 @@ export default function Progress() {
             <td>{gs.filter((x) => p.grammar[x.id]).length}/{CURRICULUM.filter((c) => c.level === l).length}</td>
             <td>{vs.filter((x) => p.cards[x.id]).length}/{vs.length}</td></tr>;
         })}</tbody></table></div>
+      </details>
     </>
   );
 }

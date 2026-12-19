@@ -32,7 +32,7 @@ function Hub({ open }: { open: (id: string) => void }) {
     <div className="page">
       {joking && <JokeBubble size={130} onClose={() => setJoking(false)} />}
       <div className="partner-hero">
-        {!academic && !joking && <Buddy mood="happy" size={130} />}
+        {!academic && !joking && <Buddy mood="happy" size={typeof window !== 'undefined' && window.matchMedia('(max-width:760px)').matches ? 84 : 130} />}
         <div>
           <h1>{academic ? tr('Gesprächssimulationen') : '¡Hablemos! 💬'}</h1>
           <p className="muted">{academic

@@ -52,20 +52,23 @@ export default function Privacy() {
         </tbody></table></div>
       </div>
 
-      <h2>1. Verantwortlich</h2>
+      <details className="fold" open><summary><h2>1. Verantwortlich</h2></summary>
       <p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) für diese Website ist:<br />
         <Todo v={OPERATOR.name} label="Name" /><br /><Todo v={OPERATOR.street} label="Straße, Nr." /><br /><Todo v={OPERATOR.city} label="PLZ, Ort" /><br />
         E-Mail: <Todo v={OPERATOR.email} label="E-Mail" /></p>
       <p>Die verantwortliche Person erhält von der App selbst <b>keine</b> personenbezogenen Daten – es gibt keinen Server, an den die App Daten schickt.</p>
 
-      <h2>2. Hosting (GitHub Pages)</h2>
+      </details>
+      <details className="fold"><summary><h2>2. Hosting (GitHub Pages)</h2></summary>
       <p>Die Website wird über GitHub Pages ausgeliefert (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA; Tochter der Microsoft Corp.). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Datei und Browserkennung, u. a. zur Auslieferung und zur Abwehr von Angriffen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, stabilen Bereitstellung). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert; Details in der Datenschutzerklärung von GitHub (GitHub General Privacy Statement). Die Verbindung ist per HTTPS verschlüsselt.</p>
 
-      <h2>3. Speicherung auf deinem Gerät</h2>
+      </details>
+      <details className="fold"><summary><h2>3. Speicherung auf deinem Gerät</h2></summary>
       <p>Fortschritt, Karteikarten, Ergebnisse, geschriebene Texte, Einstellungen (inkl. optional deines Vornamens) und Sync-Einstellungen speichert die App im lokalen Speicher deines Browsers (localStorage, IndexedDB). Für den Offline-Betrieb legt ein Service Worker eine Kopie der App-Dateien im Browser-Cache ab. Diese Daten werden nicht übertragen. Es werden keine Cookies gesetzt und keine Analyse- oder Tracking-Dienste eingebunden; Schriften und Programmbibliotheken werden von der eigenen Domain geladen, nicht von Drittanbietern.</p>
       <p>Hinweis: Wenn du NAS/WebDAV einrichtest, werden Adresse, Benutzername und Passwort unverschlüsselt im Browser-Speicher dieses Geräts abgelegt. Nutze dafür am besten ein eigenes App-Passwort und keine geteilten Geräte.</p>
 
-      <h2>4. Spracherkennung (Mikrofon) 🎤</h2>
+      </details>
+      <details className="fold"><summary><h2>4. Spracherkennung (Mikrofon) 🎤</h2></summary>
       <p>Für Sprechübungen und Gespräche mit Lola nutzt die App die Spracherkennung deines Browsers (Web Speech API). <b>LoEntiendo selbst erhält und speichert keine Audiodaten und keine erkannten Texte</b> – ausgewertet wird nur im Browser, ob deine Antwort passt.</p>
       <ul>
         <li><b>Was übertragen wird:</b> Die meisten Browser senden die Aufnahme zur Umwandlung in Text an Server des Browser-Herstellers: Chrome an Google, Edge an Microsoft, Safari an Apple (teilweise auch Verarbeitung auf dem Gerät). Firefox unterstützt die Funktion derzeit meist nicht. Bei dir ist das voraussichtlich: <b>{sttSupported() ? sttProvider() : 'keine Spracherkennung verfügbar'}</b>.</li>
@@ -76,20 +79,23 @@ export default function Privacy() {
       </ul>
       <p>Status: Einwilligung {settings.micConsent ? <b>erteilt</b> : <b>nicht erteilt</b>}.</p>
 
-      <h2>5. Sprachausgabe & Lernpartnerin Lola 🔊</h2>
+      </details>
+      <details className="fold"><summary><h2>5. Sprachausgabe & Lernpartnerin Lola 🔊</h2></summary>
       <p>Vorlesen und Lolas Stimme nutzen die Sprachausgabe deines Browsers bzw. Betriebssystems. Viele Stimmen laufen vollständig auf deinem Gerät. Manche Browser bieten zusätzlich <b>Online-Stimmen</b> an (z. B. „Google español“ in Chrome oder „Online (Natural)“-Stimmen in Edge); dabei wird der vorzulesende Text an den Anbieter übertragen. Das sind in der Regel nur Lerninhalte – falls du deinen Namen eingetragen hast, kann aber auch Lolas Begrüßung mit deinem Namen dabei sein.</p>
       <p>Mit der Einstellung <b>„Nur Stimmen auf dem Gerät“</b> verwendet die App ausschließlich lokale Stimmen; gibt es keine, bleibt sie stumm. Diese spanischen Stimmen meldet dein Browser:</p>
       <VoiceList />
       <p>Lolas 3D-Figur, Töne und Animationen werden komplett in deinem Browser berechnet.</p>
 
-      <h2>6. Synchronisierung & Backup (optional)</h2>
+      </details>
+      <details className="fold"><summary><h2>6. Synchronisierung & Backup (optional)</h2></summary>
       <ul>
         <li><b>Lokaler Ordner:</b> Die App schreibt eine Sicherungsdatei in einen Ordner, den du auswählst. Es wird nichts übertragen.</li>
         <li><b>NAS / WebDAV:</b> Die Sicherungsdatei wird direkt an den von dir angegebenen Server (z. B. Nextcloud, Synology) gesendet. Verantwortlich für diesen Server bist du bzw. dein Anbieter.</li>
         <li><b>Google Drive:</b> Erst wenn du die Verbindung einrichtest, wird die Anmeldebibliothek von Google (accounts.google.com) geladen. Die App erhält nur Zugriff auf einen versteckten App-Ordner in deinem eigenen Drive (Berechtigung „drive.appdata“), nicht auf deine übrigen Dateien. Es gelten die Datenschutzbestimmungen von Google. Rechtsgrundlage: Art. 6 Abs. 1 lit. a/b DSGVO (deine Entscheidung, den Dienst zu nutzen).</li>
       </ul>
 
-      <h2>6a. Übersetzer 🌐</h2>
+      </details>
+      <details className="fold"><summary><h2>6a. Übersetzer 🌐</h2></summary>
       <ul>
         <li><b>Wortanalyse:</b> läuft komplett auf deinem Gerät mit dem Wortschatz der App.</li>
         <li><b>Übersetzung auf dem Gerät:</b> Bietet dein Browser eine eingebaute Übersetzung an (z. B. neuere Chrome-Versionen), wird das Sprachmodell einmalig vom Browser-Anbieter heruntergeladen; die Übersetzung selbst läuft dann lokal.</li>
@@ -99,7 +105,8 @@ export default function Privacy() {
         <li><b>Verlauf:</b> Die letzten 30 Übersetzungen speichert die App nur auf deinem Gerät; du kannst sie im Übersetzer löschen.</li>
       </ul>
 
-      <h2>7. Deine Rechte</h2>
+      </details>
+      <details className="fold"><summary><h2>7. Deine Rechte</h2></summary>
       <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO) sowie auf Widerruf erteilter Einwilligungen (Art. 7 Abs. 3). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Da deine Lerndaten nur auf deinem Gerät liegen, kannst du die meisten Rechte direkt selbst ausüben:</p>
       <div className="card">
         <h3>Meine Daten</h3>
@@ -112,9 +119,11 @@ export default function Privacy() {
         <p className="muted small">Bei Google Drive oder WebDAV gespeicherte Sicherungen löschst du dort (Google: Drive → Einstellungen → Apps verwalten → LoEntiendo → „Ausgeblendete App-Daten löschen“). Daten, die Browser-Anbieter bei Spracherkennung oder Online-Stimmen verarbeiten, verwaltest du in deinem Google-, Microsoft- oder Apple-Konto.</p>
       </div>
 
-      <h2>8. Inhalte von Lola</h2>
+      </details>
+      <details className="fold"><summary><h2>8. Inhalte von Lola</h2></summary>
       <p>Lolas Witze können – je nach Einstellung – schwarzen Humor und zweideutige Anspielungen enthalten („Frech (ab 18)“). Unter Einstellungen → Darstellung lässt sich das auf „Harmlos“ oder „Keine“ umstellen.</p>
 
+      </details>
       <p className="muted small">Stand: {PRIVACY_UPDATED}</p>
     </article>
   );
