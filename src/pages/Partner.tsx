@@ -74,7 +74,11 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
   const say = (t: string) => { if (settings.sounds) buddySay(t, settings); };
 
   useEffect(() => { say(d.turns[0].es); return () => buddyStop(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs.length, waiting]);
+  // nach jeder neuen Nachricht bis zu den Antwort-Möglichkeiten (bzw. zum Ergebnis) scrollen
+  useEffect(() => {
+    const t = window.setTimeout(() => endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 60);
+    return () => window.clearTimeout(t);
+  }, [msgs.length, waiting, done]);
 
   const max = d.turns.length * 2;
   const score = Math.round((pts / max) * 100);
@@ -142,7 +146,6 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
             </div>
           ))}
           {waiting && <div className="msg lola typing"><span /><span /><span /></div>}
-          <div ref={endRef} />
         </div>
       </div>
       {!done ? (
@@ -162,6 +165,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
           </div>
         </div>
       )}
+      <div ref={endRef} className="chat-end-anchor" />
     </div>
   );
 }
