@@ -1044,4 +1044,6 @@ export const ES: Record<string, string> = {
   "ziemlich": "bastante",
   "Drillen & Mindmap": "Practicar y mapa mental",
   "Lösung zeigen": "mostrar solución",
+  "Mein Weg heute": "Mi ruta de hoy",
+  "Heute ist alles erledigt.": "Hoy está todo hecho.",
 };

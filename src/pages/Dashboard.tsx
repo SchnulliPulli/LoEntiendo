@@ -15,13 +15,18 @@ import { todayKey } from '../lib/xp';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { NAV_GROUPS } from '../components/nav';
 import { LEVELS } from '../types';
+import { MasteryPanel } from '../components/MasteryPanel';
+import { dailyPlan } from '../lib/weg';
 
 function greeting() {
   const h = new Date().getHours();
   return h < 6 ? tr('Noch wach?') : h < 12 ? '¡Buenos días!' : h < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
 }
 
-const DEFAULT_LAYOUT = ['lola', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 't:/mix', 't:/fehler', 'quests'];
+const DEFAULT_LAYOUT = ['lola', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 'plan', 'mastery', 't:/mix', 't:/fehler', 't:/aufwaermen', 't:/lernpartner', 'road', 'quests'];
+/** Breite auf dem PC (12-Spalten-Raster): halb = 6 Spalten; „desk“ = nur auf großen Bildschirmen (Handy bleibt ohne Scrollen) */
+const HALF = new Set(['lola', 'next', 'plan', 'mastery']);
+const DESK = new Set(['plan', 'mastery', 'road', 't:/aufwaermen', 't:/lernpartner']);
 
 export default function Dashboard() {
   const p = useProgress();
@@ -81,6 +86,20 @@ export default function Dashboard() {
           <Quests p={p} />
         </details>
       ) },
+      { id: 'plan', icon: '🧭', label: t('Mein Weg heute'), render: () => {
+        const steps = dailyPlan(p).slice(0, 5);
+        return (
+          <div className="card dash-plan">
+            <div className="dp-head"><b>🧭 {t('Mein Weg heute')}</b><Link to="/mein-weg" draggable={false}>{t('Alle')} ›</Link></div>
+            {steps.length === 0 ? <p className="muted">{t('Heute ist alles erledigt.')}</p> : steps.map((st, i) => (
+              <Link key={st.id} to={st.to} className="dp-row" draggable={false}><span className="dp-n">{i + 1}</span><span className="dp-ico">{st.icon}</span><span className="dp-t"><b>{st.title}</b><small>{st.why}</small></span><span className="dp-min">{st.min} {t('Min.')}</span></Link>
+            ))}
+          </div>
+        );
+      } },
+      { id: 'mastery', icon: '🧠', label: t('Wie sicher bist du?'), render: () => (
+        <div className="dash-mastery"><p className="dp-head"><b>🧠 {t('Wie sicher bist du?')}</b><Link to="/fortschritt" draggable={false}>{t('Alle')} ›</Link></p><MasteryPanel limit={5} /></div>
+      ) },
       { id: 'gotd', icon: game.icon, label: game.title, render: () => tile(`/spiele/${game.id}`, game.icon, game.title, t('Spiel des Tages')) },
     ];
     for (const g of NAV_GROUPS) for (const [to, icon, label, sub] of g.items) {
@@ -91,7 +110,7 @@ export default function Dashboard() {
     }
     return w;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, p.streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp]);
+  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, p.streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp, p]);
 
   const byId = (id: string) => registry.find((x) => x.id === id);
   const layout = (p.settings.dashLayout ?? DEFAULT_LAYOUT).filter((id) => !!byId(id));
@@ -169,7 +188,7 @@ function WidgetGrid({ layout, byId, hidden, onChange, onReset }: {
           const w = byId(id); if (!w) return null;
           const node = w.render(); if (!node && !edit) return null;
           return (
-            <div key={id} data-id={id} className={`dw${w.wide ? ' wide' : ''}${ghost?.id === id ? ' ghosted' : ''}`}
+            <div key={id} data-id={id} className={`dw${w.wide ? ' wide' : ''}${HALF.has(id) ? ' half' : ''}${DESK.has(id) && !edit ? ' desk' : ''}${ghost?.id === id ? ' ghosted' : ''}`}
               onPointerDown={(e) => down(e, id)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
               {node ?? <div className="card muted small center">{w.icon} {w.label} ({t('im verspielten Stil')})</div>}
               {edit && <button type="button" className="dw-x" aria-label={t('Entfernen')} onClick={() => remove(id)}>✕</button>}
