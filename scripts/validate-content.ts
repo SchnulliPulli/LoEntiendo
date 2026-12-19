@@ -4,6 +4,7 @@ import { CURRICULUM } from '../src/content/curriculum';
 import { GRAMMAR } from '../src/content/grammar';
 import { LESSONS } from '../src/content/lessons';
 import { POOL } from '../src/content/pool';
+import { EX_TOPIC } from '../src/content/exTopics';
 import { PLACEMENT } from '../src/content/placement';
 import { READINGS } from '../src/content/reading';
 import { VOCAB } from '../src/content/vocab';
@@ -35,6 +36,10 @@ const allEx: [string, Exercise][] = [
 ];
 uniq('Übungen', allEx.map(([, e]) => e.id));
 allEx.forEach(([w, e]) => checkEx(w, e));
+// Themen-Zuordnung je Aufgabe: Aufgabe muss existieren und das Thema zur Lektion gehören
+const exLesson = new Map<string, string>();
+LESSONS.forEach((l) => { l.exercises.forEach((e) => exLesson.set(e.id, l.id)); (POOL[l.id] ?? []).forEach((e) => exLesson.set(e.id, l.id)); });
+Object.entries(EX_TOPIC).forEach(([id, g]) => { const lid = exLesson.get(id); const l = LESSONS.find((x) => x.id === lid); if (!l) err(`exTopics: Aufgabe ${id} existiert nicht`); else if (!(l.grammarIds ?? []).includes(g)) err(`exTopics: ${id} → ${g} gehört nicht zu ${l.id}`); });
 Object.keys(POOL).forEach((k) => { if (!LESSONS.some((l) => l.id === k) && !GRAMMAR.some((g) => g.id === k)) err(`Pool: Schlüssel ${k} ist weder Lektion noch Grammatikthema`); });
 uniq('Lektionen', LESSONS.map((l) => l.id));
 uniq('Grammatik', GRAMMAR.map((g) => g.id));

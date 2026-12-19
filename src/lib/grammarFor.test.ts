@@ -34,3 +34,11 @@ describe('grammarFor', () => {
     expect(grammarOfExercise({ id: 'vocab:x', type: 'translate', direction: 'de-es', prompt: 'x', answers: ['x'] })).toEqual([]);
   });
 });
+import { EX_TOPIC } from '../content/exTopics';
+import { grammarOfExercise as gox } from './grammarFor';
+describe('exTopics', () => {
+  it('liefert das getaggte Thema vor der Lektionsliste', () => {
+    const [id, g] = Object.entries(EX_TOPIC)[0];
+    expect(gox({ id, type: 'choice', prompt: '', options: ['a'], answer: 0 } as never)).toEqual([g]);
+  });
+});

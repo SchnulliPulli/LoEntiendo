@@ -5,6 +5,7 @@
 import { GRAMMAR } from '../content/grammar';
 import { lessonById } from '../content/lessons';
 import { tenseById } from '../content/tenses';
+import { EX_TOPIC } from '../content/exTopics';
 import { topicOfExercise } from './mastery';
 import type { Exercise } from '../types';
 
@@ -44,6 +45,7 @@ const grammarOfPrompt = (prompt: string) => {
 
 /** Grammatikthemen genau dieser Aufgabe (leer, wenn nicht eindeutig bestimmbar) */
 export function grammarOfExercise(ex: Exercise): string[] {
+  if (EX_TOPIC[ex.id]) return [EX_TOPIC[ex.id]];
   const topic = topicOfExercise(ex.id);
   if (topic) {
     const [kind, id] = topic.split(':');
