@@ -6,23 +6,30 @@
  */
 import { GRAMMAR } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
-import { POOL } from '../content/pool';
 import type { Exercise, Mastery, ProgressState } from '../types';
 
 const DAY = 86_400_000;
 export type Res = 'correct' | 'almost' | 'wrong';
 
 let index: Map<string, string> | null = null;
+let kinds: Map<string, string> | null = null;
 /** Aufgaben-ID → Thema-Schlüssel (lesson:<id> | grammar:<id>) */
 export function topicOfExercise(exId: string): string | null {
   if (!index) {
     index = new Map();
     for (const l of LESSONS) { for (const e of l.exercises) index.set(e.id, `lesson:${l.id}`); }
     for (const g of GRAMMAR) { for (const e of g.exercises) index.set(e.id, `grammar:${g.id}`); }
-    const kind = new Map<string, string>([...LESSONS.map((l) => [l.id, 'lesson'] as const), ...GRAMMAR.map((g) => [g.id, 'grammar'] as const)]);
-    for (const [k, list] of Object.entries(POOL)) { const kd = kind.get(k); if (kd) for (const e of list) index.set(e.id, `${kd}:${k}`); }
   }
-  return index.get(exId) ?? null;
+  const hit = index.get(exId);
+  if (hit) return hit;
+  // Pool-Aufgaben heißen p-<Thema-ID>-NN: Thema aus der ID lesen (so muss der große Pool nicht beim Start geladen werden)
+  const m = /^p-(.+)-\d{2,}$/.exec(exId);
+  if (m) {
+    if (!kinds) kinds = new Map<string, string>([...LESSONS.map((l) => [l.id, 'lesson'] as const), ...GRAMMAR.map((g) => [g.id, 'grammar'] as const)]);
+    const kd = kinds.get(m[1]);
+    if (kd) return `${kd}:${m[1]}`;
+  }
+  return null;
 }
 
 const OUT: Record<Res, number> = { correct: 1, almost: 0.6, wrong: 0 };
