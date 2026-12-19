@@ -14,11 +14,23 @@
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>LoEntiendo – Spanisch von A1 bis C2</title>
+    <script>
+      /* Gespeichertes Design sofort setzen (vor dem ersten Zeichnen) – sonst blitzt beim Laden eine falsche Farbe auf */
+      try {
+        var s = (JSON.parse(localStorage.getItem('loentiendo:v1') || '{}') || {}).settings || {};
+        var d = document.documentElement;
+        d.dataset.theme = s.theme || 'auto'; d.dataset.style = s.style || 'playful'; d.dataset.look = s.look || 'aurora';
+      } catch (e) { document.documentElement.dataset.theme = 'auto'; }
+    </script>
     <style>
       html,body{margin:0;background:#f6f2ea}
-      @media(prefers-color-scheme:dark){html,body{background:#121011}}
+      @media(prefers-color-scheme:dark){html:not([data-theme=light]),html:not([data-theme=light]) body{background:#121011}}
+      html[data-theme=dark],html[data-theme=dark] body{background:#121011}
+      html[data-theme=light],html[data-theme=light] body{background:#f6f2ea}
       .boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 28px/1 Georgia,serif;color:#1d1a17}
-      @media(prefers-color-scheme:dark){.boot{color:#f3eee8}}
+      @media(prefers-color-scheme:dark){html:not([data-theme=light]) .boot{color:#f3eee8}}
+      html[data-theme=dark] .boot{color:#f3eee8}
+      html[data-theme=light] .boot{color:#1d1a17}
       .boot b{color:#c8102e}.boot i{width:38px;height:38px;border-radius:50%;border:4px solid #e9dfd2;border-top-color:#c8102e;animation:bootspin .8s linear infinite}
       .boot small{font:500 13px system-ui,sans-serif;opacity:.6}
       @keyframes bootspin{to{transform:rotate(360deg)}}
