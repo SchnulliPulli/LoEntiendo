@@ -1042,4 +1042,5 @@ export const ES: Record<string, string> = {
   "Sag einen Satz mit dem Wort laut, am besten über dich selbst oder etwas aus deinem Alltag.": "Di en voz alta una frase con la palabra, mejor sobre ti o tu día a día.",
   "geraten": "adivinado",
   "ziemlich": "bastante",
+  "Drillen & Mindmap": "Practicar y mapa mental",
 };
