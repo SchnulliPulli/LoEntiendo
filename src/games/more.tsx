@@ -11,6 +11,7 @@ import { missChoice, missTilde } from './miss';
 import { Hud, useCorrection, useCountdown, useFlash, type GameProps } from './kit';
 import { sentences, words } from './pool';
 import { tr } from '../lib/i18n';
+import { tenseGrammar } from '../lib/grammarFor';
 
 const rank = (l: Level) => LEVELS.indexOf(l);
 const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">{tr('Zum Wiederholen')}</p>{items.slice(0, 14).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
@@ -45,7 +46,7 @@ export function Tilde({ level, onEnd }: GameProps) {
   const answer = (k: number) => {
     if (left === 0 || cor.paused) return;
     if (k === right) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.word}</span>); }
-    else { add(-3); show('bad'); missed.current.push(it.word); missTilde(it.word); cor.show(<><b>{it.word}</b> – {tildeReason(it.word)}</>, { ids: ['a2-acentos-verbos'], q: 'akzent' }); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
+    else { add(-3); show('bad'); missed.current.push(it.word); missTilde(it.word); cor.show(<><b>{it.word}</b> – {tildeReason(it.word)}</>, { ids: it.hint.includes(' · ') ? ['a2-acentos-verbos', 'b1-acentuacion'] : ['b1-acentuacion'] }); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
     setI(i + 1);
   };
   return (
@@ -63,7 +64,7 @@ export function Tilde({ level, onEnd }: GameProps) {
 
 // ---------- Schnelle Auswahl (für ser/estar, por/para, falsche Freunde) ----------
 interface CItem { q: string; opts: string[]; a: number; why: string; sub?: string }
-function QuickChoice({ items, onEnd, seconds = 60, label }: { items: CItem[]; onEnd: GameProps['onEnd']; seconds?: number; label: string }) {
+function QuickChoice({ items, onEnd, seconds = 60, label, gram }: { items: CItem[]; onEnd: GameProps['onEnd']; seconds?: number; label: string; gram?: string[] }) {
   const pool = useMemo(() => shuffle(items).map((x) => { const o = shuffle(x.opts.map((t, k) => ({ t, ok: k === x.a }))); return { ...x, o }; }), [items]);
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
@@ -77,7 +78,7 @@ function QuickChoice({ items, onEnd, seconds = 60, label }: { items: CItem[]; on
   const pick = (ok: boolean) => {
     if (left === 0 || cor.paused) return;
     if (ok) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.why}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); missChoice(`gram:${it.q}`, it.q, it.opts, it.a, it.why); cor.show(<><b>{it.opts[it.a]}</b>: {it.why}</>, { q: `${label} ${it.sub ?? ''}` }); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
+    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); missChoice(`gram:${it.q}`, it.q, it.opts, it.a, it.why); cor.show(<><b>{it.opts[it.a]}</b>: {it.why}</>, gram ? { ids: gram } : undefined); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
     setI(i + 1);
   };
   return (
@@ -107,7 +108,7 @@ const SE: [string, 0 | 1, string, string][] = [
 ];
 export function SerEstar({ level, onEnd }: GameProps) {
   const items = useMemo<CItem[]>(() => SE.slice(0, rank(level) < 1 ? 20 : SE.length).map(([q, a, f, why]) => ({ q, opts: ['ser', 'estar'], a, why: `${f} – ${why}` })), [level]);
-  return <QuickChoice items={items} onEnd={onEnd} label={tr('ser oder estar?')} />;
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('ser oder estar?')} gram={['a2-ser-vs-estar', 'a1-ser-estar-tener']} />;
 }
 
 // ---------- 3. ¿Por o para? ----------
@@ -124,7 +125,7 @@ const PP: [string, 0 | 1, string][] = [
 ];
 export function PorPara({ onEnd }: GameProps) {
   const items = useMemo<CItem[]>(() => PP.map(([q, a, why]) => ({ q, opts: ['por', 'para'], a, why })), []);
-  return <QuickChoice items={items} onEnd={onEnd} label={tr('por oder para?')} />;
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('por oder para?')} gram={['a2-por-para']} />;
 }
 
 // ---------- 4. Falsche Freunde ----------
@@ -177,7 +178,7 @@ export function Detective({ level, onEnd }: GameProps) {
   const pick = (id: string) => {
     if (left === 0 || cor.paused) return;
     if (id === q.t.id) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {q.f} = {q.t.label}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${q.f}: ${q.t.label}`); { const o = q.opts.map((x) => x.label); missChoice(`form:${q.v.inf}|${q.f}`, `Welche Zeit ist „${q.f}“ (${q.v.inf})?`, o, o.indexOf(q.t.label), undefined, 'Verben'); } cor.show(<>{q.f} = <b>{q.t.label}</b> ({q.v.inf})</>, { q: q.t.label }); setLast(<span className="bad-text">✗ {q.f} ist {q.t.label} von {q.v.inf}</span>); }
+    else { add(-3); show('bad'); missed.current.push(`${q.f}: ${q.t.label}`); { const o = q.opts.map((x) => x.label); missChoice(`form:${q.v.inf}|${q.f}`, `Welche Zeit ist „${q.f}“ (${q.v.inf})?`, o, o.indexOf(q.t.label), undefined, 'Verben'); } cor.show(<>{q.f} = <b>{q.t.label}</b> ({q.v.inf})</>, { ids: tenseGrammar(q.t.id) }); setLast(<span className="bad-text">✗ {q.f} ist {q.t.label} von {q.v.inf}</span>); }
     setQ(make());
   };
   return (

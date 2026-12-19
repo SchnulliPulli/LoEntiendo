@@ -57,8 +57,11 @@ export const pickN = <T,>(arr: T[], n: number) => arr.slice(0, n);
 
 /** Passenden Grammatikausschnitt (aufklappbar) finden: per ID oder per Stichwort im Titel */
 export function GrammarDrop({ ids, q }: { ids?: string[]; q?: string }) {
+  const STOP = new Set(['und', 'oder', 'der', 'die', 'das', 'mit', 'für', 'von', 'zum', 'zur', 'ein', 'eine', 'den', 'dem', 'des', 'nicht', 'wie', 'was', 'wann', 'bei', 'auf', 'aus', 'nach', 'vor', 'über', 'sich', 'ist', 'sind']);
+  const words = (x: string) => x.toLowerCase().split(/[^a-zäöüßáéíóúñ0-9]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  // Nur exakte ID-Treffer oder ganze Wörter im Titel (kein Teilstring: „der“ steckte sonst in „poder“)
   const g = (ids ?? []).map(grammarById).find(Boolean)
-    ?? (q ? GRAMMAR.find((x) => { const t = `${x.title} ${x.id}`.toLowerCase(); return q.toLowerCase().split(/[\s/,;|]+/).filter((w) => w.length > 2).some((w) => t.includes(w)); }) : undefined);
+    ?? (q ? GRAMMAR.find((x) => { const tw = new Set(words(`${x.title} ${x.id}`)); return words(q).some((w) => tw.has(w)); }) : undefined);
   if (!g) return null;
   return (
     <details className="cor-gram">

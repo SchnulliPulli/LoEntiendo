@@ -114,7 +114,7 @@ const BASE_LESSONS: Lesson[] = [
   {
     id: 'a2-u1-pasado', level: 'A2', unit: 3, title: 'Mi fin de semana',
     objective: 'Ich kann einfach über vergangene Ereignisse berichten.',
-    grammarIds: ['a2-ser-vs-estar'], vocabTopic: 'viajes',
+    grammarIds: ['a2-preterito-indefinido', 'a2-indefinido-irregular'], vocabTopic: 'viajes',
     exercises: [
       { id: 'l-a2u1-1', type: 'gap', text: 'Ayer ___ (yo, comer) paella.', answers: [['comí']] },
       { id: 'l-a2u1-2', type: 'choice', prompt: 'El sábado nosotros ___ al cine.', options: ['vamos', 'fuimos', 'íbamos', 'iremos'], answer: 1 },
@@ -126,7 +126,7 @@ const BASE_LESSONS: Lesson[] = [
   {
     id: 'b1-u1-opinion', level: 'B1', unit: 6, title: 'Opinar y desear',
     objective: 'Ich kann Meinungen äußern und Wünsche mit Subjuntivo formulieren.',
-    grammarIds: ['b1-subjuntivo-presente', 'b1-indefinido-vs-imperfecto'], vocabTopic: 'opinion',
+    grammarIds: ['b1-indicativo-vs-subjuntivo', 'b1-subjuntivo-presente'], vocabTopic: 'opinion',
     exercises: [
       { id: 'l-b1u1-1', type: 'choice', prompt: 'Creo que ___ razón. (positiv)', options: ['tenga', 'tiene', 'tuviera', 'tuvo'], answer: 1 },
       { id: 'l-b1u1-2', type: 'choice', prompt: 'No creo que ___ razón.', options: ['tiene', 'tenga', 'tendrá', 'tenía'], answer: 1 },
@@ -149,7 +149,7 @@ const BASE_LESSONS: Lesson[] = [
   {
     id: 'c1-u1-registro', level: 'C1', unit: 1, title: 'Registro y matices',
     objective: 'Ich kann Register wechseln und Nuancen präzise ausdrücken.',
-    vocabTopic: 'matices',
+    grammarIds: ['c1-registro-formal', 'c1-oraciones-concesivas'], vocabTopic: 'matices',
     exercises: [
       { id: 'l-c1u1-1', type: 'choice', prompt: 'Welcher Ausdruck ist formeller?', options: ['Te mando un mail', 'Le remito el documento adjunto', 'Te paso el archivo', 'Ahí va el fichero'], answer: 1 },
       { id: 'l-c1u1-2', type: 'choice', prompt: '„Aunque ___ tarde, iremos.“ (Konzession, Unsicherheit)', options: ['es', 'sea', 'fue', 'será'], answer: 1, explanation: 'Aunque + Subj. = hypothetisch/irrelevant; + Ind. = tatsächlicher Fakt.' },

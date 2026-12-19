@@ -44,11 +44,11 @@ export function sentences(level: Level): { es: string; de: string }[] {
 }
 
 /** Auswahlaufgaben mit Lücke aus der Grammatik (für Richtig/Falsch & Escalera). */
-export function grammarChoices(level: Level, gapOnly = false): (ChoiceEx & { level: Level; topic: string })[] {
+export function grammarChoices(level: Level, gapOnly = false): (ChoiceEx & { level: Level; topic: string; gid: string })[] {
   const r = rank(level);
   return shuffle(GRAMMAR.filter((g) => rank(g.level) <= r).flatMap((g) => g.exercises
     .filter((e): e is ChoiceEx => e.type === 'choice' && (!gapOnly || e.prompt.includes('___')))
-    .map((e) => ({ ...e, level: g.level, topic: g.title }))));
+    .map((e) => ({ ...e, level: g.level, topic: g.title, gid: g.id }))));
 }
 
 // ---------- Zahlen ----------

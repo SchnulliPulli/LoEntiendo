@@ -10,6 +10,7 @@ import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
 import { grammarById } from '../content/grammar';
 import { GrammarDrop } from '../games/kit';
+import { grammarOfExercise } from '../lib/grammarFor';
 import { actions, useProgress, useStrictness, useT } from '../store';
 import { tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
@@ -95,7 +96,12 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
   const retryObjs = useRef(new WeakSet<Exercise>());
   const skipped = useRef(0);
   const ex = list[i];
-  const tips = useMemo(() => (ex ? tipsFor(ex, grammarIds) : []), [ex, grammarIds]);
+  // Grammatik zur konkreten Aufgabe (gemischte Runden, Aufwärm-Aufgaben aus anderen Themen) vor dem Thema der Sitzung
+  const gids = useMemo(() => {
+    const own = ex && !noHelp ? grammarOfExercise(ex) : [];
+    return own.length ? [...new Set([...own, ...grammarIds])] : grammarIds;
+  }, [ex, grammarIds, noHelp]);
+  const tips = useMemo(() => (ex ? tipsFor(ex, gids) : []), [ex, gids]);
   const total = base.length;
   const isRetry = !!ex && retryObjs.current.has(ex);
 
@@ -170,7 +176,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
           <button type="button" className="help-btn" onClick={() => setPanel(true)} title={t('Grammatik nachschlagen')}>📖<span className="lbl"> {t('Grammatik')}</span></button>
         </>}
       </div>
-      {panel && createPortal(<><div className="panel-scrim" onClick={() => setPanel(false)} /><aside className="side-panel" role="dialog" aria-label={t('Grammatik')}><LookupPanel grammarIds={grammarIds} onClose={() => setPanel(false)} /></aside></>, document.body)}
+      {panel && createPortal(<><div className="panel-scrim" onClick={() => setPanel(false)} /><aside className="side-panel" role="dialog" aria-label={t('Grammatik')}><LookupPanel grammarIds={gids} onClose={() => setPanel(false)} /></aside></>, document.body)}
       <div className="card ex" key={`${ex.id}${isRetry ? '-r' : ''}`}>
         {isRetry && <p className="retry-tag">🔁 {t('Gleich nochmal – diesmal sitzt es!')}</p>}
         {tipN > 0 && <div className="tipbox">{tips.slice(0, tipN).map((x, k) => <p key={k}>💡 {x.text}</p>)}</div>}
@@ -197,7 +203,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
               </div>
             )}
             {ex.explanation && <p className="muted">{ex.explanation}</p>}
-            {fb.res !== 'correct' && grammarIds.length > 0 && <GrammarDrop ids={grammarIds} />}
+            {fb.res !== 'correct' && gids.length > 0 && <GrammarDrop ids={gids} />}
             <button className="btn primary" {...keepFocus(next)} autoFocus={!isTextField(document.activeElement)}>{i + 1 >= list.length ? t('Fertig') : t('Weiter')}</button>
           </div>
         )}
