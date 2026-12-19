@@ -90,6 +90,16 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
   const curY = items[curIdx]?.y ?? 0;
+  // Klick auf die „Du bist hier“-Karte: weich zur aktuellen Stelle springen
+  useEffect(() => {
+    const jump = () => {
+      const el = box.current; if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ left: 0, top: Math.max(0, top + curY - window.innerHeight / 2), behavior: 'smooth' });
+    };
+    window.addEventListener('loentiendo:jump-current', jump);
+    return () => window.removeEventListener('loentiendo:jump-current', jump);
+  }, [curY]);
   useEffect(() => {
     const go = () => {
       const el = box.current; if (!el) return;

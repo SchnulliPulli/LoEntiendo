@@ -1046,4 +1046,5 @@ export const ES: Record<string, string> = {
   "Lösung zeigen": "mostrar solución",
   "Mein Weg heute": "Mi ruta de hoy",
   "Heute ist alles erledigt.": "Hoy está todo hecho.",
+  "Zur aktuellen Stelle springen": "Ir al punto actual",
 };

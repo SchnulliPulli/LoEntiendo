@@ -29,7 +29,8 @@ export default function Path() {
         <div className="seg"><button className={view === 'map' ? 'on' : ''} onClick={() => pick('map')}>🗺️ {t('Karte')}</button><button className={view === 'list' ? 'on' : ''} onClick={() => pick('list')}>☰ {t('Liste')}</button></div></div>
 
       {curU && (
-        <div className="card here-card" style={{ ['--rc' as string]: REGIONS[cur.level].color }}>
+        <div className={`card here-card${view === 'map' ? ' jumpable' : ''}`} style={{ ['--rc' as string]: REGIONS[cur.level].color }}
+          {...(view === 'map' ? { role: 'button', tabIndex: 0, 'aria-label': t('Zur aktuellen Stelle springen'), onClick: (e: React.MouseEvent) => { if (!(e.target as HTMLElement).closest('a')) window.dispatchEvent(new Event('loentiendo:jump-current')); }, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.dispatchEvent(new Event('loentiendo:jump-current')); } } } : {})}>
           <span className="hc-pin">📍</span>
           <span className="hc-body"><small>{t('Du bist hier')} · {cur.level} · {t('Einheit')} {cur.unit}</small><b>{t(curU.unit.title)}</b>
             <span className="meter"><span style={{ width: `${Math.round(levelPct(p, cur.level) * 100)}%` }} /></span>

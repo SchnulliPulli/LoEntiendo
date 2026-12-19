@@ -1760,3 +1760,4 @@ html,body{overflow-x:clip;max-width:100vw}.roadmap{overflow-x:clip}
   .content .btn.ghost{min-height:40px}
 }
 @media (pointer:coarse),(max-width:760px){.content .tense-pick .tabs button{min-height:38px}}
+.here-card.jumpable{cursor:pointer}.here-card.jumpable:active{transform:scale(.99)}
