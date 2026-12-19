@@ -42,3 +42,11 @@ describe('exTopics', () => {
     expect(gox({ id, type: 'choice', prompt: '', options: ['a'], answer: 0 } as never)).toEqual([g]);
   });
 });
+import { PP, SE } from '../content/quick';
+describe('Schnellspiele im Fehlertraining', () => {
+  it('ser/estar und por/para werden zugeordnet', () => {
+    const mk = (q: string) => ({ id: `gram:${q}`, type: 'choice', prompt: q, options: ['a', 'b'], answer: 0 }) as never;
+    expect(gox(mk(SE[0][0]))[0]).toBe('a2-ser-vs-estar');
+    expect(gox(mk(PP[0][0]))).toEqual(['a2-por-para']);
+  });
+});

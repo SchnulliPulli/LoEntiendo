@@ -5,6 +5,7 @@
 import { GRAMMAR } from '../content/grammar';
 import { lessonById } from '../content/lessons';
 import { tenseById } from '../content/tenses';
+import { SE, PP } from '../content/quick';
 import { EX_TOPIC } from '../content/exTopics';
 import { topicOfExercise } from './mastery';
 import type { Exercise } from '../types';
@@ -56,7 +57,13 @@ export function grammarOfExercise(ex: Exercise): string[] {
   switch (pre) {
     case 'verb': return tenseGrammar(tail.split('|')[1] ?? '');
     case 'form': return ex.type === 'choice' ? tenseGrammar(ex.options[ex.answer] ?? '') : [];
-    case 'gram': { const g = grammarOfPrompt(tail); return g ? [g] : []; }
+    case 'gram': {
+      const g = grammarOfPrompt(tail);
+      if (g) return [g];
+      if (SE.some((x) => x[0] === tail)) return ['a2-ser-vs-estar', 'a1-ser-estar-tener'];
+      if (PP.some((x) => x[0] === tail)) return ['a2-por-para'];
+      return [];
+    }
     case 'gender': return ['a1-articulos'];
     case 'tilde': return ['b1-acentuacion'];
     default: return [];
