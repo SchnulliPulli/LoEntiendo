@@ -41,7 +41,18 @@ export default function VocabTrainer() {
   const units = lvl === 'all' ? [] : unitsOf(lvl);
   const base = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (unit === 'all' || v.units?.includes(unit))), [lvl, unit]);
   const topics = useMemo(() => [...new Set(base.map((v) => v.topic))].sort(), [base]);
-  const sel = useMemo(() => base.filter((v) => topic === 'all' || v.topic === topic), [base, topic]);
+  const sel = useMemo(() => {
+    // gleiche Wörter kommen in mehreren Stufen vor (z. B. A1 und A2): nur einmal anbieten, bevorzugt die schon gelernte Karte
+    const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const seen = new Map<string, VocabItem>();
+    for (const v of base) {
+      if (topic !== 'all' && v.topic !== topic) continue;
+      const k = norm(v.es) + '|' + norm(v.de);
+      const o = seen.get(k);
+      if (!o || (!p.cards[o.id] && p.cards[v.id])) seen.set(k, v);
+    }
+    return [...seen.values()];
+  }, [base, topic, p.cards]);
 
   const stats = useMemo(() => {
     let nw = 0, learning = 0, mature = 0, due = 0;
