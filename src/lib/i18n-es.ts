@@ -1043,4 +1043,5 @@ export const ES: Record<string, string> = {
   "geraten": "adivinado",
   "ziemlich": "bastante",
   "Drillen & Mindmap": "Practicar y mapa mental",
+  "Lösung zeigen": "mostrar solución",
 };

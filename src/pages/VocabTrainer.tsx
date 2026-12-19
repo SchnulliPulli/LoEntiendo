@@ -198,7 +198,7 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: Strict; list
       {res && <p style={{ color: res === 'correct' ? 'var(--ok)' : res === 'almost' ? 'var(--gold)' : 'var(--bad)' }}>{res === 'correct' ? tr('✓ Richtig') : res === 'almost' ? tr('Fast richtig (Akzent/Tippfehler): ') : tr('✗ Richtig wäre: ')}{res !== 'correct' && <b>{answers.join(' / ')}</b>}</p>}
       {res === 'correct' && !strict && (() => { const sl = answers.map((a) => accentSlips(val, a)).find((x) => x.length); return sl ? <p className="accent-fix">✍️ {tr('Akzent-Info (zählt hier noch nicht als Fehler):')} {sl.map((x, k) => <span key={k}><s>{x.wrote}</s> → <b>{x.correct}</b> </span>)}</p> : null; })()}
       {res && <Merkhilfe v={it.v} />}
-      {!res && <div className="row"><button className="btn ghost" onClick={() => setRes('wrong')}>{tr('Weiß ich nicht')}</button></div>}
+      {!res && <div className="row skip-row"><button type="button" className="btn-skip" onClick={() => setRes('wrong')}>🤷 {tr('Weiß ich nicht')} <small>({tr('Lösung zeigen')})</small></button></div>}
       {toEs && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>}
     </div>
   );
