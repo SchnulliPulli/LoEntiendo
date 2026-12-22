@@ -21,7 +21,7 @@ function v(...templates: string[]): string[] {
 export const UNITS_C1: CourseUnit[] = [
   { n: 6, title: 'Beruf, Projekte & Verhandeln', topics: ['Verben (gehoben)', 'Wirtschaft & Globalisierung'], grammarIds: ['c1-registro-formal', 'c1-nominalizacion', 'c1-condicionales-alternativas'] },
   { n: 7, title: 'Gefühle, Konflikte & Zwischentöne', topics: ['Gefühle & Nuancen', 'Psychologie & Verhalten'], grammarIds: ['c1-subjuntivo-matices', 'c1-lo-neutro', 'c1-marcadores-discursivos'] },
-  { n: 8, title: 'Rezensieren, Abwägen & präziser Stil', topics: ['Adjektive & Adverbien', 'matices'], grammarIds: ['c1-relativos-avanzados', 'c1-gerundio-participio', 'c1-oraciones-concesivas'] },
+  { n: 8, title: 'Rezensieren, Abwägen & präziser Stil', topics: ['Adjektive & Adverbien', 'matices', 'Redewendungen C1'], grammarIds: ['c1-relativos-avanzados', 'c1-gerundio-participio', 'c1-oraciones-concesivas'] },
 ];
 
 export const LESSONS_C1: Lesson[] = [

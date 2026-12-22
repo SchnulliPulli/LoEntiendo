@@ -63,7 +63,7 @@ const BASE_COURSE: Partial<Record<Level, CourseUnit[]>> = {
     { n: 2, title: 'Psychologie & Moduswahl', topics: ['Psychologie & Verhalten'], grammarIds: ['c1-subjuntivo-matices', 'c1-leismo-laismo'] },
     { n: 3, title: 'Forschung & Verbalstil', topics: ['Wissenschaft & Forschung'], grammarIds: ['c1-perifrasis-avanzadas', 'c1-gerundio-participio'] },
     { n: 4, title: 'Globalisierung & Gegenargumente', topics: ['Wirtschaft & Globalisierung'], grammarIds: ['c1-oraciones-concesivas', 'c1-condicionales-alternativas'] },
-    { n: 5, title: 'Sprache, Identität & Hervorhebung', topics: ['Sprache & Identität'], grammarIds: ['c1-lo-neutro', 'c1-marcadores-discursivos'] },
+    { n: 5, title: 'Sprache, Identität & Hervorhebung', topics: ['Sprache & Identität', 'Konnektoren C1'], grammarIds: ['c1-lo-neutro', 'c1-marcadores-discursivos'] },
   ],
   C2: [
     { n: 1, title: 'Literatur & Erzählkunst', topics: ['Literatur & Ästhetik'], grammarIds: ['c2-estilo-literario'] },

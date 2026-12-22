@@ -197,8 +197,11 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 ## B2-Ausbau (`src/content/vocab/b2-plus.ts`)
 - Wie B1, id-Präfix `b2z-u<Nummer>-<Position>`. Nummer 1–9 = Einheit, 10 = „Redewendungen B2“ (Einheit 7), 11 = „Verben & Adverbien B2“ (Einheit 8). Nur hinten anhängen. Sätze in `examples/b2-plus.ts`, ältere B2-Wörter in `examples/b2-basis.ts`. Mindestens 40 Wörter je Einheit (validate-content).
 
+## C1-Ausbau (`src/content/vocab/c1-plus.ts`)
+- Wie B2, id-Präfix `c1z-u<Nummer>-<Position>`. Nummer 1–8 = Einheit, 9 = „Redewendungen C1“ (Einheit 8), 10 = „Konnektoren C1“ (Einheit 5). Nur hinten anhängen. Sätze in `examples/c1-plus.ts`, ältere C1-Wörter in `examples/c1-basis.ts`.
+
 ## Beispielsätze (`src/content/vocab/examples/`)
 - Je Stapel eine Datei; Zeile = `Nummer|Satz mit *Zielwort*|Übersetzung`. Die Nummer ist die laufende Nummer aus der id (`a1-kurs-0012-…`). Eigene Sätze, passend zum Niveau, Zielwort in natürlicher Form markiert.
 - Genau eine Markierung → Lückensatz im Vokabeltrainer. Zwei Markierungen (getrennte Ausdrücke) → nur Beispiel, kein Lückensatz.
-- Stand: A1 bis B2 vollständig. Offen: ab C1. Zahlen haben keine Sätze.
+- Stand: A1 bis C1 vollständig. Offen: C2. Zahlen haben keine Sätze.
 - Das Modul wird nur von Seiten importiert, die Sätze brauchen (nicht im Startpaket). Listen-Diktat und Shadowing nutzen die Sätze mit.
