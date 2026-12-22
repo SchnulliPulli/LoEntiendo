@@ -5,6 +5,7 @@ import { randomJoke } from '../content/jokes';
 import { buddySay, buddyStop } from '../lib/voice';
 import { useProgress, useT } from '../store';
 import { Buddy } from './Buddy';
+import { TapText } from './TapText';
 
 type Side = 'left' | 'right' | 'above';
 interface Peek { side: Side; line: PeekLine; punch?: { es: string; de: string } }
@@ -96,6 +97,11 @@ export function LolaPeek() {
     else if (peek.punch && !punch) { setPunch(true); if (settings.sounds) buddySay(peek.punch.es, settings); }
     hideT.current = window.setTimeout(hide, 12000);
   };
+  // Solange ein Wort nachgeschlagen wird, bleibt Lola da
+  const reading = (open: boolean) => {
+    window.clearTimeout(hideT.current);
+    if (!open) hideT.current = window.setTimeout(hide, 9000);
+  };
   return (
     <div className={`lola-peek ${side} ${out ? 'out' : ''}`} aria-live="polite">
       <button type="button" className="lp-lola" onClick={talk ? hide : tap} aria-label={t('Lola sagt etwas')}>
@@ -104,7 +110,7 @@ export function LolaPeek() {
       <div className={`lp-bubble ${talk ? 'open' : ''}`} onClick={talk ? undefined : tap}>
         {talk ? (
           <>
-            <p className="lp-es">{shown.es}</p>
+            <p className="lp-es"><TapText text={shown.es} onOpenChange={reading} /></p>
             {de && <p className="lp-de">{shown.de}</p>}
             <div className="lp-actions">
               <button type="button" onClick={() => setDe(!de)}>{de ? 'ES' : 'DE'}</button>

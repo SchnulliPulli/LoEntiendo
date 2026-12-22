@@ -113,6 +113,11 @@ Komplett selbst erstellt, keine Fremdmaterialien:
 
 `src/content/vocab/more.ts` ergänzt B1–C2 mit eigenen id-Präfixen (`b1x`, `b2y` …), damit bestehende SRS-Stände gültig bleiben. Wörter, die es (normalisiert, ohne Artikel) schon gibt, werden in `vocab/index.ts` automatisch übersprungen.
 
+## Wörter zum Antippen (`components/TapText.tsx`)
+Spanische Texte außerhalb von Aufgaben (Lolas Sprüche, Witze, Gespräche, Lesetexte, Hörtranskript, Beispielsätze, Grammatikbeispiele) werden mit `<TapText text=… />` ausgegeben: Antippen zeigt Übersetzung, Grundform und Zeit. Aufgabentexte und Antwortoptionen bleiben normaler Text.
+- Nachschlagen: `lib/wordlook.ts` (offline, eigener Chunk, lädt beim ersten Antippen). Reihenfolge: Glossar des Textes → `content/wordbook.ts` → Wortschatz und Verbformen (`lib/morph.ts`) → Mehrzahl/weiblich → angehängte Pronomen. Feste Wendungen erscheinen zusätzlich.
+- Neue Lola-Texte, Gespräche und Lesetexte: `wordlook.test.ts` verlangt, dass jedes Wort gefunden wird. Fehlt eins, in `content/wordbook.ts` ergänzen (`wort|deutsch`, Verben mit Stammwechsel `inf|deutsch|e>ie`).
+
 ## Übersetzer (`/uebersetzer`)
 
 - **KI-Übersetzung** (`src/lib/translate.ts`): Claude über das offizielle SDK direkt aus dem Browser (`dangerouslyAllowBrowser`), mit dem **eigenen API-Schlüssel** der Nutzerin/des Nutzers. Schlüssel und Modellwahl liegen in `localStorage['loentiendo:ai']` – bewusst **nicht** im Lernstand, damit sie nie in Backup/Sync landen. Antwort als strukturiertes JSON (`output_config.format`): Übersetzung, Alternativen, Register-/Regionalvarianten, Schlüsselwörter, Grammatik, Redewendungen, typische Fehler, Korrektur des eigenen Spanisch. Standardmodell Claude Opus 5.5 (Effort `medium`), wählbar Sonnet 5.5 / Haiku 5.5; bei Opus/Sonnet serverseitiger Fallback bei Ablehnungen.

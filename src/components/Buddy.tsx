@@ -8,6 +8,7 @@ import { tr } from '../lib/i18n';
 export type Mood = 'idle' | 'happy' | 'cheer' | 'sad' | 'think' | 'wow' | 'laugh';
 const Buddy3D = lazy(() => import('./Buddy3D'));
 import Buddy2D from './Buddy2D';
+import { TapText } from './TapText';
 
 const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 const FACE: Record<Mood, string> = { idle: '🙂', happy: '😄', cheer: '🤩', sad: '🥺', think: '🤔', wow: '😮', laugh: '😹' };
@@ -41,7 +42,7 @@ export function BuddyBubble({ line, mood = 'idle', size = 110, auto = false, chi
     <div className={`buddy-row ${compact ? 'compact' : ''}`}>
       <Buddy mood={mood} size={size} />
       <div className="bubble">
-        <p className="b-es">{line.es}</p>
+        <p className="b-es"><TapText text={line.es} /></p>
         {de && <p className="b-de">{line.de}</p>}
         <div className="b-actions">
           <button type="button" className="b-btn" onClick={() => buddySay(line.es, settings)} aria-label={tr('Vorlesen')}>🔊</button>
@@ -76,11 +77,11 @@ export function JokeBubble({ size = 118, onClose }: { size?: number; onClose?: (
     <div className="buddy-row joke">
       <Buddy mood={mood} size={size} />
       <div className="bubble">
-        <p className="b-es">{joke.setup}</p>
+        <p className="b-es"><TapText text={joke.setup} /></p>
         {de && <p className="b-de">{joke.setupDe}</p>}
         {stage === 'drum' && <p className="b-drum" aria-hidden>🥁 …</p>}
         {stage === 'punch' && <>
-          <p className="b-es b-punch">{joke.punch}</p>
+          <p className="b-es b-punch"><TapText text={joke.punch} /></p>
           {de && <p className="b-de">{joke.punchDe}</p>}
           {joke.note && <p className="b-note">💡 {joke.note}</p>}
         </>}

@@ -1083,4 +1083,10 @@ export const ES: Record<string, string> = {
   "Zur Startseite": "Ir al inicio",
   "Hier ist gerade nichts offen.": "Ahora mismo no hay nada pendiente aquí.",
   "10, 20 oder 40 Minuten": "10, 20 o 40 minutos",
+  "Gerade nicht verfügbar – bitte einmal mit Internet öffnen.": "No disponible ahora: ábrelo una vez con conexión.",
+  "feste Wendung": "expresión fija",
+  "Eigenname": "Nombre propio",
+  "Dazu habe ich leider keine Übersetzung.": "Lo siento, no tengo traducción para esta palabra.",
+  "👆 Tippe auf ein Wort, um die Übersetzung zu sehen.": "👆 Toca una palabra para ver la traducción.",
+  "Ab hier abspielen": "Reproducir desde aquí",
 };

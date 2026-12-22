@@ -1,5 +1,6 @@
 import type { VocabItem } from '../types';
 import { SpeakButton } from './SpeakButton';
+import { TapText } from './TapText';
 
 /** Lückensatz aus dem markierten Beispiel – nur wenn genau eine Stelle markiert ist */
 export function clozeOf(v: VocabItem): { before: string; word: string; after: string } | null {
@@ -11,6 +12,6 @@ export function clozeOf(v: VocabItem): { before: string; word: string; after: st
 export function ExampleLine({ v }: { v: VocabItem }) {
   if (!v.example) return null;
   return (
-    <p className="ex-line"><i>{(v.marked ?? v.example).split('*').map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s))}</i> <SpeakButton text={v.example} />{v.exampleDe && <><br /><small className="muted">{v.exampleDe}</small></>}</p>
+    <p className="ex-line"><i><TapText text={v.marked ?? v.example} /></i> <SpeakButton text={v.example} />{v.exampleDe && <><br /><small className="muted">{v.exampleDe}</small></>}</p>
   );
 }

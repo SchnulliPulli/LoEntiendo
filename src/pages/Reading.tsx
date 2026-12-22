@@ -3,6 +3,7 @@ import { ExercisePlayer } from '../components/ExercisePlayer';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
 import { SpeakButton } from '../components/SpeakButton';
+import { TapText } from '../components/TapText';
 import { READINGS } from '../content/reading';
 import { VOCAB } from '../content/vocab';
 import { plain } from '../lib/accent';
@@ -56,7 +57,6 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
   const { settings } = useProgress();
   const [mode, setMode] = useState<'read' | 'quiz' | 'cloze'>('read');
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
-  const [gloss, setGloss] = useState<string | null>(null);
   const [reading, setReading] = useState(-1);
   const [timer, setTimer] = useState<number | null>(null); // Startzeit
   const [wpm, setWpm] = useState<number | null>(null);
@@ -79,12 +79,6 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
   const halt = () => { stop.current = true; window.speechSynthesis?.cancel(); setReading(-1); };
   const back = () => { halt(); if (mode !== 'read' || res) { setMode('read'); setRes(null); } else onBack(); };
 
-  const renderPara = (t: string) => t.split(/(\s+)/).map((w, i) => {
-    const key = w.toLowerCase().replace(/[.,;:!?¿¡"()«»]/g, '');
-    const g = r.glossary?.[key];
-    return g ? <span key={i} className="gl" onClick={() => setGloss(`${key} = ${g}`)}>{w}</span> : w;
-  });
-
   if (res) return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><Result {...res} backTo="/lesen" backLabel="Weitere Texte" onRetry={() => { setRes(null); }} /></>;
   if (mode === 'quiz') return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><ExercisePlayer source="Lesen" exercises={r.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 6) + 4; actions.addXp(xp, 'reading'); actions.finishReading(r.id, correct / total); setRes({ correct, total, xp }); }} /></>;
   if (mode === 'cloze') return <><p><button className="chip" onClick={back}>{tr('← Text')}</button></p><ExercisePlayer source="Lesen" exercises={shuffle(cloze).slice(0, 6)} onFinish={({ correct, total }) => { const xp = Math.round(correct * 4) + 2; actions.addXp(xp, 'reading'); setRes({ correct, total, xp }); }} /></>;
@@ -101,8 +95,8 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
       </div>
       {timer !== null && <p className="muted small">{tr('Lies den Text in deinem normalen Tempo und tippe dann auf „Fertig gelesen“.')}</p>}
       {wpm !== null && <div className="card"><b>{wpm} {tr('Wörter pro Minute')}</b> <span className="muted">{tr('· Richtwert')} {r.level}: ca. {WPM_GOAL[r.level]} {tr('WPM (verstehendes Lesen).')} {wpm > WPM_GOAL[r.level] * 1.6 ? 'Sehr schnell – hast du alles verstanden? Die Fragen zeigen es.' : wpm >= WPM_GOAL[r.level] ? 'Stark! 💪' : 'Kein Stress: Tempo kommt mit Routine.'}</span></div>}
-      <div className="card reading">{r.paragraphs.map((t, i) => <p key={i} id={`para-${i}`} className={reading === i ? 'reading-now' : ''}>{renderPara(t)} <SpeakButton text={t} /></p>)}</div>
-      {gloss && <div className="toast" onClick={() => setGloss(null)}>{gloss}</div>}
+      <p className="muted small">{tr('👆 Tippe auf ein Wort, um die Übersetzung zu sehen.')}</p>
+      <div className="card reading">{r.paragraphs.map((t, i) => <p key={i} id={`para-${i}`} className={reading === i ? 'reading-now' : ''}><TapText text={t} gloss={r.glossary} /> <SpeakButton text={t} /></p>)}</div>
       <div className="row">
         <button className="btn primary" onClick={() => { halt(); setMode('quiz'); }}>{tr('Fragen beantworten')}</button>
         {cloze.length > 0 && <button className="btn" onClick={() => { halt(); setMode('cloze'); }}>{tr('Lückentext')}</button>}

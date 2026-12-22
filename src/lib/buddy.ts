@@ -3,7 +3,7 @@ import type { Line, Mood } from '../components/Buddy';
 const L = (es: string, de: string): Line => ({ es, de });
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-const LINES = {
+export const LINES = {
   morning: [L('¡Buenos días! ¿Empezamos con energía?', 'Guten Morgen! Fangen wir voller Energie an?'), L('¡Hola! Un cafecito y a aprender, ¿vale?', 'Hallo! Ein Käffchen und dann lernen, okay?')],
   day: [L('¡Hola! Qué bien que estás aquí.', 'Hallo! Schön, dass du da bist.'), L('¡Buenas tardes! ¿Practicamos un poco?', 'Guten Tag! Üben wir ein bisschen?')],
   evening: [L('¡Buenas noches! Cinco minutos antes de dormir, ¿te animas?', 'Guten Abend! Fünf Minuten vor dem Schlafen, hast du Lust?'), L('¡Hola! El cerebro aprende mientras duermes. ¡Aprovechemos!', 'Hallo! Das Gehirn lernt im Schlaf. Nutzen wir das!')],

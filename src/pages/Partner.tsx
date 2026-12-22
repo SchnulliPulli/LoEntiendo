@@ -9,6 +9,7 @@ import { listen, sttSupported } from '../lib/speech';
 import { buddySay, buddyStop } from '../lib/voice';
 import { actions, useLevel, useProgress } from '../store';
 import { LEVELS } from '../types';
+import { TapText } from '../components/TapText';
 import { tr } from '../lib/i18n';
 
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -140,7 +141,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
         <div className="chat-log" aria-live="polite">
           {msgs.map((m, i) => (
             <div key={i} className={`msg ${m.who} ${m.q !== undefined ? `q${m.q}` : ''}`}>
-              <p>{m.es}{m.who === 'lola' && <button className="b-btn" onClick={() => buddySay(m.es, settings)} aria-label={tr('Vorlesen')}>🔊</button>}</p>
+              <p><TapText text={m.es} />{m.who === 'lola' && <button className="b-btn" onClick={() => buddySay(m.es, settings)} aria-label={tr('Vorlesen')}>🔊</button>}</p>
               {m.who === 'lola' && showDe && m.de && <p className="b-de">{m.de}</p>}
               {m.q !== undefined && <small className="why">{m.q === 2 ? tr('✓ Passt perfekt.') : m.q === 1 ? tr('◐ Verständlich, aber:') : tr('✗ Passt nicht.')} {m.why}</small>}
             </div>

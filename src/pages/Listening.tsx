@@ -12,6 +12,7 @@ import { uniqBy } from '../lib/twins';
 import { speak, ttsSupported } from '../lib/speech';
 import { actions, useLevel, useProgress } from '../store';
 import type { Exercise, Level, ReadingText } from '../types';
+import { TapText } from '../components/TapText';
 import { tr } from '../lib/i18n';
 
 /** halb Lektionsaufgaben, halb Satzdiktate – sonst gingen die Verständnisaufgaben in den vielen Sätzen unter */
@@ -101,7 +102,7 @@ function Texts() {
         </div>
         <div className="row"><button className="btn primary" onClick={() => { halt(); setQuiz(true); }}>{tr('Fragen beantworten')}</button>
           <button className="btn" onClick={() => setShow(!show)}>{show ? tr('Text verbergen') : tr('Transkript zeigen')}</button></div>
-        {show && <div className="card reading">{cur.paragraphs.map((t, i) => <p key={i} className={playing === i ? 'reading-now' : ''} onClick={() => { halt(); playFrom(i); }}>{t}</p>)}</div>}
+        {show && <div className="card reading">{cur.paragraphs.map((t, i) => <p key={i} className={playing === i ? 'reading-now' : ''}><button type="button" className="icon-btn" onClick={() => { halt(); playFrom(i); }} aria-label={tr('Ab hier abspielen')}>▶</button> <TapText text={t} gloss={cur.glossary} /></p>)}</div>}
       </>
     );
   }

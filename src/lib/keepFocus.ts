@@ -18,7 +18,7 @@ export function keepFocus(fn: () => void) {
   };
 }
 
-const BUTTONISH = 'button,[role=button],summary,a[href],.opt,.chip,label.check';
+const BUTTONISH = 'button,[role=button],summary,a[href],.opt,.chip,label.check,.tw';
 /**
  * Global: Solange in einem Textfeld getippt wird, nehmen Knöpfe (Anhören, Tipp, á é í, Grammatik …) dem Feld
  * den Fokus nicht weg – die Handytastatur bleibt offen. Wirkt für Tippen (Touch) und Maus.
