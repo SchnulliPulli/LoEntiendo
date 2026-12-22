@@ -178,7 +178,7 @@ u4-39|Vivió una *década* en el extranjero.|Er lebte ein Jahrzehnt im Ausland.
 u4-40|La casa se construyó *a mediados de* siglo.|Das Haus wurde Mitte des Jahrhunderts gebaut.
 u4-41|Volveré *a finales de* mes.|Ich komme Ende des Monats zurück.
 u4-42|Se casaron *a principios de* junio.|Sie heirateten Anfang Juni.
-u4-43|*En aquella época* no había móviles.|Damals gab es keine Handys.
+u4-43|*En aquella época* se escribían muchas cartas.|Damals schrieb man viele Briefe.
 u4-44|Desde pequeña *destacó* en el deporte.|Schon als Kind ragte sie im Sport heraus.
 u4-45|*Alcanzó* la fama con su segunda novela.|Mit ihrem zweiten Roman erlangte sie Berühmtheit.
 u4-46|*Triunfó* como actor en México.|Er hatte als Schauspieler in Mexiko Erfolg.
@@ -379,7 +379,7 @@ u8-26|Conozco a un *informático* que podría ayudarte.|Ich kenne einen Informat
 u8-27|Los niños aprenden a *programar* jugando.|Die Kinder lernen spielerisch programmieren.
 u8-28|Un *robot* limpia la casa por mí.|Ein Roboter putzt für mich die Wohnung.
 u8-29|La ciencia *avanza* muy deprisa.|Die Wissenschaft schreitet sehr schnell voran.
-u8-30|¿Quién *inventó* el teléfono?|Wer hat das Telefon erfunden?
+u8-30|Alguien debería *inventar* un paraguas que no se pierda.|Jemand sollte einen Regenschirm erfinden, der nicht verloren geht.
 u8-31|Mi abuelo fue el *inventor* de esta máquina.|Mein Großvater war der Erfinder dieser Maschine.
 u8-32|Es una empresa pequeña, pero muy *innovadora*.|Es ist eine kleine, aber sehr innovative Firma.
 u8-33|Este *aparato* mide la temperatura.|Dieses Gerät misst die Temperatur.
