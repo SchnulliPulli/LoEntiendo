@@ -5,7 +5,7 @@ import { Merkhilfe } from '../components/Merkhilfe';
 import { useSearchParams } from 'react-router-dom';
 import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LevelTabs } from '../components/LevelTabs';
 import { SpeakButton } from '../components/SpeakButton';
 import { VOCAB, unitsOf } from '../content/vocab';
@@ -15,7 +15,7 @@ import { isDue, newCard, previewInterval, type Grade } from '../lib/srs';
 import { speak } from '../lib/speech';
 import { accentSlips } from '../lib/accent';
 import { actions, strictnessFor, useLevel, useProgress } from '../store';
-import type { Level, VocabItem } from '../types';
+import type { Level, SrsCard, VocabItem } from '../types';
 import { tr } from '../lib/i18n';
 import { esKey, smartPool, twinsOf, uniqBy, uniqWords } from '../lib/twins';
 import { freshFirst, germanAnswers, remember, vocabExercise } from '../lib/generate';
@@ -25,7 +25,7 @@ type Dir = 'es-de' | 'de-es' | 'both';
 type Scope = 'smart' | 'new' | 'weak' | 'all';
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 
-interface Item { v: VocabItem; mode: Exclude<Mode, 'mixed'>; dir: 'es-de' | 'de-es'; retry?: boolean }
+export interface Item { v: VocabItem; mode: Exclude<Mode, 'mixed'>; dir: 'es-de' | 'de-es'; retry?: boolean }
 
 export default function VocabTrainer() {
   const p = useProgress();
@@ -128,7 +128,20 @@ export default function VocabTrainer() {
   );
 }
 
-function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; onExit: (s: { ok: number; total: number; xp: number }) => void }) {
+/** Übungsform nach Lernstand: Neues erst ansehen, dann erkennen, dann im Satz, zuletzt frei schreiben */
+export function ladderItems(words: VocabItem[], cards: Record<string, SrsCard>): Item[] {
+  const any = (xs: Item['mode'][]) => xs[Math.floor(Math.random() * xs.length)];
+  return words.map((v) => {
+    const c = cards[v.id];
+    if (!c || c.reps === 0 && !c.lapses) return { v, mode: 'flash', dir: 'es-de' };
+    let mode: Item['mode'] = c.interval < 3 ? any(['choice', 'cloze']) : c.interval < 14 ? any(['cloze', 'type', 'listen']) : any(['type', 'type', 'listen']);
+    if (mode === 'cloze' && !clozeOf(v)) mode = c.interval < 3 ? 'choice' : 'type';
+    return { v, mode, dir: mode === 'listen' || (mode === 'choice' && Math.random() < 0.5) ? 'es-de' : 'de-es' };
+  });
+}
+
+/** auto: am Ende ohne Zwischenkarte weiter (Tagesrunde) */
+export function Session({ items, pool, onExit, auto }: { items: Item[]; pool: VocabItem[]; onExit: (s: { ok: number; total: number; xp: number }) => void; auto?: boolean }) {
   const p = useProgress();
   useImmersive('vocab');
   const [queue, setQueue] = useState(items);
@@ -136,6 +149,9 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
   const [stat, setStat] = useState({ ok: 0, total: 0, xp: 0 });
   const it = queue[i];
   const finish = (s = stat) => { onExit(s); };
+  const over = !it;
+  useEffect(() => { if (over && auto) onExit(stat); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [over]);
+  if (!it && auto) return null;
   if (!it) { return <div className="card center"><h2>{tr('Runde geschafft 🎉')}</h2><p>{stat.ok}/{stat.total} {tr('richtig · +')}{stat.xp} XP</p><button className="btn primary" onClick={() => finish()}>{tr('Fertig')}</button></div>; }
 
   /** result: Note 0..3; beim ersten Versuch → SRS, bei Fehlern wird das Wort ans Ende gehängt */
@@ -154,7 +170,7 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
   };
   return (
     <>
-      <p className="muted">{Math.min(i + 1, queue.length)}/{queue.length} <button className="chip" onClick={() => finish()}>{tr('Beenden')}</button></p>
+      <p className="muted">{Math.min(i + 1, queue.length)}/{queue.length} {!auto && <button className="chip" onClick={() => finish()}>{tr('Beenden')}</button>}</p>
       <div className="meter"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
       {it.mode === 'flash' && <Flash key={i} it={it} onGrade={done} />}
       {it.mode === 'type' && <Typed key={i} it={it} strict={strictnessFor(p)} onGrade={done} />}

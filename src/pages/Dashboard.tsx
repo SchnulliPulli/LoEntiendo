@@ -17,6 +17,7 @@ import { NAV_GROUPS } from '../components/nav';
 import { LEVELS } from '../types';
 import { MasteryPanel } from '../components/MasteryPanel';
 import { dailyPlan } from '../lib/weg';
+import { ROUND_MINS, loadRound, planRound, roundDone, roundMinOf, roundMinutes, segInfo } from '../lib/runde';
 
 function greeting() {
   const h = new Date().getHours();
@@ -37,6 +38,11 @@ export default function Dashboard() {
   const today = p.dayXp[todayKey()] ?? 0;
   const goalPct = today / p.settings.dailyGoalXp;
   const nx = nextUp(p);
+  const mins = roundMinOf(p);
+  const round = useMemo(loadRound, []);
+  const doneRound = roundDone(round);
+  const running = !!round && !doneRound;
+  const segs = useMemo(() => round?.segs ?? planRound(p, mins), [round, p, mins]);
   const atRisk = p.streak > 0 && today === 0;
   const game = gameOfDay();
   const playful = p.settings.style === 'playful';
@@ -55,7 +61,7 @@ export default function Dashboard() {
   const registry = useMemo(() => {
     const w: Widget[] = [
       { id: 'lola', icon: '🐱', label: t('Lola'), wide: true, render: () => playful ? (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>) : null },
-      { id: 'next', icon: '▶️', label: t('Weiter lernen'), wide: true, render: () => !hasLevel ? (
+      { id: 'next', icon: '▶️', label: t('Tagesrunde'), wide: true, render: () => !hasLevel ? (
         <div className="card hero">
           <h2>{t('In welchem Spanischkurs bist du?')}</h2>
           <p>{t('Wähle dein Kurs-Niveau – die App zeigt dir dann passende Inhalte.')}</p>
@@ -63,11 +69,20 @@ export default function Dashboard() {
           <p><Link className="hero-link" to="/einstufung">{t('Unsicher? Einstufungstest →')}</Link></p>
         </div>
       ) : (
-        <Link to={nx.to} className="card hero cta" draggable={false}>
-          <span className="cta-ico">{nx.icon}</span>
-          <span className="cta-body"><small>{atRisk ? t('🔥 Rette deine {n}-Tage-Serie', { n: p.streak }) : t('Weiter lernen')}</small><b>{t(nx.title)}</b><small>{t(nx.sub)}</small></span>
-          <span className="cta-go">▶</span>
-        </Link>
+        <div className="card hero round">
+          <Link to={doneRound ? '/runde' : running ? '/runde' : `/runde?start=${mins}`} className="rd-main" draggable={false}>
+            <span className="cta-body">
+              <small>{atRisk ? t('🔥 Rette deine {n}-Tage-Serie', { n: p.streak }) : t('Deine Tagesrunde')}</small>
+              <b>{doneRound ? t('Geschafft für heute ✓') : running ? t('Weiter mit Schritt {a} von {b}', { a: round!.i + 1, b: round!.segs.length }) : t('{n} Schritte · ≈ {m} Min.', { n: segs.length, m: roundMinutes(segs) })}</b>
+              <span className="rd-icons" aria-hidden>{segs.map((s, k) => <i key={k} className={round && k < round.i ? 'ok' : running && k === round!.i ? 'now' : ''}>{segInfo(s).icon}</i>)}</span>
+            </span>
+            <span className="cta-go">{doneRound ? '✓' : '▶'}</span>
+          </Link>
+          <div className="rd-foot">
+            {!running && !doneRound && <span className="rd-mins" role="group" aria-label={t('Dauer')}>{ROUND_MINS.map((m) => <button key={m} type="button" aria-pressed={m === mins} className={m === mins ? 'on' : ''} onClick={() => actions.setSettings({ roundMin: m })}>{m}<small> {t('Min.')}</small></button>)}</span>}
+            <Link to={nx.to} className="rd-direct" draggable={false}>{t('Direkt')}: {nx.icon} {t(nx.title)} ›</Link>
+          </div>
+        </div>
       ) },
       { id: 'stats', icon: '📈', label: t('Heute & Serie'), wide: true, render: () => (
         <div className="card statstrip">
@@ -110,7 +125,7 @@ export default function Dashboard() {
     }
     return w;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, p.streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp, p]);
+  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, p.streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp, p, segs, mins]);
 
   const byId = (id: string) => registry.find((x) => x.id === id);
   const layout = (p.settings.dashLayout ?? DEFAULT_LAYOUT).filter((id) => !!byId(id));

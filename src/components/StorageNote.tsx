@@ -16,9 +16,9 @@ export function StorageNote({ xp }: { xp: number }) {
   return (
     <div className="card store-note" role="note">
       <span aria-hidden>💾</span>
-      <p>{t('Dein Fortschritt liegt bisher nur in diesem Browser. Richte ein Backup ein, damit nichts verloren geht.')}</p>
+      <p>{t('Fortschritt nur im Browser')}</p>
       <div className="row">
-        <Link className="btn small primary" to="/sync">{t('Einrichten')}</Link>
+        <Link className="btn small primary" to="/sync">{t('Sichern')}</Link>
         <button type="button" className="btn small ghost" aria-label={t('Später erinnern')} onClick={() => { localStorage.setItem(KEY, String(Date.now())); setHidden(true); }}>✕</button>
       </div>
     </div>

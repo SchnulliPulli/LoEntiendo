@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Dashboard from './pages/Dashboard';
 const Foerdern = lazy(() => import('./pages/Foerdern'));
+const Runde = lazy(() => import('./pages/Runde'));
 const Aufwaermen = lazy(() => import('./pages/Aufwaermen'));
 const MeinWeg = lazy(() => import('./pages/MeinWeg'));
 const Exams = lazy(() => import('./pages/Exams'));
@@ -66,6 +67,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="lernpfad" element={<Path />} />
           <Route path="mein-weg" element={<MeinWeg />} />
+          <Route path="runde" element={<Runde />} />
           <Route path="aufwaermen" element={<Aufwaermen />} />
           <Route path="foerdern" element={<Foerdern />} />
           <Route path="lektion/:id" element={<LessonPage />} />

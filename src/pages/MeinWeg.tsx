@@ -17,6 +17,7 @@ export default function MeinWeg() {
         <div className="card center"><p>{t('Heute ist alles erledigt. Mach gern ein Spiel oder eine freie Wiederholung.')}</p><Link className="btn primary" to="/wiederholen">♻️ {t('Wiederholen')}</Link></div>
       ) : (
         <>
+          <Link className="btn primary wide" to="/runde">🚀 {t('Als Tagesrunde am Stück üben')}</Link>
           <p className="muted small">{plan.length} {t('Schritte')} · ≈ {mins} {t('Min.')}</p>
           <div className="weg">
             {plan.map((s, i) => (

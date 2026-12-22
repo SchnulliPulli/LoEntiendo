@@ -50,8 +50,10 @@ export function GrammarList() {
   );
 }
 
-export function GrammarTopicPage() {
-  const { id = '' } = useParams();
+export function GrammarTopicPage() { const { id = '' } = useParams(); return <GrammarTopic id={id} />; }
+
+/** onDone: eingebettet in die Tagesrunde – ohne Navigation, meldet das Ergebnis statt es anzuzeigen */
+export function GrammarTopic({ id, onDone, size = SET_SIZE }: { id: string; onDone?: (r: { correct: number; total: number }) => void; size?: number }) {
   const t = useT();
   const g = grammarById(id);
   const [mode, setMode] = useState<'read' | 'practice' | 'pretest'>('read');
@@ -59,14 +61,14 @@ export function GrammarTopicPage() {
   const [tested, setTested] = useState(false);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
-  const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), SET_SIZE, [], getState().mastery?.[`grammar:${g.id}`]?.m) : []), [g, run]);
+  const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), size, [], getState().mastery?.[`grammar:${g.id}`]?.m) : []), [g, run]);
   useEffect(() => {
     const st = getState();
     const eligible = !!g && st.settings.pretest !== false && !st.grammar[g.id] && !st.mastery?.[`grammar:${g.id}`] && canPretest(fullPool(g.id, g.exercises));
     setMode(eligible ? 'pretest' : 'read'); setRes(null); setPre(null); setTested(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
-  const warm = useMemo(() => (g ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
+  const warm = useMemo(() => (g && !onDone ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
   const wc = useRef(0);
   if (!g) return <p>{t('Thema nicht gefunden.')} <Link to="/grammatik">{t('Zurück')}</Link></p>;
@@ -75,7 +77,7 @@ export function GrammarTopicPage() {
   const guide = GUIDE[g.id];
   return (
     <>
-      <p className="muted small crumbs"><Link to="/grammatik">← {t('Grammatik')}</Link>{info && <> · {info.step.level} · {t('Einheit')} {info.step.unit}: {t(info.step.unitTitle)} · {t('Thema {n} von {m}', { n: info.step.k, m: info.step.of })}</>}</p>
+      {!onDone && <p className="muted small crumbs"><Link to="/grammatik">← {t('Grammatik')}</Link>{info && <> · {info.step.level} · {t('Einheit')} {info.step.unit}: {t(info.step.unitTitle)} · {t('Thema {n} von {m}', { n: info.step.k, m: info.step.of })}</>}</p>}
       <h1 className="topic-title">{g.title} <span className="badge">{g.level}</span></h1>
       <p className="lead small">{g.summary}</p>
       <div className="tabs sticky-tabs">
@@ -83,13 +85,13 @@ export function GrammarTopicPage() {
         <button className={mode === 'practice' ? 'on' : ''} onClick={() => { setMode('practice'); setRes(null); }}>✏️ {t('Üben')} ({fullPool(g.id, g.exercises).length})</button>
       </div>
       {mode === 'pretest' ? (
-        <PreTest pool={fullPool(g.id, g.exercises)} grammarIds={[g.id]} onRead={(s) => { setPre(s ?? null); setMode('read'); }} onTestOut={(sc) => { actions.testOut(`grammar:${g.id}`, sc); setTested(true); setMode('read'); }} />
+        <PreTest pool={fullPool(g.id, g.exercises)} grammarIds={[g.id]} onRead={(s) => { setPre(s ?? null); setMode('read'); }} onTestOut={(sc) => { actions.testOut(`grammar:${g.id}`, sc); if (onDone) { onDone({ correct: sc, total: 1 }); return; } setTested(true); setMode('read'); }} />
       ) : mode === 'read' ? (
         <>
           {tested && <div className="guide-why"><b>✓ {t('Als gelernt übernommen')}</b> <span>{t('Du kannst die Erklärung trotzdem lesen oder gleich weitergehen.')}</span></div>}
           {pre && !tested && <div className="guide-why"><b>🧪 {t('Dein Vortest')}: {Math.round(pre.correct)}/{pre.total}</b> <span>{t('Lies jetzt gezielt: Wo lagst du daneben?')}</span></div>}
           {guide && <div className="guide-why"><b>🎯 {t('Wozu?')}</b> <span>{guide.why}</span></div>}
-          {info?.prev && <p className="guide-builds muted small">🧱 {t('Baut auf')}: <Link to={`/grammatik/${info.prev.id}`}>{info.prev.topic.title}</Link></p>}
+          {!onDone && info?.prev && <p className="guide-builds muted small">🧱 {t('Baut auf')}: <Link to={`/grammatik/${info.prev.id}`}>{info.prev.topic.title}</Link></p>}
           <div className="card"><GrammarBody sections={g.sections} compact /></div>
           {guide && <div className="guide-rule"><b>💡 {t('Merksatz')}</b><p>{guide.rule}</p></div>}
           {guide?.pitfalls && guide.pitfalls.length > 0 && (
@@ -99,20 +101,20 @@ export function GrammarTopicPage() {
             </div>
           )}
           <button className="btn primary wide" onClick={() => setMode('practice')}>{t('Jetzt üben')}</button>
-          {info && (
+          {!onDone && info && (
             <nav className="guide-nav" aria-label={t('Lernweg')}>
               {info.prev ? <Link to={`/grammatik/${info.prev.id}`} className="gn prev"><small>← {t('Vorher')}</small><b>{info.prev.topic.title}</b></Link> : <span />}
               {info.next && <Link to={`/grammatik/${info.next.id}`} className="gn next"><small>{t('Als Nächstes')} →</small><b>{info.next.topic.title}</b><small className="muted">{info.next.level !== info.step.level ? `${info.next.level} · ` : ''}{t('Einheit')} {info.next.unit}</small></Link>}
             </nav>
           )}
-          {related.length > 0 && <><p className="eyebrow mt">{t('Verwandte Themen')}</p><div className="row chips">{related.map((r) => <Link key={r.id} className="chip" to={`/grammatik/${r.id}`}>{r.title} <small className="muted">{r.level}</small></Link>)}</div></>}
+          {!onDone && related.length > 0 && <><p className="eyebrow mt">{t('Verwandte Themen')}</p><div className="row chips">{related.map((r) => <Link key={r.id} className="chip" to={`/grammatik/${r.id}`}>{r.title} <small className="muted">{r.level}</small></Link>)}</div></>}
         </>
       ) : !res ? (
         <ExercisePlayer key={run} source="Grammatik" exercises={[...warm, ...set]} grammarIds={[g.id]}
           onAnswer={(e, r) => { if (warmIds.has(e.id)) wc.current += r === 'correct' ? 1 : r === 'almost' ? 0.5 : 0; }}
           onFinish={({ correct: all, total: allTotal }) => {
           const correct = Math.max(0, all - wc.current), total = Math.max(1, allTotal - warm.length); wc.current = 0;
-          const xp = Math.round(correct * 4) + 4; actions.addXp(xp, 'grammar'); actions.finishGrammar(g.id, Math.min(1, correct / total)); setRes({ correct, total, xp });
+          const xp = Math.round(correct * 4) + 4; actions.addXp(xp, 'grammar'); actions.finishGrammar(g.id, Math.min(1, correct / total)); if (onDone) onDone({ correct, total }); else setRes({ correct, total, xp });
         }} />
       ) : (
         <>

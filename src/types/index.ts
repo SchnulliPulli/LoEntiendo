@@ -177,6 +177,8 @@ export interface Settings {
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
   quickOrder?: string[]; // (alt) Reihenfolge der Dashboard-Kacheln
   warmupDay?: string; // Tag des letzten Tages-Aufwärmens
+  roundMin?: 10 | 20 | 40; // Länge der Tagesrunde in Minuten
+  roundFocus?: 'practice' | 'new'; // Schwerpunkt der letzten 10-Minuten-Runde (wechselt sich ab)
   confidence?: boolean; // vor jeder Antwort die eigene Sicherheit einschätzen
   pretest?: boolean; // Vortest vor neuen Themen (Standard an)
   dashLayout?: string[]; // sichtbare Startseiten-Widgets in Reihenfolge
