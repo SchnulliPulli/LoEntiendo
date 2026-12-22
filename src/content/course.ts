@@ -66,8 +66,8 @@ const BASE_COURSE: Partial<Record<Level, CourseUnit[]>> = {
     { n: 5, title: 'Sprache, Identität & Hervorhebung', topics: ['Sprache & Identität', 'Konnektoren C1'], grammarIds: ['c1-lo-neutro', 'c1-marcadores-discursivos'] },
   ],
   C2: [
-    { n: 1, title: 'Literatur & Erzählkunst', topics: ['Literatur & Ästhetik'], grammarIds: ['c2-estilo-literario'] },
-    { n: 2, title: 'Debatte & Denken', topics: ['Debatte & Denken'], grammarIds: ['c2-modalidad-epistemica', 'c2-retorica', 'c2-subjuntivo-reduplicativo'] },
+    { n: 1, title: 'Literatur & Erzählkunst', topics: ['Literatur & Ästhetik', 'Adjektive C2'], grammarIds: ['c2-estilo-literario'] },
+    { n: 2, title: 'Debatte & Denken', topics: ['Debatte & Denken', 'Konnektoren C2'], grammarIds: ['c2-modalidad-epistemica', 'c2-retorica', 'c2-subjuntivo-reduplicativo'] },
     { n: 3, title: 'Umgangssprache, Humor & Ironie', topics: ['Umgangssprache & Humor'], grammarIds: ['c2-modismos', 'c2-ironia-pragmatica'] },
     { n: 4, title: 'Die hispanische Welt', topics: ['Hispanidad & Varietäten'], grammarIds: ['c2-variedades', 'c2-preposiciones-regimen'] },
   ],

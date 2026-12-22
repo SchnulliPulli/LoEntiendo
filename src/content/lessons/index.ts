@@ -160,7 +160,7 @@ const BASE_LESSONS: Lesson[] = [
   {
     id: 'c2-u1-idiomatica', level: 'C2', unit: 3, title: 'Modismos y variedades',
     objective: 'Ich verstehe und verwende Redewendungen und erkenne regionale Varietäten.',
-    grammarIds: ['c2-variedades'], vocabTopic: 'modismos',
+    grammarIds: ['c2-variedades'], vocabTopic: 'Redewendungen',
     exercises: [
       { id: 'l-c2u1-1', type: 'choice', prompt: '„No tiene pelos en la lengua“ bedeutet …', options: ['Er ist kahl', 'Er nimmt kein Blatt vor den Mund', 'Er spricht undeutlich', 'Er schweigt'], answer: 1 },
       { id: 'l-c2u1-2', type: 'choice', prompt: 'Welche Form ist Voseo?', options: ['tú tienes', 'vos tenés', 'usted tiene', 'vosotros tenéis'], answer: 1 },

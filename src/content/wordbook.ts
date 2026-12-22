@@ -1093,6 +1093,7 @@ puro|rein; die Zigarre
 fase|die Phase
 depresión|die Depression
 presión|der Druck
+belleza|die Schönheit
 azar|der Zufall
 recopilación|die Sammlung
 margen|der Rand, die Spanne
@@ -1328,6 +1329,222 @@ año|das Jahr
 gente|die Leute
 vida|das Leben
 mundo|die Welt
+héroe|der Held
+militar|militärisch, Militär-; der Soldat
+omnisciente|allwissend
+literario|literarisch
+santo|heilig; der Heilige
+leña|das Brennholz
+mosca|die Fliege
+filósofo|der Philosoph
+monólogo|der Monolog
+realismo|der Realismus
+mágico|magisch
+asonante|assonant
+consonante|der Konsonant; konsonantisch
+vocal|der Vokal
+adorno|die Verzierung, der Schmuck
+canon|der Kanon
+deliberado|absichtlich
+albedrío|(libre albedrío) der freie Wille
+creencia|der Glaube
+aras|(en aras de) um … willen
+pretexto|der Vorwand
+culo|der Hintern
+bajón|der Tiefpunkt, das Tief
+intraducible|unübersetzbar
+carcajada|das schallende Gelächter
+poyo|die Steinbank
+porteño|aus Buenos Aires
+vereda|(Lat.-Am.) der Gehweg
+catalán|katalanisch, Katalanisch
+estándar|Standard-
+liebre|der Hase
+ensordecedor|ohrenbetäubend
+flujo|der Fluss, der Strom
+engaño|der Betrug, die Täuschung
+irónico|ironisch
+trágico|tragisch
+grotesco|grotesk
+poético|poetisch
+ad|(lateinisch) zu, an
+hominem|(ad hominem) gegen die Person
+sombra|der Schatten
+párrafo|der Absatz
+orador,oradora|der Redner, die Rednerin
+mérito|das Verdienst
+quid|der springende Punkt
+ex|der/die Ex
+grano|das Korn; der Pickel
+himno|die Hymne
+enemigo|der Feind; feindlich
+servilleta|die Serviette
+escalador|der Kletterer
+incómodo|unbequem
+parco|karg, sparsam
+tripa|der Bauch, der Darm
+bola|die Kugel
+costal|der Sack
+canutas|(pasarlas canutas) es schwer haben
+refugio|die Schutzhütte, die Zuflucht
+acueducto|das Aquädukt
+coral|der Chor-; die Koralle
+hazaña|die Heldentat
+excelencia|(por excelencia) schlechthin; die Vorzüglichkeit
+esencial|wesentlich
+detective|der Detektiv
+álter|(álter ego) das Alter Ego
+ego|das Ego
+malvado|böse
+baúl|die Truhe
+póstumo|postum
+creativo|kreativ
+parisino|aus Paris, Pariser
+céntimo|der Cent
+poemario|der Gedichtband
+poesía|die Lyrik, die Dichtung
+moderador|der Moderator
+placer|das Vergnügen, die Lust
+supremo|höchste/-r
+pose|die Pose
+imperativo|das Gebot; der Imperativ
+grosso|(grosso modo) grob gesagt
+priori|(a priori) von vornherein
+ipso|(ipso facto) auf der Stelle
+facto|(ipso facto) auf der Stelle
+condición|die Bedingung
+sine|(sine qua non) unabdingbar
+qua|(sine qua non) unabdingbar
+non|(sine qua non) unabdingbar
+pijo|der Schnösel; schnöselig
+morro|das Maul; (ugs.) die Dreistigkeit
+macabeo|(rollo macabeo) langatmiges Gerede
+peli|der Film (ugs.)
+petado|(ugs.) gerammelt voll
+forrado|(ugs.) steinreich; gefüttert
+calabaza|der Kürbis; (dar calabazas) einen Korb geben
+juerga|die Party, das Feiern
+butaca|der Sessel, der Theatersitz
+puñalada|der Messerstich
+trapera|(puñalada trapera) hinterhältig
+neutro|neutral
+universal|weltweit, allgemeingültig
+léxico|lexikalisch; der Wortschatz
+oficial|offiziell, Amts-
+torno|(en torno a) rund um
+mapuche|der Mapuche; Mapuche-
+originario|ursprünglich, stammend aus
+africano|afrikanisch
+palmera|die Palme
+amazónico|Amazonas-
+hectárea|der Hektar
+bandido|der Bandit
+cuate|(Mexiko) der Kumpel
+pololo|(Chile) der Freund
+tropical|tropisch
+campesino|der Bauer
+fidelidad|die Treue
+duque|der Herzog
+noble|adlig, edel
+auto|das Auto; der Rechtsakt
+fe|der Glaube
+judío|jüdisch; der Jude
+colonial|kolonial
+plantación|die Plantage
+republicano|republikanisch
+cartilla|das Heft, die Karte
+racionamiento|die Rationierung
+fosa|die Grube, das Grab
+autorización|die Genehmigung
+amnistía|die Amnestie
+pacto|der Pakt
+crimen,crímenes|das Verbrechen
+comisión|die Kommission; die Provision
+placa|die Tafel, das Schild
+minería|der Bergbau
+inflexión|(punto de inflexión) der Wendepunkt
+imprevisible|unvorhersehbar
+convento|das Kloster
+entrever|(dejar entrever) durchblicken lassen
+cálido|warm, herzlich
+honradez|die Ehrlichkeit
+horizonte|der Horizont
+prismáticos|das Fernglas
+internado|das Internat
+acopio|(hacer acopio de) sammeln
+prodigioso|erstaunlich
+optimismo|der Optimismus
+aerolínea|die Fluggesellschaft
+necio|dumm, töricht
+chaparrón|der Platzregen
+sorteo|die Verlosung
+guindo|der Sauerkirschbaum
+tapón,tapones|der Korken, der Stöpsel
+pinza|die Klammer, die Pinzette
+coco|die Kokosnuss; (ugs.) der Kopf
+anillo|der Ring
+cuervo|der Rabe
+diana|die Zielscheibe
+rienda|der Zügel
+suelto|lose, frei
+imaginación|die Fantasie
+cal|der Kalk
+higo|die Feige
+breva|die frühe Feige
+pardo|graubraun
+estacada|(dejar en la estacada) im Stich lassen
+seso|das Hirn
+balón|der Ball
+santiamén|(en un santiamén) im Nu
+espanto|der Schrecken
+tirano|der Tyrann
+popa|das Heck
+olla|der Topf
+gusanillo|(matar el gusanillo) den kleinen Hunger stillen
+cizaña|die Zwietracht
+vara|die Rute, der Stab
+títere|die Marionette
+moco|der Rotz
+burro|der Esel
+estribo|der Steigbügel
+polvorosa|(poner pies en polvorosa) sich aus dem Staub machen
+asador|der Bratspieß
+castaña|die Kastanie
+gol|das Tor (Fußball)
+ojito|das Äuglein; (ojito derecho) der Liebling
+tabla|das Brett; die Tabelle
+trasto|das Gerümpel, der Kram
+sazón|(a la sazón) damals; die Würze
+expensas|(a expensas de) auf Kosten von
+merced|(a merced de) ausgeliefert
+guisa|(a guisa de) nach Art von
+bastón|der Gehstock
+socaire|(al socaire de) im Schutz von
+rebote|der Abpraller; (de rebote) indirekt
+balde|der Eimer; (en balde) vergebens
+ciernes|(en ciernes) im Werden
+drama|das Drama
+connivencia|das heimliche Einverständnis
+consonancia|der Einklang
+sucesivo|aufeinanderfolgend; (en lo sucesivo) künftig
+saciedad|(hasta la saciedad) bis zum Überdruss
+azahar|die Orangenblüte
+antonomasia|(por antonomasia) schlechthin
+doquier|(por doquier) überall
+fuere|(sea como fuere) wie dem auch sei
+remedio|das Heilmittel, die Abhilfe
+ambages|(sin ambages) ohne Umschweife
+paliativo|(sin paliativos) ohne Beschönigung; lindernd
+perjuicio|der Schaden
+llanto|das Weinen
+continuidad|die Fortdauer
+tierno|zart, zärtlich
+discípulo|der Schüler, der Jünger
+vegetación|die Vegetation
+bailarín,bailarina|der Tänzer, die Tänzerin
+honrado|ehrlich
+marinero|der Seemann
+caserón|das große alte Haus
 `;
 
 /** Infinitiv|deutsch|Stammwechsel: Verben, die im Kurs nur in Wendungen oder gar nicht stehen */
@@ -1821,4 +2038,57 @@ presenciar|miterleben
 retransmitir|übertragen (TV)
 tranquilizar|beruhigen
 taladrar|bohren
+complicar|erschweren
+complicarse|komplizierter werden
+reproducir|wiedergeben
+encerrar|einschließen, enthalten|e>ie
+enfrentar|gegenüberstellen
+enfrentarse|sich stellen
+distinguir|unterscheiden
+surfear|surfen
+captar|erfassen, mitbekommen
+deformar|verzerren
+zafarse|sich drücken, loskommen
+tolerar|dulden
+narrar|erzählen
+recitar|vortragen, aufsagen
+transcurrir|vergehen, spielen (Handlung)
+retorcer|verdrehen|o>ue
+desesperar|zur Verzweiflung bringen
+disentir|anderer Meinung sein|e>ie
+imponerse|sich durchsetzen
+imponer|auferlegen
+armar|bewaffnen; (armarse) entstehen
+soltar|loslassen, von sich geben|o>ue
+petar|(ugs.) platzen, voll einschlagen
+nutrir|nähren
+abreviar|abkürzen
+descender|abstammen, hinabsteigen|e>ie
+lucir|zur Schau tragen, leuchten
+atorarse|stecken bleiben
+jurar|schwören
+deslumbrar|blenden, beeindrucken
+expulsar|vertreiben, ausschließen
+empobrecer|arm machen
+decretar|verordnen, verhängen
+financiar|finanzieren
+adolecer|kranken an
+avenirse|sich bereitfinden
+cernerse|drohen, schweben über|e>ie
+constreñir|einengen|e>i
+desvivirse|sich aufopfern
+dimanar|herrühren
+ensañarse|wüten gegen
+erigirse|sich aufschwingen zu
+imbuir|erfüllen mit
+jactarse|sich brüsten
+trascender|hinausgehen über|e>ie
+vanagloriarse|sich rühmen
+sacarse|herausziehen
+relucir|glänzen
+devanarse|(devanarse los sesos) sich das Hirn zermartern
+aplicar|anwenden, auferlegen
+afeitar|rasieren
+honrar|ehren
+crujir|knarren
 `;

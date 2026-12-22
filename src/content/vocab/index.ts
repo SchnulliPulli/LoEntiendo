@@ -18,6 +18,7 @@ import { B1_VOCAB } from './b1';
 import { B1_PLUS } from './b1-plus';
 import { B2_PLUS } from './b2-plus';
 import { C1_PLUS } from './c1-plus';
+import { C2_PLUS } from './c2-plus';
 import { MORE_VOCAB } from './more';
 
 /** Importierter Kurswortschatz (scripts/import-vocab.ts) */
@@ -67,14 +68,14 @@ const SAMPLE: VocabItem[] = [
     ['no tener pelos en la lengua', 'kein Blatt vor den Mund nehmen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
     ['dar gato por liebre', 'jdn. übers Ohr hauen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
     ['írsele a uno el santo al cielo', 'etwas völlig vergessen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
-  ]),
+  ]).map((v) => ({ ...v, topic: 'Redewendungen' })), // Name „modismos“ bleibt nur in der id
 ];
 
 const BASE_VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, ...SAMPLE];
 const key = (es: string) => es.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)|,.*$/g, '').replace(/^(el|la|los|las|el\/la) /, '').trim();
 const known = new Set(BASE_VOCAB.map((v) => key(v.es)));
 /** Erweiterung ohne Dubletten (Wörter, die es schon gibt, werden übersprungen) */
-export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es))), ...B1_PLUS, ...B2_PLUS, ...C1_PLUS];
+export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es))), ...B1_PLUS, ...B2_PLUS, ...C1_PLUS, ...C2_PLUS];
 
 // Einheiten nach Kursplan: spätere Einheiten nutzen Themen, deren Wörter noch mit alten Nummern gebaut sind (ids bleiben gleich).
 // A1/A2 behalten zusätzlich die Einheiten aus dem Kursglossar.

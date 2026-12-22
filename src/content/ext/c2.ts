@@ -4,7 +4,7 @@ import type { CourseUnit } from '../course';
 /** Zusätzliche Kurseinheiten (C2): verlängern den Lernpfad. Jede Einheit hat 2 Lektionen (unit = CourseUnit.n). */
 export const UNITS_C2: CourseUnit[] = [
   { n: 5, title: 'Geschichte & Erinnerung', topics: ['Geschichte & Gesellschaft'], grammarIds: ['c2-modalidad-epistemica', 'c2-estilo-literario', 'c2-subjuntivo-reduplicativo'] },
-  { n: 6, title: 'Gehobener Stil & Redewendungen', topics: ['Gehobener Ausdruck', 'Redewendungen'], grammarIds: ['c2-modismos', 'c2-preposiciones-regimen', 'c2-retorica'] },
+  { n: 6, title: 'Gehobener Stil & Redewendungen', topics: ['Gehobener Ausdruck', 'Redewendungen', 'Redewendungen C2'], grammarIds: ['c2-modismos', 'c2-preposiciones-regimen', 'c2-retorica'] },
 ];
 
 export const LESSONS_C2: Lesson[] = [
