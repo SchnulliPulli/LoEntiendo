@@ -90,6 +90,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
   const curY = items[curIdx]?.y ?? 0;
+  const curYRef = useRef(curY); curYRef.current = curY; // Breite wird erst nach dem ersten Bild gemessen → Position ändert sich noch
   // Klick auf die „Du bist hier“-Karte: weich zur aktuellen Stelle springen
   useEffect(() => {
     const jump = () => {
@@ -104,7 +105,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
     const go = () => {
       const el = box.current; if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ left: 0, top: Math.max(0, top + curY - window.innerHeight / 2), behavior: 'instant' as ScrollBehavior });
+      window.scrollTo({ left: 0, top: Math.max(0, top + curYRef.current - window.innerHeight / 2), behavior: 'instant' as ScrollBehavior });
     };
     go();
     const ids = [60, 250, 700].map((ms) => window.setTimeout(go, ms));
