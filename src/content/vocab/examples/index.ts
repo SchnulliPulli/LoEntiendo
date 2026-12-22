@@ -7,9 +7,10 @@ import { VOCAB } from '..';
 import { twinsOf } from '../../../lib/twins';
 import a1_1 from './a1-1';
 import a1_2 from './a1-2';
+import a2_1 from './a2-1';
 import a1_basis from './a1-basis';
 
-const SETS: [prefix: string, raw: string][] = [['a1-kurs-', a1_1], ['a1-kurs-', a1_2], ['', a1_basis]];
+const SETS: [prefix: string, raw: string][] = [['a1-kurs-', a1_1], ['a1-kurs-', a1_2], ['a2-kurs-', a2_1], ['', a1_basis]];
 
 export const EXAMPLES: { id: string; es: string; de: string }[] = [];
 /** Zeilen, die zu keiner Vokabel passen oder falsch aufgebaut sind (Prüfung in validate-content) */

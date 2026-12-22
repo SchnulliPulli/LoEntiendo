@@ -193,5 +193,5 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 ## Beispielsätze (`src/content/vocab/examples/`)
 - Je Stapel eine Datei; Zeile = `Nummer|Satz mit *Zielwort*|Übersetzung`. Die Nummer ist die laufende Nummer aus der id (`a1-kurs-0012-…`). Eigene Sätze, passend zum Niveau, Zielwort in natürlicher Form markiert.
 - Genau eine Markierung → Lückensatz im Vokabeltrainer. Zwei Markierungen (getrennte Ausdrücke) → nur Beispiel, kein Lückensatz.
-- Stand: A1 vollständig. Offen: A2. Zahlen haben keine Sätze.
+- Stand: A1 und A2 vollständig. Offen: ab B1. Zahlen haben keine Sätze.
 - Das Modul wird nur von Seiten importiert, die Sätze brauchen (nicht im Startpaket). Listen-Diktat und Shadowing nutzen die Sätze mit.
