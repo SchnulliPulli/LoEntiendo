@@ -1,3 +1,5 @@
+import '../content/vocab/examples';
+import { ExampleLine, clozeOf } from '../components/ExampleLine';
 import { fx } from '../lib/fx';
 import { Merkhilfe } from '../components/Merkhilfe';
 import { useSearchParams } from 'react-router-dom';
@@ -18,7 +20,7 @@ import { tr } from '../lib/i18n';
 import { esKey, smartPool, twinsOf, uniqBy, uniqWords } from '../lib/twins';
 import { freshFirst, germanAnswers, remember, vocabExercise } from '../lib/generate';
 
-type Mode = 'flash' | 'type' | 'choice' | 'listen' | 'mixed';
+type Mode = 'flash' | 'type' | 'choice' | 'listen' | 'cloze' | 'mixed';
 type Dir = 'es-de' | 'de-es' | 'both';
 type Scope = 'smart' | 'new' | 'weak' | 'all';
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
@@ -68,10 +70,11 @@ export default function VocabTrainer() {
     }
     pool = uniqBy(pool, esKey).slice(0, size);
     remember(pool.map((v) => `vocab:${v.id}`));
-    const modes: Exclude<Mode, 'mixed'>[] = ['flash', 'type', 'choice', 'listen'];
+    const modes: Exclude<Mode, 'mixed'>[] = ['flash', 'type', 'choice', 'listen', 'cloze'];
     const items: Item[] = pool.map((v) => {
       let m: Exclude<Mode, 'mixed'> = mode === 'mixed' ? modes[Math.floor(Math.random() * modes.length)] : mode;
       if (m === 'choice' && sel.length < 4) m = 'flash';
+      if (m === 'cloze' && !clozeOf(v)) m = 'type';
       const d = dir === 'both' ? (Math.random() < 0.5 ? 'es-de' : 'de-es') : dir;
       return { v, mode: m, dir: m === 'listen' ? 'es-de' : d };
     });
@@ -108,7 +111,7 @@ export default function VocabTrainer() {
 
       <h3>{tr('Übungsart')}</h3>
       <div className="tabs">
-        {([['mixed', tr('🎲 Gemischt')], ['flash', tr('🃏 Karteikarten')], ['type', tr('⌨️ Tippen')], ['choice', tr('☑️ Auswahl')], ['listen', tr('🎧 Hören & Schreiben')]] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
+        {([['mixed', tr('🎲 Gemischt')], ['flash', tr('🃏 Karteikarten')], ['type', tr('⌨️ Tippen')], ['choice', tr('☑️ Auswahl')], ['listen', tr('🎧 Hören & Schreiben')], ['cloze', tr('🧩 Lückensatz')]] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
       </div>
       <h3>{tr('Richtung')}</h3>
       <div className="tabs">
@@ -156,6 +159,7 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
       {it.mode === 'flash' && <Flash key={i} it={it} onGrade={done} />}
       {it.mode === 'type' && <Typed key={i} it={it} strict={strictnessFor(p)} onGrade={done} />}
       {it.mode === 'listen' && <Typed key={i} it={it} strict={strictnessFor(p)} listen onGrade={done} />}
+      {it.mode === 'cloze' && <Typed key={i} it={it} strict={strictnessFor(p)} cloze onGrade={done} />}
       {it.mode === 'choice' && <Choice key={i} it={it} pool={pool} onGrade={done} />}
     </>
   );
@@ -171,16 +175,17 @@ function Flash({ it, onGrade }: { it: Item; onGrade: (g: Grade) => void }) {
     <>
       <div className="card flash" onClick={() => setFlip(true)}>
         <p className="big">{front}</p>{it.dir === 'es-de' && <SpeakButton text={it.v.es} />}
-        {flip ? <><hr /><p className="big">{back}</p>{it.dir === 'de-es' && <SpeakButton text={it.v.es} />}{it.v.example && <p className="muted"><i>{it.v.example}</i><br />{it.v.exampleDe}</p>}<Merkhilfe v={it.v} /></> : <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
+        {flip ? <><hr /><p className="big">{back}</p>{it.dir === 'de-es' && <SpeakButton text={it.v.es} />}<ExampleLine v={it.v} /><Merkhilfe v={it.v} /></> : <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
       </div>
       {flip && <div className="row grades">{([['Nochmal', 0], ['Schwer', 1], ['Gut', 2], ['Leicht', 3]] as [string, Grade][]).map(([l, g]) => <button key={g} className={`btn g${g}`} onClick={() => onGrade(g)}>{l}<small>{previewInterval(card, g)}</small></button>)}</div>}
     </>
   );
 }
 
-function Typed({ it, strict, listen, onGrade }: { it: Item; strict: Strict; listen?: boolean; onGrade: (g: Grade) => void }) {
-  const toEs = listen || it.dir === 'de-es';
-  const answers = toEs ? spanishAnswers(it.v.es) : germanAnswers(it.v.de);
+function Typed({ it, strict, listen, cloze, onGrade }: { it: Item; strict: Strict; listen?: boolean; cloze?: boolean; onGrade: (g: Grade) => void }) {
+  const gap = cloze ? clozeOf(it.v) : null;
+  const toEs = !!gap || listen || it.dir === 'de-es';
+  const answers = gap ? [gap.word] : toEs ? spanishAnswers(it.v.es) : germanAnswers(it.v.de);
   const [val, setVal] = useState('');
   const [res, setRes] = useState<null | 'correct' | 'almost' | 'wrong'>(null);
   const inp = useRef<HTMLInputElement>(null);
@@ -190,7 +195,9 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: Strict; list
   const proceed = () => onGrade(res === 'correct' ? 2 : res === 'almost' ? 1 : 0);
   return (
     <div className="card center">
-      {listen
+      {gap
+        ? <><p className="muted">{tr('Ergänze das fehlende Wort')}</p><p className="cloze-q">{gap.before}<span className={`cloze-gap ${res ?? ''}`}>{res ? gap.word : '___'}</span>{gap.after}</p><p className="muted small">{it.v.exampleDe}</p><p className="small">→ {it.v.de}</p></>
+        : listen
         ? <><p className="muted">{tr('Höre zu und schreibe das Wort')}</p><button className="btn" onClick={() => speak(target, p.settings)}>{tr('🔊 Anhören')}</button></>
         : <><p className="muted">{toEs ? 'Auf Spanisch:' : 'Auf Deutsch:'}</p><p className="big">{toEs ? it.v.de : it.v.es}</p>{!toEs && <SpeakButton text={it.v.es} />}</>}
       <div className="inrow">
@@ -201,6 +208,7 @@ function Typed({ it, strict, listen, onGrade }: { it: Item; strict: Strict; list
       </div>
       {res && <p style={{ color: res === 'correct' ? 'var(--ok)' : res === 'almost' ? 'var(--gold)' : 'var(--bad)' }}>{res === 'correct' ? tr('✓ Richtig') : res === 'almost' ? tr('Fast richtig (Akzent/Tippfehler): ') : tr('✗ Richtig wäre: ')}{res !== 'correct' && <b>{answers.join(' / ')}</b>}</p>}
       {res === 'correct' && !strict && (() => { const sl = answers.map((a) => accentSlips(val, a)).find((x) => x.length); return sl ? <p className="accent-fix">✍️ {tr('Akzent-Info (zählt hier noch nicht als Fehler):')} {sl.map((x, k) => <span key={k}><s>{x.wrote}</s> → <b>{x.correct}</b> </span>)}</p> : null; })()}
+      {res && <ExampleLine v={it.v} />}
       {res && <Merkhilfe v={it.v} />}
       {!res && <div className="row skip-row"><button type="button" className="btn-skip" onClick={() => setRes('wrong')}>🤷 {tr('Weiß ich nicht')} <small>({tr('Lösung zeigen')})</small></button></div>}
       {toEs && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>}
@@ -224,6 +232,7 @@ function Choice({ it, pool, onGrade }: { it: Item; pool: VocabItem[]; onGrade: (
       <div className="options">
         {opts.map((o, k) => <button key={o} disabled={pick !== null} className={`opt ${pick !== null ? (o === correct ? 'right' : k === pick ? 'bad' : '') : ''}`} onClick={() => setPick(k)}>{o}</button>)}
       </div>
+      {pick !== null && <ExampleLine v={it.v} />}
       {pick !== null && <Merkhilfe v={it.v} />}
       {pick !== null && <div className="row"><button className="btn primary" onClick={() => onGrade(opts[pick] === correct ? 2 : 0)}>{tr('Weiter')}</button></div>}
     </div>

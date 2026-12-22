@@ -1,3 +1,4 @@
+import '../content/vocab/examples';
 import { useRef, useState } from 'react';
 import { VOCAB } from '../content/vocab';
 import { BACKENDS, folderName } from '../lib/sync/backends';

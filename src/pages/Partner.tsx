@@ -34,7 +34,7 @@ function Hub({ open }: { open: (id: string) => void }) {
       <div className="partner-hero">
         {!academic && !joking && <Buddy mood="happy" size={typeof window !== 'undefined' && window.matchMedia('(max-width:760px)').matches ? 84 : 130} />}
         <div>
-          <h1>{academic ? tr('Gesprächssimulationen') : '¡Hablemos! 💬'}</h1>
+          <h1>{academic ? tr('Gesprächssimulationen') : <>¡Hablemos! <span className="h1-ico" aria-hidden>💬</span></>}</h1>
           <p className="muted">{academic
             ? tr('Rollenspiele zu Alltag, Studium und Beruf (A1–C2). Wähle eine Antwort oder sprich sie ein – mit Rückmeldung zu Grammatik, Register und Pragmatik.')
             : tr('Übe echte Gespräche mit Lola, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.')}</p>

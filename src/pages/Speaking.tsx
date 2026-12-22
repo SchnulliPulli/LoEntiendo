@@ -1,3 +1,5 @@
+import '../content/vocab/examples';
+import { balanced } from './Listening';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { LevelTabs } from '../components/LevelTabs';
@@ -5,7 +7,7 @@ import { Result } from '../components/Result';
 import { LESSONS } from '../content/lessons';
 import { VOCAB } from '../content/vocab';
 import { requestMic } from '../lib/consent';
-import { shuffle, wordHits } from '../lib/normalize';
+import { wordHits } from '../lib/normalize';
 import { listen, speak, sttSupported } from '../lib/speech';
 import { textStats } from '../lib/textcheck';
 import { actions, useLevel, useProgress } from '../store';
@@ -31,7 +33,7 @@ export default function Speaking() {
     const b: Exercise[] = VOCAB.filter((v) => v.level === lvl && v.example).map((v) => ({ id: `sp-${v.id}`, type: 'speak', prompt: 'Sprich den Satz nach (Shadowing).', target: v.example! }));
     return [...a, ...b];
   }, [lvl]);
-  const set = useMemo(() => shuffle(pool).slice(0, 6), [pool, run]);
+  const set = useMemo(() => balanced(pool, 6, (e) => e.id.startsWith('sp-')), [pool, run]);
 
   if (run !== null && !res) return <ExercisePlayer key={run} source="Sprechen" exercises={set} onFinish={({ correct, total }) => { const xp = Math.round(correct * 6) + 3; actions.addXp(xp, 'speaking'); setRes({ correct, total, xp }); }} />;
   if (res) return <Result {...res} backTo="/sprechen" backLabel="Zurück" onRetry={() => { setRes(null); setRun((run ?? 0) + 1); }} />;

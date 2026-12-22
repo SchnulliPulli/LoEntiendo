@@ -60,7 +60,7 @@ export default function Mistakes() {
 
   return (
     <>
-      <h1>🩹 {t('Fehlertraining')}</h1>
+      <h1><span className="h1-ico" aria-hidden>🩹</span> {t('Fehlertraining')}</h1>
       <p className="muted">{t('Alles, was du irgendwo in der App falsch hattest, landet hier. Eine Aufgabe gilt als geheilt, wenn du sie zweimal hintereinander richtig löst.')}</p>
       {res && <Result correct={res.correct} total={res.total} xp={res.xp} backTo="/fehler" backLabel="Fehlertraining" onRetry={sel.length ? start : undefined} />}
 

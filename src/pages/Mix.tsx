@@ -1,3 +1,4 @@
+import '../content/vocab/examples';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
@@ -40,7 +41,7 @@ export default function Mix() {
 
   return (
     <>
-      <h1>🎲 {t('Zufallstraining')}</h1>
+      <h1><span className="h1-ico" aria-hidden>🎲</span> {t('Zufallstraining')}</h1>
       <p className="muted">{t('Jede Runde wird neu gemischt: handgeschriebene Übungen aus Grammatik und Lektionen plus automatisch erzeugte Vokabel- und Verbaufgaben. Kürzlich Gesehenes kommt erst später wieder.')}</p>
       {tally.total > 0 && <div className="card"><b>{t('Letzte Sitzung:')}</b> {round} {t('Runden')} · {Math.round(tally.correct)}/{tally.total} ✓ · +{tally.xp} XP</div>}
       <LevelTabs value={lvl} onChange={(l) => setLvl(l as Level)} />

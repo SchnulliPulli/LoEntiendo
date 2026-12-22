@@ -85,7 +85,7 @@ export default function Translator() {
 
   return (
     <>
-      <h1>🌐 {t('Übersetzer')}</h1>
+      <h1><span className="h1-ico" aria-hidden>🌐</span> {t('Übersetzer')}</h1>
       <p className="muted">{t('Übersetzt sinngemäß statt Wort für Wort – mit Alternativen, Register, Regionalvarianten und Erklärungen, damit du dabei lernst.')}</p>
 
       <div className="tr-dir">

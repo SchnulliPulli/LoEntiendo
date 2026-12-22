@@ -1,3 +1,5 @@
+import '../content/vocab/examples';
+import { ExampleLine } from '../components/ExampleLine';
 import { dueIds as dueCardIds, twinsOf } from '../lib/twins';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -27,6 +29,8 @@ export default function Vocab() {
   const [topic, setTopic] = useState('all');
   const [view, setViewS] = useState<'list' | 'cards'>(() => (localStorage.getItem('loentiendo:vview') === 'cards' ? 'cards' : 'list'));
   const setView = (v: 'list' | 'cards') => { localStorage.setItem('loentiendo:vview', v); setViewS(v); };
+  const [showEx, setShowExS] = useState(() => localStorage.getItem('loentiendo:vex') === '1');
+  const setShowEx = (on: boolean) => { localStorage.setItem('loentiendo:vex', on ? '1' : '0'); setShowExS(on); };
   const [flipped, setFlipped] = useState<Set<string>>(new Set());
   const [limit, setLimit] = useState(60);
   const [session, setSession] = useState<string[] | null>(null);
@@ -69,6 +73,7 @@ export default function Vocab() {
         <button className="btn ghost" disabled={!list.length} onClick={() => actions.learnCards(list.map((v) => v.id))}>{tr('Alle in Wiederholung aufnehmen')}</button>
       </div>
       <div className="seg vp-view"><button type="button" className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>☰ {tr('Liste')}</button><button type="button" className={view === 'cards' ? 'on' : ''} onClick={() => setView('cards')}>🃏 {tr('Karteikarten')}</button></div>
+      {view === 'list' && <label className="check vp-ex"><input type="checkbox" checked={showEx} onChange={(e) => setShowEx(e.target.checked)} /> {tr('Beispielsätze anzeigen')}</label>}
       {view === 'cards' ? (
         <div className="fgrid">
           {list.slice(0, limit).map((v) => {
@@ -91,7 +96,7 @@ export default function Vocab() {
             <span className="badge">{v.level}</span>
             <div><b>{v.es}</b> <SpeakButton text={v.es} />
               <div className="muted">{p.settings.showDe && v.de}{v.region ? ` · ${v.region}` : ''}{v.register && v.register !== 'neutral' ? ` · ${v.register}` : ''}</div>
-              {v.example && <div className="example muted"><i>{v.example}</i></div>}
+              {showEx && <ExampleLine v={v} />}
             </div>
             <span title={p.cards[v.id] ? tr('gelernt') : tr('neu')}>{p.cards[v.id] ? '✓' : '·'}</span>
           </div>
@@ -122,7 +127,7 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
       <div className="card flash" onClick={() => setFlip(true)}>
         <p className="big">{rev ? v.de : v.es}</p>
         {!rev && <SpeakButton text={v.es} />}
-        {flip && <><hr /><p className="big">{rev ? v.es : v.de}</p>{rev && <SpeakButton text={v.es} />}{v.example && <p className="muted"><i>{v.example}</i><br />{v.exampleDe}</p>}</>}
+        {flip && <><hr /><p className="big">{rev ? v.es : v.de}</p>{rev && <SpeakButton text={v.es} />}<ExampleLine v={v} /></>}
         {!flip && <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
       </div>
       {flip && (

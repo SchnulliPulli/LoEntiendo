@@ -1,3 +1,4 @@
+import '../content/vocab/examples';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
@@ -27,6 +28,7 @@ export default function Review() {
   }, [topics, lvParam, upto]);
   const [sel, setSel] = useState<string[]>(preset);
   const [size, setSize] = useState(15);
+  const [openLv, setOpenLv] = useState<string[]>([]);
   const [set, setSet] = useState<Exercise[] | null>(null);
   const [round, setRound] = useState(0);
   const [tally, setTally] = useState({ correct: 0, total: 0 });
@@ -57,7 +59,7 @@ export default function Review() {
 
   return (
     <>
-      <div className="page-head"><h1>🔁 {t('Wiederholen')}</h1></div>
+      <div className="page-head"><h1><span className="h1-ico" aria-hidden>🔁</span> {t('Wiederholen')}</h1></div>
       <p className="lead">{t('Alles, was du schon gelernt hast – immer wieder neu gemischt, damit es warm bleibt. Schwächere Themen kommen öfter dran.')}</p>
       {topics.length === 0 ? (
         <div className="card center"><p>{t('Du hast noch nichts abgeschlossen. Mach zuerst eine Lektion oder ein Grammatikthema – dann erscheint es hier.')}</p><Link className="btn primary" to="/lernpfad">{t('Zum Kurs')}</Link></div>
@@ -75,8 +77,8 @@ export default function Review() {
             <button type="button" className="btn primary wide" disabled={!sel.length} onClick={go}>▶ {t('Wiederholung starten')}</button>
           </div>
           {byLevel.map(([l, arr]) => (
-            <section key={l} className="rv-level">
-              <p className="eyebrow">{l} <button type="button" className="chip sm" onClick={() => { const ks = arr.map((x) => x.key); setSel(ks.every((k) => sel.includes(k)) ? sel.filter((k) => !ks.includes(k)) : [...new Set([...sel, ...ks])]); }}>{t('alle')}</button></p>
+            <details key={l} className="rv-level" open={openLv.includes(l)} onToggle={(e) => { const o = e.currentTarget.open; setOpenLv((x) => (o === x.includes(l) ? x : o ? [...x, l] : x.filter((y) => y !== l))); }}>
+              <summary><b>{l}</b> <span className="muted small">{arr.filter((x) => sel.includes(x.key)).length}/{arr.length} {t('Themen')}</span> <button type="button" className="chip sm" onClick={(ev) => { ev.preventDefault(); const ks = arr.map((x) => x.key); setSel(ks.every((k) => sel.includes(k)) ? sel.filter((k) => !ks.includes(k)) : [...new Set([...sel, ...ks])]); }}>{arr.every((x) => sel.includes(x.key)) ? t('Nichts') : t('Alles')}</button></summary>
               <div className="rv-list">
                 {arr.map((x: Topic) => (
                   <label key={x.key} className={`card rv-item${sel.includes(x.key) ? ' on' : ''}`}>
@@ -87,7 +89,7 @@ export default function Review() {
                   </label>
                 ))}
               </div>
-            </section>
+            </details>
           ))}
         </>
       )}

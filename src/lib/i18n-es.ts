@@ -1047,4 +1047,7 @@ export const ES: Record<string, string> = {
   "Mein Weg heute": "Mi ruta de hoy",
   "Heute ist alles erledigt.": "Hoy está todo hecho.",
   "Zur aktuellen Stelle springen": "Ir al punto actual",
+  "🧩 Lückensatz": "🧩 Frase con hueco",
+  "Ergänze das fehlende Wort": "Completa la palabra que falta",
+  "Beispielsätze anzeigen": "Mostrar frases de ejemplo",
 };

@@ -8,6 +8,7 @@ import { EX_TOPIC } from '../src/content/exTopics';
 import { PLACEMENT } from '../src/content/placement';
 import { READINGS } from '../src/content/reading';
 import { VOCAB } from '../src/content/vocab';
+import { BROKEN, EXAMPLES } from '../src/content/vocab/examples';
 import { WRITING_TASKS } from '../src/content/writing';
 import { LEVELS, type Exercise } from '../src/types';
 
@@ -58,5 +59,8 @@ Object.entries(COURSE).forEach(([lvl, units]) => units?.forEach((u) => {
 PLACEMENT.forEach((q) => { if (q.answer >= q.options.length) err(`Einstufung ${q.id}: answer ungültig`); });
 [...LESSONS, ...GRAMMAR, ...READINGS, ...WRITING_TASKS, ...VOCAB].forEach((x) => { if (!LEVELS.includes(x.level)) err(`${x.id}: ungültiges Level`); });
 
+BROKEN.forEach((l) => err(`Beispielsatz passt zu keiner Vokabel oder ist falsch aufgebaut: ${l}`));
+EXAMPLES.forEach((e) => { if (!/[.?!”“»]$/.test(e.es.replace(/\*/g, '')) || !/[.?!“]$/.test(e.de) || /  /.test(e.es + e.de)) err(`Beispielsatz ${e.id}: Satzzeichen/Leerzeichen`); });
+
 if (errors.length) { console.error(errors.map((e) => '✗ ' + e).join('\n')); process.exit(1); }
-console.log(`✓ Inhalte OK – ${LESSONS.length} Lektionen, ${GRAMMAR.length}/${CURRICULUM.length} Grammatikthemen, ${VOCAB.length} Vokabeln, ${READINGS.length} Lesetexte, ${WRITING_TASKS.length} Schreibaufgaben, ${allEx.length} Übungen.`);
+console.log(`✓ Inhalte OK – ${LESSONS.length} Lektionen, ${GRAMMAR.length}/${CURRICULUM.length} Grammatikthemen, ${VOCAB.length} Vokabeln (${VOCAB.filter((v) => v.example).length} mit Beispielsatz), ${READINGS.length} Lesetexte, ${WRITING_TASKS.length} Schreibaufgaben, ${allEx.length} Übungen.`);

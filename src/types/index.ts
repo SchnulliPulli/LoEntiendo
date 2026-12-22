@@ -115,6 +115,8 @@ export interface VocabItem {
   gender?: 'm' | 'f';
   example?: string;
   exampleDe?: string;
+  /** Beispielsatz mit *markiertem* Zielwort (für Lückensätze) */
+  marked?: string;
   /** Kurs-Einheiten, in denen das Wort vorkommt (z. B. [1, 5]) */
   units?: number[];
   region?: string; // z. B. 'MX', 'AR', 'ES'

@@ -1,3 +1,4 @@
+import '../content/vocab/examples';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
@@ -7,14 +8,21 @@ import { LESSONS } from '../content/lessons';
 import { READINGS } from '../content/reading';
 import { VOCAB } from '../content/vocab';
 import { shuffle } from '../lib/normalize';
+import { uniqBy } from '../lib/twins';
 import { speak, ttsSupported } from '../lib/speech';
 import { actions, useLevel, useProgress } from '../store';
 import type { Exercise, Level, ReadingText } from '../types';
 import { tr } from '../lib/i18n';
 
+/** halb Lektionsaufgaben, halb Satzdiktate – sonst gingen die Verständnisaufgaben in den vielen Sätzen unter */
+export function balanced(pool: Exercise[], n: number, isDrill: (e: Exercise) => boolean): Exercise[] {
+  const a = shuffle(pool.filter((e) => !isDrill(e))), b = shuffle(pool.filter(isDrill));
+  const k = Math.max(n - b.length, Math.min(a.length, Math.ceil(n / 2)));
+  return shuffle([...a.slice(0, k), ...b.slice(0, n - Math.min(k, a.length))]);
+}
 export function buildListening(level: Level | 'all'): Exercise[] {
   const fromLessons = LESSONS.filter((l) => level === 'all' || l.level === level).flatMap((l) => l.exercises.filter((e) => e.type === 'listen'));
-  const fromVocab: Exercise[] = VOCAB.filter((v) => v.example && (level === 'all' || v.level === level))
+  const fromVocab: Exercise[] = uniqBy(VOCAB.filter((v) => v.example && (level === 'all' || v.level === level)), (v) => v.example!)
     .map((v) => ({ id: `dict-${v.id}`, type: 'listen', mode: 'dictation', speak: v.example!, answers: [v.example!] }));
   return [...fromLessons, ...fromVocab];
 }
@@ -44,7 +52,7 @@ function Training() {
   const [run, setRun] = useState<number | null>(null);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const pool = useMemo(() => buildListening(lvl), [lvl]);
-  const set = useMemo(() => shuffle(pool).slice(0, 8), [pool, run]);
+  const set = useMemo(() => balanced(pool, 8, (e) => e.id.startsWith('dict-')), [pool, run]);
   if (run !== null && !res) return <ExercisePlayer key={run} source="Hören" exercises={set} onFinish={({ correct, total }) => { const xp = Math.round(correct * 5) + 3; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
   if (res) return <Result {...res} backTo="/hoeren" backLabel="Zurück" onRetry={() => { setRes(null); setRun((run ?? 0) + 1); }} />;
   return (

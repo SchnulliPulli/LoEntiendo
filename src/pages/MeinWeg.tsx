@@ -11,7 +11,7 @@ export default function MeinWeg() {
   const mins = plan.reduce((a, s) => a + s.min, 0);
   return (
     <>
-      <div className="page-head"><h1>🧭 {t('Mein Weg')}</h1></div>
+      <div className="page-head"><h1><span className="h1-ico" aria-hidden>🧭</span> {t('Mein Weg')}</h1></div>
       <p className="lead">{t('Dein Plan für heute – er passt sich an, wo du sicher bist, was verblasst und was im Kurs als Nächstes kommt.')}</p>
       {plan.length === 0 ? (
         <div className="card center"><p>{t('Heute ist alles erledigt. Mach gern ein Spiel oder eine freie Wiederholung.')}</p><Link className="btn primary" to="/wiederholen">♻️ {t('Wiederholen')}</Link></div>

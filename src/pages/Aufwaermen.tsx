@@ -15,7 +15,7 @@ export default function Aufwaermen() {
   if (!set.length) return <div className="card center"><p>{t('Du hast noch nichts abgeschlossen. Mach zuerst eine Lektion oder ein Grammatikthema – dann erscheint es hier.')}</p><Link className="btn primary" to="/lernpfad">{t('Zum Kurs')}</Link></div>;
   return (
     <>
-      <div className="page-head"><h1>☀️ {t('Aufwärmen')}</h1></div>
+      <div className="page-head"><h1><span className="h1-ico" aria-hidden>☀️</span> {t('Aufwärmen')}</h1></div>
       {!res ? (
         <ExercisePlayer key={run} source="Wiederholung" exercises={set}
           onFinish={({ correct, total }) => { const xp = Math.round(correct * 3) + 4; actions.addXp(xp, 'grammar'); actions.setSettings({ warmupDay: todayKey() }); setRes({ correct, total, xp }); }} />

@@ -44,7 +44,7 @@ export default function VerbTrainer() {
 
   return (
     <>
-      <div className="page-head"><h1>{tr('Verbentrainer')}</h1><Link className="chip" to="/verben-karte">🌳 {tr('Mindmap')}</Link></div>
+      <div className="page-head"><h1>{tr('Verbentrainer')}</h1><Link className="chip" to="/verben-karte" aria-label={tr('Mindmap')} title={tr('Mindmap')}>🌳 <span className="ph-lbl">{tr('Mindmap')}</span></Link></div>
       <details className="vt-setup">
         <summary>⚙ <b>{tr('Einstellungen')}</b> <span className="muted">· {irrOnly ? '🔥 ' : ''}{mode === 'blitz' ? '⚡' : mode === 'table' ? '📋' : '🔎'} · {tenses.length} {tr('Zeiten')}</span></summary>
       <button type="button" className={`irr-toggle ${irrOnly ? 'on' : ''}`} onClick={() => setGroups(irrOnly ? ['regular', 'stem', 'irregular', 'reflexive'] : ['stem', 'irregular'])}>

@@ -191,8 +191,8 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
               {isCur && <><span className="rm-spark s1" aria-hidden>✨</span><span className="rm-spark s2" aria-hidden>✦</span></>}
               {u.complete && !p.chests[u.id] && <span className="rm-chest" title={t('Truhe öffnen!')}>🎁</span>}
             </button>
-            {isCur && <span className="rm-here" style={{ top: it.y - 70, left: Math.min(w - 64, Math.max(64, it.x)) }}>📍 {t('Du bist hier')}</span>}
-            <span className={`rm-label ${left ? 'r' : 'l'}`} style={{ top: it.y - 18, ...(left ? { left: it.x + (isCur ? 58 : 42) } : { right: w - it.x + (isCur ? 58 : 42) }), maxWidth: left ? w - it.x - (isCur ? 66 : 50) : it.x - (isCur ? 66 : 50) }}>
+            <span className={`rm-label ${left ? 'r' : 'l'}${isCur ? ' cur' : ''}`} style={{ top: it.y - (isCur ? 30 : 18), ...(left ? { left: it.x + (isCur ? 58 : 42) } : { right: w - it.x + (isCur ? 58 : 42) }), maxWidth: left ? w - it.x - (isCur ? 66 : 50) : it.x - (isCur ? 66 : 50) }}>
+              {isCur && <span className="rm-here">📍 {t('Du bist hier')}</span>}
               <b>{t(u.unit.title)}</b><small>{u.done}/{u.total} · {Math.round(u.pct * 100)}%</small>
             </span>
           </div>

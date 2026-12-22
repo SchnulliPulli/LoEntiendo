@@ -34,7 +34,7 @@ export default function Foerdern() {
   return (
     <>
       <p className="muted small crumbs"><Link to="/lernpfad">← {t('Kurs')}</Link></p>
-      <h1 className="topic-title">🩹 {t('Förder-Lektion')}: {topicTitle(key)}</h1>
+      <h1 className="topic-title"><span className="h1-ico" aria-hidden>🩹</span> {t('Förder-Lektion')}: {topicTitle(key)}</h1>
       {m && <p className="lead small">{t('Sicherheit {a} %, Gedächtnis {b} % – hier lohnt sich eine gezielte Runde.', { a: Math.round(strength(m) * 100), b: Math.round(retrievability(m) * 100) })}</p>}
       {!started && !res ? (
         <>
