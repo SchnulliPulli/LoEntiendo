@@ -10,8 +10,8 @@ const alts = (...xs: string[]): string[] => xs.flatMap((x) => {
 });
 
 export const UNITS_B2: CourseUnit[] = [
-  { n: 7, title: 'Charakter & Zusammenleben', topics: ['Charakter & Verhalten', 'Verben & Wendungen B2'], grammarIds: ['b2-ser-estar-avanzado', 'b2-verbos-cambio', 'b2-estilo-indirecto-avanzado'] },
-  { n: 8, title: 'Wohnen & Stadtentwicklung', topics: ['Stadt & Wohnen'], grammarIds: ['b2-subjuntivo-subordinadas', 'b2-pasiva', 'b2-causales-consecutivas'] },
+  { n: 7, title: 'Charakter & Zusammenleben', topics: ['Charakter & Verhalten', 'Verben & Wendungen B2', 'Redewendungen B2'], grammarIds: ['b2-ser-estar-avanzado', 'b2-verbos-cambio', 'b2-estilo-indirecto-avanzado'] },
+  { n: 8, title: 'Wohnen & Stadtentwicklung', topics: ['Stadt & Wohnen', 'Verben & Adverbien B2'], grammarIds: ['b2-subjuntivo-subordinadas', 'b2-pasiva', 'b2-causales-consecutivas'] },
   { n: 9, title: 'Reisen, Pannen & Reklamationen', topics: ['Reisen & Tourismus', 'Verben & Wendungen B2'], grammarIds: ['b2-se-accidental', 'b2-futuro-probabilidad', 'b2-condicionales'] },
 ];
 

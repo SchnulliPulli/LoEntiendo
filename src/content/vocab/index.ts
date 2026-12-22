@@ -16,6 +16,7 @@ import { ADVANCED_VOCAB } from './advanced';
 import { COURSE } from '../course';
 import { B1_VOCAB } from './b1';
 import { B1_PLUS } from './b1-plus';
+import { B2_PLUS } from './b2-plus';
 import { MORE_VOCAB } from './more';
 
 /** Importierter Kurswortschatz (scripts/import-vocab.ts) */
@@ -53,7 +54,7 @@ const SAMPLE: VocabItem[] = [
     ['la plantilla', 'die Belegschaft', undefined, undefined, { pos: 'n', gender: 'f' }],
     ['aplazar', 'verschieben', 'Aplazaron la reunión.', 'Sie verschoben das Treffen.', { pos: 'v' }],
     ['desempeñar', 'ausüben (Funktion)', 'Desempeña un cargo importante.', 'Er übt ein wichtiges Amt aus.', { pos: 'v' }],
-  ]),
+  ]).map((v) => ({ ...v, units: [1] })),
   ...mk('C1', 'matices', [
     ['a regañadientes', 'widerwillig', 'Aceptó a regañadientes.', 'Er stimmte widerwillig zu.', { pos: 'exp' }],
     ['menoscabar', 'schmälern', undefined, undefined, { pos: 'v', register: 'formal' }],
@@ -72,7 +73,7 @@ const BASE_VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, 
 const key = (es: string) => es.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)|,.*$/g, '').replace(/^(el|la|los|las|el\/la) /, '').trim();
 const known = new Set(BASE_VOCAB.map((v) => key(v.es)));
 /** Erweiterung ohne Dubletten (Wörter, die es schon gibt, werden übersprungen) */
-export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es))), ...B1_PLUS];
+export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es))), ...B1_PLUS, ...B2_PLUS];
 
 // Einheiten nach Kursplan: spätere Einheiten nutzen Themen, deren Wörter noch mit alten Nummern gebaut sind (ids bleiben gleich).
 // A1/A2 behalten zusätzlich die Einheiten aus dem Kursglossar.

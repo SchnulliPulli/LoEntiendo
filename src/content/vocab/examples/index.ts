@@ -11,8 +11,10 @@ import a2_1 from './a2-1';
 import a1_basis from './a1-basis';
 import b1_basis from './b1-basis';
 import b1_plus from './b1-plus';
+import b2_basis from './b2-basis';
+import b2_plus from './b2-plus';
 
-const SETS: [prefix: string, raw: string][] = [['a1-kurs-', a1_1], ['a1-kurs-', a1_2], ['a2-kurs-', a2_1], ['', a1_basis], ['b1z-', b1_plus], ['', b1_basis]];
+const SETS: [prefix: string, raw: string][] = [['a1-kurs-', a1_1], ['a1-kurs-', a1_2], ['a2-kurs-', a2_1], ['', a1_basis], ['b1z-', b1_plus], ['', b1_basis], ['b2z-', b2_plus], ['', b2_basis]];
 
 export const EXAMPLES: { id: string; es: string; de: string }[] = [];
 /** Zeilen, die zu keiner Vokabel passen oder falsch aufgebaut sind (Prüfung in validate-content) */
