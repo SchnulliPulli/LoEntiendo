@@ -13,7 +13,14 @@ import { shuffle } from './normalize';
 import { POOL_BY_LEVEL } from '../content/pool';
 
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-export const germanAnswers = (de: string) => [...new Set(clean(de).split(/\s*[;,/]\s*/).map((x) => x.trim()).filter(Boolean).concat(clean(de)))];
+/** „der/die Dieb/-in“ → Dieb, der Dieb, die Diebin, Diebin; „der/die Angestellte“ → beide Artikel */
+const germanForms = (x: string): string[] => {
+  const both = /^der\s*\/\s*die /.test(x), inn = /\/-in$/.test(x);
+  if (!both && !inn) return x.split(/\s*\/\s*/);
+  const m = x.replace(/^der\s*\/\s*die /, '').replace(/\/-in$/, ''), f = inn ? `${m.replace(/e$/, '')}in` : m;
+  return [m, `der ${m}`, `die ${f}`, f];
+};
+export const germanAnswers = (de: string) => [...new Set(clean(de).replace(/,\s*-in\b/g, '/-in').split(/\s*[;,]\s*/).flatMap(germanForms).map((x) => x.trim()).filter((x) => x && !/^(der|die|das|-.*)$/.test(x)).concat(clean(de)))];
 const rnd = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const upTo = (l: Level) => LEVELS.slice(0, LEVELS.indexOf(l) + 1);
 

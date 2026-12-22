@@ -190,8 +190,12 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - **Merkhilfen für Problemwörter** (`components/Merkhilfe.tsx`): ab 2 Patzern zeigt der Vokabeltrainer Technik-Tipp (Bild-/Klangbrücke/eigener Satz), Artikel-Hinweis, Wortfamilie und ein Feld für die eigene Eselsbrücke (`progress.notes[vocabId]`, wird synchronisiert und immer angezeigt).
 - **Ordnen-Aufgaben**: gültig sind die hinterlegte Folge, optionale `alts: string[][]` und – automatisch – eine Zeitangabe (hoy, mañana, ayer, ahora …) am Satzanfang oder -ende (`lib/order.ts`). Groß-/Kleinschreibung und Satzzeichen zählen nicht.
 
+## B1-Ausbau (`src/content/vocab/b1-plus.ts`)
+- id-Präfix `b1z-u<Einheit>-<Position>`: nur hinten anhängen, nie einfügen oder umsortieren (sonst gehen Lernstände verloren). Sätze mit gleicher Nummer in `examples/b1-plus.ts`.
+- `units` kommt für alle Niveaus aus dem Kursplan (`topics` in `course.ts`), siehe `vocab/index.ts`. B1-Einheiten brauchen mindestens 40 Wörter (validate-content).
+
 ## Beispielsätze (`src/content/vocab/examples/`)
 - Je Stapel eine Datei; Zeile = `Nummer|Satz mit *Zielwort*|Übersetzung`. Die Nummer ist die laufende Nummer aus der id (`a1-kurs-0012-…`). Eigene Sätze, passend zum Niveau, Zielwort in natürlicher Form markiert.
 - Genau eine Markierung → Lückensatz im Vokabeltrainer. Zwei Markierungen (getrennte Ausdrücke) → nur Beispiel, kein Lückensatz.
-- Stand: A1 und A2 vollständig. Offen: ab B1. Zahlen haben keine Sätze.
+- Stand: A1, A2 und der B1-Ausbau (`b1z`) vollständig. Offen: ältere B1-Wörter (`b1`, `b1x`, `b1y`) und ab B2. Zahlen haben keine Sätze.
 - Das Modul wird nur von Seiten importiert, die Sätze brauchen (nicht im Startpaket). Listen-Diktat und Shadowing nutzen die Sätze mit.

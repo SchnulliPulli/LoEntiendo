@@ -46,6 +46,7 @@ uniq('Lektionen', LESSONS.map((l) => l.id));
 uniq('Grammatik', GRAMMAR.map((g) => g.id));
 uniq('Curriculum', CURRICULUM.map((c) => c.id));
 uniq('Vokabeln', VOCAB.map((v) => v.id));
+LEVELS.forEach((lvl) => (COURSE[lvl] ?? []).forEach((u) => { const n = VOCAB.filter((v) => v.level === lvl && v.units?.includes(u.n)).length; if (n < (lvl === 'B1' ? 40 : 1)) err(`Kurs ${lvl} U${u.n}: nur ${n} Wörter`); }));
 uniq('Lesetexte', READINGS.map((r) => r.id));
 uniq('Schreibaufgaben', WRITING_TASKS.map((w) => w.id));
 uniq('Einstufung', PLACEMENT.map((q) => q.id));

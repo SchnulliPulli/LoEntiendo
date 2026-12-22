@@ -33,7 +33,7 @@ export function unitsOf(p: ProgressState, level: Level): UnitPlan[] {
     const learned = ws.filter((v) => p.cards[v.id]).length;
     const done = lessons.filter((l) => p.lessons[l.id]).length + grammar.filter((g) => p.grammar[g.id]).length;
     const total = lessons.length + grammar.length;
-    const wPct = ws.length ? Math.min(1, learned / Math.max(10, ws.length * 0.6)) : 1;
+    const wPct = ws.length ? Math.min(1, learned / Math.min(40, Math.max(10, ws.length * 0.6))) : 1;
     const pct = total ? (done / total) * 0.8 + wPct * 0.2 : wPct;
     const l = lessons.find((x) => !p.lessons[x.id]);
     const g = grammar.find((x) => !p.grammar[x.id]);

@@ -1,20 +1,47 @@
 import type { Exercise, VocabItem } from '../types';
-import { shuffle } from './normalize';
+import { shuffle, stripAccents } from './normalize';
+
+/** weibliche Form aus „ladrón/-ona“, „alcalde/-esa“, „aplicado/-a“, „profesor/-a“ */
+function feminine(word: string, suf: string): string {
+  if (suf === 'a' || suf === 'as') return /[oe]s?$/.test(word) ? word.replace(/[oe]s?$/, suf) : stripAccents(word.slice(-2)) === word.slice(-2) ? word + suf : word.slice(0, -2) + stripAccents(word.slice(-2)) + suf;
+  const cut = stripAccents(word).lastIndexOf(suf[0]);
+  return (cut > 0 ? word.slice(0, cut) : word) + suf;
+}
+/** „el/la gemelo/-a“ → gemelo, el gemelo, la gemela, gemela; null, wenn der Eintrag keine Doppelform ist */
+export function genderForms(entry: string): string[] | null {
+  // Schreibweisen aus dem Kursglossar angleichen: „vecino, -a“, „dentista, el / la“
+  const es = entry.replace(/^([^,/]+?),?\s+el\s*\/\s*la$/, 'el/la $1').replace(/,\s*-([a-zñ]+)/g, '/-$1');
+  const both = /^(el\/la|los\/las) /.exec(es);
+  if (es.includes(',') || (!both && !/\/-[a-zñ]+/.test(es))) return null;
+  const body = both ? es.slice(both[0].length) : es;
+  const m = body.replace(/\/-[a-zñ]+/g, ''), f = body.replace(/([^\s/]+)\/-([a-zñ]+)/g, (_, w: string, s: string) => feminine(w, s));
+  if (/\//.test(m)) return null;
+  const [am, af] = both ? both[1].split('/') : ['', ''];
+  return [...new Set(both ? [m, `${am} ${m}`, `${af} ${f}`, f] : [m, f])];
+}
 
 /** Akzeptierte spanische Eingaben aus einem Vokabeleintrag („agua, el (femenino)“ → agua, el agua) */
 export function spanishAnswers(es: string): string[] {
-  const base = es.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  // Formhinweise aus dem Glossar weglassen: (e>ie) [he visto] -estuve- /era/
+  const base = es.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/(^|\s)-[^\s-][^-]*-(?=\s|$)/g, ' ').replace(/(^|\s)\/[^\s/][^/]*\/(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  // „buscar algo / a alguien“ → auch nur „buscar“; feste Präpositionen gehören dazu: „soñar con“
+  const obj = /^(\S+(?: (?!algo|alguien|a |de (?!menos)|con |en |por |contra)\S+)*?) (?:(a|de|con|en|por|contra) )?(algo|alguien)( \/ .+)?$/.exec(base);
+  if (obj) {
+    const [, verb, prep, what, rest] = obj, first = `${verb} ${prep ? `${prep} ` : ''}${what}`;
+    const alt = /^ \/ (?:(?:a|de|con|en|por) )?alguien$/.test(rest ?? '') ? [`${verb} ${rest!.slice(3)}`] : [];
+    return [first, ...alt, prep && prep !== 'a' ? `${verb} ${prep}` : verb];
+  }
+  const forms = genderForms(base);
+  if (forms) return forms;
   const out = new Set<string>();
   for (const part of base.split(/\s*\/\s*/)) {
     const art = /^(.*?),\s*(el|la|los|las)$/.exec(part);
     if (art) { out.add(art[1]); out.add(`${art[2]} ${art[1]}`); continue; }
-    const fem = /^(.*?),\s*-(\w+)$/.exec(part); // „abogado, -a“
-    if (fem) { out.add(fem[1]); continue; }
     const two = /^(.*?),\s*(\w+)$/.exec(part); // „alemán, alemana“
     if (two && two[2].length > 3) { out.add(two[1]); out.add(two[2]); continue; }
     out.add(part.replace(/,/g, ''));
   }
-  return [...out].filter(Boolean);
+  return [...out].filter((x) => x && !/^(el|la|los|las)$/.test(x));
 }
 
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();

@@ -1,8 +1,12 @@
 import type { Settings } from '../types';
+import { genderForms } from './quiz';
+
+/** „el/la casero/-a“ → „el casero. la casera“ */
+export const spokenForms = (s: string) => { const f = genderForms(s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); return f ? (f.length > 2 ? f.slice(1, 3) : f).join('. ') : s; };
 
 /** Entfernt Lernhinweise („(e>ie)“, „, -a“, „, el“) für die Sprachausgabe */
 export const ttsText = (s: string) =>
-  s.replace(/\([^)]*\)/g, ' ').replace(/,\s*-\w+/g, '').replace(/,\s*(el|la|los|las)\b/g, '').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
+  spokenForms(s).replace(/\([^)]*\)/g, ' ').replace(/,\s*-\w+/g, '').replace(/,\s*(el|la|los|las)\b/g, '').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
 
 /** Stimme wählen; mit `localOnly` nur Stimmen, die auf dem Gerät erzeugt werden (keine Übertragung). null = keine erlaubte Stimme. */
 let preferred = '';

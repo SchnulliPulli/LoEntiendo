@@ -13,7 +13,9 @@ const mk = (level: Level, topic: string, rows: Row[]): VocabItem[] =>
 import kursA1 from './a1-kurs.json';
 import kursA2 from './a2-kurs.json';
 import { ADVANCED_VOCAB } from './advanced';
+import { COURSE } from '../course';
 import { B1_VOCAB } from './b1';
+import { B1_PLUS } from './b1-plus';
 import { MORE_VOCAB } from './more';
 
 /** Importierter Kurswortschatz (scripts/import-vocab.ts) */
@@ -45,7 +47,7 @@ const SAMPLE: VocabItem[] = [
     ['estar de acuerdo', 'einverstanden sein', 'No estoy de acuerdo contigo.', 'Ich stimme dir nicht zu.', { pos: 'exp' }],
     ['sin embargo', 'jedoch', undefined, undefined, { pos: 'conj' }],
     ['darse cuenta de', 'bemerken', 'Me di cuenta del error.', 'Ich bemerkte den Fehler.', { pos: 'exp' }],
-  ]),
+  ]).map((v) => ({ ...v, units: [6] })),
   ...mk('B2', 'trabajo', [
     ['el currículum', 'der Lebenslauf', undefined, undefined, { pos: 'n', gender: 'm' }],
     ['la plantilla', 'die Belegschaft', undefined, undefined, { pos: 'n', gender: 'f' }],
@@ -70,7 +72,14 @@ const BASE_VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, 
 const key = (es: string) => es.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)|,.*$/g, '').replace(/^(el|la|los|las|el\/la) /, '').trim();
 const known = new Set(BASE_VOCAB.map((v) => key(v.es)));
 /** Erweiterung ohne Dubletten (Wörter, die es schon gibt, werden übersprungen) */
-export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es)))];
+export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.es))), ...B1_PLUS];
+
+// Einheiten nach Kursplan: spätere Einheiten nutzen Themen, deren Wörter noch mit alten Nummern gebaut sind (ids bleiben gleich).
+// A1/A2 behalten zusätzlich die Einheiten aus dem Kursglossar.
+for (const v of VOCAB) {
+  const plan = (COURSE[v.level] ?? []).filter((u) => u.topics.includes(v.topic)).map((u) => u.n);
+  if (plan.length) v.units = v.level === 'A1' || v.level === 'A2' ? [...new Set([...(v.units ?? []), ...plan])].sort((a, b) => a - b) : plan;
+}
 
 /** Verfügbare Kurs-Einheiten je Niveau */
 export const unitsOf = (level: Level) => [...new Set(VOCAB.filter((v) => v.level === level).flatMap((v) => v.units ?? []))].sort((a, b) => a - b);
