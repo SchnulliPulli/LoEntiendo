@@ -1861,3 +1861,14 @@ h1 .h1-ico,h1 .badge{-webkit-text-fill-color:currentColor}
 .tw-pop p+p{border-top:1px solid var(--line);padding-top:.25rem}
 .tw-head{display:flex;align-items:center;gap:.3rem}.tw-head>b{flex:1;color:var(--muted);font-size:.85rem}
 .tw-head .icon-btn{min-width:32px;width:32px;min-height:32px;height:32px;padding:0;font-size:.8rem;flex:none}
+
+/* Satzwerkstatt: Umformen & Fehler finden */
+.tf-start{font-size:1.1rem;font-weight:700;color:var(--brand);margin:.4rem 0 0}
+.ef-line{display:flex;flex-wrap:wrap;gap:.35rem .3rem;align-items:center;margin:.6rem 0;font-size:1.15rem}
+.ef-w{font:inherit;font-weight:600;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:.3rem .5rem;min-height:40px;cursor:pointer}
+.ef-w.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 16%,var(--surface))}
+.ef-w:disabled{cursor:default;opacity:1;background:transparent;border-color:transparent;padding-inline:.1rem}
+.ef-fixed s{color:var(--bad)}.ef-fixed b{color:var(--ok)}
+.ef-acts{margin:.3rem 0}
+.content .ef-acts .btn,.ef-acts .btn{padding:.35rem .7rem;font-size:.92rem;min-height:40px;border:1.5px solid var(--line)!important;background:var(--surface-2)}
+.sw-topic{display:flex;align-items:center;gap:.6rem;margin:.6rem 0;font-weight:600}.sw-topic select{flex:1;min-width:0}

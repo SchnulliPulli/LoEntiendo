@@ -12,6 +12,8 @@ export function exLabel(ex: Exercise): string {
     case 'gap': return ex.text;
     case 'listen': return `🎧 ${ex.question ?? ex.speak}`;
     case 'speak': return `🎤 ${ex.target}`;
+    case 'transform': return `🔧 ${ex.source}`;
+    case 'error': return `🔎 ${ex.text}`;
     default: return ex.prompt;
   }
 }

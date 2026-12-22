@@ -5,6 +5,8 @@ import { isTextField, keepFocus } from '../lib/keepFocus';
 import { fx } from '../lib/fx';
 import { isValidOrder } from '../lib/order';
 import { useImmersive, type ImmTheme } from '../lib/immersive';
+import { checkError, checkTransform, closest, core, fullInput, tokens, wordDiff } from '../lib/satz';
+import { createPortal, flushSync } from 'react-dom';
 import { checkText, expandAnswers, norm, shownAnswer, shuffle, similarity, styleIssues, wordHits } from '../lib/normalize';
 import { accentSlips, tildeReason } from '../lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
@@ -12,9 +14,8 @@ import { grammarById } from '../content/grammar';
 import { GrammarDrop } from '../games/kit';
 import { grammarOfExercise } from '../lib/grammarFor';
 import { actions, useProgress, useStrictness, useT } from '../store';
-import { tp, tr } from '../lib/i18n';
+import { taskText, tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
-import { createPortal } from 'react-dom';
 import { LookupPanel } from './LookupPanel';
 import { BuddyBubble, type Line } from './Buddy';
 import { buddyLine, moodFor } from '../lib/buddy';
@@ -53,6 +54,12 @@ function tipsFor(ex: Exercise, gids: string[]): Tip[] {
       t.push({ text: ex.answers.map((a, i) => `${ex.answers.length > 1 ? `${tr('Lücke')} ${i + 1}: ` : ''}${tr('beginnt mit „{s}…“ ({n} Zeichen)', { s: first(a[0], 2), n: a[0].length })}`).join(' · ') });
       break;
     case 'translate': { const w = ex.answers[0].split(' '); t.push({ text: tr('{n} Wörter – beginnt mit „{s} …“', { n: w.length, s: w.slice(0, w.length > 3 ? 2 : 1).join(' ') }) }); break; }
+    case 'transform': { const w = shownAnswer(ex.answers).split(' '), k = (ex.start?.split(' ').length ?? 0) + 2; t.push({ text: tr('{n} Wörter – beginnt mit „{s} …“', { n: w.length, s: w.slice(0, k).join(' ') }) }); break; }
+    case 'error': {
+      // auch bei fehlerfreien Sätzen, damit der Tipp nichts verrät
+      const w = tokens(ex.text), at = ex.bad < 0 ? ex.text.length % w.length : ex.bad, from = Math.max(0, Math.min(at - (ex.text.length % 3), w.length - 3));
+      t.push({ text: tr('Sieh dir diese Stelle genau an: „{s}“', { s: w.slice(from, from + 3).join(' ') }) }); break;
+    }
     case 'order': t.push({ text: tr('Der Satz beginnt mit „{s}“.', { s: ex.words[0] }) }); break;
     case 'choice': t.push({ text: tr('Zwei falsche Antworten sind ausgeblendet.'), fifty: true }); break;
     case 'listen': t.push({ text: tr('Spiel den Satz mit 🐢 langsam ab.') }); if (ex.mode === 'dictation') t.push({ text: tr('Der Satz beginnt mit „{s} …“', { s: (ex.answers?.[0] ?? ex.speak).split(' ').slice(0, 2).join(' ') }) }); break;
@@ -217,6 +224,8 @@ function ExerciseView({ ex, locked, onSubmit, fifty }: { ex: Exercise; locked: b
     case 'choice': return <Choice prompt={ex.prompt} options={ex.options} answer={ex.answer} locked={locked} onSubmit={onSubmit} fifty={fifty} />;
     case 'gap': return <Gap ex={ex} locked={locked} onSubmit={onSubmit} />;
     case 'translate': return <Translate ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'transform': return <Transform ex={ex} locked={locked} onSubmit={onSubmit} />;
+    case 'error': return <ErrorFind ex={ex} locked={locked} onSubmit={onSubmit} />;
     case 'order': return <Order ex={ex} locked={locked} onSubmit={onSubmit} />;
     case 'match': return <Match ex={ex} locked={locked} onSubmit={onSubmit} />;
     case 'listen': return <Listen ex={ex} locked={locked} onSubmit={onSubmit} />;
@@ -293,6 +302,86 @@ function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'tr
         {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(check)}>✓</button>}
       </div>
       {ex.direction === 'de-es' && <AccentBar />}
+    </>
+  );
+}
+
+function Transform({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'transform' }>; locked: boolean; onSubmit: Submit }) {
+  const strict = useStrictness();
+  const t = useT();
+  const [v, setV] = useState('');
+  const [diff, setDiff] = useState<{ word: string; ok: boolean }[] | null>(null);
+  const check = () => {
+    const full = fullInput(ex, v), res = checkTransform(ex, v, strict), best = closest(ex.answers, full);
+    if (res === 'wrong') setDiff(wordDiff(full, best));
+    onSubmit(res, best, slipsFor(full, ex.answers));
+  };
+  return (
+    <>
+      <h3 className="prompt">🔧 {taskText(ex.prompt)}</h3>
+      <p className="source" lang="es">{ex.source}</p>
+      {ex.start && <p className="tf-start" lang="es">{ex.start} …</p>}
+      <div className="inrow">
+        <textarea className="input" rows={2} value={v} aria-label={t('Deine Antwort')} aria-readonly={locked} lang="es" autoCapitalize={ex.start ? 'off' : 'sentences'} autoCorrect="off" spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !locked) { e.preventDefault(); e.stopPropagation(); if (v.trim()) check(); } }} />
+        {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(check)}>✓</button>}
+      </div>
+      {!locked && <AccentBar />}
+      {diff && <p className="heard">{t('Deine Antwort')}: {diff.map((w, k) => <span key={k} className={w.ok ? 'hit' : 'miss'}>{w.word} </span>)}</p>}
+    </>
+  );
+}
+
+/** Falsches Wort antippen, verbessern – oder „Der Satz stimmt“ */
+function ErrorFind({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'error' }>; locked: boolean; onSubmit: Submit }) {
+  const strict = useStrictness();
+  const t = useT();
+  const words = useMemo(() => tokens(ex.text), [ex]);
+  const [sel, setSel] = useState<number | null>(null);
+  const [v, setV] = useState('');
+  const inp = useRef<HTMLInputElement>(null);
+  const pick = (k: number) => {
+    if (locked || k === sel) return;
+    // sofort rendern und fokussieren, damit die Handytastatur im selben Tippen aufgeht
+    flushSync(() => { setSel(k); setV(core(words[k])[1]); });
+    const el = inp.current;
+    if (el) { el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); }
+  };
+  const acc = typeof strict === 'boolean' ? strict : strict.accents;
+  const [near, setNear] = useState(false);
+  const send = (s: number | null, fix: string) => {
+    const res = checkError(ex, s, fix, acc);
+    setNear(res === 'wrong' && s !== null && s === ex.bad);
+    onSubmit(res, ex.bad < 0 ? `${ex.text} (${t('ohne Fehler')})` : ex.answers[0]);
+  };
+  const same = sel !== null && v.trim() === core(words[sel])[1];
+  const ok = () => { if (sel !== null && v.trim() && !same) send(sel, v); };
+  return (
+    <>
+      <h3 className="prompt">🔎 {t('Tippe das falsche Wort an und verbessere es')}</h3>
+      <p className="ef-line" lang="es">
+        {words.map((w, k) => {
+          const [a, b, c] = core(w);
+          if (locked && k === ex.bad) return <span key={k} className="ef-fixed">{a}<s>{b}</s>{ex.fix !== '-' && <b> {ex.fix}</b>}{c}</span>;
+          return <button key={k} type="button" className={`ef-w ${sel === k ? 'sel' : ''}`} aria-pressed={sel === k} disabled={locked || !b} onClick={() => pick(k)}>{w}</button>;
+        })}
+      </p>
+      {sel !== null && (
+        <div className="inrow">
+          <input ref={inp} className="input" value={v} aria-label={t('Verbesserung')} aria-readonly={locked} lang="es" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+            onChange={(e) => { if (!locked) setV(e.target.value); }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !locked) { e.preventDefault(); e.stopPropagation(); ok(); } }} />
+          {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim() || same} {...keepFocus(ok)}>✓</button>}
+        </div>
+      )}
+      {!locked && (
+        <div className="row ef-acts">
+          <button type="button" className="btn ghost" onClick={() => send(null, '')}>👍 {t('Der Satz stimmt')}</button>
+          {sel !== null && <button type="button" className="btn ghost" onClick={() => send(sel, '')}>✂️ {t('Wort streichen')}</button>}
+        </div>
+      )}
+      {!locked && sel !== null && <AccentBar />}
+      {near && <p className="muted">{t('Die Stelle hast du richtig gefunden.')}</p>}
     </>
   );
 }

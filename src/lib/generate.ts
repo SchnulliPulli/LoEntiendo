@@ -103,6 +103,22 @@ export function mixSet(level: Level, area: MixArea, n = 12, review = true): Exer
   return uniq;
 }
 
+export type SatzKind = 'both' | 'transform' | 'error';
+/** Satzwerkstatt: Umformen & Fehler finden; topic = Grammatik-ID oder '' für alle */
+export function satzPool(level: Level, kind: SatzKind, topic = '', review = false): Exercise[] {
+  return (review && !topic ? upTo(level) : [level]).flatMap((l) => (topic ? [POOL_BY_LEVEL[l][topic] ?? []] : Object.values(POOL_BY_LEVEL[l])).flat())
+    .filter((e) => (kind === 'both' ? e.type === 'transform' || e.type === 'error' : e.type === kind));
+}
+export function satzSet(level: Level, kind: SatzKind, topic = '', review = false, n = 10): Exercise[] {
+  const p = freshFirst(satzPool(level, kind, topic, review), (e) => e.id);
+  // gemischt: beide Arten gleich oft
+  const a = p.filter((e) => e.type === 'error'), b = p.filter((e) => e.type !== 'error'), h = Math.ceil(n / 2);
+  const na = Math.min(a.length, Math.max(h, n - b.length));
+  const out = kind === 'both' ? shuffle([...a.slice(0, na), ...b.slice(0, n - na)]) : p.slice(0, n);
+  remember(out.map((e) => e.id));
+  return out;
+}
+
 /** Wie viele verschiedene Aufgaben ein Niveau hergibt (für die Anzeige) */
 export function poolSize(level: Level, review = true) {
   const lv = review ? upTo(level) : [level];

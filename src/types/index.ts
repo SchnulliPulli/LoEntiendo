@@ -67,7 +67,23 @@ export interface SpeakEx extends ExBase {
   prompt: string; // Aufgabenstellung (de)
   target: string; // gesprochener Zielsatz
 }
-export type Exercise = ChoiceEx | GapEx | TranslateEx | OrderEx | MatchEx | ListenEx | SpeakEx;
+/** Satz nach Vorgabe umformen (Passiv, indirekte Rede, „sag es mit …“) */
+export interface TransformEx extends ExBase {
+  type: 'transform';
+  prompt: string; // Aufgabe (de)
+  source: string; // Ausgangssatz
+  start?: string; // vorgegebener Satzanfang (steht auch in answers)
+  answers: string[]; // ganze Sätze
+}
+/** Falsches Wort im Satz antippen und verbessern */
+export interface ErrorEx extends ExBase {
+  type: 'error';
+  text: string; // Satz mit Fehler
+  bad: number; // Nummer des falschen Wortes; -1 = Satz ist richtig
+  fix: string; // Korrektur für die Anzeige („-“ = streichen)
+  answers: string[]; // alle richtigen Fassungen des ganzen Satzes
+}
+export type Exercise = ChoiceEx | GapEx | TranslateEx | OrderEx | MatchEx | ListenEx | SpeakEx | TransformEx | ErrorEx;
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
 
 // ---------- Inhalte ----------

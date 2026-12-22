@@ -40,6 +40,10 @@ const NOTES: [RegExp, string][] = [
   [/\(Konzession, Unsicherheit\)/g, '(concesión, duda)'], [/\(Pronomen hinten\)/g, '(pronombre detrás)'], [/\(Wunsch\)/g, '(deseo)'],
   [/\(Plural\)/g, '(plural)'], [/\(Singular\)/g, '(singular)'], [/\(Vergangenheit\)/g, '(pasado)'], [/\(Zukunft\)/g, '(futuro)'],
 ];
+/** Umform-Aufgabe mit festen Wörtern: „Verwende „por““ → Schlüssel „Verwende „{a}““ (zweites Wort {b}) */
+export const taskKey = (s: string): [string, Record<string, string>] => { const v: Record<string, string> = {}; let n = 0; return [s.replace(/„([^“]+)“/g, (_, w: string) => { const k = 'abc'[n++]; v[k] = w; return `„{${k}}“`; }), v]; };
+export const taskText = (s: string) => tr(...taskKey(s));
+
 export function tp(s: string, lang: UiLang = current): string {
   if (lang !== 'es' || !s) return s;
   const t = s.trim();

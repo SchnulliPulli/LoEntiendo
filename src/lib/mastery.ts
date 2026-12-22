@@ -61,7 +61,7 @@ export function strengths(p: ProgressState, now = Date.now()): TopicStrength[] {
 }
 
 /** Welcher Aufgabentyp passt zur Sicherheit? leicht (0) – mittel (1) – schwer (2) */
-const HARD: Record<Exercise['type'], number> = { choice: 0, match: 0, order: 1, listen: 1, speak: 1, gap: 2, translate: 2 };
+const HARD: Record<Exercise['type'], number> = { choice: 0, match: 0, order: 1, listen: 1, speak: 1, gap: 2, translate: 2, error: 1, transform: 2 };
 /** Zielzone: wer unsicher ist, bekommt zuerst leichtere Aufgabentypen, wer sicher ist, schwerere */
 export function targetHardness(m: number | undefined): number { return m === undefined ? 1 : m < 0.5 ? 0 : m > 0.85 ? 2 : 1; }
 export const hardnessOf = (e: Exercise) => HARD[e.type];
