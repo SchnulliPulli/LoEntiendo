@@ -1,9 +1,9 @@
+import { dueIds } from './twins';
 import { COURSE } from '../content/course';
 import { grammarById } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
 import type { ProgressState } from '../types';
 import { levelOf } from '../store';
-import { isDue } from './srs';
 import { dailyPlan } from './weg';
 import { tr } from './i18n';
 
@@ -11,7 +11,7 @@ export interface NextUp { to: string; icon: string; title: string; sub: string }
 
 /** Die „nächste beste Aktion“ – damit es nie ein Leerlauf-Moment gibt. */
 export function nextUp(p: ProgressState): NextUp {
-  const due = Object.values(p.cards).filter(isDue).length;
+  const due = dueIds(p).length;
   const level = levelOf(p);
   const lesson = LESSONS.find((l) => l.level === level && !p.lessons[l.id]) ?? LESSONS.find((l) => !p.lessons[l.id]);
   const units = COURSE[level] ?? [];

@@ -1,11 +1,11 @@
 /** „Mein Weg“: ein täglicher Lernplan, der aus dem Kompetenzmodell, den Fälligkeiten und dem Kursfortschritt entsteht */
+import { dueIds } from './twins';
 import { COURSE } from '../content/course';
 import { grammarById } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
 import { LEVELS, type Level, type ProgressState, type Skill } from '../types';
 import { levelOf } from '../store';
 import { strengths, topicTitle } from './mastery';
-import { isDue } from './srs';
 import { todayKey } from './xp';
 import { tr } from './i18n';
 
@@ -50,7 +50,7 @@ export function dailyPlan(p: ProgressState, now = Date.now()): Step[] {
   const fading = st.filter((x) => x.fading && done(p, x.key) && x.key !== weak?.key).slice(0, 3);
   if (fading.length) out.push({ id: 'refresh', kind: 'refresh', to: `/wiederholen?focus=${fading.map((x) => x.key).join(',')}`, icon: '🧠', title: fading.length === 1 ? tr('Auffrischen: {t}', { t: topicTitle(fading[0].key) }) : tr('{n} Themen auffrischen', { n: fading.length }), why: tr('Das Gedächtnis liegt bei {n} % – jetzt festigen, bevor es verblasst.', { n: Math.round(fading[0].r * 100) }), min: 6 });
   // 3) Fällige Karten
-  const due = Object.values(p.cards).filter((c) => isDue(c)).length;
+  const due = dueIds(p).length;
   if (due > 0) out.push({ id: 'vocab', kind: 'vocab', to: '/vokabeltrainer', icon: '🃏', title: tr('{n} Karten wiederholen', { n: due }), why: tr('Genau jetzt, kurz vor dem Vergessen, bleibt am meisten hängen.'), min: Math.max(2, Math.min(10, Math.ceil(due / 6))) });
   // 3b) Problemwörter: Karten, die immer wieder falsch waren
   const leech = Object.values(p.cards).filter((c) => c.lapses >= 3 && c.interval < 21).length;

@@ -1,3 +1,4 @@
+import { dueIds } from '../lib/twins';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -9,7 +10,6 @@ import { levelPct } from '../lib/plan';
 import { StorageNote } from '../components/StorageNote';
 import { tr } from '../lib/i18n';
 import { gameOfDay } from '../games';
-import { isDue } from '../lib/srs';
 import { nextUp } from '../lib/nextUp';
 import { todayKey } from '../lib/xp';
 import { actions, useLevel, useProgress, useT } from '../store';
@@ -33,7 +33,7 @@ export default function Dashboard() {
   const t = useT();
   const level = useLevel();
   const hasLevel = !!p.settings.courseLevel;
-  const due = Object.values(p.cards).filter(isDue).length;
+  const due = dueIds(p).length;
   const today = p.dayXp[todayKey()] ?? 0;
   const goalPct = today / p.settings.dailyGoalXp;
   const nx = nextUp(p);

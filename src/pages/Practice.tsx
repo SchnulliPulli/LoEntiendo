@@ -1,13 +1,13 @@
+import { dueIds } from '../lib/twins';
 import { Link } from 'react-router-dom';
 import { NAV_GROUPS } from '../components/nav';
-import { isDue } from '../lib/srs';
 import { useProgress, useT } from '../store';
 
 /** Übersicht „Üben“ (vor allem für die Handy-Navigation) */
 export default function Practice() {
   const p = useProgress();
   const t = useT();
-  const due = Object.values(p.cards).filter(isDue).length;
+  const due = dueIds(p).length;
   const open = Object.values(p.mistakes).filter((m) => !m.healed).length;
   /* Spiele stehen in der Tab-Leiste, die Verben-Mindmap ist im Verbentrainer verlinkt */
   const badge: Record<string, string> = { '/vokabeltrainer': due ? t('{n} fällig', { n: due }) : '', '/fehler': open ? t('{n} offen', { n: open }) : '' };

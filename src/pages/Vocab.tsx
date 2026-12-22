@@ -1,3 +1,4 @@
+import { dueIds as dueCardIds, twinsOf } from '../lib/twins';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
@@ -6,7 +7,7 @@ import { buildVocabQuiz } from '../lib/quiz';
 import { LevelTabs } from '../components/LevelTabs';
 import { SpeakButton } from '../components/SpeakButton';
 import { VOCAB, unitsOf, vocabById } from '../content/vocab';
-import { isDue, previewInterval, type Grade } from '../lib/srs';
+import { previewInterval, type Grade } from '../lib/srs';
 import { actions, useLevel, useProgress } from '../store';
 import { newCard } from '../lib/srs';
 import { LEVELS, type Exercise, type Level } from '../types';
@@ -33,7 +34,7 @@ export default function Vocab() {
   const base = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (unit === 'all' || v.units?.includes(unit))), [lvl, unit]);
   const topics = useMemo(() => [...new Set(base.map((v) => v.topic))].sort(), [base]);
   const list = useMemo(() => base.filter((v) => (topic === 'all' || v.topic === topic) && (!q || (v.es + ' ' + v.de).toLowerCase().includes(q.toLowerCase()))), [base, topic, q]);
-  const dueIds = Object.entries(p.cards).filter(([, c]) => isDue(c)).map(([id]) => id);
+  const dueIds = dueCardIds(p);
   const unseen = list.filter((v) => !p.cards[v.id]);
 
   const startQuiz = () => { setQuizRes(null); setQuiz(buildVocabQuiz(list, 10)); };
@@ -112,7 +113,7 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   const v = vocabById(id)!;
   const card = p.cards[id] ?? newCard();
   const grade = (g: Grade) => {
-    actions.gradeCard(id, g); actions.addXp(g === 0 ? 1 : 2, 'vocab');
+    actions.gradeCard(id, g, twinsOf(id)); actions.addXp(g === 0 ? 1 : 2, 'vocab');
     setFlip(false); setI(i + 1);
   };
   return (

@@ -110,10 +110,11 @@ export const actions = {
       skillXp: { ...state.skillXp, [skill]: state.skillXp[skill] + amount },
     });
   },
-  gradeCard(id: string, grade: Grade) {
+  /** twins: andere Fassungen desselben Worts – wenn schon im Stapel, laufen sie mit */
+  gradeCard(id: string, grade: Grade, twins: string[] = []) {
     const c = review(state.cards[id] ?? newCard(), grade);
     const t = todayKey(), d = state.dayCount[t] ?? { cards: 0, verbs: 0 };
-    set({ ...state, cards: { ...state.cards, [id]: c }, dayCount: { ...state.dayCount, [t]: { ...d, cards: d.cards + 1 } } });
+    set({ ...state, cards: { ...state.cards, ...Object.fromEntries(twins.filter((x) => state.cards[x]).map((x) => [x, c])), [id]: c }, dayCount: { ...state.dayCount, [t]: { ...d, cards: d.cards + 1 } } });
   },
   learnCards(ids: string[]) {
     const cards = { ...state.cards };

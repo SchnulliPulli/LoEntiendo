@@ -15,6 +15,7 @@ import { accentSlips } from '../lib/accent';
 import { actions, strictnessFor, useLevel, useProgress } from '../store';
 import type { Level, VocabItem } from '../types';
 import { tr } from '../lib/i18n';
+import { esKey, smartPool, twinsOf, uniqBy, uniqWords } from '../lib/twins';
 import { freshFirst, germanAnswers, remember, vocabExercise } from '../lib/generate';
 
 type Mode = 'flash' | 'type' | 'choice' | 'listen' | 'mixed';
@@ -41,24 +42,19 @@ export default function VocabTrainer() {
   const units = lvl === 'all' ? [] : unitsOf(lvl);
   const base = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (unit === 'all' || v.units?.includes(unit))), [lvl, unit]);
   const topics = useMemo(() => [...new Set(base.map((v) => v.topic))].sort(), [base]);
-  const sel = useMemo(() => {
-    // gleiche Wörter kommen in mehreren Stufen vor (z. B. A1 und A2): nur einmal anbieten, bevorzugt die schon gelernte Karte
-    const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-    const seen = new Map<string, VocabItem>();
-    for (const v of base) {
-      if (topic !== 'all' && v.topic !== topic) continue;
-      const k = norm(v.es) + '|' + norm(v.de);
-      const o = seen.get(k);
-      if (!o || (!p.cards[o.id] && p.cards[v.id])) seen.set(k, v);
-    }
-    return [...seen.values()];
-  }, [base, topic, p.cards]);
+  const sel = useMemo(() => uniqWords(base.filter((v) => topic === 'all' || v.topic === topic), p.cards), [base, topic, p.cards]);
+  // Fälliges aus allen Stufen, solange nicht auf Einheit oder Thema eingegrenzt ist – sonst bliebe Älteres liegen
+  const dueAll = useMemo(() => {
+    const src = unit === 'all' && topic === 'all' ? VOCAB : base.filter((v) => topic === 'all' || v.topic === topic);
+    // erst Fälliges filtern, dann Doppelte: sonst verdeckt eine noch nicht fällige Fassung die fällige
+    return uniqWords(src.filter((v) => p.cards[v.id] && isDue(p.cards[v.id])), p.cards).sort((a, b) => p.cards[a.id].due - p.cards[b.id].due);
+  }, [base, unit, topic, p.cards]);
 
   const stats = useMemo(() => {
-    let nw = 0, learning = 0, mature = 0, due = 0;
-    sel.forEach((v) => { const c = p.cards[v.id]; if (!c) nw++; else { (c.interval >= 21 ? mature++ : learning++); if (isDue(c)) due++; } });
-    return { nw, learning, mature, due };
-  }, [sel, p.cards]);
+    let nw = 0, learning = 0, mature = 0;
+    sel.forEach((v) => { const c = p.cards[v.id]; if (!c) nw++; else { (c.interval >= 21 ? mature++ : learning++); } });
+    return { nw, learning, mature, due: dueAll.length };
+  }, [sel, dueAll, p.cards]);
 
   const build = () => {
     const now = Date.now();
@@ -68,12 +64,9 @@ export default function VocabTrainer() {
     else if (scope === 'weak') pool = sel.filter((v) => (p.cards[v.id]?.lapses ?? 0) > 0).sort((a, b) => p.cards[b.id].lapses - p.cards[a.id].lapses);
     else if (scope === 'all') pool = fresh(sel);
     else {
-      const due = sel.filter((v) => p.cards[v.id] && p.cards[v.id].due <= now).sort((a, b) => p.cards[a.id].due - p.cards[b.id].due);
-      const nw = fresh(sel.filter((v) => !p.cards[v.id])).slice(0, Math.max(5, Math.ceil(size / 3)));
-      // fällige zuerst, Rest mit zufälligen schon bekannten Wörtern auffüllen
-      pool = [...due, ...nw, ...fresh(sel.filter((v) => p.cards[v.id] && p.cards[v.id].due > now))];
+      pool = smartPool(dueAll.filter((v) => p.cards[v.id].due <= now), fresh(sel.filter((v) => !p.cards[v.id])), fresh(sel.filter((v) => p.cards[v.id])), size);
     }
-    pool = pool.slice(0, size);
+    pool = uniqBy(pool, esKey).slice(0, size);
     remember(pool.map((v) => `vocab:${v.id}`));
     const modes: Exclude<Mode, 'mixed'>[] = ['flash', 'type', 'choice', 'listen'];
     const items: Item[] = pool.map((v) => {
@@ -146,7 +139,7 @@ function Session({ items, pool, onExit }: { items: Item[]; pool: VocabItem[]; on
   const done = (grade: Grade) => {
     const ok = grade >= 2;
     if (!it.retry) {
-      actions.gradeCard(it.v.id, grade);
+      actions.gradeCard(it.v.id, grade, twinsOf(it.v.id));
       if (grade === 0) actions.logMistake(vocabExercise(it.v, pool), 'Vokabeln');
       else if (ok) actions.healStep(`vocab:${it.v.id}`);
     }
