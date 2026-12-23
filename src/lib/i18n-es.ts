@@ -1257,4 +1257,5 @@ export const ES: Record<string, string> = {
   "(löschen)": "(borrar)",
   "Lesen + Schreiben": "Lectura + escritura",
   "Hören + Sprechen": "Audición + expresión oral",
+  "Die Prüfung wurde erweitert. Dein angefangener Versuch passt nicht mehr dazu – bitte starte neu.": "El examen se ha ampliado. Tu intento empezado ya no es compatible: empieza de nuevo, por favor.",
 };

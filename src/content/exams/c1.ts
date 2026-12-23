@@ -67,6 +67,63 @@ o Pero perdonarse no equivale a justificarse.
 ~ tras haber + Partizip = nachdem man … hat.
 ? [10] # buscaba # buscó # buscara
 ~ Hintergrund, nicht abgeschlossene Handlung: Imperfecto.
+## match ; Lea los comentarios de tres especialistas sobre los exámenes en la universidad. ¿Quién (A, B o C) sostiene cada idea? A = Montalbán, B = Oriol, C = Peralta.
+o Montalbán
+o Oriol
+o Peralta
+= ¿Para qué sirve un examen?
+- MONTALBÁN: Se acusa al examen de fomentar la memoria, como si la memoria fuera un vicio. Nadie piensa sobre lo que no recuerda. Dicho esto, admito que hemos abusado de él por pura comodidad: corregir doscientas pruebas tipo test lleva una tarde; leer doscientos ensayos, un mes. Si la universidad quiere evaluar mejor, que empiece por contratar a más profesores en lugar de pedirnos imaginación.
+- ORIOL: Suprimí los exámenes en mi asignatura hace seis años y los sustituí por proyectos en grupo. No ha sido el paraíso que prometían mis colegas pedagogos: siempre hay quien trabaja y quien firma. Con todo, no daría marcha atrás. En el examen veía lo que sabían un martes a las nueve; en el proyecto veo cómo se equivocan y qué hacen después, que es lo que les pedirán fuera de aquí.
+- PERALTA: Me sorprende que en este debate se olvide siempre lo mismo: el examen escrito nació como una conquista. Antes, el puesto era para el sobrino del obispo. Un tribunal que no sabe de quién es la letra que está leyendo sigue siendo, con sus defectos, lo más parecido a la igualdad que hemos inventado. Las tareas para casa, por el contrario, evalúan también la casa.
+? El problema de fondo es la falta de recursos humanos. @A
+> que empiece por contratar a más profesores en lugar de pedirnos imaginación
+? El anonimato protege frente a los privilegios. @C
+> Un tribunal que no sabe de quién es la letra que está leyendo
+? La alternativa a los exámenes tiene inconvenientes, pero compensa. @B
+> Con todo, no daría marcha atrás
+? Retener conocimientos es condición para reflexionar. @A
+> Nadie piensa sobre lo que no recuerda
+? El entorno familiar influye en los trabajos que se hacen fuera del aula. @C
+> evalúan también la casa
+? Lo valioso es observar cómo reacciona el estudiante ante el error. @B
+> veo cómo se equivocan y qué hacen después
+? El examen se ha utilizado en exceso porque ahorra trabajo a los docentes. @A
+> hemos abusado de él por pura comodidad
+## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
+= El último afilador
+- Lo oí antes de verlo: esa escala de flauta que sube y baja como quien se asoma a un pozo. Llevaba treinta años sin escucharla y, sin embargo, el cuerpo la reconoció antes que yo. Me sorprendí buscando en la cocina unas tijeras que no necesitaban arreglo.
+- Se llamaba Senén y no era tan viejo como yo había imaginado; tendría mi edad, lo cual, bien pensado, era lo más inquietante. La bicicleta sí era antigua. Me explicó que había sido de su padre y que con ella no se podía ir a ninguna parte, porque en cuanto se levantaba el soporte la rueda dejaba de girar para andar y empezaba a girar para afilar. «Es una bicicleta que sirve para quedarse», dijo, y me pareció que llevaba años esperando a alguien a quien decírselo.
+- Bajaron tres vecinas, atraídas por la flauta o por la nostalgia. Una traía un cuchillo de pan, de los de sierra, que no se afilan. Senén lo tomó, lo miró al trasluz con una seriedad de joyero, le pasó un paño y se lo devolvió sin cobrarle. «Este está perfecto, señora.» Ella se fue encantada. Comprendí entonces que su oficio tenía poco que ver con el metal.
+- Le pregunté si vivía de aquello. Se echó a reír. Trabajaba de noche en un almacén de paquetería y salía con la bicicleta dos sábados al mes, cada vez a un barrio distinto. Su mujer decía que otros se compraban una moto.
+- Me cobró cuatro euros por unas tijeras que ya cortaban y que, juraría, desde entonces cortan un poco peor. No he vuelto a oír la flauta. Pero los sábados dejo la ventana abierta, por si acaso, incluso en enero, y mi hija, que no sabe a qué viene tanto frío, ha empezado a quedarse callada un momento antes de cerrarla.
+? Al oír la flauta, el narrador… # reacciona de manera casi instintiva. # recuerda que tiene que arreglar algo. # tarda en reconocer el sonido.
+> el cuerpo la reconoció antes que yo
+? Al narrador le inquieta la edad de Senén porque… # le hace pensar en la suya propia. # es demasiado mayor para trabajar. # aparenta ser más joven.
+> tendría mi edad, lo cual, bien pensado, era lo más inquietante
+? Con la clienta del cuchillo de pan, Senén… # evita dejarla en evidencia. # demuestra que no conoce su oficio. # le cobra de más.
+> Este está perfecto, señora
+? Senén sale a afilar… # por gusto. # porque necesita el dinero. # por obligación familiar.
+> Su mujer decía que otros se compraban una moto
+? El narrador insinúa que sus tijeras… # no mejoraron con el arreglo. # necesitaban un arreglo urgente. # se perdieron aquel día.
+> desde entonces cortan un poco peor
+? El final del texto sugiere que la hija… # empieza a compartir la espera de su padre. # se burla de su padre. # ha aprendido el oficio de afilador.
+> ha empezado a quedarse callada un momento antes de cerrarla
+## gap ; Lea el texto y elija la opción correcta para cada hueco.
+= Pagar por no elegir
+- Durante décadas dimos por [1] que tener más opciones equivalía a ser más libres. De un tiempo a esta [2], sin embargo, proliferan los restaurantes sin carta y las cajas sorpresa de ropa. Hay quien paga un suplemento con [3] de que otro decida por él.
+- No es de extrañar que los psicólogos [4] interesado en el fenómeno. Cuantas más alternativas barajamos, más nos atormenta la sospecha de habernos equivocado, [5] acertada que fuera la elección. La libertad, [6] resumidas cuentas, también cansa.
+? [1] # sentado # visto # puesto
+~ dar por sentado = für selbstverständlich halten (ebenso: dar por hecho).
+? [2] # parte # fecha # hora
+~ de un tiempo a esta parte = seit einiger Zeit.
+? [3] # tal # fin # modo
+~ con tal de que + Subjuntivo = nur damit.
+? [4] # se hayan # se han # se habían
+~ „No es de extrañar que“ + Subjuntivo.
+? [5] # por muy # por mucho # por más que
+~ por muy + Adjektiv + que + Subjuntivo.
+? [6] # en # a # por
+~ en resumidas cuentas = alles in allem.
 # escuchar
 ## mc ; Usted va a escuchar un fragmento de una conferencia. Se escucha dos veces. Seleccione la opción correcta.
 = El ruido que no oímos
@@ -129,6 +186,76 @@ o Pero perdonarse no equivale a justificarse.
 > Así no puedo corregir a los compañeros
 ? En la entrevista, Gonzalo se muestra… # crítico, pero con sentido del humor. # resignado y sin interés por su oficio. # entusiasmado con los cambios recientes.
 ~ Er kritisiert Fristen und Bezahlung deutlich, antwortet aber mit Selbstironie, etwa am Schluss.
+## match ; Usted va a escuchar un debate entre dos arquitectos, Mireia y Tomás. ¿Quién sostiene cada idea? A = Mireia, B = Tomás, C = ambos.
+o Mireia
+o Tomás
+o Ambos
+= ¿Derribar o rehabilitar?
+- H: Mireia, tú propones conservar la antigua fábrica. Con todos los respetos, eso es enamorarse de una ruina.
+- M: No es una ruina, Tomás. Tiene cuarenta años de polvo, que no es lo mismo. Y derribarla supone generar miles de toneladas de escombros. El edificio más sostenible es el que ya existe.
+- H: En abstracto, de acuerdo, ahí no te voy a llevar la contraria. Pero hay que hacer números. Adaptarla costará un tercio más que levantar algo nuevo.
+- M: Un tercio más el primer día. A cincuenta años vista, las cuentas salen de otra manera.
+- H: El ayuntamiento no piensa a cincuenta años vista, piensa a cuatro.
+- M: En eso, por desgracia, no puedo quitarte la razón.
+- H: Y luego está lo que quieren los vecinos. Yo he ido a las asambleas. Nadie me ha hablado de patrimonio industrial. Me han hablado de una guardería y de aceras sin agujeros.
+- M: La guardería cabe de sobra en la nave pequeña.
+- H: Eso habría que demostrarlo.
+- M: Dame un mes y te traigo los planos. Lo que te pido es que no se firme nada antes.
+- H: Un mes, sí. Pero si no sale, no quiero verte encadenada a la chimenea.
+? Conservar edificios es, en principio, lo más ecológico. @C
+> En abstracto, de acuerdo, ahí no te voy a llevar la contraria
+? El presupuesto inicial es un argumento en contra de la conservación. @B
+> Adaptarla costará un tercio más que levantar algo nuevo
+? Los políticos solo tienen en cuenta el corto plazo. @C
+> En eso, por desgracia, no puedo quitarte la razón
+? A los habitantes del barrio les preocupan cuestiones prácticas. @B
+> Me han hablado de una guardería y de aceras sin agujeros
+? Se compromete a presentar una propuesta concreta. @A
+> Dame un mes y te traigo los planos
+## mc ; Usted va a escuchar cinco conversaciones breves. Cada una se escucha dos veces. Seleccione la opción correcta.
+= Conversación 1
+- M: ¿Le has dicho ya a tu padre que dejas la carrera?
+- H: Estoy esperando el momento. Con lo del coche ya tiene bastante.
+? El hombre no se lo ha dicho a su padre porque… # no quiere darle otro disgusto. # todavía no lo ha decidido. # su padre está de viaje.
+> Con lo del coche ya tiene bastante
+= Conversación 2
+- H: ¿Qué te ha parecido el discurso del director?
+- M: Mucho ruido y pocas nueces. Cuarenta minutos para decir que ya veremos.
+? A la mujer el discurso le pareció… # poco concreto. # demasiado técnico. # muy convincente.
+> Mucho ruido y pocas nueces
+= Conversación 3
+- M: Oye, que el informe era para hoy.
+- H: Lo sé, lo sé. Si no fuera porque se ha ido la luz dos veces, lo tendrías encima de la mesa.
+? El hombre… # justifica su retraso. # ya ha entregado el informe. # niega haberse comprometido.
+> Si no fuera porque se ha ido la luz dos veces
+= Conversación 4
+- H: Al final nos quedamos con el piso de la calle Norte.
+- M: ¿El de la terraza? ¡Pero si decíais que era un disparate de precio!
+- H: Y lo sigue siendo. Pero a mi mujer le entró por los ojos y no hubo manera.
+? El hombre da a entender que… # compraron el piso porque a ella le encantó. # consiguieron una rebaja importante. # se arrepiente de no haberlo comprado.
+> a mi mujer le entró por los ojos y no hubo manera
+= Conversación 5
+- M: ¿Y Quique? ¿No venía con vosotros?
+- H: Se ha descolgado a última hora, para variar. Que si el niño, que si la rodilla…
+- M: Vamos, que no le apetecía.
+? Los dos piensan que Quique… # pone excusas. # está enfermo. # llegará más tarde.
+> Vamos, que no le apetecía
+## mc ; Usted va a escuchar un reportaje de radio. Se escucha dos veces. Seleccione la opción correcta.
+= El pueblo que apagó las farolas
+- H: A las once de la noche, en Valdeoscura, no se ve nada. Es exactamente lo que buscan. Hace cuatro años, este pueblo de trescientos habitantes decidió apagar la mitad de sus farolas y orientar las demás hacia el suelo. El motivo inicial fue prosaico: el recibo de la luz se comía el presupuesto de las fiestas.
+- H: Lo que vino después no lo había calculado nadie. Primero llegó un profesor con un telescopio; luego, una asociación de aficionados; hoy, dos casas rurales viven de quienes quieren ver la Vía Láctea sin moverse de una tumbona. La alcaldesa lo resume así: vendemos lo que hemos quitado.
+- H: No todo han sido aplausos. Algunos vecinos temían que aumentaran los robos. Los datos de la Guardia Civil indican que no ha sido así, si bien es cierto que en un pueblo donde nunca se robaba resulta difícil sacar conclusiones. Más peso tiene otra queja: los mayores se sienten inseguros al caminar. Para ellos se han instalado luces que se encienden al paso y se apagan solas.
+- H: Quienes no protestan son los murciélagos, que han vuelto a la iglesia, ni las polillas, que ya no mueren a centenares alrededor de las bombillas. Una bióloga que estudia el caso advierte, eso sí, de que un solo pueblo a oscuras es una isla: a treinta kilómetros, el resplandor de la capital sigue borrando medio cielo.
+? El pueblo apagó farolas, en un principio, para… # ahorrar. # atraer turistas. # proteger a los animales.
+> el recibo de la luz se comía el presupuesto de las fiestas
+? La frase «vendemos lo que hemos quitado» significa que… # la oscuridad se ha convertido en un atractivo. # el pueblo vendió sus farolas. # los precios han bajado.
+> viven de quienes quieren ver la Vía Láctea
+? Sobre los robos, el periodista señala que… # los datos no permiten afirmar gran cosa. # han aumentado ligeramente. # la policía se niega a informar.
+> resulta difícil sacar conclusiones
+? Las luces que se encienden al paso se instalaron… # por las quejas de la gente mayor. # para los visitantes. # a petición de la bióloga.
+> los mayores se sienten inseguros al caminar
+? La bióloga considera que la medida… # tiene un efecto limitado si no se extiende. # ha fracasado. # perjudica a los murciélagos.
+> un solo pueblo a oscuras es una isla
 # escribir
 ## t ; Escuche el fragmento de una charla sobre el turismo. Tome notas. Escriba un texto expositivo que recoja los puntos principales y añada su punto de vista. ; 220-250
 a H: Permítanme empezar con una paradoja: los lugares mueren de éxito. Un barrio se pone de moda porque tiene vida, y la moda acaba expulsando a quienes le daban esa vida. Primero suben los alquileres; después cierran la mercería y la frutería, y en su lugar abren tres tiendas idénticas de recuerdos. ¿Es culpa del turista? En parte. Pero el turista va a donde le ofrecen ir. Quienes deciden son las administraciones, que durante años han medido el éxito contando visitantes, y las plataformas, que ganan lo mismo con un barrio vivo que con un decorado. Hay ciudades que han empezado a contar otra cosa: cuántos vecinos se quedan. Limitan las licencias, reparten a los visitantes durante el año y dedican parte de los ingresos a vivienda. No es una solución mágica, y algunos comerciantes protestan con razón. Pero cambiar lo que medimos es el primer paso para cambiar lo que hacemos.

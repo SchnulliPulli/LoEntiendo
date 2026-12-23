@@ -91,6 +91,10 @@ for (const lvl of LEVELS) {
   const bare = (l: string) => l.replace(/^[MHN]: /, '');
   const words = (l: string) => bare(l).split(/\s+/).length;
   if (e.pruebas.length !== (lvl === 'C2' ? 3 : 4)) err(`Prüfung ${lvl}: falsche Zahl von Teilen`);
+  const own = e.pruebas.flatMap((p) => p.tareas.flatMap((t) => t.blocks.flatMap((b) => b.items))).filter((i) => i.o);
+  const long = own.filter((i) => i.o!.every((x, k) => k === i.answer || x.length < i.o![i.answer].length)).length;
+  if (long > own.length * 0.45) err(`Prüfung ${lvl}: richtige Antwort ist zu oft die längste (${long}/${own.length})`);
+  e.pruebas.forEach((p) => { if (p.short) err(`Prüfung ${lvl} ${p.key}: nur ${p.short.items} von ${p.short.officialItems} Fragen`); });
   for (const p of e.pruebas) {
     let heard = 0;
     for (const t of p.tareas) {

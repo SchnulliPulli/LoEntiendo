@@ -48,10 +48,66 @@ o Cifuentes
 - Los correctores automáticos prometieron acabar con ella y solo la han vuelto más pérfida. Antes la errata era visible: una letra bailaba, el ojo tropezaba. Ahora se disfraza de palabra correcta y pasa de largo, saludando. Hemos cambiado el borrón por el malentendido, y dudo que hayamos salido ganando.
 ? Según el autor, quien colecciona erratas… # se divierte más de lo que reconoce. # presta un servicio al idioma. # suele trabajar con textos legales.
 > Quien la practica finge velar por la pureza del idioma
-? La distinción entre error y errata sirve para mostrar que… # los escritores prefieren alegar descuido antes que ignorancia. # los lectores no perdonan ninguno de los dos. # ambos se deben a la falta de tiempo.
+? La distinción entre error y errata sirve para mostrar que… # los escritores prefieren alegar descuido antes que ignorancia. # los lectores cultos no perdonan ninguna de las dos cosas. # ambos se deben a la falta de tiempo.
 > dude un instante a cuál de los dos atribuir sus patinazos
 ? Con los correctores automáticos, las erratas… # son más difíciles de detectar. # han desaparecido casi por completo. # resultan más graciosas que antes.
 > Ahora se disfraza de palabra correcta y pasa de largo
+## gap ; Lea el texto. Decida dónde se colocan los fragmentos (A–G). Hay dos que sobran.
+o Pocas cosas hay tan contagiosas como un bostezo ajeno.
+o Y es que el tedio, bien administrado, es una forma de hospitalidad con uno mismo.
+o Quien haya cuidado de un huerto sabe de qué hablo.
+o La culpa, por supuesto, la tenía el arquitecto.
+o No siempre gozó de tan mala prensa.
+o De los trenes, en cambio, nadie se acuerda.
+o Al contrario: lo que nos aterra es quedarnos a solas con él.
+= Defensa del aburrimiento
+- El aburrimiento es el único mal para el que todo el mundo dice tener remedio y del que nadie se declara enfermo. [1] Los antiguos distinguían entre la ociosidad, madre de todos los vicios, y el ocio, padre de casi todo lo que merece la pena; los monjes medievales le dedicaron tratados enteros, y más de un romántico lo lució como quien luce una condecoración.
+- Hoy lo combatimos con la eficacia de una plaga. Basta una cola de tres personas para que las manos vuelen al bolsillo. No es que hayamos dejado de aburrirnos. [2] De ahí que prefiramos cualquier ruido, por insulso que sea, a ese silencio en el que uno acaba oyéndose.
+- Y, sin embargo, casi todo lo que crece lo hace en periodos en los que aparentemente no sucede nada. [3] Se riega, se espera, se vuelve a esperar, y un buen día, sin que hayamos hecho ningún mérito especial, hay tomates.
+- Con las ideas ocurre algo parecido. Los niños a los que no se les organiza la tarde protestan durante media hora y a la siguiente han fundado un imperio debajo de la mesa. Privarlos de esa media hora es un acto de generosidad mal entendida.
+- No propongo que nos aburramos por sistema, que sería otra manera de llenar la agenda. Propongo que, cuando el aburrimiento llame a la puerta, no finjamos que no estamos en casa. [4] Se le ofrece asiento, se aguanta su conversación, que al principio es penosa, y se descubre que traía un regalo.
+- [5] Basta que alguien confiese en voz alta que se aburre para que media reunión respire aliviada y la otra media mire el reloj. Convendría, pues, elegir bien ante quién se confiesa uno.
+? [1] @E
+~ Danach folgt ein Rückblick auf Zeiten, in denen Muße und Langeweile angesehen waren.
+? [2] @G
+~ „Al contrario“ korrigiert „No es que hayamos dejado de aburrirnos“; „con él“ = mit dem aburrimiento.
+? [3] @C
+~ „regar“, „esperar“, „tomates“: Der Garten muss vorher eingeführt sein.
+? [4] @B
+~ „hospitalidad“ nimmt das Bild vom Gast an der Tür auf, das danach fortgeführt wird.
+? [5] @A
+~ „contagiosas“ führt zum Folgesatz: Ein Geständnis steckt die ganze Runde an.
+## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
+= Carta de una editora a un autor novel
+- Estimado amigo: Me pide usted franqueza y, como suele ocurrir con quienes la piden, sospecho que espera lo contrario. Correré el riesgo.
+- Su novela está bien escrita. No se apresure a celebrarlo: es lo primero que se dice de los libros que no han emocionado a nadie. Hay en ella un vocabulario envidiable y una puntuación que ya quisieran para sí algunos de mis autores consagrados, y durante doscientas páginas no he logrado olvidar ni un segundo que estaba leyendo a alguien que escribe. Usted no cuenta que llueve; usted hace una demostración de lluvia.
+- Le señalo, en cambio, la página ciento doce. La abuela busca las gafas, que lleva puestas, y el nieto, en vez de reírse, se las limpia. Son seis líneas sin un solo adjetivo. Me temo que las redactó usted deprisa, camino de otra escena que le parecía más importante. Pues bien, yo he leído el manuscrito entero buscando otras seis líneas como esas.
+- No voy a publicarlo. Tampoco voy a decirle que persevere, porque eso se le dice a todo el mundo y ya tiene usted edad para saber si va a hacerlo. Lo que sí le ruego es que no corrija este libro. Los libros así se corrigen durante años y quedan impecables, que es lo peor que les puede pasar. Guárdelo, y escriba el de la abuela.
+- Si algún día lo termina, no me lo mande con una carta tan educada como la última. Mándemelo con prisa.
+? Al decir que la novela «está bien escrita», la editora… # señala, en el fondo, una carencia. # expresa su admiración sin reservas. # anuncia que va a publicarla.
+> es lo primero que se dice de los libros que no han emocionado a nadie
+? «Hace una demostración de lluvia» critica que el autor… # exhiba su técnica. # cometa errores de documentación. # describa poco los ambientes.
+> no he logrado olvidar ni un segundo que estaba leyendo a alguien que escribe
+? La escena de la página ciento doce le gusta porque… # es sencilla y sin afán de lucirse. # es la más trabajada de todo el libro. # contiene un golpe de humor.
+> Son seis líneas sin un solo adjetivo
+? La editora aconseja al autor que… # abandone ese manuscrito y empiece otro. # corrija la novela con paciencia durante años. # deje de escribir.
+> Guárdelo, y escriba el de la abuela
+? Con «mándemelo con prisa», la editora le pide… # espontaneidad. # puntualidad. # cortesía.
+> no me lo mande con una carta tan educada como la última
+## gap ; Lea el texto y elija la opción correcta para cada hueco.
+= Los nombres de las calles
+- Cambiar el nombre de una calle parece cosa de poca [1] hasta que se intenta. Entonces afloran agravios que se creían enterrados y el concejal de turno, que se las prometía muy [2], descubre que ha metido la mano en un avispero. Unos invocan la historia; otros, los gastos de papelería; y todos, a la [3], ponen el grito en el cielo.
+- Lo cierto es que nadie sale [4] parado del trance. El vecino sigue citándose «en la de siempre», ajeno a la placa recién [5], y el homenajeado, si levantara la cabeza, preferiría a buen seguro un buen banco a la sombra.
+? [1] # monta # mano # vuelta
+~ de poca monta = unbedeutend, belanglos.
+? [2] # felices # alegres # dichosas
+~ prometérselas muy felices = sich zu früh auf Erfolg freuen.
+? [3] # una # redonda # intemperie
+~ (todos) a una = alle zugleich, wie ein Mann.
+? [4] # bien # buen # bueno
+~ salir bien parado = gut davonkommen (Adverb „bien“).
+? [5] # estrenada # nacida # hecho
+~ recién + Partizip, angeglichen an „la placa“: frisch eingeweiht.
 # escuchar
 ## mc ; Usted va a escuchar una conferencia breve. Se escucha dos veces. Seleccione la opción correcta.
 = Archivar el presente
@@ -63,9 +119,9 @@ o Cifuentes
 > tres discos duros que ya no arrancan
 ? Sobre la idea de que internet no olvida, piensa que… # induce a error porque solo se cumple en parte. # es falsa de principio a fin. # resulta tranquilizadora para los archiveros.
 > las verdades a medias son las que más daño hacen
-? Discrepa de sus colegas más jóvenes porque cree que guardarlo todo… # es una forma de eludir la responsabilidad. # será imposible para las máquinas. # saldría demasiado caro.
+? Discrepa de sus colegas más jóvenes porque cree que guardarlo todo… # es una forma de eludir la responsabilidad. # será imposible incluso para las máquinas futuras. # saldría demasiado caro.
 > Guardarlo todo es una manera elegante de no decidir nada
-? Las hojas de reclamaciones… # recogían testimonios que no existían en ningún otro sitio. # se perdieron por un accidente. # fueron rechazadas por una historiadora.
+? Las hojas de reclamaciones… # recogían testimonios que no existían en ningún otro sitio. # se perdieron por un accidente. # fueron rechazadas por una historiadora que las consideró ruido.
 > eran el único lugar donde aquellas vendedoras habían dejado escrita su voz
 ? Con la última anécdota, el conferenciante expresa… # remordimiento. # orgullo profesional. # indiferencia.
 > Todavía me despierto pensando en esas cajas
@@ -95,6 +151,55 @@ o Ambos
 > la escuela me parece bien
 ? Exige que otros se encarguen del transporte. @B
 > que lo recojan ellos
+## mc ; Usted va a escuchar cinco conversaciones breves. Cada una se escucha dos veces. Seleccione la opción correcta.
+= Conversación 1
+- H: ¿Tú crees que Beltrán aceptará?
+- M: Beltrán nada y guarda la ropa. Te dirá que sí a ti, que sí a los otros y luego se pondrá malo.
+? Según la mujer, Beltrán… # evitará comprometerse. # está enfermo. # apoyará al hombre.
+> Beltrán nada y guarda la ropa
+= Conversación 2
+- M: Total, que el fontanero me ha dicho que él no sabe nada de la gotera.
+- H: Y te lo habrás creído.
+- M: A ver, qué remedio. Iba con la factura por delante.
+? La mujer… # no quedó convencida, pero no pudo hacer nada. # se negó a pagar la factura. # confía plenamente en lo que dijo el fontanero.
+> A ver, qué remedio
+= Conversación 3
+- H: Me han dicho que tu hermano ha montado una bodega.
+- M: Montar, montar… Ha puesto el dinero, que no es poco. Pero de vino entiende lo que yo de astronáutica.
+? La mujer da a entender que su hermano… # carece de conocimientos sobre el negocio. # ha perdido su dinero. # es un gran experto en vinos, pero no en finanzas.
+> de vino entiende lo que yo de astronáutica
+= Conversación 4
+- M: ¿Y si se lo decimos con delicadeza?
+- H: A estas alturas, por mucho que lo envuelvas en papel de seda, va a poner el grito en el cielo igual.
+? El hombre opina que… # la reacción será mala de cualquier forma. # conviene hacerle antes un regalo bien envuelto. # es mejor no decirle nada.
+> por mucho que lo envuelvas en papel de seda, va a poner el grito en el cielo igual
+= Conversación 5
+- H: Enhorabuena, me han contado que el estreno fue un éxito.
+- M: Digamos que no hubo que lamentar víctimas.
+? La mujer valora el estreno con… # ironía. # entusiasmo. # indignación.
+> Digamos que no hubo que lamentar víctimas
+## mc ; Usted va a escuchar una entrevista con una restauradora de cuadros. Se escucha dos veces. Seleccione la opción correcta.
+= La mano que no se nota
+- H: Nieves Aldana ha restaurado lienzos durante cuatro décadas. ¿Qué se siente al tocar una obra maestra?
+- M: Frío en las manos, sobre todo, porque los talleres están a dieciocho grados. Perdone, pero es que esa pregunta presupone un éxtasis que, si llega, hay que echar de la habitación. Con emoción no se sostiene un bisturí.
+- H: ¿Cuál es el mayor peligro de su oficio?
+- M: La tentación de mejorar. Uno ve una mano torpe y sabe que la haría más airosa en diez minutos. Hubo colegas del siglo pasado que cayeron en ello, y hoy buena parte de nuestro trabajo consiste en quitar sus mejoras.
+- H: Usted defiende que se vean las reparaciones.
+- M: A un metro no deben molestar; a un palmo deben poder reconocerse. Es una cuestión de honradez. Si relleno una laguna y nadie puede distinguirla, no he restaurado: he falsificado.
+- H: ¿Ha rechazado algún encargo?
+- M: Uno, y muy bien pagado. Un coleccionista quería que borrara a un personaje que, según él, estropeaba la composición. Le recomendé que comprara otro cuadro. O un paisaje, que da menos conversación.
+- H: ¿Y qué opina de limpiar los barnices oscurecidos? Hay quien dice que se pierde el encanto.
+- M: Se pierde la suciedad. Ahora bien, reconozco que en eso mi generación fue a veces demasiado lejos. Hay veladuras que nos llevamos por delante creyendo que era mugre, y eso no tiene vuelta de hoja ni marcha atrás. Hoy, ante la duda, dejo la duda en el cuadro.
+? Ante la primera pregunta, Nieves… # desmonta con humor una idea romántica. # confiesa que se emociona con facilidad. # se niega a responder.
+> esa pregunta presupone un éxtasis que, si llega, hay que echar de la habitación
+? Los restauradores del pasado… # alteraron obras al querer perfeccionarlas. # trabajaban con materiales de mucha peor calidad. # eran más prudentes que los actuales.
+> hoy buena parte de nuestro trabajo consiste en quitar sus mejoras
+? Para Nieves, una buena reparación… # es discreta, pero identificable. # resulta imposible de detectar. # debe llamar la atención del público.
+> a un palmo deben poder reconocerse
+? Rechazó un encargo porque el cliente… # pretendía modificar la obra. # ofrecía poco dinero. # quería un paisaje.
+> quería que borrara a un personaje
+? Sobre la limpieza de barnices, Nieves… # admite que se cometieron excesos. # defiende que no se haga nunca. # sostiene que siempre es reversible.
+> en eso mi generación fue a veces demasiado lejos
 # escribir
 ## t ; Escuche el audio y lea los dos textos. Redacte un artículo sobre la semana laboral de cuatro días que integre la información de las tres fuentes, sin copiar frases literales. ; 400-450
 a M: Dirijo una empresa de treinta personas y hace dos años pasamos a cuatro días sin bajar los sueldos. ¿Que si funcionó? Los primeros tres meses, no. Metíamos cinco días en cuatro y la gente salía agotada. Funcionó cuando dejamos de preguntarnos cómo ir más rápido y empezamos a preguntarnos qué sobraba. Sobraban, para empezar, la mitad de las reuniones. Ahora bien, no se lo recomendaría a todo el mundo. Mi hermano tiene un taller, y a él un día menos le cuesta un día de ingresos. Cuando oigo que es el futuro de todos, me pregunto quién cuenta ahí al que cobra por hora.

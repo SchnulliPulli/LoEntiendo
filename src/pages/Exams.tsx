@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExamRun, mmss } from '../components/ExamRun';
 import { LevelTabs } from '../components/LevelTabs';
-import { FORMAT, itemsOf, loadExam, type Exam, type PruebaKey, type Tarea } from '../content/exams/parse';
-import { grade, loadAttempt, newAttempt, storeAttempt, verdict, type Attempt } from '../lib/exam';
+import { FORMAT, itemsOf, loadExam, versionOf, type Exam, type PruebaKey, type Tarea } from '../content/exams/parse';
+import { grade, loadAttempt, newAttempt, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
 import { checkText } from '../lib/textcheck';
 import { countWords } from '../lib/normalize';
 import { markup } from './Writing';
@@ -26,6 +26,9 @@ export default function Exams() {
   useEffect(() => { let on = true; setFailed(false); loadExam(want).then((e) => { if (on) setExam(e); }).catch(() => { if (on) setFailed(true); }); return () => { on = false; }; }, [want]);
   const save = useCallback((x: Attempt | null) => { storeAttempt(x); setA(x); }, []);
   const e = exam?.level === want ? exam : null;
+  const old = !!(a && e && outdated(a, versionOf(e)));
+  const [replaced, setReplaced] = useState(false);
+  useEffect(() => { if (!old || !a) return; if (a.phase !== 'done') setReplaced(true); save(null); }, [old, a, save]);
 
   const finish = useCallback((x: Attempt) => {
     if (!e) return;
@@ -39,11 +42,11 @@ export default function Exams() {
   }, [e, save]);
 
   if (failed) return <div className="card warn">{tr('Die Prüfung konnte nicht geladen werden. Prüfe deine Internetverbindung und öffne die Seite neu.')}</div>;
-  if (!e) return <p className="muted">…</p>;
+  if (!e || old) return <p className="muted">…</p>;
   if (a && a.phase !== 'done') return <ExamRun key={a.id} e={e} a={a} save={save} onDone={finish} onCancel={() => { if (confirm(tr('Prüfung abbrechen? Deine Antworten gehen verloren.'))) save(null); }} />;
   if (a && review) return <Outcome e={e} a={a} parts={grade(a, e)} back={() => { setReview(false); setLvl(a.level); window.scrollTo(0, 0); }} />;
 
-  const start = (keys: PruebaKey[]) => { setReview(false); save(newAttempt(lvl, keys, Date.now())); window.scrollTo(0, 0); };
+  const start = (keys: PruebaKey[]) => { setReview(false); save(newAttempt(lvl, keys, Date.now(), versionOf(e))); window.scrollTo(0, 0); };
   const show = a && a.level === lvl;
   // e gehört nach einer Prüfung zu a.level; für ein anderes Niveau erst den alten Versuch loslassen
   const pickLevel = (l: Level | 'all') => { if (l === 'all') return; setLvl(l); if (a && a.level !== l) { storeAttempt(null); setA(null); } };
@@ -53,6 +56,7 @@ export default function Exams() {
     <>
       <h1>{tr('DELE-Probeprüfung')}</h1>
       <p className="lead">{tr('Teste dich unter Prüfungsbedingungen: feste Zeit, keine Hilfen, Auswertung am Ende.')}</p>
+      {replaced && <div className="notice">{tr('Die Prüfung wurde erweitert. Dein angefangener Versuch passt nicht mehr dazu – bitte starte neu.')}</div>}
       <LevelTabs value={lvl} onChange={pickLevel} />
       <button className="btn primary xm-big" onClick={() => start(e.pruebas.map((x) => x.key))}>{tr('Ganze Prüfung starten')} · {tr('ca. {n} min', { n: total })}</button>
       <h2>{tr('Oder nur ein Teil')}</h2>

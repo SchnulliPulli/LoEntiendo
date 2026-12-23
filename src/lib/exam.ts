@@ -8,14 +8,18 @@ export interface Attempt {
   deadline: number; begun: number;
   ans: Record<string, number>; plays: Record<string, number>; texts: Record<string, string>;
   rate: Partial<Record<PruebaKey, number[]>>; sec: Partial<Record<PruebaKey, number>>;
+  v?: number; // Fassung der Aufgaben (versionOf)
   mute?: boolean; // keine Sprachausgabe: Hörteil wird nicht gewertet
 }
 const KEY = 'loentiendo:exam';
 export const loadAttempt = (): Attempt | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
 export const storeAttempt = (a: Attempt | null) => { try { a ? localStorage.setItem(KEY, JSON.stringify(a)) : localStorage.removeItem(KEY); } catch { /* voll/privat */ } };
 
-export const newAttempt = (level: Level, keys: PruebaKey[], now: number): Attempt =>
-  ({ id: `${level}-${now}`, level, at: now, keys, i: 0, phase: 'intro', deadline: 0, begun: 0, ans: {}, plays: {}, texts: {}, rate: {}, sec: {} });
+export const newAttempt = (level: Level, keys: PruebaKey[], now: number, v?: number): Attempt =>
+  ({ v, id: `${level}-${now}`, level, at: now, keys, i: 0, phase: 'intro', deadline: 0, begun: 0, ans: {}, plays: {}, texts: {}, rate: {}, sec: {} });
+
+/** Passt der gespeicherte Versuch noch zu den Aufgaben? Schreiben und Sprechen hängen nicht an den Fragen. */
+export const outdated = (a: Attempt, v: number) => a.v !== v && a.keys.some((k) => k === 'leer' || k === 'escuchar');
 
 export const begin = (a: Attempt, p: Prueba, now: number): Attempt =>
   a.phase === 'intro' && p.prep ? { ...a, phase: 'prep', begun: now, deadline: now + p.prep * 60000 } : { ...a, phase: 'run', begun: now, deadline: now + p.min * 60000 };

@@ -78,7 +78,7 @@ export function parseExam(level: Level, src: string): Exam {
     const [m, n] = f[key], items = count(P[key]);
     if (!items) continue;
     P[key].min = Math.round((m * items) / n);
-    P[key].short = { items, officialItems: n, officialMin: m };
+    if (items < n) P[key].short = { items, officialItems: n, officialMin: m };
   }
   P.escribir.min = f.escribir; P.hablar.prep = f.hablar[0]; P.hablar.min = f.hablar[1];
   return {
@@ -93,4 +93,6 @@ const FILES: Record<Level, () => Promise<{ default: string }>> = {
 };
 export const loadExam = async (l: Level): Promise<Exam> => parseExam(l, (await FILES[l]()).default);
 export const EXAM_LEVELS = LEVELS;
+/** Fassung der Aufgaben: ändert sich, sobald Fragen dazukommen – alte Antworten passen dann nicht mehr */
+export const versionOf = (e: Exam) => e.pruebas.reduce((s, p) => s + itemsOf(p).length, 0);
 export const itemsOf = (p: Prueba) => p.tareas.flatMap((t) => t.blocks.flatMap((b) => b.items));

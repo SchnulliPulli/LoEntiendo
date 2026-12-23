@@ -10,9 +10,9 @@ export default `
 > han sido superados hace tiempo por los auriculares
 ? Lagos cree que mucha gente no reclama sus objetos porque… # le cuesta admitir su descuido. # les da poca importancia. # el plazo es demasiado corto.
 > nos da vergüenza reconocer que las hemos perdido
-? La historia de los botones hizo que Lagos… # cambiara su manera de tratar ciertos objetos. # pensara que el hombre exageraba. # recordara el oficio de su propia madre.
+? La historia de los botones hizo que Lagos… # cambiara su manera de tratar ciertos objetos. # pensara que el hombre exageraba. # empezara a coleccionar botones de vestidos antiguos.
 > Desde aquel día, la encargada abre las cajas viejas con más cuidado que las maletas caras
-? Respecto al nuevo sistema automático, Lagos… # le ve una limitación en el trato con las personas. # lo rechaza porque pondrá fin a su empleo. # confía plenamente en que funcionará mejor.
+? Respecto al nuevo sistema automático, Lagos… # le ve una limitación en el trato con las personas. # lo rechaza porque pondrá fin a su empleo. # confía plenamente en que funcionará mejor que las personas.
 > Lo que duda es que la máquina sepa qué hacer con quien llama llorando
 ? El tono de Lagos al hablar de los auriculares es… # de queja fingida. # de auténtica tristeza. # de enfado con los viajeros.
 > con una resignación que parece más teatral que sincera
@@ -55,6 +55,69 @@ o Maite
 ~ Der Hauptsatz „nadie necesitaría“ verlangt einen irrealen si-Satz mit „fueran“.
 ? [7] # cuyo # que su # el cual
 ~ cuyo + Substantiv = dessen/deren; „que su“ ist umgangssprachlich falsch.
+## gap ; Lea el texto. Decida dónde se colocan las frases (A–H). Hay dos frases que sobran.
+o No obstante, el invento tardó décadas en imponerse.
+o Por esa razón, muchos dentistas recomiendan evitarlo.
+o Todo cambió cuando apareció la calefacción central.
+o Es decir, el desayuno era un lujo que pocos podían pagar.
+o Ese detalle, que hoy nos parece insignificante, dividía a las familias.
+o De hecho, algunos médicos la consideraban peligrosa.
+o Lo que nadie había previsto era el precio de la madera.
+o Hoy, en cambio, hacemos exactamente lo contrario.
+= Breve historia de la cama
+- Durante siglos, la cama fue el mueble más caro de la casa. Se heredaba, se mencionaba en los testamentos y se enseñaba a las visitas como quien enseña un cuadro. Nuestros antepasados recibían en ella a los amigos y cerraban negocios bajo las mantas. [1] La escondemos al fondo del pasillo y cerramos la puerta cuando suena el timbre.
+- Dormir solo tampoco era lo habitual. Padres, hijos y hasta criados compartían colchón, y existían normas estrictas sobre quién se acostaba junto a la pared. [2] El que llegaba el último sabía que pasaría la noche en el borde, expuesto al frío.
+- Porque el frío era el gran enemigo. Las cortinas que rodeaban las camas antiguas no servían para adornar, sino para conservar el calor de los cuerpos. [3] Con habitaciones templadas, las cortinas dejaron de tener sentido y desaparecieron en pocos años.
+- El colchón de muelles, por su parte, se patentó en el siglo XIX. [4] La gente desconfiaba de los ruidos metálicos y seguía prefiriendo la lana, que había que sacar y golpear una vez al año.
+- También la postura ha tenido su historia. En algunos retratos se ve a nobles que duermen casi sentados. Se creía que la posición horizontal, propia de los muertos, traía mala suerte. [5] Aseguraban que la sangre subía a la cabeza y provocaba pesadillas.
+- Ahora la industria nos vende colchones que miden el pulso y avisan de los ronquidos. Hemos llenado de tecnología el único lugar donde no hacía falta. [6] Al parecer, un buen armazón cuesta ya más que muchos de los aparatos que lleva dentro.
+? [1] @H
+~ „en cambio“ stellt heute dem früheren Empfang von Gästen im Bett gegenüber; danach: Wir verstecken es.
+? [2] @E
+~ „Ese detalle“ meint, wer an der Wand liegt; „dividía a las familias“ passt zum Streit um den Platz.
+? [3] @C
+~ Danach heißt es „con habitaciones templadas“: Das setzt die Heizung voraus.
+? [4] @A
+~ Das Patent ist die Erfindung; „no obstante“ führt zum Misstrauen der Leute.
+? [5] @F
+~ „la“ = la posición horizontal; „aseguraban“ hat „algunos médicos“ als Subjekt.
+? [6] @G
+~ Der Folgesatz spricht vom teuren Gestell (armazón), also vom Holzpreis.
+## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
+= El hombre que cuenta los pasos de los demás
+- Darío Quesada tiene una profesión que casi nadie sabe nombrar. Se sienta en un banco, saca un cuaderno y observa por dónde camina la gente. Por dónde camina de verdad, precisa, no por donde los planos dicen que debería hacerlo. Los ayuntamientos lo contratan antes de reformar una plaza, y a veces, cuando ya es tarde, después.
+- Los urbanistas llaman «líneas de deseo» a esos senderos que aparecen en el césped porque los peatones se niegan a dar un rodeo. Para muchos responsables municipales son una prueba de mala educación. Para Quesada, son una crítica muy bien argumentada. «Si mil personas pisan el mismo sitio, no son mil maleducados: es un camino mal puesto», sostiene.
+- Su encargo más célebre fue el de un campus universitario. Convenció al rector de que inaugurara los edificios sin pavimentar nada entre ellos. Durante un invierno, estudiantes y profesores se llenaron los zapatos de barro y las quejas llegaron a la prensa. En primavera, Quesada se limitó a asfaltar los senderos que habían surgido. Quince años después, no ha habido que modificar ni uno.
+- No siempre le sale bien. En una estación de autobuses aconsejó retirar unos bancos que estorbaban el paso. El tránsito mejoró, en efecto, pero los ancianos del barrio, que se reunían allí cada tarde, perdieron su sitio. «Conté los pasos y se me olvidó contar a los que estaban quietos», admite. Desde entonces dedica un día entero a mirar a quienes no van a ninguna parte.
+- Le ofrecen a menudo sustituir el cuaderno por cámaras y sensores. Los usa, porque ahorran horas, pero no renuncia al banco. Una cámara, explica, le dice que una mujer ha cruzado la plaza por el lado del sol en enero; para saber que lo hace porque vive en un piso sin luz, hay que preguntárselo.
+? El trabajo de Quesada consiste en… # estudiar el comportamiento real de los peatones. # diseñar los planos de las plazas. # vigilar que los vecinos respeten los jardines públicos.
+> Por dónde camina de verdad
+? Para Quesada, los senderos en el césped demuestran que… # el diseño no responde a las necesidades. # la gente ha dejado de respetar las normas. # hacen falta más zonas verdes.
+> es un camino mal puesto
+? En el campus universitario, la gente se quejó porque… # tuvo que caminar por el barro. # los edificios no estaban terminados. # se modificaron los caminos varias veces.
+> se llenaron los zapatos de barro y las quejas llegaron a la prensa
+? El resultado final en el campus fue… # duradero. # demasiado caro. # criticado por el rector.
+> Quince años después, no ha habido que modificar ni uno
+? En la estación de autobuses, Quesada cometió el error de… # no tener en cuenta a quienes se quedaban allí. # colocar demasiados bancos. # empeorar la circulación de los viajeros con prisa.
+> se me olvidó contar a los que estaban quietos
+? Respecto a la tecnología, Quesada piensa que… # es útil, pero no explica los motivos de la gente. # acabará haciendo innecesario el trabajo de observación. # es menos exacta que su cuaderno.
+> hay que preguntárselo
+## gap ; Lea el texto y elija la opción correcta para cada hueco.
+= Vecinos con plumas
+- Cuando Amelia vio dos halcones en la torre de la iglesia, creyó que se [1] escapado de algún zoológico. Nada de eso. Las rapaces llevan años instalándose en las ciudades, [2] encuentran palomas en abundancia y pocos enemigos. Son, por [3] decirlo, los inquilinos perfectos: no hacen ruido y mantienen el edificio limpio de ratas.
+- El párroco, que al principio [4] quejaba de las plumas, ahora presume de ellos. Incluso ha instalado una cámara para que los fieles [5] ver el nido. «El domingo pasado nació el tercero», cuenta. «No había venido tanta gente a la iglesia [6] hacía veinte años.»
+? [1] # habían # hayan # hubieran
+~ Vorzeitigkeit nach „creyó que“: Pluscuamperfecto de indicativo.
+? [2] # donde # adonde # que
+~ Ort ohne Bewegung: donde. „adonde“ stünde bei einer Bewegung dorthin.
+? [3] # así # tal # tanto
+~ por así decirlo = sozusagen.
+? [4] # se # le # lo
+~ quejarse de = sich beschweren über.
+? [5] # puedan # pueden # podrían
+~ para que + Subjuntivo.
+? [6] # desde # hasta # por
+~ desde hacía veinte años = seit zwanzig Jahren (aus Sicht der Vergangenheit).
 # escuchar
 ## mc ; Usted va a escuchar cinco conversaciones o mensajes. Cada uno se escucha dos veces. Seleccione la opción correcta.
 = Audio 1
@@ -74,7 +137,7 @@ o Maite
 = Audio 4
 - H: Enhorabuena por el ascenso, Silvia.
 - M: Gracias, aunque te confieso que me lo he pensado mucho. Más reuniones, más viajes… El sueldo casi ni lo noto.
-? Silvia… # tiene dudas sobre lo que ha ganado con el cambio. # está encantada con su nuevo sueldo. # ha rechazado el puesto.
+? Silvia… # tiene dudas sobre lo que ha ganado con el cambio. # está encantada con el sueldo de su nuevo puesto. # ha rechazado el puesto.
 > te confieso que me lo he pensado mucho
 = Audio 5
 - H: El ayuntamiento informa: debido a las obras, la línea siete no pasará por la plaza Mayor hasta el día quince. Los viajeros podrán subir en la parada provisional, situada frente al teatro, sin que el horario sufra cambios.
@@ -115,16 +178,84 @@ o Ninguno de los dos
 - M: Porque está de moda. Algunos quieren colmenas para la foto, y demasiadas colmenas en un barrio dejan sin comida a las abejas silvestres, que son las que de verdad están en peligro. La abeja de la miel es, digamos, ganado.
 - H: Entonces, ¿qué puede hacer quien nos escucha?
 - M: No comprar una colmena. Plante lavanda o romero y no arranque todas las malas hierbas. Es menos vistoso, pero mucho más útil.
-? Según Lourdes, para las abejas la ciudad… # ofrece alimento más variado que muchos campos. # es menos segura que las zonas agrícolas. # tiene flores solo dos semanas al año.
+? Según Lourdes, para las abejas la ciudad… # ofrece alimento más variado que muchos campos. # es menos segura que las zonas agrícolas. # tiene flores solo durante dos semanas al año.
 > árboles que florecen en distintas épocas
 ? Los vecinos dejaron de protestar cuando… # conocieron de cerca a las abejas. # recibieron miel gratis. # Lourdes trasladó las colmenas.
 > Decidí invitarlos a subir y ponerse el traje
 ? Lourdes gana dinero sobre todo con… # la formación y el asesoramiento. # la venta de miel. # el alquiler de azoteas.
 > Vivo de los talleres para escuelas y de asesorar a hoteles
-? A algunos hoteles les dice que no porque… # tantas colmenas perjudican a otras especies. # sus azoteas no son adecuadas. # le pagan demasiado poco.
+? A algunos hoteles les dice que no porque… # tantas colmenas perjudican a otras especies. # sus azoteas no son lo bastante seguras para eso. # le pagan demasiado poco.
 > demasiadas colmenas en un barrio dejan sin comida a las abejas silvestres
-? Lourdes recomienda a los oyentes que… # tengan plantas que ayuden a las abejas. # compren una colmena pequeña. # limpien bien sus jardines.
+? Lourdes recomienda a los oyentes que… # tengan plantas que ayuden a las abejas. # compren una colmena pequeña. # limpien a fondo sus jardines en primavera.
 > Plante lavanda o romero
+## match ; Usted va a escuchar a seis personas que hablan de un error que cometieron en el trabajo. Relacione a cada persona con el enunciado (A–H) correspondiente. Hay dos enunciados que sobran.
+o El error acabó beneficiando a la empresa.
+o Dejó que culparan a otra persona.
+o Confundió a dos clientes.
+o Lo solucionó antes de que nadie lo notara.
+o Aprendió a pedir ayuda a tiempo.
+o Perdió el empleo por su equivocación.
+o Se equivocó por fiarse de una máquina.
+o Un compañero le guardó el secreto.
+= Persona 1
+- M: Trabajaba en una pastelería y puse sal en lugar de azúcar en una masa de galletas. Iba a tirarla, pero la jefa la probó, añadió romero y hoy son las galletas saladas que más vendemos.
+? Persona 1 @A
+> hoy son las galletas saladas que más vendemos
+= Persona 2
+- H: Borré una carpeta entera de facturas. En la reunión, el jefe dio por hecho que había sido el chico en prácticas y yo me callé. Han pasado diez años y todavía me da vergüenza.
+? Persona 2 @B
+> el jefe dio por hecho que había sido el chico en prácticas y yo me callé
+= Persona 3
+- M: Soy florista. El mismo día tenía una boda y un funeral, los dos a nombre de Martínez. Imagínese la cara de la novia cuando vio la corona con «Descanse en paz».
+? Persona 3 @C
+> tenía una boda y un funeral, los dos a nombre de Martínez
+= Persona 4
+- H: Era mi primer proyecto y me quedé atascado. En vez de decirlo, estuve tres semanas fingiendo que avanzaba. Cuando por fin lo conté, una compañera lo resolvió en una tarde. Ahora, si a la hora no lo veo claro, pregunto.
+? Persona 4 @E
+> si a la hora no lo veo claro, pregunto
+= Persona 5
+- M: Conducía un camión de reparto. El navegador me mandó por una calle por la que yo sabía de sobra que no cabía. Le hice caso a él. Tuvieron que venir los bomberos a sacarme.
+? Persona 5 @G
+> Le hice caso a él
+= Persona 6
+- H: Mandé a la imprenta un cartel con la fecha mal. Me di cuenta a medianoche, llamé al encargado, que es amigo, y lo cambiamos antes de que se imprimiera. En la oficina todavía no saben nada.
+? Persona 6 @D
+> lo cambiamos antes de que se imprimiera
+## mc ; Usted va a escuchar un fragmento de una charla. Se escucha dos veces. Seleccione la opción correcta.
+= Por qué seguimos haciendo cola
+- M: ¿Cuánto tiempo pasamos esperando? Si suman la caja del supermercado, el médico y el teléfono, les saldrán varios meses de su vida. Pero lo interesante no es cuánto esperamos, sino cómo lo vivimos.
+- M: Les pongo un ejemplo. En un aeropuerto, los pasajeros se quejaban de que las maletas tardaban siete minutos. La dirección contrató a más personal y bajó a cinco. Las quejas siguieron igual. Entonces alguien tuvo otra idea: alejar la cinta de equipajes. Los viajeros caminaban seis minutos y esperaban uno. Las quejas desaparecieron.
+- M: ¿Qué nos enseña esto? Que el tiempo ocupado pasa más deprisa que el tiempo vacío. Por eso hay espejos en los ascensores: no es por elegancia, es para que tengamos algo que mirar, normalmente a nosotros mismos.
+- M: Hay otro factor: la justicia. Aceptamos esperar veinte minutos si vemos que todos esperan. Pero si alguien se cuela y nos hace perder treinta segundos, nos hierve la sangre. No defendemos nuestro tiempo, defendemos el orden.
+- M: Mi consejo para las empresas es muy barato: digan la verdad. Si anuncian diez minutos y son ocho, el cliente se va contento. Si anuncian cinco y son seis, se va furioso, aunque haya esperado menos.
+? A la conferenciante le interesa sobre todo… # la percepción de la espera. # el número de horas perdidas. # la organización de los supermercados.
+> lo interesante no es cuánto esperamos, sino cómo lo vivimos
+? En el aeropuerto, el problema se resolvió cuando… # se cambió de lugar la recogida de maletas. # se contrató a más trabajadores para las maletas. # se colocaron asientos nuevos.
+> alejar la cinta de equipajes
+? Los espejos de los ascensores sirven para… # entretener a la gente. # dar sensación de lujo. # mejorar la seguridad.
+> es para que tengamos algo que mirar
+? Cuando alguien se cuela, nos enfadamos porque… # se rompe una norma compartida. # nos hace perder demasiados minutos. # tenemos prisa.
+> No defendemos nuestro tiempo, defendemos el orden
+? La conferenciante aconseja a las empresas que… # no prometan menos tiempo del real. # bajen los precios. # contraten a más empleados.
+> Si anuncian cinco y son seis, se va furioso
+## mc ; Usted va a escuchar una entrevista con un guía de montaña. Se escucha dos veces. Seleccione la opción correcta.
+= Saber darse la vuelta
+- M: Ernesto Llorente lleva veinticinco años guiando a grupos en los Andes. Ernesto, ¿cuál es la cualidad principal de un buen guía?
+- H: Caer mal de vez en cuando. Lo digo en serio. Hay que decirle a alguien que ha ahorrado dos años que hoy no se sube, y decírselo con la cumbre a la vista.
+- M: ¿Le ha pasado muchas veces?
+- H: Una de cada tres. Y casi siempre tengo que discutir. Hubo un señor que me ofreció el doble de dinero por seguir. Le contesté que en el cementerio no aceptan propinas. A los seis meses me mandó una carta para darme las gracias.
+- M: ¿Ha cambiado el tipo de cliente?
+- H: Antes venían con menos equipo y más paciencia. Ahora llegan muy en forma, eso sí, pero con la foto pensada desde casa. Cuando la realidad no coincide con la foto, se sienten estafados.
+- M: ¿Y la montaña, ha cambiado?
+- H: Eso es lo que me quita el sueño. Hay pasos que crucé sobre hielo toda la vida y ahora son piedra suelta. Tengo que inventarme el camino cada temporada. Mi hija quería seguir con el oficio y yo mismo le he pedido que se lo piense.
+? Según Ernesto, un buen guía debe… # atreverse a decepcionar a sus clientes. # llevarse bien con todas las personas del grupo. # llegar siempre a la cumbre.
+> Hay que decirle a alguien que ha ahorrado dos años que hoy no se sube
+? El hombre que le ofreció dinero… # acabó agradeciendo su decisión. # subió por su cuenta. # se quejó a la agencia.
+> me mandó una carta para darme las gracias
+? De los clientes actuales, Ernesto critica… # sus expectativas. # su mala forma física. # su falta de equipo.
+> con la foto pensada desde casa
+? A Ernesto le preocupa… # el deterioro del terreno. # la falta de clientes. # que su hija no quiera ser guía.
+> ahora son piedra suelta
 # escribir
 ## t ; Escuche la noticia y escriba una carta al director de un periódico para dar su opinión. ; 150-180
 a N: A partir de enero, los museos municipales dejarán de ser gratuitos los domingos. La entrada costará seis euros. El ayuntamiento afirma que necesita el dinero para reparar los edificios y que los menores de dieciocho años seguirán entrando gratis. Varias asociaciones de vecinos han anunciado protestas, porque creen que la medida alejará de la cultura a las familias con menos recursos.

@@ -244,7 +244,7 @@ export function ExamRun({ e, a, save: store, onDone, onCancel }: { e: Exam; a: A
     <div className="xm">
       <div className="xm-head">
         <span className={`hud-pill ${left < 120 ? 'warn' : ''}`} role="timer">⏱ {mmss(left)}</span>
-        <div className="xm-tabs">{Array.from({ length: n }, (_, k) => <button key={k} type="button" className={`${k === i ? 'on' : ''} ${done[k] ? 'done' : ''}`} aria-label={`Tarea ${k + 1}`} onMouseDown={keep} onClick={() => go(k)}>{done[k] ? '✓' : ''}{k + 1}</button>)}</div>
+        <div className={`xm-tabs ${n > 3 ? 'many' : ''}`}>{Array.from({ length: n }, (_, k) => <button key={k} type="button" className={`${k === i ? 'on' : ''} ${done[k] ? 'done' : ''}`} aria-label={`Tarea ${k + 1}`} onMouseDown={keep} onClick={() => go(k)}>{done[k] ? '✓' : ''}{k + 1}</button>)}</div>
       </div>
       {a.phase === 'prep' && <div className="notice">{tr('Vorbereitungszeit: Mach dir Stichpunkte zu allen Aufgaben. Noch nicht sprechen.')}</div>}
       {clips.dead && <div className="notice">{tr('Es kam kein Ton. Der Versuch wurde nicht gezählt – tippe noch einmal.')}</div>}

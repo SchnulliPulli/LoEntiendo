@@ -47,6 +47,44 @@ o Camino en grupo. Andamos veinte kilómetros al día.
 > Nadamos, tomamos el sol y pescamos
 ? LUIS: «Viajo con mis hijos. Les gustan los caballos y las vacas.» @E
 > Los niños dan de comer a los animales
+## mc ; Lea el programa de las fiestas y conteste a las preguntas. Seleccione la opción correcta.
+= Fiestas de Villaverde del Lago
+- VIERNES. 18:00. Desfile de bicicletas para niños. Salida: plaza del Ayuntamiento. 21:00. Cena para todos los vecinos en la calle Mayor. Precio: 5 euros. Cada persona trae su plato y su vaso.
+- SÁBADO. 10:00. Carrera de cinco kilómetros alrededor del lago. 13:00. Concurso de paellas. El premio es un fin de semana en la montaña. 23:00. Baile con la orquesta Marea, en el campo de fútbol. Si llueve, el baile es en el polideportivo.
+- DOMINGO. 11:00. Mercado de libros usados: todos los libros a un euro. 17:00. Teatro para niños en la biblioteca. Solo hay cuarenta asientos: recoge tu entrada gratis el sábado. 22:00. Fuegos artificiales en el lago.
+? El viernes, los niños pueden… # participar en un desfile. # ir al teatro. # comprar libros.
+> Desfile de bicicletas para niños
+? Para la cena del viernes hay que llevar… # un plato y un vaso. # la comida. # una silla.
+> Cada persona trae su plato y su vaso
+? La carrera es… # el sábado por la mañana. # el sábado por la noche. # el domingo por la mañana.
+> 10:00. Carrera de cinco kilómetros alrededor del lago
+? La persona que gana el concurso de paellas recibe… # un viaje. # dinero. # una cena.
+> El premio es un fin de semana en la montaña
+? Si hace mal tiempo, el baile es… # en el polideportivo. # en el campo de fútbol. # en la plaza.
+> Si llueve, el baile es en el polideportivo
+? Un libro cuesta… # un euro. # cinco euros. # nada.
+> todos los libros a un euro
+? Para ver el teatro es necesario… # tener una entrada. # pagar cinco euros. # ser menor de cuatro años.
+> recoge tu entrada gratis el sábado
+## match ; Lea los mensajes (A–G) y las frases. Relacione cada frase con un mensaje. Hay dos mensajes que sobran.
+o Papá, tengo un examen mañana. No ceno en casa, estudio con Alba.
+o Hola, vecina. Tengo tu gato en mi cocina. Estoy en casa toda la tarde.
+o Javi, compra pan, por favor. Las tiendas cierran a las ocho.
+o Señora Gil, su reloj está arreglado. Puede venir a la tienda desde mañana.
+o Chicos, el partido es a las once, no a las diez. ¡Traed agua!
+o Marta, estoy en el aeropuerto. Mi avión sale con dos horas de retraso.
+o Lola, gracias por las flores. Son preciosas. Un beso, la abuela.
+= ·
+? Esta persona ha encontrado un animal. @B
+> Tengo tu gato en mi cocina
+? Esta persona informa de un cambio de hora. @E
+> el partido es a las once, no a las diez
+? Esta persona tiene que esperar para viajar. @F
+> Mi avión sale con dos horas de retraso
+? Esta persona da las gracias por un regalo. @G
+> gracias por las flores
+? Esta persona cena hoy en otro lugar. @A
+> No ceno en casa, estudio con Alba
 # escuchar
 ## mc ; Usted va a escuchar cinco conversaciones cortas. Cada conversación se escucha dos veces. Seleccione la opción correcta.
 = Conversación 1
@@ -111,6 +149,57 @@ o Hace mal tiempo.
 > Los martes y los jueves tengo clase de natación
 ? Por la noche, Noelia… # lee. # ve la televisión. # pasea con el perro.
 > Por la noche leo un poco
+## match ; Usted va a escuchar a Hugo, que habla de su familia y sus amigos. ¿Qué dice de cada persona? Relacione cada persona con una frase (A–I). Hay dos frases que sobran.
+o Trabaja en un hospital.
+o Tiene muchos animales.
+o Vive en otro país.
+o Cocina muy bien.
+o Toca el piano.
+o Está embarazada.
+o Practica mucho deporte.
+o Estudia en la universidad.
+o Conduce un taxi.
+= La gente de Hugo
+- H: Os voy a hablar de mi familia. Mi madre se llama Pilar y es médica; trabaja en un hospital muy grande. Mi padre, Julio, no trabaja ahora, pero prepara unas comidas buenísimas: ¡su sopa es la mejor del mundo!
+- H: Tengo dos hermanas. Sara, la mayor, va a tener un bebé en abril. Estamos muy contentos. Nerea, la pequeña, tiene diecinueve años y estudia Historia en la universidad.
+- H: Mi tío Paco vive en un pueblo con tres perros, dos gatos y un burro. Mi mejor amigo se llama Iker. Corre todos los días y los domingos juega al tenis. Y mi amiga Claudia vive en Canadá. Hablamos por internet, porque está muy lejos.
+? Pilar @A
+> trabaja en un hospital muy grande
+? Julio @D
+> prepara unas comidas buenísimas
+? Sara @F
+> va a tener un bebé en abril
+? Nerea @H
+> estudia Historia en la universidad
+? El tío Paco @B
+> vive en un pueblo con tres perros, dos gatos y un burro
+? Iker @G
+> Corre todos los días y los domingos juega al tenis
+? Claudia @C
+> vive en Canadá
+## mc ; Usted va a escuchar una conversación en una tienda de ropa. Se escucha dos veces. Seleccione la opción correcta.
+= En la tienda
+- M: Hola, buenas tardes. ¿Puedo ayudarle?
+- H: Sí. Busco un jersey para mi mujer. Es su cumpleaños.
+- M: ¿De qué color?
+- H: Le gusta mucho el azul. El negro no.
+- M: Tenemos este, de lana. Cuesta cuarenta y cinco euros.
+- H: Es bonito, pero un poco caro.
+- M: Este otro es de algodón y cuesta treinta.
+- H: Perfecto. ¿Tiene la talla pequeña?
+- M: Sí, aquí está. ¿Paga con tarjeta?
+- H: No, en efectivo. ¿Puede cambiarlo si no le gusta?
+- M: Claro, tiene quince días. Pero necesita el tique.
+? El hombre compra un regalo para… # su mujer. # su madre. # su hija.
+> Busco un jersey para mi mujer
+? El hombre quiere un jersey… # azul. # negro. # rojo.
+> Le gusta mucho el azul
+? El hombre paga… # treinta euros. # cuarenta y cinco euros. # quince euros.
+> Este otro es de algodón y cuesta treinta
+? El hombre paga… # en efectivo. # con tarjeta. # con el móvil.
+> No, en efectivo
+? Para cambiar el jersey hay que… # llevar el tique. # llamar por teléfono. # esperar quince días.
+> Pero necesita el tique
 # escribir
 ## t ; Usted quiere ir a clases de español. Complete su ficha con frases cortas. ; 15-30
 * nombre, edad y país

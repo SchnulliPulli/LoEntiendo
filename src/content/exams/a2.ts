@@ -48,6 +48,49 @@ o Félix
 > Todavía la llamo cada Navidad
 ? Trabajaba antes de salir el sol. @C
 > Me levantaba a las cuatro y la ciudad estaba vacía
+## mc ; Lea los seis textos breves y conteste a las preguntas. Seleccione la opción correcta.
+= Texto 1 · En la puerta de una oficina
+- Esta semana atendemos solo con cita previa. Pida su cita en la página web o en el teléfono que aparece abajo. Las personas mayores de 65 años pueden venir sin cita los martes.
+? Según el texto, sin cita pueden entrar… # algunas personas un día a la semana. # todas las personas los martes. # las personas que llaman por teléfono.
+> Las personas mayores de 65 años pueden venir sin cita los martes
+= Texto 2 · En un ascensor
+- El ascensor no funciona. El técnico viene mañana a primera hora. Si necesita ayuda con las bolsas, llame a la portera (bajo A).
+? La portera puede… # ayudar a subir cosas. # arreglar el ascensor. # llamar al técnico.
+> Si necesita ayuda con las bolsas, llame a la portera
+= Texto 3 · En la caja de un medicamento
+- Tome una pastilla después del desayuno durante siete días. No conduzca en las dos horas siguientes. Si le duele el estómago, deje de tomarla y consulte a su médico.
+? Hay que tomar la pastilla… # por la mañana. # antes de comer. # cada dos horas.
+> Tome una pastilla después del desayuno
+= Texto 4 · En un albergue
+- La cocina está abierta hasta las 22:30. Después de usarla, lave sus platos. La comida sin nombre que está en la nevera se tira los viernes.
+? Para no perder su comida, usted debe… # escribir su nombre en ella. # cenar antes de las 22:30. # sacarla de la nevera cada noche.
+> La comida sin nombre que está en la nevera se tira los viernes
+= Texto 5 · En la escuela
+- Queridas familias: la excursión al zoo pasa del jueves al viernes porque el jueves hay huelga de autobuses. Los niños necesitan un bocadillo y una gorra. El dinero ya está pagado.
+? La excursión cambia de día porque… # el jueves no hay transporte. # el jueves llueve. # falta dinero.
+> porque el jueves hay huelga de autobuses
+= Texto 6 · En una red social
+- Regalo sofá de tres plazas. Está en buen estado, pero no cabe en mi piso nuevo. Hay que venir a buscarlo antes del domingo. No hago envíos.
+? La persona interesada en el sofá tiene que… # recogerlo. # pagar el envío. # arreglarlo.
+> Hay que venir a buscarlo antes del domingo
+## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
+= La maestra de los faros
+- Carmen Ibarra nació en 1931 en un lugar poco común: un faro. Su padre era el farero de una pequeña isla del norte y la familia vivía allí todo el año. «No teníamos vecinos», contaba ella. «Mis amigos eran mis hermanos y las gaviotas.»
+- Como en la isla no había escuela, su madre le enseñó a leer con los periódicos viejos que traía el barco cada quince días. A los doce años, Carmen fue a vivir con su tía a la ciudad para estudiar. Al principio lo pasó mal: había demasiado ruido y no podía dormir.
+- Con veintidós años se hizo maestra y pidió trabajar en las islas. Durante treinta años viajó en barca de una isla a otra para dar clase a los hijos de los pescadores. Cuando el mar estaba mal, daba la clase por radio.
+- En 1996 dejó de trabajar y escribió un libro sobre su vida. Con el dinero del libro compró ordenadores para una escuela. Murió a los noventa años, en una casa desde la que se veía el faro.
+? De niña, Carmen… # vivía lejos de otras familias. # tenía muchos vecinos. # no tenía hermanos.
+> No teníamos vecinos
+? Carmen aprendió a leer… # con su madre. # en la escuela. # con su tía.
+> su madre le enseñó a leer con los periódicos viejos
+? Al llegar a la ciudad, Carmen… # dormía mal. # hizo muchos amigos. # quería ser farera.
+> había demasiado ruido y no podía dormir
+? Como maestra, Carmen… # iba de isla en isla. # trabajaba en la ciudad. # daba clase a pescadores adultos.
+> viajó en barca de una isla a otra
+? Cuando hacía mal tiempo, Carmen… # enseñaba por radio. # no daba clase. # iba en avión.
+> Cuando el mar estaba mal, daba la clase por radio
+? Con el dinero de su libro, Carmen… # ayudó a una escuela. # compró un faro. # viajó por el mundo.
+> compró ordenadores para una escuela
 # escuchar
 ## mc ; Usted va a escuchar cinco anuncios y mensajes. Cada uno se escucha dos veces. Seleccione la opción correcta.
 = Audio 1
@@ -105,6 +148,73 @@ o Ninguno de los dos
 > Los pescadores la cuidaban y le daban sardinas
 ? Manuela recuperó a su gata gracias a… # un chip. # un cartel. # la radio.
 > Gracias al chip que llevaba, la veterinaria pudo llamar a Manuela
+## mc ; Usted va a escuchar seis conversaciones cortas. Cada una se escucha dos veces. Seleccione la opción correcta.
+= Conversación 1
+- M: ¿Qué tal el hotel?
+- H: Limpio y barato, pero al lado de una discoteca. No pegué ojo en tres noches.
+? El problema del hotel era… # el ruido. # el precio. # la limpieza.
+> al lado de una discoteca
+= Conversación 2
+- H: ¿Has visto mis gafas? No están en la mesa ni en el coche.
+- M: Las llevas en la cabeza, cariño.
+? Las gafas están… # en la cabeza del hombre. # en el coche. # en la mesa.
+> Las llevas en la cabeza
+= Conversación 3
+- M: Quiero dos entradas para la película de las ocho.
+- H: Lo siento, para esa ya no quedan. Hay para la de las diez y media.
+- M: Uf, muy tarde, mañana trabajo. Entonces venimos otro día.
+? La mujer… # no va hoy al cine. # va a las ocho. # va a las diez y media.
+> Entonces venimos otro día
+= Conversación 4
+- H: ¿Te ayudo con las maletas?
+- M: Con esta, gracias, que es la que pesa. La otra la llevo yo.
+? El hombre va a llevar… # la maleta más pesada. # las dos maletas. # la maleta pequeña.
+> Con esta, gracias, que es la que pesa
+= Conversación 5
+- M: ¿Por qué no viniste ayer a la fiesta?
+- H: Quería ir, pero mi hijo se puso enfermo y mi mujer estaba de viaje.
+? El hombre no fue a la fiesta porque… # tenía que cuidar de su hijo. # estaba de viaje. # estaba enfermo.
+> mi hijo se puso enfermo y mi mujer estaba de viaje
+= Conversación 6
+- H: ¿Qué van a tomar de segundo?
+- M: ¿El pescado lleva ajo? Es que no puedo comerlo.
+- H: Sí, señora, pero el pollo no.
+- M: Pues el pollo, entonces.
+? La mujer pide… # pollo. # pescado. # ajo.
+> Pues el pollo, entonces
+## match ; Usted va a escuchar a seis personas que hablan de su barrio. Relacione a cada persona con una frase (A–H). Hay dos frases que sobran.
+o Le gustan las tiendas pequeñas.
+o Se queja del aparcamiento.
+o Quiere un parque.
+o Conoce a sus vecinos desde hace años.
+o Piensa mudarse pronto.
+o Le parece peligroso por la noche.
+o Le gusta porque está bien comunicado.
+o Trabaja en el mismo barrio.
+= Persona 1
+- M: En mi calle hay una frutería, una zapatería y un horno. No voy nunca al centro comercial. Prefiero comprar aquí, donde me llaman por mi nombre.
+? Persona 1 @A
+> Prefiero comprar aquí, donde me llaman por mi nombre
+= Persona 2
+- H: Todas las noches igual: media hora dando vueltas con el coche para encontrar un sitio. Es desesperante.
+? Persona 2 @B
+> media hora dando vueltas con el coche para encontrar un sitio
+= Persona 3
+- M: Tengo dos hijos pequeños y no hay ni un árbol. Hemos escrito una carta al ayuntamiento para pedir una zona verde.
+? Persona 3 @C
+> Hemos escrito una carta al ayuntamiento para pedir una zona verde
+= Persona 4
+- H: Llegué en 1985 y en el edificio seguimos casi los mismos. En Navidad cenamos todos juntos.
+? Persona 4 @D
+> en el edificio seguimos casi los mismos
+= Persona 5
+- M: No es bonito, la verdad, pero tengo el metro en la puerta y tres autobuses. En diez minutos estoy en cualquier sitio.
+? Persona 5 @G
+> tengo el metro en la puerta y tres autobuses
+= Persona 6
+- H: Tengo la peluquería en el número cuatro y vivo en el ocho. ¡Tardo un minuto en llegar!
+? Persona 6 @H
+> Tengo la peluquería en el número cuatro y vivo en el ocho
 # escribir
 ## t ; Ha recibido un mensaje de su amigo Óscar. Contéstele. ; 60-70
 - «¡Hola! Me han dicho que te has cambiado de casa. ¿Dónde vives ahora? ¿Cómo es la casa? El sábado quiero ir a verte. ¿Te va bien? ¿Llevo algo? Óscar»
