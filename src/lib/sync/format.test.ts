@@ -19,6 +19,13 @@ describe('sync merge', () => {
     expect(stable(mergeStates(a, b))).toBe(stable(mergeStates(b, a)));
     expect(stable(mergeStates(a, a))).toBe(stable(a));
   });
+  it('führt Probeprüfungen beider Geräte zusammen', () => {
+    const r = (id: string, at: number) => ({ id, level: 'B1' as const, at, parts: [] });
+    const a = { ...base(), exams: [r('x', 1)] }, b = { ...base(), exams: [r('y', 2), r('x', 1)] };
+    expect(mergeStates(a, b).exams?.map((e) => e.id)).toEqual(['y', 'x']);
+    expect(mergeStates(base(), b).exams).toHaveLength(2);
+    expect(parseEnvelope(JSON.stringify(toEnvelope(b, 'd'))).exams).toHaveLength(2);
+  });
   it('liest Envelope und alten v1-Export', () => {
     const s = base();
     expect(parseEnvelope(JSON.stringify(toEnvelope(s, 'd'))).version).toBe(2);

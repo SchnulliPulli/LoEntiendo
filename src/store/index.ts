@@ -6,7 +6,7 @@ import { celebrate } from '../lib/celebrate';
 import { topicOfExercise, updateMastery, type Res } from '../lib/mastery';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
 import { setUiLang, tr } from '../lib/i18n';
-import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise } from '../types';
+import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise, type ExamResult } from '../types';
 
 const KEY = 'loentiendo:v1';
 
@@ -136,6 +136,7 @@ export const actions = {
   saveWriting(e: Omit<WritingEntry, 'id' | 'at'>) {
     set({ ...state, writing: [{ ...e, id: crypto.randomUUID(), at: Date.now() }, ...state.writing] });
   },
+  saveExam(r: ExamResult) { set({ ...state, exams: [r, ...(state.exams ?? []).filter((x) => x.id !== r.id)] }); },
   deleteWriting(id: string) { set({ ...state, writing: state.writing.filter((w) => w.id !== id) }); },
   setPlacement(level: Level, adopt = false) {
     set({ ...state, placement: { level, at: Date.now() }, settings: adopt ? { ...state.settings, courseLevel: level } : state.settings });

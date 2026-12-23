@@ -31,6 +31,8 @@ describe('Antworten bei Doppelformen', () => {
     expect(ttsText('el/la casero/-a')).toBe('el casero. la casera');
     expect(ttsText('nervioso/-a')).toBe('nervioso. nerviosa');
     expect(ttsText('la fianza')).toBe('la fianza');
+    expect(ttsText('estudiante, el')).toBe('estudiante');
+    expect(ttsText('Al final, la gente se fue.')).toBe('Al final, la gente se fue.');
   });
   it('Deutsch ebenso', () => {
     expect(germanAnswers('der/die Dieb/-in')).toEqual(expect.arrayContaining(['Dieb', 'der Dieb', 'die Diebin']));

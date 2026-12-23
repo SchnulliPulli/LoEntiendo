@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import b1 from '../content/exams/b1';
+import { itemsOf, parseExam } from '../content/exams/parse';
+import { begin, grade, newAttempt, remaining, submit, verdict } from './exam';
+
+const e = parseExam('B1', b1);
+const [leer, , , hablar] = e.pruebas;
+const right = () => Object.fromEntries(e.pruebas.flatMap(itemsOf).map((i) => [i.id, i.answer]));
+const keys = e.pruebas.map((p) => p.key);
+
+describe('Probeprüfung', () => {
+  it('Zeit läuft nach der Uhr, nicht nach Ticks, und gibt bei 0 ab', () => {
+    let a = begin(newAttempt('B1', keys, 0), leer, 1000);
+    expect(a.phase).toBe('run');
+    expect(remaining(a, 1000)).toBe(leer.min * 60);
+    expect(remaining(a, 61000)).toBe(leer.min * 60 - 60);
+    a = submit(a, 1e9);
+    expect([a.i, a.phase, a.sec.leer]).toEqual([1, 'intro', leer.min * 60]);
+  });
+  it('Sprechen: erst Vorbereitung, dann Prüfung, dann Selbsteinschätzung', () => {
+    let a = begin(newAttempt('B1', ['hablar'], 0), hablar, 0);
+    expect(a.phase).toBe('prep');
+    a = begin(a, hablar, 10);
+    expect(a.phase).toBe('run');
+    expect(submit(a, 20).phase).toBe('rate');
+  });
+  it('bestanden nur, wenn beide Gruppen 30 Punkte erreichen', () => {
+    const a = { ...newAttempt('B1', keys, 0), ans: right(), texts: { 'B1-w1': 'Hola' }, rate: { escribir: [1, 1, 1, 1], hablar: [3, 3, 3, 3] } };
+    const v = verdict({ parts: grade(a, e) }, e);
+    expect(v.pass).toBe(true);
+    expect(Math.round(v.groups[0].pts!)).toBe(33);
+    expect(verdict({ parts: grade({ ...a, rate: { ...a.rate, hablar: [0, 0, 0, 0] } }, e) }, e).pass).toBe(false);
+  });
+  it('ohne Ton, ohne Selbsteinschätzung oder als Einzelteil: kein Urteil', () => {
+    const a = { ...newAttempt('B1', keys, 0), ans: right(), texts: { 'B1-w1': 'Hola' }, rate: { escribir: [3, 3, 3, 3], hablar: [3, 3, 3, 3] } };
+    expect(verdict({ parts: grade({ ...a, mute: true }, e) }, e).pass).toBeNull();
+    expect(verdict({ parts: grade({ ...a, rate: {} }, e) }, e).pass).toBeNull();
+    expect(verdict({ parts: grade({ ...a, keys: ['leer'] }, e) }, e).pass).toBeNull();
+  });
+  it('leerer Aufsatz zählt 0 Punkte', () => {
+    expect(grade({ ...newAttempt('B1', ['escribir'], 0), rate: { escribir: [3, 3, 3, 3] } }, e)[0].pts).toBe(0);
+  });
+});

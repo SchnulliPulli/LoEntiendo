@@ -27,7 +27,7 @@ export default function Writing() {
           <span className="badge">{t.level}</span><div><b>{tr(t.title)}</b><div className="muted">{t.type} · {t.minWords}–{t.maxWords} {tr('Wörter')}{localStorage.getItem(draftKey(t.id)) ? ` · ${tr('Entwurf vorhanden')}` : ''}</div></div><span>›</span></button>
       ))}</div>
       {p.writing.length > 0 && (<><h2>{tr('Meine Texte')}</h2><div className="list">{p.writing.map((e) => (
-        <details key={e.id} className="card"><summary>{e.taskId === 'libre' ? tr('Freier Text') : WRITING_TASKS.find((t) => t.id === e.taskId)?.title ?? e.taskId} · {e.words} {tr('Wörter ·')} {new Date(e.at).toLocaleDateString(locale())}</summary>
+        <details key={e.id} className="card"><summary>{e.taskId === 'libre' ? tr('Freier Text') : e.taskId.startsWith('exam-') ? `${tr('Probeprüfung')} ${e.taskId.slice(5, 7)}, Tarea ${e.taskId.slice(-1)}` : WRITING_TASKS.find((t) => t.id === e.taskId)?.title ?? e.taskId} · {e.words} {tr('Wörter ·')} {new Date(e.at).toLocaleDateString(locale())}</summary>
           <p style={{ whiteSpace: 'pre-wrap' }}>{e.text}</p><button className="chip" onClick={() => actions.deleteWriting(e.id)}>{tr('Löschen')}</button></details>
       ))}</div></>)}
     </>
@@ -100,7 +100,7 @@ function Editor({ task, onBack }: { task: WritingTask; onBack: () => void }) {
   );
 }
 
-function markup(text: string, issues: Issue[]) {
+export function markup(text: string, issues: Issue[]) {
   const parts: (string | JSX.Element)[] = [];
   let pos = 0;
   issues.filter((i) => i.start >= 0).forEach((is, k) => {

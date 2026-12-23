@@ -1,4 +1,5 @@
 /* Prüft Inhalte auf Konsistenz: eindeutige IDs, gültige Referenzen, sinnvolle Übungen. */
+import { loadExam, RATE } from '../src/content/exams/parse';
 import { COURSE } from '../src/content/course';
 import { CURRICULUM } from '../src/content/curriculum';
 import { GRAMMAR } from '../src/content/grammar';
@@ -81,5 +82,43 @@ SATZ_BROKEN.forEach((l) => err(`Satzwerkstatt: Zeile falsch aufgebaut: ${l}`));
 BROKEN.forEach((l) => err(`Beispielsatz passt zu keiner Vokabel oder ist falsch aufgebaut: ${l}`));
 EXAMPLES.forEach((e) => { if (!/[.?!”“»]$/.test(e.es.replace(/\*/g, '')) || !/[.?!“]$/.test(e.de) || /  /.test(e.es + e.de)) err(`Beispielsatz ${e.id}: Satzzeichen/Leerzeichen`); });
 
+// ---------- Probeprüfungen ----------
+let examItems = 0;
+const pos = [0, 0, 0];
+for (const lvl of LEVELS) {
+  let e;
+  try { e = await loadExam(lvl); } catch (x) { err(String(x)); continue; }
+  const bare = (l: string) => l.replace(/^[MHN]: /, '');
+  const words = (l: string) => bare(l).split(/\s+/).length;
+  if (e.pruebas.length !== (lvl === 'C2' ? 3 : 4)) err(`Prüfung ${lvl}: falsche Zahl von Teilen`);
+  for (const p of e.pruebas) {
+    let heard = 0;
+    for (const t of p.tareas) {
+      const items = t.blocks.flatMap((b) => b.items);
+      if (!items.length) err(`Prüfung ${t.id}: keine Fragen`);
+      const text = t.blocks.map((b) => b.lines.map(bare).join(' ')).join(' ');
+      const persons = t.opts.every((o) => o.split(' ').length < 6 && !o.endsWith('.'));
+      if (t.audio) t.blocks.forEach((b) => { heard += (b.lines.reduce((s, l) => s + words(l), 0) / (150 * RATE[lvl])) * 2; if (!b.lines.length || b.lines.some((l) => !/^[MHN]: /.test(l))) err(`Prüfung ${b.id}: Hörtext ohne Sprecher`); });
+      if (t.opts.length && !persons && new Set(items.map((i) => i.answer)).size !== items.length) err(`Prüfung ${t.id}: Lösung doppelt vergeben`);
+      for (const b of t.blocks) for (const i of b.items) {
+        examItems++;
+        const o = i.o ?? t.opts;
+        if (i.answer < 0 || i.answer >= o.length) err(`Prüfung ${i.id}: Lösung ungültig`);
+        if (new Set(o).size !== o.length || o.some((x) => !x)) err(`Prüfung ${i.id}: Auswahl doppelt oder leer`);
+        if (i.o) { if (o.length !== 3) err(`Prüfung ${i.id}: braucht 3 Antworten`); pos[i.answer]++; }
+        if (!i.proof && !i.why) err(`Prüfung ${i.id}: Beleg oder Erklärung fehlt`);
+        const src = b.lines.length ? b.lines.map(bare).join(' ') : t.opts[i.answer];
+        if (i.proof && !src?.includes(i.proof)) err(`Prüfung ${i.id}: Beleg steht nicht im Text: ${i.proof}`);
+        if (t.mode === 'gap' && !text.includes(i.q)) err(`Prüfung ${i.id}: Lücke ${i.q} fehlt im Text`);
+      }
+      const gaps = text.match(/\[\d+\]/g) ?? [];
+      if (gaps.length !== (t.mode === 'gap' ? items.length : 0)) err(`Prüfung ${t.id}: Zahl der Lücken passt nicht`);
+    }
+    if (heard > p.min * (lvl === 'C2' ? 0.4 : 0.8)) err(`Prüfung ${lvl} ${p.key}: ${heard.toFixed(1)} min Ton passen nicht in ${p.min} min`);
+    p.write.forEach((w) => { if (!(w.min < w.max) || !w.points.length) err(`Prüfung ${w.id}: Schreibaufgabe unvollständig`); });
+  }
+}
+if (Math.max(...pos) > pos.reduce((a, b) => a + b, 0) * 0.45) err(`Prüfungen: Lösungen häufen sich auf einer Stelle (${pos})`);
+
 if (errors.length) { console.error(errors.map((e) => '✗ ' + e).join('\n')); process.exit(1); }
-console.log(`✓ Inhalte OK – ${LESSONS.length} Lektionen, ${GRAMMAR.length}/${CURRICULUM.length} Grammatikthemen, ${VOCAB.length} Vokabeln (${VOCAB.filter((v) => v.example).length} mit Beispielsatz), ${READINGS.length} Lesetexte, ${WRITING_TASKS.length} Schreibaufgaben, ${allEx.length} Übungen.`);
+console.log(`✓ Inhalte OK – ${LESSONS.length} Lektionen, ${GRAMMAR.length}/${CURRICULUM.length} Grammatikthemen, ${VOCAB.length} Vokabeln (${VOCAB.filter((v) => v.example).length} mit Beispielsatz), ${READINGS.length} Lesetexte, ${WRITING_TASKS.length} Schreibaufgaben, ${allEx.length} Übungen, ${examItems} Prüfungsfragen.`);

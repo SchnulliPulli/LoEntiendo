@@ -214,3 +214,9 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - Genau eine Markierung → Lückensatz im Vokabeltrainer. Zwei Markierungen (getrennte Ausdrücke) → nur Beispiel, kein Lückensatz.
 - Stand: A1 bis C2 vollständig. Zahlen haben keine Sätze.
 - Das Modul wird nur von Seiten importiert, die Sätze brauchen (nicht im Startpaket). Listen-Diktat und Shadowing nutzen die Sätze mit.
+
+## Probeprüfungen (`src/content/exams`)
+
+Eine Datei je Niveau, wird erst auf der Prüfungsseite geladen. Eigene Texte und Aufgaben, keine Übernahmen aus Prüfungen oder Lehrwerken. Kurzschrift (Parser: `parse.ts`):
+`# leer|escuchar|escribir|hablar`, `## mc|match|gap ; Anweisung` (Schreiben: `## t ; Anweisung ; min-max`; Sprechen: `## Titel`), `o` Auswahltext A, B, C …, `=` Textblock oder Hörclip (`= ·` ohne Titel), `-` Absatz oder Hörzeile (`M:`/`H:`/`N:` für Frau, Mann, neutral), `? Frage # richtig # falsch # falsch` (Reihenfolge wird beim Laden fest gemischt) oder `? Frage @B`, `>` wörtlicher Beleg, `~` deutsche Erklärung, `*` Stichpunkt, `a` Hörtext zu einer Schreibaufgabe.
+Zeiten und Aufgabenzahlen der echten Prüfung stehen in `FORMAT`; die Übungszeit wird nach der Zahl der Fragen anteilig berechnet. `validate:content` prüft Belege, Lücken, Lösungen und ob die Hörtexte in die Zeit passen.
