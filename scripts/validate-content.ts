@@ -1,5 +1,5 @@
 /* Prüft Inhalte auf Konsistenz: eindeutige IDs, gültige Referenzen, sinnvolle Übungen. */
-import { loadExam, RATE } from '../src/content/exams/parse';
+import { loadExam, RATE, setsOf } from '../src/content/exams/parse';
 import { COURSE } from '../src/content/course';
 import { CURRICULUM } from '../src/content/curriculum';
 import { GRAMMAR } from '../src/content/grammar';
@@ -85,16 +85,16 @@ EXAMPLES.forEach((e) => { if (!/[.?!”“»]$/.test(e.es.replace(/\*/g, '')) ||
 // ---------- Probeprüfungen ----------
 let examItems = 0;
 const pos = [0, 0, 0];
-for (const lvl of LEVELS) {
+for (const lvl of LEVELS) for (let set = 1; set <= setsOf(lvl); set++) {
   let e;
-  try { e = await loadExam(lvl); } catch (x) { err(String(x)); continue; }
+  try { e = await loadExam(lvl, set); } catch (x) { err(String(x)); continue; }
   const bare = (l: string) => l.replace(/^[MHN]: /, '');
   const words = (l: string) => bare(l).split(/\s+/).length;
-  if (e.pruebas.length !== (lvl === 'C2' ? 3 : 4)) err(`Prüfung ${lvl}: falsche Zahl von Teilen`);
+  if (e.pruebas.length !== (lvl === 'C2' ? 3 : 4)) err(`Prüfung ${lvl}/${set}: falsche Zahl von Teilen`);
   const own = e.pruebas.flatMap((p) => p.tareas.flatMap((t) => t.blocks.flatMap((b) => b.items))).filter((i) => i.o);
   const long = own.filter((i) => i.o!.every((x, k) => k === i.answer || x.length < i.o![i.answer].length)).length;
-  if (long > own.length * 0.45) err(`Prüfung ${lvl}: richtige Antwort ist zu oft die längste (${long}/${own.length})`);
-  e.pruebas.forEach((p) => { if (p.short) err(`Prüfung ${lvl} ${p.key}: nur ${p.short.items} von ${p.short.officialItems} Fragen`); });
+  if (long > own.length * 0.45) err(`Prüfung ${lvl}/${set}: richtige Antwort ist zu oft die längste (${long}/${own.length})`);
+  e.pruebas.forEach((p) => { if (p.short) err(`Prüfung ${lvl}/${set} ${p.key}: nur ${p.short.items} von ${p.short.officialItems} Fragen`); });
   for (const p of e.pruebas) {
     let heard = 0;
     for (const t of p.tareas) {
@@ -118,7 +118,7 @@ for (const lvl of LEVELS) {
       const gaps = text.match(/\[\d+\]/g) ?? [];
       if (gaps.length !== (t.mode === 'gap' ? items.length : 0)) err(`Prüfung ${t.id}: Zahl der Lücken passt nicht`);
     }
-    if (heard > p.min * (lvl === 'C2' ? 0.4 : 0.8)) err(`Prüfung ${lvl} ${p.key}: ${heard.toFixed(1)} min Ton passen nicht in ${p.min} min`);
+    if (heard > p.min * (lvl === 'C2' ? 0.4 : 0.8)) err(`Prüfung ${lvl}/${set} ${p.key}: ${heard.toFixed(1)} min Ton passen nicht in ${p.min} min`);
     p.write.forEach((w) => { if (!(w.min < w.max) || !w.points.length) err(`Prüfung ${w.id}: Schreibaufgabe unvollständig`); });
   }
 }

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExamRun, mmss } from '../components/ExamRun';
 import { LevelTabs } from '../components/LevelTabs';
-import { FORMAT, itemsOf, loadExam, versionOf, type Exam, type PruebaKey, type Tarea } from '../content/exams/parse';
-import { grade, loadAttempt, newAttempt, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
+import { FORMAT, itemsOf, loadExam, setsOf, versionOf, type Exam, type PruebaKey, type Tarea } from '../content/exams/parse';
+import { grade, loadAttempt, newAttempt, nextSet, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
 import { checkText } from '../lib/textcheck';
 import { countWords } from '../lib/normalize';
 import { markup } from './Writing';
@@ -22,11 +22,13 @@ export default function Exams() {
   const [exam, setExam] = useState<Exam | null>(null);
   const [failed, setFailed] = useState(false);
   const [review, setReview] = useState(false);
-  const want = a?.level ?? lvl;
-  useEffect(() => { let on = true; setFailed(false); loadExam(want).then((e) => { if (on) setExam(e); }).catch(() => { if (on) setFailed(true); }); return () => { on = false; }; }, [want]);
+  const [set, setSet] = useState(() => nextSet(p.exams, lvl, setsOf(lvl)));
+  const act = a && (a.phase !== 'done' || review) ? a : null; // laufender oder gerade angesehener Versuch bestimmt, welche Prüfung geladen wird
+  const want = act?.level ?? lvl, wantSet = act ? act.set ?? 1 : set;
+  useEffect(() => { let on = true; setFailed(false); loadExam(want, wantSet).then((e) => { if (on) setExam(e); }).catch(() => { if (on) setFailed(true); }); return () => { on = false; }; }, [want, wantSet]);
   const save = useCallback((x: Attempt | null) => { storeAttempt(x); setA(x); }, []);
-  const e = exam?.level === want ? exam : null;
-  const old = !!(a && e && outdated(a, versionOf(e)));
+  const e = exam?.level === want && exam.set === wantSet ? exam : null;
+  const old = !!(act && e && outdated(act, versionOf(e)));
   const [replaced, setReplaced] = useState(false);
   useEffect(() => { if (!old || !a) return; if (a.phase !== 'done') setReplaced(true); save(null); }, [old, a, save]);
 
@@ -34,8 +36,8 @@ export default function Exams() {
     if (!e) return;
     const parts = grade(x, e);
     save(x);
-    actions.saveExam({ id: x.id, level: x.level, at: x.at, parts });
-    e.pruebas.filter((q) => x.keys.includes(q.key)).forEach((q) => q.write.forEach((w, i) => { const text = (x.texts[w.id] ?? '').trim(); if (text) actions.saveWriting({ taskId: `exam-${x.level}-w${i + 1}`, text, words: countWords(text) }); }));
+    actions.saveExam({ id: x.id, level: x.level, set: x.set, at: x.at, parts });
+    e.pruebas.filter((q) => x.keys.includes(q.key)).forEach((q) => q.write.forEach((w, i) => { const text = (x.texts[w.id] ?? '').trim(); if (text) actions.saveWriting({ taskId: `exam-${x.level}.${x.set ?? 1}-w${i + 1}`, text, words: countWords(text) }); }));
     const skill = { leer: 'reading', escuchar: 'listening', escribir: 'writing', hablar: 'speaking' } as const;
     parts.forEach((r) => { const xp = r.self ? (r.pts ? 20 : 0) : r.got * 2; if (xp) actions.addXp(xp, skill[r.key as PruebaKey]); });
     setReview(true); window.scrollTo(0, 0);
@@ -44,12 +46,11 @@ export default function Exams() {
   if (failed) return <div className="card warn">{tr('Die Prüfung konnte nicht geladen werden. Prüfe deine Internetverbindung und öffne die Seite neu.')}</div>;
   if (!e || old) return <p className="muted">…</p>;
   if (a && a.phase !== 'done') return <ExamRun key={a.id} e={e} a={a} save={save} onDone={finish} onCancel={() => { if (confirm(tr('Prüfung abbrechen? Deine Antworten gehen verloren.'))) save(null); }} />;
-  if (a && review) return <Outcome e={e} a={a} parts={grade(a, e)} back={() => { setReview(false); setLvl(a.level); window.scrollTo(0, 0); }} />;
+  if (a && review) return <Outcome e={e} a={a} parts={grade(a, e)} back={() => { setReview(false); setLvl(a.level); setSet(nextSet(p.exams, a.level, setsOf(a.level))); window.scrollTo(0, 0); }} />;
 
-  const start = (keys: PruebaKey[]) => { setReview(false); save(newAttempt(lvl, keys, Date.now(), versionOf(e))); window.scrollTo(0, 0); };
+  const start = (keys: PruebaKey[]) => { setReview(false); save(newAttempt(lvl, keys, Date.now(), versionOf(e), set)); window.scrollTo(0, 0); };
   const show = a && a.level === lvl;
-  // e gehört nach einer Prüfung zu a.level; für ein anderes Niveau erst den alten Versuch loslassen
-  const pickLevel = (l: Level | 'all') => { if (l === 'all') return; setLvl(l); if (a && a.level !== l) { storeAttempt(null); setA(null); } };
+  const pickLevel = (l: Level | 'all') => { if (l === 'all') return; setLvl(l); setSet(nextSet(p.exams, l, setsOf(l))); };
   const total = e.pruebas.reduce((s, x) => s + x.min + (x.prep ?? 0), 0);
   const past = (p.exams ?? []).filter((r) => r.level === lvl).slice(0, 8);
   return (
@@ -58,6 +59,7 @@ export default function Exams() {
       <p className="lead">{tr('Teste dich unter Prüfungsbedingungen: feste Zeit, keine Hilfen, Auswertung am Ende.')}</p>
       {replaced && <div className="notice">{tr('Die Prüfung wurde erweitert. Dein angefangener Versuch passt nicht mehr dazu – bitte starte neu.')}</div>}
       <LevelTabs value={lvl} onChange={pickLevel} />
+      {setsOf(lvl) > 1 && <div className="tabs small xm-sets">{Array.from({ length: setsOf(lvl) }, (_, i) => <button key={i} className={set === i + 1 ? 'on' : ''} aria-pressed={set === i + 1} onClick={() => setSet(i + 1)}>{tr('Fassung {n}', { n: i + 1 })}{(p.exams ?? []).some((r) => r.level === lvl && (r.set ?? 1) === i + 1) ? ' ✓' : ''}</button>)}</div>}
       <button className="btn primary xm-big" onClick={() => start(e.pruebas.map((x) => x.key))}>{tr('Ganze Prüfung starten')} · {tr('ca. {n} min', { n: total })}</button>
       <h2>{tr('Oder nur ein Teil')}</h2>
       <div className="list">{e.pruebas.map((x) => (
@@ -85,7 +87,7 @@ const badge = (v: boolean | null) => v === true ? 'APTO' : v === false ? 'NO APT
 function Past({ r, e }: { r: ExamResult; e: Exam }) {
   const v = verdict(r, e);
   return <div className="card row-item"><span className={`badge ${v.pass === true ? 'good' : 'alt'}`}>{v.pass === null ? tr('Teil') : badge(v.pass)}</span>
-    <div><b>{new Date(r.at).toLocaleDateString(locale())}</b><div className="muted">{r.parts.map((x) => `${ICON[x.key]} ${x.pts === null ? '–' : `${num(x.pts)}/${num(x.max)}`}`).join(' · ')}</div></div></div>;
+    <div><b>{new Date(r.at).toLocaleDateString(locale())}{setsOf(r.level) > 1 ? ` · ${tr('Fassung {n}', { n: r.set ?? 1 })}` : ''}</b><div className="muted">{r.parts.map((x) => `${ICON[x.key]} ${x.pts === null ? '–' : `${num(x.pts)}/${num(x.max)}`}`).join(' · ')}</div></div></div>;
 }
 
 function Outcome({ e, a, parts, back }: { e: Exam; a: Attempt; parts: ExamPart[]; back: () => void }) {

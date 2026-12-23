@@ -1909,3 +1909,4 @@ h1 .h1-ico,h1 .badge{-webkit-text-fill-color:currentColor}
 .xm-part{padding:.4rem 0}.xm-part>div:first-child{display:flex;justify-content:space-between;gap:.8rem}.xm-part b{white-space:nowrap}
 .xm-rev{border-top:1px solid var(--line);padding:.4rem 0}.xm-rev p{margin:.15rem 0!important}.xm-text{margin:.4rem 0}
 .xm-block audio{width:100%}
+.xm-sets{justify-content:center;margin:.4rem 0 0}

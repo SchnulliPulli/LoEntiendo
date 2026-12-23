@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import b1 from '../content/exams/b1';
 import { itemsOf, parseExam } from '../content/exams/parse';
-import { begin, grade, newAttempt, outdated, remaining, submit, verdict } from './exam';
+import { begin, grade, newAttempt, nextSet, outdated, remaining, submit, verdict } from './exam';
 
 const e = parseExam('B1', b1);
 const [leer, , , hablar] = e.pruebas;
@@ -41,6 +41,13 @@ describe('Probeprüfung', () => {
     expect(outdated(newAttempt('B1', ['leer'], 0, 36), 60)).toBe(true);
     expect(outdated(newAttempt('B1', ['leer'], 0, 60), 60)).toBe(false);
     expect(outdated(newAttempt('B1', ['escribir'], 0, 36), 60)).toBe(false);
+  });
+  it('schlägt die noch nicht gemachte Fassung vor, danach die ältere', () => {
+    const r = (set: number | undefined, at: number, n = 4) => ({ id: `${at}`, level: 'B1' as const, set, at, parts: Array(n).fill({}) });
+    expect(nextSet([], 'B1', 2)).toBe(1);
+    expect(nextSet([r(undefined, 5)], 'B1', 2)).toBe(2);
+    expect(nextSet([r(1, 5, 1)], 'B1', 2)).toBe(1);
+    expect(nextSet([r(1, 9), r(2, 7)], 'B1', 2)).toBe(2);
   });
   it('leerer Aufsatz zählt 0 Punkte', () => {
     expect(grade({ ...newAttempt('B1', ['escribir'], 0), rate: { escribir: [3, 3, 3, 3] } }, e)[0].pts).toBe(0);

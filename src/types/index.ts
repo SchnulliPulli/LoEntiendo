@@ -188,7 +188,7 @@ export interface WritingEntry {
 }
 /** Ergebnis einer Probeprüfung; pts null = nicht gewertet */
 export interface ExamPart { key: string; got: number; total: number; pts: number | null; max: number; group: number; self?: boolean; nv?: boolean; sec: number; weak?: string[] }
-export interface ExamResult { id: string; level: Level; at: number; parts: ExamPart[] }
+export interface ExamResult { id: string; level: Level; set?: number; at: number; parts: ExamPart[] }
 export interface Settings {
   dialect: 'es-ES' | 'es-MX' | 'es-AR';
   lastReviewAt?: number; // letzte Wiederholungsrunde

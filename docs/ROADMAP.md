@@ -14,7 +14,7 @@ Struktur, alle Fertigkeiten, SRS, Einstufung, Gamification, lokale Speicherung.
 - [ ] KI-Feedback zu Schreib- und Sprechaufgaben (Fehlerkategorien, Korrekturvorschläge, Stil) via Claude API über eigenes Backend
 - [ ] KI-Gesprächspartner (Rollenspiele, Register wählbar)
 - [ ] Aussprache-Scoring auf Phonem-Ebene (Azure/Whisper)
-- [x] Zeitgesteuerte DELE-Probeprüfung A1–C2 (volle Fragenzahl bei Lesen und Hören) mit Selbsteinschätzung; offen: zweite Fassung je Niveau, SIELE
+- [x] Zeitgesteuerte DELE-Probeprüfung A1–C2 (volle Fragenzahl bei Lesen und Hören) mit Selbsteinschätzung; zweite Fassung für B1 und B2; offen: zweite Fassung für A1, A2, C1, C2, SIELE
 - [ ] Adaptive Wiederholung: Fehler aus Übungen füttern SRS automatisch
 - [ ] Konjugationstrainer (alle Zeiten/Modi, Unregelmäßigkeiten) und Verbtabellen
 - [ ] Wörterbuch-Lookup & „Satz speichern“ aus Lesetexten

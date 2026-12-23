@@ -217,6 +217,6 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 
 ## Probeprüfungen (`src/content/exams`)
 
-Eine Datei je Niveau, wird erst auf der Prüfungsseite geladen. Eigene Texte und Aufgaben, keine Übernahmen aus Prüfungen oder Lehrwerken. Kurzschrift (Parser: `parse.ts`):
+Eine Datei je Niveau und Fassung (`b1.ts`, `b1-2.ts`; in `FILES` in `parse.ts` eintragen), wird erst auf der Prüfungsseite geladen. Eigene Texte und Aufgaben, keine Übernahmen aus Prüfungen oder Lehrwerken. Kurzschrift (Parser: `parse.ts`):
 `# leer|escuchar|escribir|hablar`, `## mc|match|gap ; Anweisung` (Schreiben: `## t ; Anweisung ; min-max`; Sprechen: `## Titel`), `o` Auswahltext A, B, C …, `=` Textblock oder Hörclip (`= ·` ohne Titel), `-` Absatz oder Hörzeile (`M:`/`H:`/`N:` für Frau, Mann, neutral), `? Frage # richtig # falsch # falsch` (Reihenfolge wird beim Laden fest gemischt) oder `? Frage @B`, `>` wörtlicher Beleg, `~` deutsche Erklärung, `*` Stichpunkt, `a` Hörtext zu einer Schreibaufgabe.
 Zeiten und Aufgabenzahlen der echten Prüfung stehen in `FORMAT`; bei voller Fragenzahl gilt die echte Zeit, sonst wird sie anteilig gekürzt. Ändert sich die Fragenzahl, verfällt ein angefangener Versuch. `validate:content` prüft Belege, Lücken, Lösungen und ob die Hörtexte in die Zeit passen.

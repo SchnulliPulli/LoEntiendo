@@ -8,15 +8,16 @@ export interface Attempt {
   deadline: number; begun: number;
   ans: Record<string, number>; plays: Record<string, number>; texts: Record<string, string>;
   rate: Partial<Record<PruebaKey, number[]>>; sec: Partial<Record<PruebaKey, number>>;
-  v?: number; // Fassung der Aufgaben (versionOf)
+  set?: number; // welche Prüfung des Niveaus (fehlt = 1)
+  v?: number; // Stand der Aufgaben (versionOf)
   mute?: boolean; // keine Sprachausgabe: Hörteil wird nicht gewertet
 }
 const KEY = 'loentiendo:exam';
 export const loadAttempt = (): Attempt | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
 export const storeAttempt = (a: Attempt | null) => { try { a ? localStorage.setItem(KEY, JSON.stringify(a)) : localStorage.removeItem(KEY); } catch { /* voll/privat */ } };
 
-export const newAttempt = (level: Level, keys: PruebaKey[], now: number, v?: number): Attempt =>
-  ({ v, id: `${level}-${now}`, level, at: now, keys, i: 0, phase: 'intro', deadline: 0, begun: 0, ans: {}, plays: {}, texts: {}, rate: {}, sec: {} });
+export const newAttempt = (level: Level, keys: PruebaKey[], now: number, v?: number, set = 1): Attempt =>
+  ({ v, set, id: `${level}-${now}`, level, at: now, keys, i: 0, phase: 'intro', deadline: 0, begun: 0, ans: {}, plays: {}, texts: {}, rate: {}, sec: {} });
 
 /** Passt der gespeicherte Versuch noch zu den Aufgaben? Schreiben und Sprechen hängen nicht an den Fragen. */
 export const outdated = (a: Attempt, v: number) => a.v !== v && a.keys.some((k) => k === 'leer' || k === 'escuchar');
@@ -67,4 +68,10 @@ export function verdict(r: Pick<ExamResult, 'parts'>, e: Pick<Exam, 'groups' | '
   });
   const all = groups.every((g) => g.ok !== null);
   return { groups, pass: groups.some((g) => g.ok === false) ? false : all ? true : null, total: all ? groups.reduce((s, g) => s + g.pts!, 0) : null };
+}
+
+/** Vorschlag: die erste Fassung, die noch nicht komplett gemacht wurde, sonst die am längsten zurückliegende */
+export function nextSet(done: ExamResult[] | undefined, level: Level, sets: number): number {
+  const last = Array.from({ length: sets }, (_, i) => Math.max(0, ...(done ?? []).filter((r) => r.level === level && (r.set ?? 1) === i + 1 && r.parts.length >= 3).map((r) => r.at)));
+  return last.indexOf(Math.min(...last)) + 1;
 }
