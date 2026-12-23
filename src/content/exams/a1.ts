@@ -13,6 +13,7 @@ export default `
 > Es cocinero y trabaja por la noche
 ? Bruno va al trabajo… # en bicicleta. # a pie. # en autobús.
 > Voy al trabajo en bicicleta
+g a1-preposiciones
 ? Bruno escribe a Inés para… # invitarla a su casa. # pedirle plantas. # hablar del trabajo.
 > ¿Quieres venir el próximo fin de semana?
 ## match ; Lea los carteles (A–F) y las frases. Relacione cada frase con un cartel. Hay dos carteles que sobran.
@@ -64,6 +65,7 @@ o Camino en grupo. Andamos veinte kilómetros al día.
 > Si llueve, el baile es en el polideportivo
 ? Un libro cuesta… # un euro. # cinco euros. # nada.
 > todos los libros a un euro
+g a1-numeros
 ? Para ver el teatro es necesario… # tener una entrada. # pagar cinco euros. # ser menor de cuatro años.
 > recoge tu entrada gratis el sábado
 ## match ; Lea los mensajes (A–G) y las frases. Relacione cada frase con un mensaje. Hay dos mensajes que sobran.
@@ -79,6 +81,7 @@ o Lola, gracias por las flores. Son preciosas. Un beso, la abuela.
 > Tengo tu gato en mi cocina
 ? Esta persona informa de un cambio de hora. @E
 > el partido es a las once, no a las diez
+g a1-hora-frecuencia
 ? Esta persona tiene que esperar para viajar. @F
 > Mi avión sale con dos horas de retraso
 ? Esta persona da las gracias por un regalo. @G
@@ -99,6 +102,7 @@ o Lola, gracias por las flores. Son preciosas. Un beso, la abuela.
 - H: A las cuatro y media. Tiene quince minutos.
 ? ¿Qué hora es? # Las cuatro y cuarto. # Las cuatro y media. # Las cinco menos cuarto.
 > A las cuatro y media. Tiene quince minutos
+g a1-hora-frecuencia
 = Conversación 3
 - H: ¿Esta es tu hermana?
 - M: No, es mi prima Carla. Mi hermana es la chica alta del vestido verde.
@@ -109,6 +113,7 @@ o Lola, gracias por las flores. Son preciosas. Un beso, la abuela.
 - H: Sí, en la segunda calle a la derecha, al lado del cine.
 ? ¿Dónde está el banco? # Al lado del cine. # En la primera calle. # A la izquierda.
 > al lado del cine
+g a1-lugar-camino
 = Conversación 5
 - H: ¿Vamos al cine el viernes?
 - M: El viernes tengo clase de inglés. ¿Y el domingo?
@@ -196,6 +201,7 @@ o Conduce un taxi.
 > Le gusta mucho el azul
 ? El hombre paga… # treinta euros. # cuarenta y cinco euros. # quince euros.
 > Este otro es de algodón y cuesta treinta
+g a1-numeros
 ? El hombre paga… # en efectivo. # con tarjeta. # con el móvil.
 > No, en efectivo
 ? Para cambiar el jersey hay que… # llevar el tique. # llamar por teléfono. # esperar quince días.

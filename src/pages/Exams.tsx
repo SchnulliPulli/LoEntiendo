@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ExamRun, mmss } from '../components/ExamRun';
 import { LevelTabs } from '../components/LevelTabs';
 import { FORMAT, itemsOf, loadExam, setsOf, versionOf, type Exam, type PruebaKey, type Tarea } from '../content/exams/parse';
-import { grade, loadAttempt, newAttempt, nextSet, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
+import { advice, grade, loadAttempt, newAttempt, nextSet, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
+import { grammarById } from '../content/grammar';
 import { checkText } from '../lib/textcheck';
 import { countWords } from '../lib/normalize';
 import { markup } from './Writing';
@@ -12,7 +13,6 @@ import { LEVELS, type ExamPart, type ExamResult, type Level } from '../types';
 import { locale, tr } from '../lib/i18n';
 
 const ICON: Record<string, string> = { leer: '📰', escuchar: '🎧', escribir: '✍️', hablar: '🎤' };
-const TRAIN: Record<string, string> = { leer: '/lesen', escuchar: '/hoeren', escribir: '/schreiben', hablar: '/sprechen' };
 const num = (n: number) => n.toLocaleString(locale(), { maximumFractionDigits: 1 });
 
 export default function Exams() {
@@ -21,7 +21,10 @@ export default function Exams() {
   const [lvl, setLvl] = useState<Level>(useLevel());
   const [exam, setExam] = useState<Exam | null>(null);
   const [failed, setFailed] = useState(false);
-  const [review, setReview] = useState(false);
+  // in der Adresse, damit man vom Üben zur Auswertung zurückkommt
+  const [sp, setSp] = useSearchParams();
+  const review = sp.get('auswertung') === '1' && a?.phase === 'done';
+  const setReview = useCallback((on: boolean) => setSp(on ? { auswertung: '1' } : {}, { replace: true }), [setSp]);
   const [set, setSet] = useState(() => nextSet(p.exams, lvl, setsOf(lvl)));
   const act = a && (a.phase !== 'done' || review) ? a : null; // laufender oder gerade angesehener Versuch bestimmt, welche Prüfung geladen wird
   const want = act?.level ?? lvl, wantSet = act ? act.set ?? 1 : set;
@@ -41,7 +44,7 @@ export default function Exams() {
     const skill = { leer: 'reading', escuchar: 'listening', escribir: 'writing', hablar: 'speaking' } as const;
     parts.forEach((r) => { const xp = r.self ? (r.pts ? 20 : 0) : r.got * 2; if (xp) actions.addXp(xp, skill[r.key as PruebaKey]); });
     setReview(true); window.scrollTo(0, 0);
-  }, [e, save]);
+  }, [e, save, setReview]);
 
   if (failed) return <div className="card warn">{tr('Die Prüfung konnte nicht geladen werden. Prüfe deine Internetverbindung und öffne die Seite neu.')}</div>;
   if (!e || old) return <p className="muted">…</p>;
@@ -93,7 +96,6 @@ function Past({ r, e }: { r: ExamResult; e: Exam }) {
 function Outcome({ e, a, parts, back }: { e: Exam; a: Attempt; parts: ExamPart[]; back: () => void }) {
   const v = verdict({ parts }, e);
   const full = a.keys.length === e.pruebas.length;
-  const worst = [...parts].filter((x) => x.pts !== null).sort((x, y) => x.pts! / x.max - y.pts! / y.max)[0];
   const self = parts.some((x) => x.self && x.pts !== null);
   return (
     <>
@@ -111,13 +113,50 @@ function Outcome({ e, a, parts, back }: { e: Exam; a: Attempt; parts: ExamPart[]
         </div>)}
         {full && v.groups.map((g) => g.pts !== null && <p key={g.name} className={g.ok ? 'ok-text' : 'bad-text'}>{g.ok ? '✓' : '✗'} {tr(g.name)}: {num(g.pts)} / {num(g.max)} ({tr('nötig {n}', { n: g.pass })})</p>)}
       </div>
-      {worst && worst.pts! / worst.max < 0.8 && <Link className="btn" to={TRAIN[worst.key]}>{ICON[worst.key]} {tr('Schwächsten Teil üben')}</Link>}
+      <Suggest e={e} a={a} parts={parts} />
       {e.pruebas.filter((q) => a.keys.includes(q.key)).map((q) => <div key={q.key}>
         {(q.tareas.length > 0 || q.write.length > 0) && <h2 lang="es">{q.name}</h2>}
         {q.tareas.map((t, i) => <TareaReview key={t.id} t={t} n={i + 1} a={a} />)}
         {q.write.map((w, i) => <WriteReview key={w.id} n={i + 1} text={a.texts[w.id] ?? ''} min={w.min} max={w.max} />)}
       </div>)}
       <button className="btn primary xm-big" onClick={back}>{tr('Zurück zur Übersicht')}</button>
+    </>
+  );
+}
+
+const FROM = 'von=pruefung';
+const practise = (id: string) => `/grammatik/${id}?ueben=1&${FROM}`;
+const errors = (n: number) => n === 1 ? tr('1 Fehler') : tr('{n} Fehler', { n });
+/** Übungsvorschläge: erst die Grammatikthemen der falschen Antworten, dann die Fertigkeiten */
+function Suggest({ e, a, parts }: { e: Exam; a: Attempt; parts: ExamPart[] }) {
+  const { mastery } = useProgress();
+  const adv = advice(a, e);
+  const accents = e.pruebas.flatMap((q) => a.keys.includes(q.key) ? q.write : []).flatMap((w) => checkText(a.texts[w.id] ?? '')).filter((x) => x.sure && x.kind === 'akzent').length;
+  const topics = adv.topics.map((x) => ({ id: x.id, sub: `${errors(x.n)} · ${x.where.join(', ')}`, n: x.n }));
+  if (accents) {
+    const id = e.level === 'A1' ? 'a1-aussprache' : 'b1-acentuacion';
+    topics.push({ id, sub: `${errors(accents)} · ✍️ ${tr('Akzente in deinen Texten')}`, n: accents });
+    topics.sort((x, y) => y.n - x.n);
+  }
+  const weak = (k: PruebaKey) => { const x = parts.find((q) => q.key === k); return !!x && x.pts !== null && x.pts / x.max < 0.7; };
+  const skills = [
+    adv.leer > 1 && { to: `/lesen?niveau=${e.level}&${FROM}`, icon: ICON.leer, title: tr('Lesetexte'), sub: `${errors(adv.leer)} · ${tr('Textverständnis')}` },
+    adv.escuchar > 1 && { to: `/hoeren?niveau=${e.level}&${FROM}`, icon: ICON.escuchar, title: tr('Hörtexte'), sub: `${errors(adv.escuchar)} · ${tr('Hörverständnis')}` },
+    weak('escribir') && { to: `/schreiben?${FROM}`, icon: ICON.escribir, title: tr('Schreiben'), sub: tr('nach deiner Selbsteinschätzung') },
+    weak('hablar') && { to: `/sprechen?${FROM}`, icon: ICON.hablar, title: tr('Sprechen'), sub: tr('nach deiner Selbsteinschätzung') },
+  ].filter((x) => !!x);
+  if (!topics.length && !skills.length) return null;
+  const row = (x: typeof topics[number]) => { const g = grammarById(x.id)!, done = (mastery?.[`grammar:${x.id}`]?.at ?? 0) > a.at; return (
+    <Link key={x.id} className="card row-item" to={practise(x.id)}><span className="emoji">{done ? '✅' : '📖'}</span>
+      <div className="xm-sug"><b>{g.title}</b><div className="muted"><span className="badge">{g.level}</span> {x.sub}{done ? ` · ${tr('seitdem geübt')}` : ''}</div></div><span>›</span></Link>); };
+  return (
+    <>
+      <h2>{tr('Das solltest du jetzt üben')}</h2>
+      <div className="list">
+        {topics.slice(0, 4).map(row)}
+        {skills.map((x) => <Link key={x.to} className="card row-item" to={x.to}><span className="emoji">{x.icon}</span><div><b>{x.title}</b><div className="muted">{x.sub}</div></div><span>›</span></Link>)}
+      </div>
+      {topics.length > 4 && <details className="card xm-block"><summary><b>{tr('Weitere Themen')}</b> · {topics.length - 4}</summary><div className="list">{topics.slice(4).map(row)}</div></details>}
     </>
   );
 }
@@ -135,7 +174,8 @@ function TareaReview({ t, n, a }: { t: Tarea; n: number; a: Attempt }) {
           <div key={it.id} className="xm-rev"><p lang="es"><b className={ok ? 'ok-text' : 'bad-text'}>{ok ? '✓' : '✗'}</b> {it.q}</p>
             {!ok && <p className="small">{tr('Deine Antwort:')} <s lang="es">{clip(name(it, v))}</s></p>}
             <p className="small">{tr('Lösung:')} <b lang="es">{name(it, it.answer)}</b></p>
-            {it.proof && <p className="muted small" lang="es">«{it.proof}»</p>}{it.why && <p className="muted small">{it.why}</p>}</div>); })}
+            {it.proof && <p className="muted small" lang="es">«{it.proof}»</p>}{it.why && <p className="muted small">{it.why}</p>}
+            {!ok && it.topic && <Link className="small xm-topic" to={practise(it.topic)}>📖 {grammarById(it.topic)!.title} ›</Link>}</div>); })}
       </div>)}
     </details>
   );

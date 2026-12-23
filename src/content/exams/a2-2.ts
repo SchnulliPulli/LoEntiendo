@@ -8,14 +8,17 @@ export default `
 - El mes que viene quiero organizar una tarde de música. Tú todavía tocas la guitarra, ¿verdad? No puedo pagarte, pero te doy toda la tarta que quieras. Piénsalo y llámame por la noche, porque durante el día no oigo el teléfono. Besos, Irene
 ? El primer día de la cafetería… # se terminó una parte de la comida. # vinieron pocos clientes. # no funcionó la máquina de café.
 > a las once ya no quedaban cruasanes
+g a2-imperfecto
 ? Irene ha conservado del antiguo local… # unas lámparas. # el color de las paredes. # unas mesas.
 > he dejado algunas en el techo porque quedan muy bien
 ? Las paredes son verdes porque… # las pintó así su padre. # era el color favorito de Irene. # ya estaban pintadas.
 > Mi padre pintó las paredes de verde
+g a2-preterito-indefinido
 ? Irene le pide a Gema que… # toque la guitarra en su local. # prepare una tarta. # le preste dinero.
 > quiero organizar una tarde de música
 ? Es mejor llamar a Irene… # por la noche. # a las cinco y media. # durante el día.
 > llámame por la noche
+g a2-imperativo-recetas
 ## match ; Lea lo que dicen cuatro personas y los anuncios de trabajo (A–F). ¿Qué trabajo es mejor para cada una? Hay dos anuncios que sobran.
 o Se busca camarero para hotel de playa, de junio a septiembre. Ofrecemos habitación.
 o Familia busca persona para cuidar a dos niños los sábados por la noche.
@@ -57,10 +60,12 @@ o Aurora
 - Su paquete llega el jueves entre las diez y las dos. Si no está en casa, lo dejamos en el quiosco de la plaza. Tiene una semana para recogerlo.
 ? Si usted no está en casa, el paquete… # queda en otro lugar. # vuelve a la tienda. # llega una semana después.
 > lo dejamos en el quiosco de la plaza
+g a2-pronombres-od-oi
 = Texto 3 · En un parque
 - No dé pan a los patos: les hace daño. Puede comprar comida para ellos en la caseta verde. El dinero es para cuidar el lago.
 ? En el parque está prohibido… # dar pan a los animales. # comer cerca del lago. # entrar en la caseta verde.
 > No dé pan a los patos
+g b1-imperativo
 = Texto 4 · En la puerta de una clase
 - El curso de cocina de hoy es en el aula 5, no en la 3. La profesora ha tenido un problema con el horno. Traigan su delantal, como siempre.
 ? La clase de hoy… # es en otra aula. # empieza más tarde. # es con otra profesora.
@@ -73,6 +78,7 @@ o Aurora
 - En este vagón se viaja en silencio. Para hablar por teléfono, salga a la plataforma. Si viaja con niños pequeños, pida un cambio de asiento sin coste.
 ? Las familias con niños pequeños… # pueden cambiar de asiento gratis. # pagan un poco más por el billete. # tienen que viajar en la plataforma.
 > pida un cambio de asiento sin coste
+g a2-imperativo-recetas
 ## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
 = El cartero que hizo un palacio
 - Elías Bernal repartía cartas en bicicleta en un pueblo de Aragón. Un día de 1954 se cayó por culpa de una piedra. La miró, le pareció muy bonita y se la llevó a casa en el bolsillo. Al día siguiente cogió otra. Así empezó todo.
@@ -85,8 +91,10 @@ o Aurora
 > Trabajaba después de cenar, con una lámpara
 ? Los vecinos… # no entendían lo que hacía. # le llevaban piedras. # le compraron la casa.
 > los vecinos pensaban que estaba loco
+g a2-imperfecto
 ? La casa de Elías… # no es para vivir en ella. # es muy grande por dentro. # no se terminó nunca.
 > No la hice para vivir
+g a2-pronombres-od-oi
 ? Después de la muerte de Elías, su mujer… # salvó la casa. # vendió la casa. # cambió de pueblo.
 > Fue Adela quien se puso delante de las máquinas y dijo que no
 ? Hoy, la casa… # recibe muchas visitas. # es un aparcamiento. # está cerrada al público.
@@ -101,6 +109,7 @@ o Aurora
 - M: Hola, Nacho, soy tu dentista. Mañana puedo verte a las diez, pero tienes que venir sin desayunar. Si no puedes, llámame hoy.
 ? Nacho tiene que… # ir sin comer nada. # llamar mañana. # desayunar a las diez.
 > tienes que venir sin desayunar
+g a1-saber-poder
 = Audio 3
 - H: ¿Tienes ropa que ya no usas? Tráela a nuestra tienda. Por cada bolsa te damos un vale de cinco euros. La ropa va a familias que la necesitan.
 ? Si llevas ropa a la tienda,… # recibes un vale. # te dan ropa nueva. # pagas cinco euros.
@@ -109,6 +118,7 @@ o Aurora
 - M: Abuela, ya he llegado a Sevilla. El viaje ha sido largo, porque el tren se paró una hora en Córdoba. Ahora voy a comer algo. Te llamo mañana.
 ? La chica ha tardado mucho porque… # el tren se paró. # perdió el tren. # comió en Córdoba.
 > el tren se paró una hora en Córdoba
+g a2-preterito-indefinido
 = Audio 5
 - H: Queridos alumnos, la biblioteca cierra hoy a las dos por una avería en la luz. Podéis devolver los libros en la secretaría.
 ? La biblioteca cierra antes porque… # no hay electricidad. # es fiesta en la escuela. # faltan muchos libros.
@@ -130,8 +140,10 @@ o Ninguno de los dos
 - H: No hace falta, si tenemos la casa. Pero me llevo las botas para caminar.
 ? Le gusta la playa. @A
 > a mí me encanta tomar el sol
+g a1-gustar
 ? Va a hablar con un familiar. @B
 > Lo llamo esta tarde
+g a2-pronombres-od-oi
 ? No le gusta volar. @A
 > No, por favor, que me da miedo
 ? Tiene una casa en Asturias. @C
@@ -153,11 +165,13 @@ o Ninguno de los dos
 - M: Sí, pero estabas mejor con el pelo largo.
 ? La mujer prefiere… # el pelo de antes. # el pelo de ahora. # otro color de pelo.
 > estabas mejor con el pelo largo
+g a2-imperfecto
 = Conversación 2
 - M: ¿Cuántos vamos a ser en la cena?
 - H: Éramos ocho, pero Luis y su novia no pueden venir.
 ? En la cena van a ser… # seis. # ocho. # siete.
 > Éramos ocho, pero Luis y su novia no pueden venir
+g a2-imperfecto
 = Conversación 3
 - H: Perdone, creo que este es mi asiento. Tengo el quince.
 - M: A ver… Ay, sí, el mío es el dieciséis. Disculpe.
@@ -173,6 +187,7 @@ o Ninguno de los dos
 - M: Me caí ayer bajando del autobús. El médico dice que en una semana estoy bien.
 ? La mujer se hizo daño… # al salir del autobús. # en la consulta del médico. # haciendo deporte.
 > Me caí ayer bajando del autobús
+g a2-preterito-indefinido
 = Conversación 6
 - M: ¿Me dejas tu coche esta tarde? El mío está en el taller.
 - H: Lo necesito hasta las seis. Después es tuyo.

@@ -37,6 +37,7 @@ o Pero perdonarse no equivale a justificarse.
 ~ Der Text widerspricht direkt der verbreiteten Meinung aus dem Satz davor.
 ? [3] @C
 ~ „Dicho de otro modo“ fasst zusammen: Vermieden wird das unangenehme Gefühl, nicht die Aufgabe.
+g c1-marcadores-discursivos
 ? [4] @D
 ~ Erwartet wurde mehr Fleiß; danach folgt das Gegenteil.
 ? [5] @F
@@ -49,24 +50,31 @@ o Pero perdonarse no equivale a justificarse.
 - Quizá lo que echamos de menos no sea el mapa, sino ese instante en que, [9] doblado la esquina equivocada, uno descubría la plaza que no [10].
 ? [1] # lo # el # la
 ~ „lo cual“ nimmt den ganzen vorigen Satz auf.
+g c1-relativos-avanzados
 ? [2] # fuerza # pesar # punto
 ~ a fuerza de + Infinitiv = durch ständiges Tun.
 ? [3] # darnos # hacernos # tomarnos
 ~ darse cuenta = bemerken.
 ? [4] # haga # hace # hará
 ~ „No es que“ + Subjuntivo.
+g b1-valoraciones
 ? [5] # de # con # en
 ~ prescindir de = verzichten auf.
+g c2-preposiciones-regimen
 ? [6] # obligados # obligando # obligar
 ~ Partizip, angeglichen an „taxistas“: die gezwungen sind.
+g c1-gerundio-participio
 ? [7] # quicio # sitio # juicio
 ~ sacar las cosas de quicio = übertreiben, etwas aufbauschen.
+g c2-modismos
 ? [8] # más # muy # tanto
 ~ por más que + Subjuntivo = so sehr auch, auch wenn (ebenso: por mucho que).
+g c1-oraciones-concesivas
 ? [9] # tras haber # sin haber # para haber
 ~ tras haber + Partizip = nachdem man … hat.
 ? [10] # buscaba # buscó # buscara
 ~ Hintergrund, nicht abgeschlossene Handlung: Imperfecto.
+g b1-indefinido-vs-imperfecto
 ## match ; Lea los comentarios de tres especialistas sobre los exámenes en la universidad. ¿Quién (A, B o C) sostiene cada idea? A = Montalbán, B = Oriol, C = Peralta.
 o Montalbán
 o Oriol
@@ -116,14 +124,19 @@ o Peralta
 ~ dar por sentado = für selbstverständlich halten (ebenso: dar por hecho).
 ? [2] # parte # fecha # hora
 ~ de un tiempo a esta parte = seit einiger Zeit.
+g c2-modismos
 ? [3] # tal # fin # modo
 ~ con tal de que + Subjuntivo = nur damit.
+g c1-condicionales-alternativas
 ? [4] # se hayan # se han # se habían
 ~ „No es de extrañar que“ + Subjuntivo.
+g b1-valoraciones
 ? [5] # por muy # por mucho # por más que
 ~ por muy + Adjektiv + que + Subjuntivo.
+g c1-oraciones-concesivas
 ? [6] # en # a # por
 ~ en resumidas cuentas = alles in allem.
+g c1-marcadores-discursivos
 # escuchar
 ## mc ; Usted va a escuchar un fragmento de una conferencia. Se escucha dos veces. Seleccione la opción correcta.
 = El ruido que no oímos
@@ -147,11 +160,13 @@ o Peralta
 - M: Se lo dejé caer, pero se hizo el sueco. La próxima vez no me ando con rodeos.
 ? La mujer dice que Ramiro… # fingió no enterarse. # prometió pagar pronto. # se enfadó con ella.
 > se hizo el sueco
+g c2-modismos
 = Conversación 2
 - M: Te veo muy tranquilo para tener la presentación mañana.
 - H: Es que la procesión va por dentro. Llevo dos noches sin pegar ojo.
 ? El hombre… # está nervioso, aunque no lo parece. # ha terminado de prepararse. # prefiere aplazar la presentación.
 > la procesión va por dentro
+g c2-modismos
 = Conversación 3
 - H: Dicen que van a renovar el contrato a toda la plantilla.
 - M: Ya, y yo soy la reina de Inglaterra. Hasta que no lo vea firmado, ni caso.
@@ -162,6 +177,7 @@ o Peralta
 - H: De entrada me pareció una estirada, para qué te voy a mentir. Pero el otro día se me inundó el baño y se presentó con dos cubos y una fregona. Me he tenido que tragar mis palabras.
 ? El hombre… # ha cambiado de opinión sobre su vecina. # ha discutido con su vecina. # ha inundado la casa de su vecina.
 > Me he tenido que tragar mis palabras
+g c2-modismos
 ## mc ; Usted va a escuchar una entrevista con un traductor de subtítulos. Se escucha dos veces. Seleccione la opción correcta.
 = Treinta y siete caracteres
 - M: Gonzalo Rey ha subtitulado más de trescientas películas. Gonzalo, ¿es cierto que un buen subtítulo es el que no se ve?
@@ -223,6 +239,7 @@ o Ambos
 - M: Mucho ruido y pocas nueces. Cuarenta minutos para decir que ya veremos.
 ? A la mujer el discurso le pareció… # poco concreto. # demasiado técnico. # muy convincente.
 > Mucho ruido y pocas nueces
+g c2-modismos
 = Conversación 3
 - M: Oye, que el informe era para hoy.
 - H: Lo sé, lo sé. Si no fuera porque se ha ido la luz dos veces, lo tendrías encima de la mesa.
@@ -234,6 +251,7 @@ o Ambos
 - H: Y lo sigue siendo. Pero a mi mujer le entró por los ojos y no hubo manera.
 ? El hombre da a entender que… # compraron el piso porque a ella le encantó. # consiguieron una rebaja importante. # se arrepiente de no haberlo comprado.
 > a mi mujer le entró por los ojos y no hubo manera
+g c2-modismos
 = Conversación 5
 - M: ¿Y Quique? ¿No venía con vosotros?
 - H: Se ha descolgado a última hora, para variar. Que si el niño, que si la rodilla…

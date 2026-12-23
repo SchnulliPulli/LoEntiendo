@@ -7,18 +7,25 @@ export default `
 - Dudar no es titubear. El que duda examina, sopesa, vuelve sobre sus pasos; el que titubea, simplemente, teme quedar en [6]. [7] que también yo he hablado de más, y a buen seguro lo estoy haciendo ahora. Pero, [8] puestos a pecar, prefiero hacerlo por prudencia.
 ? [1] # menos # mucho # tanto
 ~ poco menos que = so gut wie, geradezu.
+g c2-modismos
 ? [2] # partido # parte # lado
 ~ tomar partido = Stellung beziehen; tomar parte (en) = teilnehmen.
+g c2-modismos
 ? [3] # pena # capa # pretexto
 ~ so pena de = bei Strafe von, sonst droht; „so capa de / so pretexto de“ = unter dem Vorwand.
+g c1-registro-formal
 ? [4] # funciones # cargos # poderes
 ~ dejación de funciones = Pflichtversäumnis (feste Fügung im Plural).
+g c1-registro-formal
 ? [5] # echado # tirado # metido
 ~ echar en saco roto = in den Wind schlagen.
+g c2-modismos
 ? [6] # evidencia # vergüenza # duda
 ~ quedar en evidencia = bloßgestellt werden (ebenso: quedar en ridículo).
+g c2-modismos
 ? [7] # Vaya por delante # Venga al caso # Valga decir
 ~ „Vaya por delante que …“ = vorausgeschickt sei.
+g c1-marcadores-discursivos
 ? [8] # ya # aun # tan
 ~ „ya puestos a“ = wenn schon, denn schon.
 ## match ; Lea lo que opinan tres críticos sobre una misma novela. ¿Quién (A, B o C) sostiene cada idea? A = Aldecoa, B = Brines, C = Cifuentes.
@@ -100,12 +107,16 @@ o Al contrario: lo que nos aterra es quedarnos a solas con él.
 - Lo cierto es que nadie sale [4] parado del trance. El vecino sigue citándose «en la de siempre», ajeno a la placa recién [5], y el homenajeado, si levantara la cabeza, preferiría a buen seguro un buen banco a la sombra.
 ? [1] # monta # mano # vuelta
 ~ de poca monta = unbedeutend, belanglos.
+g c2-modismos
 ? [2] # felices # alegres # dichosas
 ~ prometérselas muy felices = sich zu früh auf Erfolg freuen.
+g c2-modismos
 ? [3] # una # redonda # intemperie
 ~ (todos) a una = alle zugleich, wie ein Mann.
+g c2-modismos
 ? [4] # bien # buen # bueno
 ~ salir bien parado = gut davonkommen (Adverb „bien“).
+g c2-modismos
 ? [5] # estrenada # nacida # hecho
 ~ recién + Partizip, angeglichen an „la placa“: frisch eingeweiht.
 # escuchar
@@ -157,6 +168,7 @@ o Ambos
 - M: Beltrán nada y guarda la ropa. Te dirá que sí a ti, que sí a los otros y luego se pondrá malo.
 ? Según la mujer, Beltrán… # evitará comprometerse. # está enfermo. # apoyará al hombre.
 > Beltrán nada y guarda la ropa
+g c2-modismos
 = Conversación 2
 - M: Total, que el fontanero me ha dicho que él no sabe nada de la gotera.
 - H: Y te lo habrás creído.
@@ -168,6 +180,7 @@ o Ambos
 - M: Montar, montar… Ha puesto el dinero, que no es poco. Pero de vino entiende lo que yo de astronáutica.
 ? La mujer da a entender que su hermano… # carece de conocimientos sobre el negocio. # ha perdido su dinero. # es un gran experto en vinos, pero no en finanzas.
 > de vino entiende lo que yo de astronáutica
+g c2-ironia-pragmatica
 = Conversación 4
 - M: ¿Y si se lo decimos con delicadeza?
 - H: A estas alturas, por mucho que lo envuelvas en papel de seda, va a poner el grito en el cielo igual.
@@ -178,6 +191,7 @@ o Ambos
 - M: Digamos que no hubo que lamentar víctimas.
 ? La mujer valora el estreno con… # ironía. # entusiasmo. # indignación.
 > Digamos que no hubo que lamentar víctimas
+g c2-ironia-pragmatica
 ## mc ; Usted va a escuchar una entrevista con una restauradora de cuadros. Se escucha dos veces. Seleccione la opción correcta.
 = La mano que no se nota
 - H: Nieves Aldana ha restaurado lienzos durante cuatro décadas. ¿Qué se siente al tocar una obra maestra?

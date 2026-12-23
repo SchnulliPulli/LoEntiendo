@@ -1910,3 +1910,5 @@ h1 .h1-ico,h1 .badge{-webkit-text-fill-color:currentColor}
 .xm-rev{border-top:1px solid var(--line);padding:.4rem 0}.xm-rev p{margin:.15rem 0!important}.xm-text{margin:.4rem 0}
 .xm-block audio{width:100%}
 .xm-sets{justify-content:center;margin:.4rem 0 0}
+.xm-topic{display:inline-block;padding:.35rem 0;font-weight:600;color:var(--info)}.back-exam{margin:0 0 .4rem}
+.xm-sug{min-width:0}.xm-sug>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

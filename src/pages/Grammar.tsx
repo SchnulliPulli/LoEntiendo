@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { drawSet, fullPool, SET_SIZE } from '../lib/pool';
 import { warmups } from '../lib/review';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { canPretest, PreTest } from '../components/PreTest';
 import { GrammarBody } from '../components/GrammarBody';
@@ -61,14 +61,17 @@ export function GrammarTopic({ id, onDone, size = SET_SIZE }: { id: string; onDo
   const [tested, setTested] = useState(false);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [run, setRun] = useState(0);
+  const [sp] = useSearchParams();
+  const direct = !onDone && sp.get('ueben') === '1'; // von der Prüfungsauswertung: ohne Vortest, bekannte Themen gleich üben
   const set = useMemo(() => (g ? drawSet(fullPool(g.id, g.exercises), size, [], getState().mastery?.[`grammar:${g.id}`]?.m) : []), [g, run]);
   useEffect(() => {
     const st = getState();
+    if (direct && g) { setMode(st.grammar[g.id] || st.mastery?.[`grammar:${g.id}`] ? 'practice' : 'read'); setRes(null); setPre(null); setTested(false); return; }
     const eligible = !!g && st.settings.pretest !== false && !st.grammar[g.id] && !st.mastery?.[`grammar:${g.id}`] && canPretest(fullPool(g.id, g.exercises));
     setMode(eligible ? 'pretest' : 'read'); setRes(null); setPre(null); setTested(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
-  const warm = useMemo(() => (g && !onDone ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
+  const warm = useMemo(() => (g && !onDone && !direct ? warmups(getState(), 3, `grammar:${g.id}`) : []), [g, run]);
   const warmIds = useMemo(() => new Set(warm.map((e) => e.id)), [warm]);
   const wc = useRef(0);
   if (!g) return <p>{t('Thema nicht gefunden.')} <Link to="/grammatik">{t('Zurück')}</Link></p>;
@@ -118,7 +121,7 @@ export function GrammarTopic({ id, onDone, size = SET_SIZE }: { id: string; onDo
         }} />
       ) : (
         <>
-          <Result {...res} backTo="/grammatik" backLabel="Zur Übersicht" onRetry={() => { setRes(null); setRun(run + 1); }} />
+          <Result {...res} backTo={direct ? '/pruefungen?auswertung=1' : '/grammatik'} backLabel={direct ? 'Zur Auswertung' : 'Zur Übersicht'} onRetry={() => { setRes(null); setRun(run + 1); }} />
           {info?.next && <Link className="card guide-next" to={`/grammatik/${info.next.id}`} onClick={() => { setMode('read'); setRes(null); }}><small>🧭 {t('Weiter auf deinem Lernweg')}</small><b>{info.next.topic.title}</b></Link>}
         </>
       )}

@@ -52,28 +52,38 @@ o Lo peor es que había olvidado el pasaporte.
 - Mucha gente me pregunta si no me daba miedo viajar solo. La verdad es que no: en un pueblo siempre hay alguien dispuesto a echarte una mano. A mí me preocupaba más el tráfico: las bicicletas van casi a la misma velocidad que hace cien años. [4] Por eso elegí siempre carreteras secundarias.
 ? [1] @C
 ~ „lo“ bezieht sich auf das Handy (el móvil); danach folgt, dass er sich oft verfahren hat.
+g a2-pronombres-od-oi
 ? [2] @A
 ~ „Sin embargo“ leitet den Gegensatz zum guten Anfang ein: Regen und ein kaputtes Rad.
+g b1-conectores
 ? [3] @E
 ~ „Desde entonces“ knüpft an die Begegnung mit Covadonga an; danach geht es um ihren Gegenbesuch.
+g b1-conectores
 ? [4] @D
 ~ „En cambio“ stellt die schnellen Autos den Fahrrädern gegenüber; deshalb wählte er Nebenstraßen.
+g b1-conectores
 ## gap ; Lea el texto y elija la opción correcta para cada hueco.
 = Un correo para Nuria
 - Querida Nuria: Te escribo porque acabo [1] volver de mi entrevista de trabajo y necesito contárselo a alguien. ¡Creo que ha ido bien! Cuando llegué, la directora me [2] en la puerta y me ofreció un café. Me hizo muchas preguntas, pero ninguna difícil.
 - Me dijo que me [3] antes del viernes. Si me dan el puesto, [4] que mudarme a Bilbao, así que espero que [5] a visitarme pronto. ¿Conoces a alguien [6] alquile habitaciones allí? Un abrazo, Clara.
 ? [1] # de # por # a
 ~ acabar de + Infinitiv = gerade etwas getan haben.
+g b1-perifrasis
 ? [2] # recibió # recibía # ha recibido
 ~ Einmaliges, abgeschlossenes Ereignis nach „cuando llegué“: Indefinido.
+g b1-indefinido-vs-imperfecto
 ? [3] # llamarían # llamaran # llamen
 ~ Indirekte Rede in der Vergangenheit: Futuro („te llamaremos“) wird zum Condicional.
+g b1-estilo-indirecto
 ? [4] # tendré # tendría # tenga
 ~ Reale Bedingung: si + Präsens, Hauptsatz im Futuro.
+g b1-si-condiciones
 ? [5] # vengas # vienes # vendrás
 ~ esperar que + Subjuntivo.
+g b1-subjuntivo-deseos-emocion
 ? [6] # que # quien # cual
 ~ „alguien que …“: Das Relativpronomen „que“ steht ohne Präposition.
+g b1-relativos
 ## match ; Lea los textos de tres personas que aprendieron algo de mayores. ¿Quién (A, B o C) dice lo siguiente? A = Rosario, B = Emilio, C = Begoña.
 o Rosario
 o Emilio

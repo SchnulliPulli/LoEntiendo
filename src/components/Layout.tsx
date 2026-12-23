@@ -1,6 +1,6 @@
 import { MicConsent } from './MicConsent';
 import { Suspense, useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { levelFromXp, todayKey } from '../lib/xp';
 import { Celebrations } from './Celebrations';
@@ -154,7 +154,7 @@ export function Layout() {
           </div>
           <span className="day-bar" title={t('Heute / Tagesziel')}><span className={today >= p.settings.dailyGoalXp ? 'full' : ''} style={{ width: `${Math.min(100, (today / p.settings.dailyGoalXp) * 100)}%` }} /></span>
         </header>
-        <main className="content" key={p.settings.uiLang}><Suspense fallback={<div className="page-load" aria-label={t('Lädt …')}><i /></div>}><Outlet /></Suspense></main>
+        <main className="content" key={p.settings.uiLang}>{!focus && /[?&]von=pruefung/.test(loc.search) && <p className="small back-exam"><Link to="/pruefungen?auswertung=1">← {t('Zur Auswertung')}</Link></p>}<Suspense fallback={<div className="page-load" aria-label={t('Lädt …')}><i /></div>}><Outlet /></Suspense></main>
         <MicConsent />
       </div>
       <Celebrations />

@@ -75,3 +75,23 @@ export function nextSet(done: ExamResult[] | undefined, level: Level, sets: numb
   const last = Array.from({ length: sets }, (_, i) => Math.max(0, ...(done ?? []).filter((r) => r.level === level && (r.set ?? 1) === i + 1 && r.parts.length >= 3).map((r) => r.at)));
   return last.indexOf(Math.min(...last)) + 1;
 }
+
+export interface Advice { topics: { id: string; n: number; where: string[] }[]; leer: number; escuchar: number }
+/** Was nach der Prüfung zu üben ist: Fehler je fest zugeordnetem Grammatikthema, der Rest als Lese- bzw. Hörverstehen. Ganz unbearbeitete Teile sagen nichts aus. */
+export function advice(a: Attempt, e: Exam): Advice {
+  const by = new Map<string, { id: string; n: number; where: string[] }>(), rest = { leer: 0, escuchar: 0 };
+  for (const p of e.pruebas) {
+    if (!a.keys.includes(p.key) || !itemsOf(p).some((i) => a.ans[i.id] !== undefined)) continue;
+    p.tareas.forEach((t, k) => {
+      if (t.audio && a.mute) return;
+      for (const i of tareaItems(t)) {
+        if (a.ans[i.id] === i.answer) continue;
+        if (!i.topic) { rest[t.audio ? 'escuchar' : 'leer']++; continue; }
+        const x = by.get(i.topic) ?? { id: i.topic, n: 0, where: [] }, w = `${t.audio ? '🎧' : '📰'} Tarea ${k + 1}`;
+        x.n++; if (!x.where.includes(w)) x.where.push(w);
+        by.set(i.topic, x);
+      }
+    });
+  }
+  return { topics: [...by.values()].sort((x, y) => y.n - x.n), ...rest }; // bei Gleichstand in Prüfungsreihenfolge
+}

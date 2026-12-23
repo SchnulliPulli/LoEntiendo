@@ -7,20 +7,26 @@ export default `
 - Yo mismo he caído en la trampa, y no una vez, sino [7] veces. Hasta que un día, a fuerza de repetir que no tenía tiempo, [8] en la cuenta de que nadie me había preguntado.
 ? [1] # precie # aprecie # valore
 ~ quien se precie de … = wer etwas auf sich hält; preciarse de.
+g c2-preposiciones-regimen
 ? [2] # abasto # alcance # remate
 ~ no dar abasto = nicht hinterherkommen, der Arbeit nicht Herr werden.
+g c2-modismos
 ? [3] # siniestro # zurdo # izquierdo
 ~ a diestro y siniestro = nach allen Seiten, wahllos.
+g c2-modismos
 ? [4] # ser # estar # haber
 ~ no vaya a ser que + Subjuntivo = nicht dass …, damit bloß nicht …
 ? [5] # tienen # valen # cuestan
 ~ bastante tienen con lo que tienen = sie haben schon genug am Hals.
 ? [6] # peteneras # bulerías # sevillanas
 ~ salir por peteneras = ausweichen, vom Thema ablenken.
+g c2-modismos
 ? [7] # cien # ciento # cientos
 ~ Vor dem Nomen steht „cien“; „cientos“ bräuchte „de“ (cientos de veces).
+g a1-numeros
 ? [8] # caí # di # vine
 ~ caer en la cuenta de = plötzlich begreifen; „darse cuenta“ wäre ohne „en la“.
+g c2-modismos
 ## match ; Lea lo que opinan tres críticos sobre un mismo restaurante. ¿Quién (A, B o C) sostiene cada idea? A = Landa, B = Mejía, C = Noriega.
 o Landa
 o Mejía
@@ -99,14 +105,18 @@ o Bastó, eso sí, con que alguien abriera la ventana.
 - Hay, desde luego, malos perdedores, de los que [4] la culpa a la luz, al ruido o al reloj. No les falta razón: siempre hay ruido. Lo que ocurre es que, puestos a buscar culpables, el único que tenemos a [5] solemos ser nosotros.
 ? [1] # campante # campeón # campal
 ~ tan campante = seelenruhig, als wäre nichts gewesen.
+g c2-modismos
 ? [2] # ganando # perdiendo # rodando
 ~ salir ganando = am Ende im Vorteil sein; das Paradox des Onkels.
 ? [3] # consolarse # consuelo de # consolando
 ~ por + Infinitiv nennt den Beweggrund: um sich zu trösten.
+g a2-por-para
 ? [4] # echan # tiran # lanzan
 ~ echar la culpa a = die Schuld geben.
+g c2-modismos
 ? [5] # mano # manos # pie
 ~ tener a mano = griffbereit haben.
+g c2-modismos
 # escuchar
 ## mc ; Usted va a escuchar una conferencia breve. Se escucha dos veces. Seleccione la opción correcta.
 = El mapa que mentía
@@ -158,11 +168,13 @@ o Ambos
 - M: Vaya por Dios. ¿Tan mal lo hace?
 ? Por la respuesta del hombre, la mujer entiende que el nuevo… # trabaja mal. # llega tarde. # no tiene ganas de trabajar.
 > ¿Tan mal lo hace?
+g c2-ironia-pragmatica
 = Conversación 2
 - H: Mi cuñado dice que con ese negocio nos hacemos de oro.
 - M: Tu cuñado también iba a hacerse de oro con los avestruces.
 ? La mujer… # desconfía del criterio del cuñado. # quiere invertir en el negocio. # envidia la fortuna del cuñado.
 > también iba a hacerse de oro con los avestruces
+g c2-ironia-pragmatica
 = Conversación 3
 - M: Le he dicho que o cambia él o me voy yo.
 - H: ¿Y qué ha contestado?
@@ -179,6 +191,7 @@ o Ambos
 - H: Venderlo, lo que se dice venderlo… Tendríamos que pagar para que se lo llevaran.
 ? El hombre insinúa que el coche… # no vale nada. # aún no está pagado. # es una joya de colección.
 > Tendríamos que pagar para que se lo llevaran
+g c2-ironia-pragmatica
 ## mc ; Usted va a escuchar una entrevista con un escritor de discursos. Se escucha dos veces. Seleccione la opción correcta.
 = Palabras de alquiler
 - M: Horacio Lemos ha escrito discursos para tres presidentes y un sinfín de alcaldes. Horacio, ¿duele que otro se lleve los aplausos?

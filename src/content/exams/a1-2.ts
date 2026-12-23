@@ -10,8 +10,10 @@ export default `
 > Estoy aquí para estudiar español durante dos meses
 ? La casa de Rosa está… # lejos del centro. # cerca de la escuela. # al lado de una plaza.
 > La casa está un poco lejos del centro
+g a1-lugar-camino
 ? En la clase de Lea hay… # ocho estudiantes. # seis estudiantes. # diez estudiantes.
 > En mi grupo somos ocho personas de seis países
+g a1-numeros
 ? Para Lea, el problema es… # la hora de la cena. # la comida española. # el autobús.
 > ¡Es muy tarde para mí!
 ? Lea invita a Mateo a… # su cumpleaños. # una clase. # una cena de domingo.
@@ -60,12 +62,15 @@ o Planta pequeña. Necesita agua solo una vez al mes.
 > Los adultos, por la noche, de ocho a diez
 ? Una estudiante paga cada mes… # treinta euros. # cuarenta euros. # diez euros.
 > Los estudiantes pagan treinta
+g a1-numeros
 ? La primera clase… # no cuesta nada. # es solo para niños. # cuesta diez euros.
 > La primera clase es gratis para todos
 ? En la sala no está permitido… # llevar zapatos de la calle. # bailar con calcetines. # beber agua.
 > En la sala no puedes llevar zapatos de calle
+g a1-saber-poder
 ? La fiesta es… # una vez al mes. # todos los viernes. # una vez al año.
 > El último viernes del mes hay una fiesta
+g a1-hora-frecuencia
 ? A la fiesta tienes que llevar… # comida. # bebidas. # música.
 > Cada persona trae algo para comer
 ## match ; Lea los mensajes (A–G) y las frases. Relacione cada frase con un mensaje. Hay dos mensajes que sobran.
@@ -83,6 +88,7 @@ o Tía, ya soy enfermera. ¡He aprobado el último examen!
 > hoy no voy a la oficina
 ? Esta persona ha terminado sus estudios. @G
 > ¡He aprobado el último examen!
+g a1-preterito-perfecto
 ? Esta persona ha encontrado algo de una amiga. @A
 > tengo tus gafas de sol
 ? Esta persona ha preparado la comida. @B
@@ -95,11 +101,13 @@ o Tía, ya soy enfermera. ¡He aprobado el último examen!
 - M: Tres kilos, por favor.
 ? ¿Cuánto paga la mujer? # Seis euros. # Dos euros. # Tres euros.
 > a dos euros el kilo
+g a1-numeros
 = Conversación 2
 - H: ¿Dónde está el gato?
 - M: No está en el sofá. Mira en mi cama. ¡Ah, no! Está encima del armario.
 ? ¿Dónde está el gato? # Encima del armario. # En la cama. # En el sofá.
 > Está encima del armario
+g a1-lugar-camino
 = Conversación 3
 - M: ¿A qué te dedicas, Pablo?
 - H: Ahora trabajo en un bar, pero estudio para ser profesor.
@@ -115,6 +123,7 @@ o Tía, ya soy enfermera. ¡He aprobado el último examen!
 - H: No, está cerca. Vengo a pie. Cuando llueve, tomo el autobús.
 ? ¿Cómo va normalmente el hombre a clase? # A pie. # En metro. # En autobús.
 > Vengo a pie
+g a1-preposiciones
 ## match ; Usted va a escuchar cuatro mensajes. Relacione cada mensaje con una frase (A–F). Hay dos frases que sobran.
 o Una tienda abre hoy.
 o Alguien llega más tarde.
@@ -126,10 +135,12 @@ o El mensaje es de una escuela.
 - H: Hola, Carmen. El autobús no viene. Voy a llegar a las nueve, no a las ocho y media. Lo siento.
 ? Mensaje 1 @B
 > Voy a llegar a las nueve, no a las ocho y media
+g a1-hora-frecuencia
 = Mensaje 2
 - M: ¡Hola, papá! Ya ha nacido Emma. Pesa tres kilos y tiene mucho pelo. ¡Eres abuelo!
 ? Mensaje 2 @C
 > Ya ha nacido Emma
+g a1-preterito-perfecto
 = Mensaje 3
 - H: Buenas tardes. ¿Hay ahí un paraguas negro? Creo que está en la mesa al lado de la ventana. Es mío.
 ? Mensaje 3 @D
@@ -166,6 +177,7 @@ o Está de vacaciones.
 - M: En mi piso, el cuarto, vive Íñigo. Todas las mañanas canta en la ducha. ¡Canta muy mal! Y enfrente vive Teresa, pero ahora no está: está en la playa hasta septiembre.
 ? Doña Paca @B
 > Tiene noventa y seis años
+g a1-numeros
 ? Omar @F
 > trabaja por la noche
 ? Marcela @C
@@ -192,12 +204,14 @@ o Está de vacaciones.
 - M: Lo siento, la cocina está cerrada. Pero hay una pizzería en la calle de enfrente.
 ? El señor Vela se queda… # tres noches. # dos noches. # una noche.
 > No, para tres noches
+g a1-numeros
 ? La habitación está en… # el segundo piso. # el primer piso. # el piso doce.
 > en el segundo piso
 ? El desayuno… # no se paga aparte. # cuesta ocho euros. # termina a las siete.
 > Está incluido en el precio
 ? El aparcamiento está… # detrás del hotel. # delante del hotel. # en otra calle.
 > Sí, detrás del hotel
+g a1-lugar-camino
 ? Esta noche, el señor Vela puede cenar en… # una pizzería. # el comedor del hotel. # su habitación.
 > hay una pizzería en la calle de enfrente
 # escribir

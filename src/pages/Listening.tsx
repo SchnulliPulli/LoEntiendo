@@ -10,7 +10,7 @@ import { VOCAB } from '../content/vocab';
 import { shuffle } from '../lib/normalize';
 import { uniqBy } from '../lib/twins';
 import { speak, ttsSupported } from '../lib/speech';
-import { actions, useLevel, useProgress } from '../store';
+import { actions, useProgress, useStartLevel } from '../store';
 import type { Exercise, Level, ReadingText } from '../types';
 import { TapText } from '../components/TapText';
 import { tr } from '../lib/i18n';
@@ -30,7 +30,7 @@ export function buildListening(level: Level | 'all'): Exercise[] {
 
 type Tab = 'train' | 'texte' | 'paare';
 export default function Listening() {
-  const [tab, setTab] = useState<Tab>('train');
+  const [tab, setTab] = useState<Tab>(() => /[?&]von=pruefung/.test(location.hash) ? 'texte' : 'train');
   return (
     <>
       <h1>{tr('Hören')}</h1>
@@ -49,7 +49,7 @@ export default function Listening() {
 }
 
 function Training() {
-  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
+  const [lvl, setLvl] = useState<Level | 'all'>(useStartLevel());
   const [run, setRun] = useState<number | null>(null);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const pool = useMemo(() => buildListening(lvl), [lvl]);
@@ -68,7 +68,7 @@ function Training() {
 // ---------- Hörtexte: Lesetexte nur hören, dann Fragen ----------
 function Texts() {
   const { settings } = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
+  const [lvl, setLvl] = useState<Level | 'all'>(useStartLevel());
   const [cur, setCur] = useState<ReadingText | null>(null);
   const [rate, setRate] = useState(0.9);
   const [playing, setPlaying] = useState(-1);

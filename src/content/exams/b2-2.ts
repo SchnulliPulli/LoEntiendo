@@ -43,14 +43,18 @@ o Rafa
 - La idea, sin embargo, no convence a todos. Una clienta contaba que le habían servido una sopa y que, [4] pidió una cuchara, el camarero la miró como si [5] cometido un delito. Otros [6] de menos poder consultar el móvil sin mancharlo, lo cual, [7] se mire, quizá sea una ventaja.
 ? [1] # para # por que # a
 ~ para + Infinitiv nennt den Zweck.
+g a2-por-para
 ? [2] # disfrutaríamos # disfrutáramos # disfrutemos
 ~ Irrealer Bedingungssatz: si + Imperfecto de subjuntivo, Hauptsatz im Condicional.
+g b2-condicionales
 ? [3] # tengan # tienen # tendrán
 ~ puede que + Subjuntivo.
+g b1-indicativo-vs-subjuntivo
 ? [4] # cuando # mientras # por si
 ~ Einzelner Zeitpunkt in der Vergangenheit: cuando pidió.
 ? [5] # hubiera # había # habría
 ~ como si + Imperfecto/Pluscuamperfecto de subjuntivo.
+g b2-subjuntivo-perfecto
 ? [6] # echan # hacen # tienen
 ~ echar de menos = vermissen.
 ? [7] # según # aunque # conforme que
@@ -75,6 +79,7 @@ o A pesar de ello, los barcos siguieron saliendo con la marea.
 ~ „Hasta entonces“ schließt an „hace dos siglos“ an; danach wird die eigene Ortszeit erklärt.
 ? [2] @D
 ~ „en cambio“ stellt die Bauern den Händlern gegenüber; danach folgt ihr Tagesablauf.
+g b2-conectores
 ? [3] @G
 ~ „El responsable“ des Wandels: Der Folgesatz spricht von den Zügen.
 ? [4] @C
@@ -83,6 +88,7 @@ o A pesar de ello, los barcos siguieron saliendo con la marea.
 ~ „con él“ bezieht sich auf „un invento reciente“: das Zuspätkommen.
 ? [6] @H
 ~ „A pesar de ello“: trotz der offiziellen Zeit; der Schlusssatz handelt vom Meer.
+g b2-conectores
 ## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
 = Una escuela sin timbre
 - En la escuela rural de Peñalba no suena ningún timbre. Lo quitó hace nueve años su directora, Leonor Maza, después de observar que los alumnos dejaban las frases a medias en cuanto lo oían, «como si alguien hubiera apagado la luz». La medida, que se tomó como prueba para un trimestre, sigue vigente.
@@ -108,14 +114,17 @@ o A pesar de ello, los barcos siguieron saliendo con la marea.
 - Resultó que la mayoría no [4] robada, sino olvidada en bares y oficinas. De [5] sabido antes, habrían colocado allí los puntos de recogida. Hoy el servicio funciona, y los paraguas vuelven, aunque [6] siempre los mismos.
 ? [1] # devolvieran # devolverían # devolvían
 ~ con la condición de que + Subjuntivo; wegen „puso“ Imperfecto de subjuntivo.
+g b2-subjuntivo-imperfecto
 ? [2] # En contra de # A causa de # A partir de
 ~ en contra de lo que cabría pensar = anders, als man denken könnte.
 ? [3] # parar # llegar # quedar
 ~ ir a parar = landen, hingeraten.
 ? [4] # había sido # había estado # era sido
 ~ Vorgangspassiv im Pluscuamperfecto: había sido robada.
+g b2-pasiva
 ? [5] # haberlo # haya # habiendo
 ~ De haberlo sabido = si lo hubieran sabido (hätten sie es gewusst).
+g c1-condicionales-alternativas
 ? [6] # no # nunca # nada
 ~ aunque no siempre = wenn auch nicht immer.
 # escuchar

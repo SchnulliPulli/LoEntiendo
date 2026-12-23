@@ -1,7 +1,7 @@
 import { LEVELS, type Level } from '../../types';
 
 /** Eigene Probeprüfungen im Aufbau der DELE-Prüfungen. Inhalte in Kurzschrift (a1.ts … c2.ts), siehe docs/CONTENT.md. */
-export interface Item { id: string; q: string; o?: string[]; answer: number; proof?: string; why?: string }
+export interface Item { id: string; q: string; o?: string[]; answer: number; proof?: string; why?: string; topic?: string }
 export interface Block { id: string; title?: string; lines: string[]; items: Item[] }
 export type Mode = 'mc' | 'match' | 'gap';
 export interface Tarea { id: string; mode: Mode; instr: string; audio: boolean; opts: string[]; blocks: Block[] }
@@ -26,7 +26,7 @@ export const RATE: Record<Level, number> = { A1: 0.8, A2: 0.85, B1: 0.92, B2: 1,
 
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ (h >>> 13)) >>> 0; };
 
-/** Zeilenformate: `# prueba`, `## modus ; Anweisung`, `o Auswahltext`, `= Textblock`, `- Zeile`, `? Frage # richtig # falsch # falsch`, `? Frage @B`, `> Beleg`, `~ Erklärung`, `a Hörzeile`, `* Stichpunkt` */
+/** Zeilenformate: `# prueba`, `## modus ; Anweisung`, `o Auswahltext`, `= Textblock`, `- Zeile`, `? Frage # richtig # falsch # falsch`, `? Frage @B`, `> Beleg`, `~ Erklärung`, `g Grammatikthema`, `a Hörzeile`, `* Stichpunkt` */
 export function parseExam(level: Level, src: string, set = 1): Exam {
   const pre = set > 1 ? `${level}.${set}` : level; // Fassung 1 behält ihre IDs
   const f = FORMAT[level], c2 = level === 'C2', max = c2 ? 100 / 3 : 25;
@@ -72,6 +72,7 @@ export function parseExam(level: Level, src: string, set = 1): Exam {
     }
     else if (k === '>') I ? (I.proof = v) : bad();
     else if (k === '~') I ? (I.why = v) : bad();
+    else if (k === 'g') I ? (I.topic = v) : bad();
     else bad();
   }
   const count = (p: Prueba) => p.tareas.flatMap((t) => t.blocks.flatMap((b) => b.items)).length;

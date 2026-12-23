@@ -50,24 +50,34 @@ o Las sillas, por otra parte, eran incomodísimas.
 - Yo mismo, que suelo ir con prisa, he terminado [7] cogerle gusto a la espera. El otro día, sin ir más [8], supe que mi vecino, [9] apenas había cruzado dos palabras, había sido campeón de ajedrez. De [10] por la pantalla, seguiría siendo para mí «el del tercero».
 ? [1] # una # la # cada
 ~ una vez + Partizip = sobald, nachdem.
+g c1-gerundio-participio
 ? [2] # por # tan # muy
 ~ por (muy) + Adjektiv + que + Subjuntivo = so … auch.
+g c1-oraciones-concesivas
 ? [3] # quien # que # el cual
 ~ no faltaría quien + Subjuntivo = es gäbe schon jemanden, der …
+g c1-relativos-avanzados
 ? [4] # cielo # techo # aire
 ~ poner el grito en el cielo = sich lautstark empören.
+g c2-modismos
 ? [5] # estuvieran # estaban # estarían
 ~ „No es que“ + Subjuntivo.
+g b1-valoraciones
 ? [6] # remedio # motivo # asunto
 ~ no quedar más remedio que = nichts anderes übrig bleiben, als …; feste Wendung.
+g c2-modismos
 ? [7] # por # a # en
 ~ terminar por + Infinitiv = schließlich doch etwas tun.
+g c1-perifrasis-avanzadas
 ? [8] # lejos # allá # cerca
 ~ sin ir más lejos = um nur ein Beispiel zu nennen.
+g c2-modismos
 ? [9] # con quien # a quien # de quien
 ~ cruzar dos palabras con alguien.
+g c1-relativos-avanzados
 ? [10] # haber sido # siendo # haber
 ~ De haber sido por la pantalla = si hubiera sido por la pantalla.
+g c1-condicionales-alternativas
 ## match ; Lea los comentarios de tres especialistas sobre los zoológicos. ¿Quién (A, B o C) sostiene cada idea? A = Ferrer, B = Galindo, C = Hidalgo.
 o Ferrer
 o Galindo
@@ -115,16 +125,21 @@ o Hidalgo
 - Decidí entonces hacer turismo sin salir de casa. Madrugué, me compré un plano y me dejé [3] por un grupo de jubilados suecos. Vi cosas ante las que [4] pasado mil veces sin levantar la vista. No pretendo dar lecciones a nadie, pero quien se [5] de conocer su ciudad debería probarlo, [6] fuera una sola mañana.
 ? [1] # de # por # a
 ~ conocer de oídas = nur vom Hörensagen kennen.
+g c2-modismos
 ? [2] # dado # debido # gracias
 ~ dado que = da, weil; „debido“ und „gracias“ verlangen „a“.
+g b2-causales-consecutivas
 ? [3] # llevar # llevando # llevado
 ~ dejarse + Infinitiv = sich … lassen.
 ? [4] # había # haya # habiendo
 ~ Tatsache in der Vergangenheit: Pluscuamperfecto de indicativo.
+g b1-pluscuamperfecto
 ? [5] # precie # presuma # considere
 ~ preciarse de = sich rühmen (reflexiv, mit „de“).
+g c2-preposiciones-regimen
 ? [6] # aunque # como si # sino
 ~ aunque fuera = und sei es nur.
+g c1-oraciones-concesivas
 # escuchar
 ## mc ; Usted va a escuchar un fragmento de una conferencia. Se escucha dos veces. Seleccione la opción correcta.
 = El arte de preguntar
@@ -163,6 +178,7 @@ o Hidalgo
 - M: Iba. Pero me puse a echar cuentas: dos mil candidatos para cuatro plazas. Y además, para tres de ellas ya se sabe hasta el apellido.
 ? La mujer insinúa que… # el proceso no es del todo limpio. # las plazas están mal pagadas. # se ha apuntado demasiado tarde.
 > para tres de ellas ya se sabe hasta el apellido
+g c2-ironia-pragmatica
 ## mc ; Usted va a escuchar una entrevista con una farera. Se escucha dos veces. Seleccione la opción correcta.
 = La última luz
 - H: Remedios Couto es una de las últimas fareras en activo. Remedios, ¿es un oficio tan solitario como lo pintan?
@@ -217,6 +233,7 @@ o Ambos
 - M: Se sube por las paredes. Ayer ordenó las especias por orden alfabético.
 ? La madre de la mujer… # no sabe estar sin hacer nada. # disfruta mucho de la cocina. # hace deporte todos los días.
 > Se sube por las paredes
+g c2-modismos
 = Conversación 2
 - M: He pensado que podríamos invitar también a Sonsoles.
 - H: Tú misma. Pero luego no me vengas con que no os habláis.
@@ -227,17 +244,20 @@ o Ambos
 - M: Bueno, no hay mal que por bien no venga. En mi garaje, por lo menos, no hay que pagar.
 ? La mujer… # le ve un lado positivo a la situación. # se niega a prestar su garaje. # culpa al hombre del problema.
 > no hay mal que por bien no venga
+g c2-modismos
 = Conversación 4
 - M: ¿Qué te parece mi propuesta?
 - H: Sobre el papel, impecable. Ahora, a ver quién le pone el cascabel al gato.
 ? El hombre cree que la propuesta… # será difícil de llevar a cabo. # contiene errores de redacción. # ya se ha intentado sin éxito.
 > a ver quién le pone el cascabel al gato
+g c2-modismos
 = Conversación 5
 - H: Perdona, ¿me has cogido tú el cargador?
 - M: ¿Yo? Lo tienes delante de las narices.
 - H: Anda. Estoy en Babia.
 ? El hombre reconoce que… # está distraído. # ha mentido. # está de viaje.
 > Estoy en Babia
+g c2-modismos
 ## mc ; Usted va a escuchar un reportaje de radio. Se escucha dos veces. Seleccione la opción correcta.
 = Los libros que nadie devuelve
 - M: Cuando la biblioteca municipal de Ribera perdonó las multas por retraso, muchos vaticinaron el desastre. Si no hay castigo, decían, no volverá ni un libro. Ha pasado un año, y los datos cuentan otra historia: en los tres primeros meses regresaron más de mil doscientos ejemplares que se daban por perdidos. Uno de ellos había salido por la puerta en 1983.

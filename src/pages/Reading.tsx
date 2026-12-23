@@ -9,7 +9,7 @@ import { VOCAB } from '../content/vocab';
 import { plain } from '../lib/accent';
 import { shuffle } from '../lib/normalize';
 import { speak } from '../lib/speech';
-import { actions, useLevel, useProgress } from '../store';
+import { actions, useProgress, useStartLevel } from '../store';
 import type { Exercise, Level, ReadingText } from '../types';
 import { tr } from '../lib/i18n';
 
@@ -34,7 +34,7 @@ function clozeFrom(r: ReadingText): Exercise[] {
 
 export default function Reading() {
   const p = useProgress();
-  const [lvl, setLvl] = useState<Level | 'all'>(useLevel());
+  const [lvl, setLvl] = useState<Level | 'all'>(useStartLevel());
   const [cur, setCur] = useState<ReadingText | null>(null);
   if (cur) return <ReadView key={cur.id} r={cur} onBack={() => setCur(null)} />;
   return (

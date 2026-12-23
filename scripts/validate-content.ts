@@ -110,6 +110,7 @@ for (const lvl of LEVELS) for (let set = 1; set <= setsOf(lvl); set++) {
         if (i.answer < 0 || i.answer >= o.length) err(`Prüfung ${i.id}: Lösung ungültig`);
         if (new Set(o).size !== o.length || o.some((x) => !x)) err(`Prüfung ${i.id}: Auswahl doppelt oder leer`);
         if (i.o) { if (o.length !== 3) err(`Prüfung ${i.id}: braucht 3 Antworten`); pos[i.answer]++; }
+        if (i.topic && !GRAMMAR.some((g) => g.id === i.topic)) err(`Prüfung ${i.id}: Grammatikthema ${i.topic} gibt es nicht`);
         if (!i.proof && !i.why) err(`Prüfung ${i.id}: Beleg oder Erklärung fehlt`);
         const src = b.lines.length ? b.lines.map(bare).join(' ') : t.opts[i.answer];
         if (i.proof && !src?.includes(i.proof)) err(`Prüfung ${i.id}: Beleg steht nicht im Text: ${i.proof}`);

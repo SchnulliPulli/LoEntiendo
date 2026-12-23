@@ -81,6 +81,8 @@ export function useT() {
 /** Aktuelles Lernniveau: Kurs-Level > Einstufungstest > A1 */
 export const levelOf = (s: ProgressState): Level => s.settings.courseLevel ?? s.placement?.level ?? 'A1';
 export const useLevel = (): Level => levelOf(useProgress());
+/** Kursniveau oder das in der Adresse verlangte (z. B. /lesen?niveau=B1 aus der Prüfungsauswertung) */
+export const useStartLevel = (): Level => { const own = useLevel(), m = /[?&]niveau=([ABC][12])/.exec(location.hash)?.[1]; return LEVELS.find((l) => l === m) ?? own; };
 /** Akzente streng bewerten: ab B1 immer, darunter nach Einstellung */
 export const strictAccentsFor = (s: ProgressState): boolean => s.settings.strictAccents || LEVELS.indexOf(levelOf(s)) >= 2;
 export const useStrictAccents = (): boolean => strictAccentsFor(useProgress());

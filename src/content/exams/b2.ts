@@ -43,18 +43,24 @@ o Maite
 - Lo cierto es que la siesta, [7] origen no es español sino romano, sigue despertando pasiones.
 ? [1] # instalara # instalaría # instalaba
 ~ proponer que + Subjuntivo; wegen „habría sido“ steht das Imperfecto de subjuntivo.
+g b2-subjuntivo-imperfecto
 ? [2] # ya que # aunque # a pesar de que
 ~ Es folgt der Grund für das Angebot: ya que = da, weil.
+g b2-causales-consecutivas
 ? [3] # de # en # por
 ~ „No se trata de …, sino de …“.
 ? [4] # por # con # de
 ~ por miedo a = aus Angst vor.
+g a2-por-para
 ? [5] # usara # usaría # usará
 ~ Irreale Bedingung: si + Imperfecto de subjuntivo, Hauptsatz im Condicional („iría“).
+g b2-condicionales
 ? [6] # si # como # aunque
 ~ Der Hauptsatz „nadie necesitaría“ verlangt einen irrealen si-Satz mit „fueran“.
+g b2-condicionales
 ? [7] # cuyo # que su # el cual
 ~ cuyo + Substantiv = dessen/deren; „que su“ ist umgangssprachlich falsch.
+g c1-relativos-avanzados
 ## gap ; Lea el texto. Decida dónde se colocan las frases (A–H). Hay dos frases que sobran.
 o No obstante, el invento tardó décadas en imponerse.
 o Por esa razón, muchos dentistas recomiendan evitarlo.
@@ -73,14 +79,17 @@ o Hoy, en cambio, hacemos exactamente lo contrario.
 - Ahora la industria nos vende colchones que miden el pulso y avisan de los ronquidos. Hemos llenado de tecnología el único lugar donde no hacía falta. [6] Al parecer, un buen armazón cuesta ya más que muchos de los aparatos que lleva dentro.
 ? [1] @H
 ~ „en cambio“ stellt heute dem früheren Empfang von Gästen im Bett gegenüber; danach: Wir verstecken es.
+g b2-conectores
 ? [2] @E
 ~ „Ese detalle“ meint, wer an der Wand liegt; „dividía a las familias“ passt zum Streit um den Platz.
 ? [3] @C
 ~ Danach heißt es „con habitaciones templadas“: Das setzt die Heizung voraus.
 ? [4] @A
 ~ Das Patent ist die Erfindung; „no obstante“ führt zum Misstrauen der Leute.
+g b2-conectores
 ? [5] @F
 ~ „la“ = la posición horizontal; „aseguraban“ hat „algunos médicos“ als Subjekt.
+g a2-pronombres-od-oi
 ? [6] @G
 ~ Der Folgesatz spricht vom teuren Gestell (armazón), also vom Holzpreis.
 ## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
@@ -108,16 +117,21 @@ o Hoy, en cambio, hacemos exactamente lo contrario.
 - El párroco, que al principio [4] quejaba de las plumas, ahora presume de ellos. Incluso ha instalado una cámara para que los fieles [5] ver el nido. «El domingo pasado nació el tercero», cuenta. «No había venido tanta gente a la iglesia [6] hacía veinte años.»
 ? [1] # habían # hayan # hubieran
 ~ Vorzeitigkeit nach „creyó que“: Pluscuamperfecto de indicativo.
+g b1-pluscuamperfecto
 ? [2] # donde # adonde # que
 ~ Ort ohne Bewegung: donde. „adonde“ stünde bei einer Bewegung dorthin.
+g b1-relativos
 ? [3] # así # tal # tanto
 ~ por así decirlo = sozusagen.
 ? [4] # se # le # lo
 ~ quejarse de = sich beschweren über.
+g b1-verbos-preposicion
 ? [5] # puedan # pueden # podrían
 ~ para que + Subjuntivo.
+g b1-subjuntivo-conectores
 ? [6] # desde # hasta # por
 ~ desde hacía veinte años = seit zwanzig Jahren (aus Sicht der Vergangenheit).
+g a2-tiempo-hace-durante
 # escuchar
 ## mc ; Usted va a escuchar cinco conversaciones o mensajes. Cada uno se escucha dos veces. Seleccione la opción correcta.
 = Audio 1

@@ -16,6 +16,7 @@ export default `
 > Al final pedimos una pizza
 ? Aitana le dice a Marcos que… # compre pronto el billete. # viaje en Navidad. # lleve ropa de invierno.
 > compra el billete ya, porque en Navidad suben los precios
+g a2-imperativo-recetas
 ## match ; Lea lo que dicen cuatro personas y los anuncios de cursos (A–F). ¿Qué curso es mejor para cada una? Hay dos anuncios que sobran.
 o Fotografía con el móvil. Sábados por la mañana. No necesitas cámara.
 o Yoga para mayores de 60. Ejercicios suaves en una silla.
@@ -48,6 +49,7 @@ o Félix
 > Todavía la llamo cada Navidad
 ? Trabajaba antes de salir el sol. @C
 > Me levantaba a las cuatro y la ciudad estaba vacía
+g a2-imperfecto
 ## mc ; Lea los seis textos breves y conteste a las preguntas. Seleccione la opción correcta.
 = Texto 1 · En la puerta de una oficina
 - Esta semana atendemos solo con cita previa. Pida su cita en la página web o en el teléfono que aparece abajo. Las personas mayores de 65 años pueden venir sin cita los martes.
@@ -61,6 +63,7 @@ o Félix
 - Tome una pastilla después del desayuno durante siete días. No conduzca en las dos horas siguientes. Si le duele el estómago, deje de tomarla y consulte a su médico.
 ? Hay que tomar la pastilla… # por la mañana. # antes de comer. # cada dos horas.
 > Tome una pastilla después del desayuno
+g a2-imperativo-recetas
 = Texto 4 · En un albergue
 - La cocina está abierta hasta las 22:30. Después de usarla, lave sus platos. La comida sin nombre que está en la nevera se tira los viernes.
 ? Para no perder su comida, usted debe… # escribir su nombre en ella. # cenar antes de las 22:30. # sacarla de la nevera cada noche.
@@ -73,6 +76,7 @@ o Félix
 - Regalo sofá de tres plazas. Está en buen estado, pero no cabe en mi piso nuevo. Hay que venir a buscarlo antes del domingo. No hago envíos.
 ? La persona interesada en el sofá tiene que… # recogerlo. # pagar el envío. # arreglarlo.
 > Hay que venir a buscarlo antes del domingo
+g a1-saber-poder
 ## mc ; Lea el texto y conteste a las preguntas. Seleccione la opción correcta.
 = La maestra de los faros
 - Carmen Ibarra nació en 1931 en un lugar poco común: un faro. Su padre era el farero de una pequeña isla del norte y la familia vivía allí todo el año. «No teníamos vecinos», contaba ella. «Mis amigos eran mis hermanos y las gaviotas.»
@@ -81,14 +85,17 @@ o Félix
 - En 1996 dejó de trabajar y escribió un libro sobre su vida. Con el dinero del libro compró ordenadores para una escuela. Murió a los noventa años, en una casa desde la que se veía el faro.
 ? De niña, Carmen… # vivía lejos de otras familias. # tenía muchos vecinos. # no tenía hermanos.
 > No teníamos vecinos
+g a2-imperfecto
 ? Carmen aprendió a leer… # con su madre. # en la escuela. # con su tía.
 > su madre le enseñó a leer con los periódicos viejos
 ? Al llegar a la ciudad, Carmen… # dormía mal. # hizo muchos amigos. # quería ser farera.
 > había demasiado ruido y no podía dormir
+g a2-imperfecto
 ? Como maestra, Carmen… # iba de isla en isla. # trabajaba en la ciudad. # daba clase a pescadores adultos.
 > viajó en barca de una isla a otra
 ? Cuando hacía mal tiempo, Carmen… # enseñaba por radio. # no daba clase. # iba en avión.
 > Cuando el mar estaba mal, daba la clase por radio
+g a2-imperfecto
 ? Con el dinero de su libro, Carmen… # ayudó a una escuela. # compró un faro. # viajó por el mundo.
 > compró ordenadores para una escuela
 # escuchar
@@ -101,6 +108,7 @@ o Félix
 - H: Hola, Eva. Soy Marcos. He llegado al restaurante, pero no hay mesa hasta las diez. Te espero en el bar de enfrente.
 ? Marcos está… # en el bar. # en su casa. # en una mesa del restaurante.
 > Te espero en el bar de enfrente
+g a1-lugar-camino
 = Audio 3
 - M: ¿Te duele la espalda? Duerme mejor con los colchones Nube. Pruébalo treinta noches y, si no te gusta, te devolvemos el dinero.
 ? El anuncio dice que… # puedes probar el producto en casa. # el segundo colchón es gratis. # hay un médico en la tienda.
@@ -131,6 +139,7 @@ o Ninguno de los dos
 - M: Yo llevo un vestido de mi hermana.
 ? Primero pensó en regalar un libro. @B
 > Pensaba comprar un libro
+g a2-imperfecto
 ? Va a comprar la lámpara. @A
 > No pasa nada, voy yo mañana
 ? No sabe conducir. @A
@@ -146,6 +155,7 @@ o Ninguno de los dos
 > Canela desapareció una noche de tormenta
 ? Durante estos años, Canela vivió… # con unos pescadores. # con unos vecinos. # sola en la calle.
 > Los pescadores la cuidaban y le daban sardinas
+g a2-imperfecto
 ? Manuela recuperó a su gata gracias a… # un chip. # un cartel. # la radio.
 > Gracias al chip que llevaba, la veterinaria pudo llamar a Manuela
 ## mc ; Usted va a escuchar seis conversaciones cortas. Cada una se escucha dos veces. Seleccione la opción correcta.
@@ -154,6 +164,7 @@ o Ninguno de los dos
 - H: Limpio y barato, pero al lado de una discoteca. No pegué ojo en tres noches.
 ? El problema del hotel era… # el ruido. # el precio. # la limpieza.
 > al lado de una discoteca
+g a1-lugar-camino
 = Conversación 2
 - H: ¿Has visto mis gafas? No están en la mesa ni en el coche.
 - M: Las llevas en la cabeza, cariño.

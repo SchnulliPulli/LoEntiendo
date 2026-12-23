@@ -58,22 +58,28 @@ o Sin embargo, el ascensor sigue siendo muy lento.
 ~ „Es cerrajero y vive en el quinto“ beschreibt den gerufenen Nachbarn.
 ? [4] @D
 ~ „Además“ nennt einen weiteren Vorteil: Man lernt die Leute im Haus kennen, wie die frühere Pilotin.
+g b1-conectores
 ## gap ; Lea el texto y elija la opción correcta para cada hueco.
 = Un mensaje para el casero
 - Estimado señor Prats: Le escribo porque la calefacción [1] sin funcionar desde el lunes. Llamé al técnico que usted me recomendó, pero me dijo que no [2] venir hasta la semana próxima. En casa hace tanto frío [3] dormimos con el abrigo puesto.
 - Le pido que [4] a otra empresa lo antes posible. Si lo prefiere, puedo buscarla yo y le envío la factura a [5]. También quería decirle que la ventana del baño ya [6] arreglada; muchas gracias. Un saludo, Irene Solís.
 ? [1] # sigue # hace # está siendo
 ~ seguir sin + Infinitiv = immer noch nicht.
+g b1-perifrasis
 ? [2] # podía # pueda # pudiera
 ~ Indirekte Rede nach „me dijo que“: Präsens „no puedo“ wird zum Imperfecto.
+g b1-estilo-indirecto
 ? [3] # que # como # de
 ~ tanto … que = so viel …, dass.
+g b2-causales-consecutivas
 ? [4] # llame # llama # llamará
 ~ pedir que + Subjuntivo.
+g b1-subjuntivo-deseos-emocion
 ? [5] # usted # le # su
 ~ Nach Präposition steht das betonte Pronomen: a usted.
 ? [6] # está # es # ha
 ~ estar + Partizip beschreibt das Ergebnis: Das Fenster ist repariert.
+g a2-ser-vs-estar
 ## match ; Lea los textos de tres personas que viven sin coche. ¿Quién (A, B o C) dice lo siguiente? A = Nuria, B = Wilson, C = Delia.
 o Nuria
 o Wilson
