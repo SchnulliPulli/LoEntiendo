@@ -4,7 +4,7 @@ export default `
 = El prestigio de estar ocupado
 - Antaño, la señal inequívoca de que alguien había triunfado era que no tuviera nada que hacer. Hoy ocurre justo lo contrario: quien se [1] de ser alguien no pierde ocasión de proclamar que no da [2]. Hemos hecho del cansancio un galardón y lo exhibimos a diestro y [3], no vaya a [4] que nos tomen por prescindibles.
 - Conste que no hablo de quienes encadenan dos empleos para llegar a fin de mes; bastante tienen con lo que [5]. Me refiero a esa otra prisa, ornamental, que se cultiva con esmero y que, bien mirada, no resiste el menor análisis. Pregúntesele al interesado en qué se le ha ido la semana y lo más probable es que salga por [6].
-- Yo mismo he caído en la trampa, y no una vez, sino [7]. Hasta que un día, a fuerza de repetir que no tenía tiempo, [8] en la cuenta de que nadie me había preguntado.
+- Yo mismo he caído en la trampa, y no una vez, sino [7] veces. Hasta que un día, a fuerza de repetir que no tenía tiempo, [8] en la cuenta de que nadie me había preguntado.
 ? [1] # precie # aprecie # valore
 ~ quien se precie de … = wer etwas auf sich hält; preciarse de.
 ? [2] # abasto # alcance # remate
@@ -17,8 +17,8 @@ export default `
 ~ bastante tienen con lo que tienen = sie haben schon genug am Hals.
 ? [6] # peteneras # bulerías # sevillanas
 ~ salir por peteneras = ausweichen, vom Thema ablenken.
-? [7] # ciento # centena # centenar
-~ no una vez, sino ciento = nicht einmal, sondern hundertmal (feste Wendung).
+? [7] # cien # ciento # cientos
+~ Vor dem Nomen steht „cien“; „cientos“ bräuchte „de“ (cientos de veces).
 ? [8] # caí # di # vine
 ~ caer en la cuenta de = plötzlich begreifen; „darse cuenta“ wäre ohne „en la“.
 ## match ; Lea lo que opinan tres críticos sobre un mismo restaurante. ¿Quién (A, B o C) sostiene cada idea? A = Landa, B = Mejía, C = Noriega.
@@ -105,7 +105,7 @@ o Bastó, eso sí, con que alguien abriera la ventana.
 ~ por + Infinitiv nennt den Beweggrund: um sich zu trösten.
 ? [4] # echan # tiran # lanzan
 ~ echar la culpa a = die Schuld geben.
-? [5] # mano # manos # la mano
+? [5] # mano # manos # pie
 ~ tener a mano = griffbereit haben.
 # escuchar
 ## mc ; Usted va a escuchar una conferencia breve. Se escucha dos veces. Seleccione la opción correcta.

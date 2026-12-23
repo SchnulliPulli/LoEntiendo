@@ -60,13 +60,13 @@ o Las sillas, por otra parte, eran incomodísimas.
 ~ „No es que“ + Subjuntivo.
 ? [6] # remedio # motivo # asunto
 ~ no quedar más remedio que = nichts anderes übrig bleiben, als …; feste Wendung.
-? [7] # por # de # en
+? [7] # por # a # en
 ~ terminar por + Infinitiv = schließlich doch etwas tun.
 ? [8] # lejos # allá # cerca
 ~ sin ir más lejos = um nur ein Beispiel zu nennen.
 ? [9] # con quien # a quien # de quien
 ~ cruzar dos palabras con alguien.
-? [10] # haber sido # ser # haber
+? [10] # haber sido # siendo # haber
 ~ De haber sido por la pantalla = si hubiera sido por la pantalla.
 ## match ; Lea los comentarios de tres especialistas sobre los zoológicos. ¿Quién (A, B o C) sostiene cada idea? A = Ferrer, B = Galindo, C = Hidalgo.
 o Ferrer
@@ -119,7 +119,7 @@ o Hidalgo
 ~ dado que = da, weil; „debido“ und „gracias“ verlangen „a“.
 ? [3] # llevar # llevando # llevado
 ~ dejarse + Infinitiv = sich … lassen.
-? [4] # había # hubiera # habría
+? [4] # había # haya # habiendo
 ~ Tatsache in der Vergangenheit: Pluscuamperfecto de indicativo.
 ? [5] # precie # presuma # considere
 ~ preciarse de = sich rühmen (reflexiv, mit „de“).
@@ -156,7 +156,7 @@ o Hidalgo
 = Conversación 3
 - M: Oye, ¿tú te fías de lo que cuenta Darío?
 - H: De la mitad, y con reservas. Pero hay que reconocer que lo cuenta con gracia.
-? El hombre opina que Darío… # exagera o miente a menudo. # es una persona muy religiosa. # tiene poco sentido del humor.
+? El hombre opina que Darío… # exagera o miente a menudo. # dice siempre la verdad. # tiene poco sentido del humor.
 > De la mitad, y con reservas
 = Conversación 4
 - H: ¿No ibas a presentarte a la oposición?

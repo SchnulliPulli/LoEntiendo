@@ -134,8 +134,8 @@ o Ninguno de los dos
 > Lo llamo esta tarde
 ? No le gusta volar. @A
 > No, por favor, que me da miedo
-? Quiere dormir en una tienda de campaña. @C
-> No hace falta, si tenemos la casa
+? Tiene una casa en Asturias. @C
+> Mi primo tiene una casa allí
 ? Quiere hacer excursiones. @B
 > me llevo las botas para caminar
 ## mc ; Usted va a escuchar una noticia de radio. Se escucha dos veces. Seleccione la opción correcta.
