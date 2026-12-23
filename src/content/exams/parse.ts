@@ -91,8 +91,8 @@ export function parseExam(level: Level, src: string, set = 1): Exam {
 
 /** Fassungen je Niveau; eine neue Fassung hier anhängen */
 const FILES: Record<Level, (() => Promise<{ default: string }>)[]> = {
-  A1: [() => import('./a1')], A2: [() => import('./a2')], B1: [() => import('./b1'), () => import('./b1-2')],
-  B2: [() => import('./b2'), () => import('./b2-2')], C1: [() => import('./c1')], C2: [() => import('./c2')],
+  A1: [() => import('./a1'), () => import('./a1-2')], A2: [() => import('./a2'), () => import('./a2-2')], B1: [() => import('./b1'), () => import('./b1-2')],
+  B2: [() => import('./b2'), () => import('./b2-2')], C1: [() => import('./c1'), () => import('./c1-2')], C2: [() => import('./c2'), () => import('./c2-2')],
 };
 export const setsOf = (l: Level) => FILES[l].length;
 export const loadExam = async (l: Level, set = 1): Promise<Exam> => parseExam(l, (await FILES[l][set - 1]()).default, set);
