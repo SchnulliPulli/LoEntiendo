@@ -3,6 +3,7 @@ import { grammarById } from '../content/grammar';
 import { VOCAB } from '../content/vocab';
 import { levelOf } from '../store';
 import type { ProgressState, VocabItem } from '../types';
+import { dueTopics } from './examTopics';
 import { tr } from './i18n';
 import { strengths, topicTitle } from './mastery';
 import { isDue } from './srs';
@@ -12,7 +13,7 @@ import { todayKey } from './xp';
 
 export type RoundMin = 10 | 20 | 40;
 export const ROUND_MINS: RoundMin[] = [10, 20, 40];
-export type SegKind = 'warmup' | 'cards' | 'leech' | 'fix' | 'errors' | 'refresh' | 'review' | 'new' | 'listen';
+export type SegKind = 'warmup' | 'cards' | 'leech' | 'fix' | 'exam' | 'errors' | 'refresh' | 'review' | 'new' | 'listen';
 /** n = Aufgaben bzw. Karten; key/keys = Thema (grammar:… / lesson:…) */
 export interface Seg { kind: SegKind; n: number; min: number; key?: string; keys?: string[] }
 export interface SegResult { correct: number; total: number }
@@ -43,14 +44,20 @@ export function planRound(p: ProgressState, mins: RoundMin, now = Date.now()): S
   const fresh = (n: number) => { const g = topics.shift(); return !!g && add({ kind: 'new', n, key: `grammar:${g}` }, READ + n * EX); };
 
   const learned = Object.keys(p.lessons).length + Object.keys(p.grammar).length;
-  const topics = openGrammar(p);
+  const exam = dueTopics(p.examTopics, levelOf(p), todayKey()).slice(0, mins === 40 ? 2 : 1); // aus der Probeprüfung, bis es sitzt
+  const topics = openGrammar(p).filter((g) => !exam.includes(g));
   const st = strengths(p, now);
-  const weak = st.find((x) => isWeak(p, x));
-  const fading = st.filter((x) => x.fading && x.key !== weak?.key && (p.grammar[x.key.split(':')[1]] || p.lessons[x.key.split(':')[1]])).slice(0, 3);
+  const inExam = (key: string) => exam.some((g) => key === `grammar:${g}`);
+  const weak = st.find((x) => isWeak(p, x) && !inExam(x.key));
+  const fading = st.filter((x) => x.fading && x.key !== weak?.key && !inExam(x.key) && (p.grammar[x.key.split(':')[1]] || p.lessons[x.key.split(':')[1]])).slice(0, 3);
   const errors = Object.values(p.mistakes).filter((m) => !m.healed).length;
   const leeches = Object.values(p.cards).filter(isLeech).length;
   const practice: (() => boolean)[] = [];
+  // unbekanntes Thema: mit Erklärung, bekanntes: Merksatz und Übungen
+  const examStep = (g: string) => () => p.grammar[g] ? ex('exam', 8, { key: `grammar:${g}` }) : add({ kind: 'exam', n: 6, key: `grammar:${g}` }, READ + 6 * EX);
+  if (exam[0]) practice.push(examStep(exam[0]));
   if (weak) practice.push(() => ex('fix', mins === 10 ? 10 : 8, { key: weak.key }));
+  if (exam[1]) practice.push(examStep(exam[1]));
   if (errors >= 3) practice.push(() => ex('errors', Math.min(errors, 10)));
   if (fading.length) practice.push(() => ex('refresh', 8, { keys: fading.map((x) => x.key) }));
   if (leeches >= 3) practice.push(() => { const n = Math.min(leeches, 10); return add({ kind: 'leech', n }, n * CARD); });
@@ -83,6 +90,7 @@ export function segInfo(s: Seg): { icon: string; title: string; sub: string } {
     case 'cards': return { icon: '🃏', title: tr('Vokabelkarten'), sub: tr('{n} Karten', { n: s.n }) };
     case 'leech': return { icon: '🧲', title: tr('Problemwörter'), sub: tr('{n} Karten', { n: s.n }) };
     case 'fix': return { icon: '🎯', title: g, sub: tr('Hier hakt es noch') };
+    case 'exam': return { icon: '🎓', title: g, sub: tr('Aus deiner Probeprüfung') };
     case 'errors': return { icon: '🩹', title: tr('Fehlertraining'), sub: tasks };
     case 'refresh': return { icon: '🧠', title: tr('Auffrischen'), sub: (s.keys ?? []).map(topicTitle).join(' · ') };
     case 'review': return { icon: '♻️', title: tr('Wiederholen'), sub: tasks };

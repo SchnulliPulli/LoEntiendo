@@ -5,6 +5,7 @@ import { LevelTabs } from '../components/LevelTabs';
 import { FORMAT, itemsOf, loadExam, setsOf, versionOf, type Exam, type PruebaKey, type Tarea } from '../content/exams/parse';
 import { advice, grade, loadAttempt, newAttempt, nextSet, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
 import { grammarById } from '../content/grammar';
+import { settled } from '../lib/examTopics';
 import { checkText } from '../lib/textcheck';
 import { countWords } from '../lib/normalize';
 import { markup } from './Writing';
@@ -129,7 +130,7 @@ const practise = (id: string) => `/grammatik/${id}?ueben=1&${FROM}`;
 const errors = (n: number) => n === 1 ? tr('1 Fehler') : tr('{n} Fehler', { n });
 /** Übungsvorschläge: erst die Grammatikthemen der falschen Antworten, dann die Fertigkeiten */
 function Suggest({ e, a, parts }: { e: Exam; a: Attempt; parts: ExamPart[] }) {
-  const { mastery } = useProgress();
+  const { mastery, examTopics } = useProgress();
   const adv = advice(a, e);
   const accents = e.pruebas.flatMap((q) => a.keys.includes(q.key) ? q.write : []).flatMap((w) => checkText(a.texts[w.id] ?? '')).filter((x) => x.sure && x.kind === 'akzent').length;
   const topics = adv.topics.map((x) => ({ id: x.id, sub: `${errors(x.n)} · ${x.where.join(', ')}`, n: x.n }));
@@ -138,6 +139,8 @@ function Suggest({ e, a, parts }: { e: Exam; a: Attempt; parts: ExamPart[] }) {
     topics.push({ id, sub: `${errors(accents)} · ✍️ ${tr('Akzente in deinen Texten')}`, n: accents });
     topics.sort((x, y) => y.n - x.n);
   }
+  // auch für Prüfungen, die vor dieser Funktion abgegeben wurden
+  useEffect(() => actions.noteExamTopics(a.at, topics.map(({ id, n }) => ({ id, n }))), [a.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const weak = (k: PruebaKey) => { const x = parts.find((q) => q.key === k); return !!x && x.pts !== null && x.pts / x.max < 0.7; };
   const skills = [
     adv.leer > 1 && { to: `/lesen?niveau=${e.level}&${FROM}`, icon: ICON.leer, title: tr('Lesetexte'), sub: `${errors(adv.leer)} · ${tr('Textverständnis')}` },
@@ -146,12 +149,14 @@ function Suggest({ e, a, parts }: { e: Exam; a: Attempt; parts: ExamPart[] }) {
     weak('hablar') && { to: `/sprechen?${FROM}`, icon: ICON.hablar, title: tr('Sprechen'), sub: tr('nach deiner Selbsteinschätzung') },
   ].filter((x) => !!x);
   if (!topics.length && !skills.length) return null;
-  const row = (x: typeof topics[number]) => { const g = grammarById(x.id)!, done = (mastery?.[`grammar:${x.id}`]?.at ?? 0) > a.at; return (
+  const row = (x: typeof topics[number]) => { const g = grammarById(x.id)!, st = examTopics?.[x.id], done = !!st && settled(st);
+    const state = done ? tr('sitzt') : st?.ok.length ? tr('1 von 2 Tagen geschafft') : (mastery?.[`grammar:${x.id}`]?.at ?? 0) > a.at ? tr('schon geübt') : ''; return (
     <Link key={x.id} className="card row-item" to={practise(x.id)}><span className="emoji">{done ? '✅' : '📖'}</span>
-      <div className="xm-sug"><b>{g.title}</b><div className="muted"><span className="badge">{g.level}</span> {x.sub}{done ? ` · ${tr('seitdem geübt')}` : ''}</div></div><span>›</span></Link>); };
+      <div className="xm-sug"><b>{g.title}</b><div className="muted"><span className="badge">{g.level}</span> {x.sub}{state && ` · ${state}`}</div></div><span>›</span></Link>); };
   return (
     <>
       <h2>{tr('Das solltest du jetzt üben')}</h2>
+      {topics.length > 0 && <p className="muted small">{tr('Die Grammatikthemen kommen auch in deine Tagesrunde, bis du an zwei Tagen mindestens 80 % schaffst.')}</p>}
       <div className="list">
         {topics.slice(0, 4).map(row)}
         {skills.map((x) => <Link key={x.to} className="card row-item" to={x.to}><span className="emoji">{x.icon}</span><div><b>{x.title}</b><div className="muted">{x.sub}</div></div><span>›</span></Link>)}

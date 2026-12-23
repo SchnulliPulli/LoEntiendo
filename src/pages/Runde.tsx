@@ -168,7 +168,7 @@ function Segment({ seg, mins, onDone }: { seg: Seg; mins: RoundMin; onDone: (r: 
       case 'warmup': case 'review': return reviewSet(p, null, seg.n);
       case 'refresh': return reviewSet(p, seg.keys ?? [], seg.n);
       case 'errors': return shuffle(Object.values(p.mistakes).filter((m) => !m.healed)).slice(0, seg.n).map((m) => m.ex);
-      case 'fix': {
+      case 'fix': case 'exam': {
         const base = (kind === 'grammar' ? grammarById(id) : lessonById(id))?.exercises ?? [];
         return drawSet(fullPool(id, base).filter((e) => e.type !== 'speak'), seg.n, [], Math.min(0.45, p.mastery?.[seg.key!]?.m ?? 0.3));
       }
@@ -178,9 +178,10 @@ function Segment({ seg, mins, onDone }: { seg: Seg; mins: RoundMin; onDone: (r: 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const pool = useMemo(() => VOCAB.filter((v) => v.level === levelOf(getState())), []);
-  const [read, setRead] = useState(seg.kind !== 'fix');
+  const [read, setRead] = useState(seg.kind !== 'fix' && seg.kind !== 'exam');
+  const [known] = useState(() => !!getState().grammar[id]);
 
-  if (seg.kind === 'new') return <GrammarTopic id={id} size={seg.n} onDone={onDone} />;
+  if (seg.kind === 'new' || (seg.kind === 'exam' && !known)) return <GrammarTopic id={id} size={seg.n} onDone={onDone} />;
   if (words) return words.length ? <Session auto items={words} pool={pool} onExit={(s) => onDone({ correct: s.ok, total: s.total })} /> : <Empty onDone={onDone} />;
   if (!set.length) return <Empty onDone={onDone} />;
   if (!read) {
@@ -193,9 +194,9 @@ function Segment({ seg, mins, onDone }: { seg: Seg; mins: RoundMin; onDone: (r: 
       </>
     );
   }
-  const [per, plus, skill, source]: [number, number, Skill, string] = seg.kind === 'errors' ? [5, 3, 'grammar', 'Fehlertraining'] : seg.kind === 'listen' ? [5, 3, 'listening', 'Hören'] : seg.kind === 'fix' ? [4, 4, 'grammar', kind === 'grammar' ? 'Grammatik' : 'Lektion'] : [3, seg.kind === 'warmup' ? 4 : 3, 'grammar', 'Wiederholung'];
-  return <ExercisePlayer source={source} exercises={set} grammarIds={seg.kind === 'fix' && kind === 'grammar' ? [id] : undefined}
-    onFinish={({ correct, total }) => { actions.addXp(Math.round(correct * per) + plus, skill); onDone({ correct, total }); }} />;
+  const [per, plus, skill, source]: [number, number, Skill, string] = seg.kind === 'errors' ? [5, 3, 'grammar', 'Fehlertraining'] : seg.kind === 'listen' ? [5, 3, 'listening', 'Hören'] : seg.kind === 'fix' || seg.kind === 'exam' ? [4, 4, 'grammar', kind === 'grammar' ? 'Grammatik' : 'Lektion'] : [3, seg.kind === 'warmup' ? 4 : 3, 'grammar', 'Wiederholung'];
+  return <ExercisePlayer source={source} exercises={set} grammarIds={(seg.kind === 'fix' || seg.kind === 'exam') && kind === 'grammar' ? [id] : undefined}
+    onFinish={({ correct, total }) => { actions.addXp(Math.round(correct * per) + plus, skill); if (kind === 'grammar') actions.practisedExamTopic(id, correct / Math.max(1, total)); onDone({ correct, total }); }} />;
 }
 
 function Empty({ onDone }: { onDone: (r: null) => void }) {

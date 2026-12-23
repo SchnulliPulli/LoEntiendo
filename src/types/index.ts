@@ -246,6 +246,8 @@ export interface Mistake {
   healed?: number; // Zeitpunkt der Heilung
 }
 /** Kompetenzmodell je Thema: Sicherheit m (0–1), Anzahl Antworten n, Stabilität s (Tage bis ~90 % Abrufwahrscheinlichkeit), letzter Zeitpunkt */
+/** Schwaches Thema aus einer Probeprüfung: since = Prüfung, n = Fehler, ok = Tage mit bestandener Übung, last = zuletzt geübt */
+export interface ExamTopic { since: number; n: number; ok: string[]; last?: string }
 export interface Mastery { m: number; n: number; s: number; at: number }
 
 export interface ProgressState {
@@ -274,6 +276,7 @@ export interface ProgressState {
   settings: Settings;
   notes?: Record<string, { t: string; at: number }>; // eigene Eselsbrücken je Vokabel-ID
   calib?: Record<'guess' | 'mid' | 'sure', [number, number]>; // Selbsteinschätzung: [richtig, gesamt]
+  examTopics?: Record<string, ExamTopic>; // Grammatik-ID → offen, bis es sitzt
   exams?: ExamResult[]; // Probeprüfungen, neueste zuerst
   mastery?: Record<string, Mastery>; // Schlüssel wie bei Wiederholungs-Themen: lesson:<id> / grammar:<id>
 }

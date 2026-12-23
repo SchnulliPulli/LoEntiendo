@@ -1,3 +1,4 @@
+import { mergeTopic } from '../examTopics';
 import { migrate } from '../../store';
 import type { ProgressState, SrsCard } from '../../types';
 
@@ -59,6 +60,7 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     ...(a.notes || b.notes ? { notes: mergeMap(a.notes ?? {}, b.notes ?? {}, (x, y) => (y.at > x.at ? y : x)) } : {}),
     ...(a.calib || b.calib ? { calib: mergeCalib(a.calib, b.calib) } : {}),
     ...(a.exams || b.exams ? { exams: [...new Map([...(a.exams ?? []), ...(b.exams ?? [])].map((x) => [x.id, x])).values()].sort((x, y) => y.at - x.at || (x.id < y.id ? -1 : 1)) } : {}),
+    ...(a.examTopics || b.examTopics ? { examTopics: mergeMap(a.examTopics ?? {}, b.examTopics ?? {}, mergeTopic) } : {}),
     mastery: mergeMap(a.mastery ?? {}, b.mastery ?? {}, (x, y) => (y.at > x.at ? y : x)),
     games: mergeMap(a.games ?? {}, b.games ?? {}, (x, y) => ({ best: Math.max(x.best, y.best), plays: Math.max(x.plays, y.plays) })),
     skillXp: Object.fromEntries(skills.map((k) => [k, Math.max(a.skillXp[k], b.skillXp[k])])) as ProgressState['skillXp'],

@@ -1264,8 +1264,12 @@ export const ES: Record<string, string> = {
   "Textverständnis": "comprensión de textos",
   "Hörverständnis": "comprensión auditiva",
   "nach deiner Selbsteinschätzung": "según tu autoevaluación",
-  "seitdem geübt": "ya practicado",
   "Das solltest du jetzt üben": "Lo que deberías practicar ahora",
   "Weitere Themen": "Más temas",
   "Zur Auswertung": "Volver al resultado",
+  "sitzt": "dominado",
+  "1 von 2 Tagen geschafft": "1 de 2 días superado",
+  "schon geübt": "ya practicado",
+  "Aus deiner Probeprüfung": "De tu examen de prueba",
+  "Die Grammatikthemen kommen auch in deine Tagesrunde, bis du an zwei Tagen mindestens 80 % schaffst.": "Los temas de gramática también aparecen en tu ronda diaria hasta que logres al menos un 80 % en dos días.",
 };
