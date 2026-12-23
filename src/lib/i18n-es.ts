@@ -1272,4 +1272,6 @@ export const ES: Record<string, string> = {
   "schon geübt": "ya practicado",
   "Aus deiner Probeprüfung": "De tu examen de prueba",
   "Die Grammatikthemen kommen auch in deine Tagesrunde, bis du an zwei Tagen mindestens 80 % schaffst.": "Los temas de gramática también aparecen en tu ronda diaria hasta que logres al menos un 80 % en dos días.",
+  "Gespräche und Vorträge": "Conversaciones y charlas",
+  "Lesetexte zum Hören": "Textos de lectura para escuchar",
 };

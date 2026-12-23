@@ -3,7 +3,7 @@ import { itemsOf, RATE, type Block, type Exam, type Item, type Prueba, type Tare
 import { begin, needsAudio, remaining, submit, tareaItems, type Attempt } from '../lib/exam';
 import { useImmersive } from '../lib/immersive';
 import { countWords } from '../lib/normalize';
-import { speak, ttsSupported } from '../lib/speech';
+import { speak, spokenLines, ttsSupported } from '../lib/speech';
 import { useProgress } from '../store';
 import { tr } from '../lib/i18n';
 
@@ -11,12 +11,6 @@ const MAX_PLAYS = 2;
 const L = (i: number) => String.fromCharCode(65 + i);
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const keep = (e: MouseEvent) => e.preventDefault(); // Handy-Tastatur bleibt offen
-
-/** Zeile „M: …“ / „H: …“: Frauen- bzw. Männerstimme über die Tonhöhe; lange Zeilen satzweise, sonst bricht Chrome ab */
-const spokenLines = (lines: string[]) => lines.flatMap((l) => {
-  const m = /^([MHN]): (.*)$/.exec(l), who = m?.[1] ?? 'N', text = m?.[2] ?? l;
-  return (text.match(/[^.!?…]+[.!?…]+[»”"]?\s*|[^.!?…]+$/g) ?? [text]).map((t) => ({ t: t.trim(), pitch: who === 'M' ? 1.15 : who === 'H' ? 0.8 : 1 })).filter((x) => x.t);
-});
 
 /** Spielt Hörtexte ab. Zählt erst, wenn wirklich Ton kommt – sonst wären die zwei Versuche ohne Stimme verbraucht. */
 function useClips(rate: number, onHeard: (id: string) => void) {

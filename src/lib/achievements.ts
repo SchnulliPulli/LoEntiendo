@@ -26,7 +26,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'grammar5', icon: '📖', title: 'Grammatikfuchs', desc: '5 Grammatikthemen geübt', test: (p) => n(p.grammar) >= 5 },
   { id: 'verbs50', icon: '🔁', title: 'Verbenprofi', desc: '50 Verbformen trainiert', test: (p) => sumVerbs(p) >= 50 },
   { id: 'verbs300', icon: '⚡', title: 'Konjugations-Blitz', desc: '300 Verbformen trainiert', test: (p) => sumVerbs(p) >= 300 },
-  { id: 'reading1', icon: '📰', title: 'Leseratte', desc: 'Ersten Text gelesen', test: (p) => n(p.reading) >= 1 },
+  { id: 'reading1', icon: '📰', title: 'Leseratte', desc: 'Ersten Text gelesen', test: (p) => Object.keys(p.reading).some((k) => !k.startsWith('h-')) },
   { id: 'writing1', icon: '✍️', title: 'Autor', desc: 'Ersten Text geschrieben', test: (p) => p.writing.length >= 1 },
   { id: 'speak', icon: '🎤', title: 'Sprechen', desc: 'Sprechtraining genutzt', test: (p) => p.skillXp.speaking > 0 },
   { id: 'listen', icon: '🎧', title: 'Gutes Ohr', desc: 'Hörtraining genutzt', test: (p) => p.skillXp.listening > 0 },

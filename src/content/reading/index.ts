@@ -1,5 +1,12 @@
 import type { ReadingText } from '../../types';
 import { MORE_READINGS } from './more';
+import { parseTexts } from './parse';
+import a1 from './texte/a1';
+import a2 from './texte/a2';
+import b1 from './texte/b1';
+import b2 from './texte/b2';
+import c1 from './texte/c1';
+import c2 from './texte/c2';
 
 const BASE_READINGS: ReadingText[] = [
   {
@@ -206,4 +213,9 @@ const BASE_READINGS: ReadingText[] = [
   },
 ];
 
-export const READINGS: ReadingText[] = [...BASE_READINGS, ...MORE_READINGS];
+/** Alle Texte; Hörtexte (Gespräche, Vorträge) erkennt man an `voices` */
+export const READINGS: ReadingText[] = [...BASE_READINGS, ...MORE_READINGS,
+  ...parseTexts('A1', a1), ...parseTexts('A2', a2), ...parseTexts('B1', b1), ...parseTexts('B2', b2), ...parseTexts('C1', c1), ...parseTexts('C2', c2)];
+export const READ_TEXTS = READINGS.filter((r) => !r.voices);
+/** zum Hören: erst die echten Hörtexte, dann die Lesetexte */
+export const LISTEN_TEXTS = [...READINGS.filter((r) => r.voices), ...READ_TEXTS];

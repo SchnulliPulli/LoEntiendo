@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AREA_LABEL, CAN_DO, type Area } from '../content/competences';
 import { CURRICULUM } from '../content/curriculum';
 import { DIALOGUES } from '../content/dialogues';
-import { READINGS } from '../content/reading';
+import { READ_TEXTS, READINGS } from '../content/reading';
 import { WRITING_TASKS } from '../content/writing';
 import { GRAMMAR } from '../content/grammar';
 import { LESSONS } from '../content/lessons';
@@ -21,23 +21,23 @@ const ratio = (done: number, all: number) => (all ? done / all : 0);
 export function coverage(p: ProgressState, l: Level): Record<Area, number> {
   const ls = LESSONS.filter((x) => x.level === l);
   const cur = CURRICULUM.filter((c) => c.level === l);
-  const rs = READINGS.filter((x) => x.level === l);
+  const rs = READ_TEXTS.filter((x) => x.level === l), hs = READINGS.filter((x) => x.level === l && x.voices);
   const ws = WRITING_TASKS.filter((x) => x.level === l);
   const ds = DIALOGUES.filter((x) => x.level === l);
   const written = new Set(p.writing.map((w) => w.taskId));
   const lessonR = ratio(ls.filter((x) => p.lessons[x.id]).length, ls.length);
   return {
-    hoeren: lessonR,
-    lesen: ratio(rs.filter((x) => (p.reading[x.id]?.best ?? 0) >= 50).length, rs.length),
+    hoeren: (ratio(hs.filter((x) => (p.reading[x.id]?.best ?? 0) >= 0.5).length, hs.length) + lessonR) / 2,
+    lesen: ratio(rs.filter((x) => (p.reading[x.id]?.best ?? 0) >= 0.5).length, rs.length),
     sprechen: (ratio(ds.filter((x) => (p.dialogues[x.id]?.best ?? 0) >= 50).length, ds.length) + lessonR) / 2,
     schreiben: ratio(ws.filter((x) => written.has(x.id)).length, ws.length),
-    sprachmittel: ratio(cur.filter((c) => (p.grammar[c.id]?.best ?? 0) >= 60).length, cur.length),
+    sprachmittel: ratio(cur.filter((c) => (p.grammar[c.id]?.best ?? 0) >= 0.6).length, cur.length),
   };
 }
 const status = (r: number): [string, string, string] => (r >= 0.8 ? ['ok', '✓', tr('erreicht')] : r > 0 ? ['part', '◐', tr('in Arbeit')] : ['open', '○', tr('offen')]);
 const grammarAvg = (p: ProgressState, l: Level) => {
   const xs = CURRICULUM.filter((c) => c.level === l).map((c) => p.grammar[c.id]?.best).filter((x): x is number => x !== undefined);
-  return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+  return xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 100) : null;
 };
 
 export default function Progress() {
@@ -115,8 +115,8 @@ function Certificate({ p }: { p: ProgressState }) {
       </tbody></table>
       <h2>{tr('Bearbeitung nach Niveau')}</h2>
       <table><thead><tr><th>{tr('Niveau')}</th><th>{tr('Lektionen')}</th><th>{tr('Grammatikthemen (≥ 60 %)')}</th><th>{tr('Ø Grammatik')}</th><th>{tr('Lesetexte')}</th><th>{tr('Gespräche')}</th></tr></thead><tbody>
-        {LEVELS.map((l) => { const ls = LESSONS.filter((x) => x.level === l); const cur = CURRICULUM.filter((c) => c.level === l); const rs = READINGS.filter((x) => x.level === l); const ds = DIALOGUES.filter((x) => x.level === l); const avg = grammarAvg(p, l); return (
-          <tr key={l}><td><b>{l}</b></td><td>{ls.filter((x) => p.lessons[x.id]).length}/{ls.length}</td><td>{cur.filter((c) => (p.grammar[c.id]?.best ?? 0) >= 60).length}/{cur.length}</td><td>{avg === null ? '—' : `${avg} %`}</td><td>{rs.filter((x) => p.reading[x.id]).length}/{rs.length}</td><td>{ds.filter((x) => p.dialogues[x.id]).length}/{ds.length}</td></tr>
+        {LEVELS.map((l) => { const ls = LESSONS.filter((x) => x.level === l); const cur = CURRICULUM.filter((c) => c.level === l); const rs = READ_TEXTS.filter((x) => x.level === l); const ds = DIALOGUES.filter((x) => x.level === l); const avg = grammarAvg(p, l); return (
+          <tr key={l}><td><b>{l}</b></td><td>{ls.filter((x) => p.lessons[x.id]).length}/{ls.length}</td><td>{cur.filter((c) => (p.grammar[c.id]?.best ?? 0) >= 0.6).length}/{cur.length}</td><td>{avg === null ? '—' : `${avg} %`}</td><td>{rs.filter((x) => p.reading[x.id]).length}/{rs.length}</td><td>{ds.filter((x) => p.dialogues[x.id]).length}/{ds.length}</td></tr>
         ); })}
       </tbody></table>
       <h2>{tr('Kompetenzprofil')} {lv} {tr('(Selbsteinschätzung auf Basis der bearbeiteten Inhalte)')}</h2>

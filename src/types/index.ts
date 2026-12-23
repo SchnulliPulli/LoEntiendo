@@ -145,6 +145,7 @@ export interface ReadingText {
   title: string;
   source?: string;
   paragraphs: string[];
+  voices?: ('M' | 'H')[]; // Hörtext: Stimme je Absatz (Frau / Mann)
   glossary?: Record<string, string>;
   questions: Exercise[];
 }

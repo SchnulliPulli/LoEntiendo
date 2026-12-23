@@ -156,7 +156,8 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     sfx(res);
     if (res === 'wrong') fx('bad'); else fx(c >= 3 && c % 3 === 0 ? 'combo' : 'ok', c >= 3 ? { text: `🔥 ${c}` } : {});
     setFb({ res, shown, slips, calib: cal, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
-    if (track) { if (res === 'wrong') actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
+    // Fragen zu einem Text (rq-) sind ohne den Text nicht lösbar → nicht ins Fehlertraining
+    if (track) { if (res === 'wrong' && !ex.id.startsWith('rq-')) actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
     if (track) actions.recordAnswer(ex.id, cal === 'lucky' ? 'almost' : res); // geraten + richtig = noch nicht gefestigt
     onAnswer?.(ex, res);
   };

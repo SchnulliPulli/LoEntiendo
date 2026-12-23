@@ -31,6 +31,8 @@ describe('Wörter antippen', () => {
     expect(at('las tiendas cierran', 'tiendas').items[0].es).toMatch(/tienda/);
     expect(at('el trabajo', 'trabajo').items[0].de).toBe('Arbeit');
     expect(at('yo trabajo', 'trabajo').items[0].de).toBe('arbeiten');
+    expect(at('Ahora vivo en Granada', 'vivo').items[0].es).toBe('vivir');
+    expect(at('las siete y media', 'media').items[0].es).toBe('medio');
   });
   it('zeigt feste Wendungen, aber keine zufälligen', () => {
     expect(at('Echas de menos a tus amigos', 'Echas').phrase?.de).toBe('vermissen');

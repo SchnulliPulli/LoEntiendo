@@ -13,12 +13,18 @@ const WORD = /([A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*)/;
 export function TapText({ text, gloss, onOpenChange }: { text: string; gloss?: Record<string, string>; onOpenChange?: (open: boolean) => void }) {
   const [at, setAt] = useState<{ el: HTMLElement; i: number } | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
+  // Glossarwörter markieren, auch mehrteilige („diente de león“)
+  const marked = new Set<number>();
+  if (gloss) {
+    const all = text.split('*').flatMap((seg) => seg.split(WORD).filter((_, k) => k % 2)).map((x) => x.toLowerCase());
+    for (const g of Object.keys(gloss)) { const gw = g.toLowerCase().split(' '); all.forEach((_, i) => { if (gw.every((x, j) => all[i + j] === x)) gw.forEach((_x, j) => marked.add(i + j)); }); }
+  }
   const words: string[] = [];
   const parts = text.split('*').map((seg, s) => {
     const nodes = seg.split(WORD).map((t, k) => {
       if (k % 2 === 0) return t;
       const i = words.push(t) - 1;
-      return <span key={k} className={`tw ${at?.i === i ? 'on' : ''} ${gloss?.[t.toLowerCase()] ? 'gl' : ''}`} data-i={i} tabIndex={i === 0 ? 0 : -1}>{t}</span>;
+      return <span key={k} className={`tw ${at?.i === i ? 'on' : ''} ${marked.has(i) ? 'gl' : ''}`} data-i={i} tabIndex={i === 0 ? 0 : -1}>{t}</span>;
     });
     return s % 2 ? <b key={s}>{nodes}</b> : <span key={s}>{nodes}</span>;
   });

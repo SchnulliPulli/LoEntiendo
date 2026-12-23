@@ -1545,6 +1545,168 @@ bailarín,bailarina|der Tänzer, die Tänzerin
 honrado|ehrlich
 marinero|der Seemann
 caserón|das große alte Haus
+lápiz,lápices|Bleistift
+plátano|Banane
+mantequilla|Butter
+biquini|Bikini
+cactus|Kaktus
+revisor|Schaffner
+turrón|Turrón (spanisches Nougat)
+quitanieves|Schneepflug
+panadero|Bäcker
+costura|Nähen; Naht
+tostadora|Toaster
+cremallera|Reißverschluss
+reparación|Reparatur
+pegamento|Klebstoff
+fundido|geschmolzen; durchgebrannt
+veintitrés|dreiundzwanzig
+veintiocho|achtundzwanzig
+veterinario|Tierarzt; Tierärztin (veterinaria)
+camionero|Lkw-Fahrer
+recepción|Rezeption, Empfang
+dentadura|Gebiss
+horrible|schrecklich
+moscada|nur in: nuez moscada (Muskatnuss)
+sordera|Schwerhörigkeit, Taubheit
+corcho|Kork, Korken
+fieltro|Filz
+limonero|Zitronenbaum
+extraordinario|außerordentlich
+tranquilidad|Ruhe, Gelassenheit
+tapado|zugedeckt, verhüllt
+aluminio|Aluminium
+humillante|demütigend
+bodega|Weinkellerei
+centenario|hundertjährig
+etiqueta|Etikett
+vinagre|Essig
+joya|Schmuckstück
+costurera|Schneiderin
+silbato|Trillerpfeife
+instrucción,instrucciones|Anweisung; (Mehrzahl) Anleitung
+batidora|Mixer
+mecha|Docht
+interno|intern
+jarra|Krug
+contable|Buchhalter, Buchhalterin
+clarinete|Klarinette
+aplomo|Selbstsicherheit
+estupidez|Dummheit
+cardiólogo|Kardiologe; Kardiologin (cardióloga)
+megafonía|Lautsprecheranlage
+vacilación,vacilaciones|Zögern, Unsicherheit
+tertuliano|Teilnehmer einer Gesprächsrunde
+abismo|Abgrund
+revelador|aufschlussreich
+reveladora|aufschlussreich
+hierba|Gras; Kraut
+amapola|Mohnblume
+fotografiamos|wir fotografieren
+embelesado|hingerissen
+botánica|Botanik, Pflanzenkunde
+propiedad|Eigenschaft; Eigentum
+dejadez|Nachlässigkeit
+césped|Rasen
+herbicida|Unkrautvernichter
+malva|Malve
+león|Löwe
+treintena|(etwa) dreißig
+mariposa|Schmetterling
+desencaminado|auf dem Holzweg
+distrito|(Stadt-)Bezirk
+pradera|Wiese
+alrededor|ringsherum
+concejal|Stadtrat, Stadträtin
+olfato|Geruchssinn; Gespür
+sinuoso|gewunden
+encuadernación|Buchbinderei; Einband
+anual|jährlich
+despreciable|unerheblich; verachtenswert
+cosido|genäht, geheftet
+hueco|Lücke, Hohlraum
+bolsillo|Hosentasche, Jackentasche
+ladrillo|Ziegelstein
+logopeda|Logopäde, Logopädin
+comarca|Gegend, Landkreis
+cuidador|Pfleger
+cuidadora|Pflegerin
+perfección|Perfektion
+dependiente,dependienta|Verkäufer, Verkäuferin
+disfrazado|verkleidet
+jurista|Jurist, Juristin
+exactamente|genau
+brillantez|Glanz, Brillanz
+finalidad|Zweck
+facultad|Fakultät
+vitrina|Vitrine
+atracción,atracciones|Attraktion; parque de atracciones: Freizeitpark
+castañuela|Kastagnette
+tablao|Flamencobühne
+autorizado|berechtigt
+genuino|echt
+in|nur in: in fraganti (auf frischer Tat)
+fraganti|nur in: in fraganti (auf frischer Tat)
+vagabundeo|Umherstreifen
+constituye|bildet, stellt dar
+aliento|Atem
+vigilante|Aufseher, Aufseherin
+diagonal|diagonal; Diagonale
+deformación|Verformung; deformación profesional: Berufskrankheit
+rincón|Ecke, Winkel
+tapicería|Polsterung
+reputación|Ruf, Ansehen
+amanece|es wird Tag
+doctrina|Lehre
+utilidad|Nutzen
+granja|Bauernhof, Farm
+caracol,caracoles|Schnecke
+desafinado|verstimmt
+clientela|Kundschaft
+escarnio|Hohn
+adjetivo|Adjektiv
+amarillento|gelblich
+infame|abscheulich
+revolución,revoluciones|Revolution
+diligencia|Eifer, Sorgfalt
+finado|Verstorbener
+inconcluso|unvollendet
+molestia|Mühe, Unannehmlichkeit
+teatral|Theater-, theatralisch
+arrepentimiento|Reue
+estrategia|Strategie
+aritmética|Arithmetik, Rechnen
+jactancia|Prahlerei
+provincia|Provinz
+muchacho|Junge, junger Mann
+ferretería|Eisenwarenhandlung
+benévolo|wohlwollend
+benevolencia|Wohlwollen
+ingenio|Witz, Einfallsreichtum
+fila|Reihe
+maceta|Blumentopf
+presidenta|Präsidentin, Vorsitzende
+invasión|Invasion
+convocatoria|Einladung, Einberufung
+desafortunado|unglücklich (gewählt)
+geranio|Geranie
+rellano|Treppenabsatz
+espacio|Platz, Raum
+coeficiente|Koeffizient; Eigentumsanteil
+centímetro|Zentimeter
+precedente|Präzedenzfall
+felpudo|Fußmatte
+empate|Gleichstand, Unentschieden
+estatuto|Satzung
+elemento|Element
+vivos|lebendig
+mediara|dazwischenkam (mediar)
+preexistente|vorher vorhanden
+lástima|Mitleid; es una lástima: es ist schade
+sobreviniera|(plötzlich) überkäme
+cepillo|Bürste
+ligereza|Leichtigkeit
+precavido|vorsichtig
 `;
 
 /** Infinitiv|deutsch|Stammwechsel: Verben, die im Kurs nur in Wendungen oder gar nicht stehen */
@@ -2091,4 +2253,47 @@ aplicar|anwenden, auferlegen
 afeitar|rasieren
 honrar|ehren
 crujir|knarren
+tostar|toasten, rösten|o>ue
+reservar|reservieren
+rebotar|abprallen
+forrar|verkleiden, beziehen
+separar|trennen, auseinanderrücken
+pelear|streiten, kämpfen
+soplar|blasen, ausblasen
+inundar|überfluten
+evaluar|bewerten, beurteilen
+abogar|eintreten (für)
+fotografiar|fotografieren
+segar|mähen|e>ie
+apresurarse|sich beeilen
+versar|handeln (von)
+encoger|schrumpfen, einziehen; encogerse de hombros: mit den Schultern zucken
+coser|nähen
+intrigar|neugierig machen
+acortar|verkürzen
+colonizar|besiedeln, besetzen
+librarse|loswerden, sich befreien
+inclinar|neigen, kippen
+despachar|abfertigen, abtun
+ignorar|nicht wissen; ignorieren
+constituir|bilden, darstellen
+representar|darstellen
+vigilar|bewachen, überwachen
+resistir|standhalten, aushalten
+amanecer|Tag werden
+invocar|anrufen, sich berufen auf
+acudir|kommen, sich wenden (an)
+sentenciar|urteilen
+fugarse|fliehen, ausbüxen
+asentir|zustimmend nicken|e>ie
+rebasar|übersteigen
+colocar|anbringen, hinstellen
+retractarse|widerrufen
+releer|noch einmal lesen
+regentar|führen, betreiben
+figurar|stehen, vorkommen
+tropezar|stolpern|e>ie
+cometer|begehen
+sobrevenir|(plötzlich) überkommen
+apañarse|zurechtkommen
 `;

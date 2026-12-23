@@ -66,6 +66,17 @@ uniq('Curriculum', CURRICULUM.map((c) => c.id));
 uniq('Vokabeln', VOCAB.map((v) => v.id));
 LEVELS.forEach((lvl) => (COURSE[lvl] ?? []).forEach((u) => { const n = VOCAB.filter((v) => v.level === lvl && v.units?.includes(u.n)).length; if (n < (lvl === 'A1' || lvl === 'A2' ? 1 : 40)) err(`Kurs ${lvl} U${u.n}: nur ${n} Wörter`); }));
 uniq('Lesetexte', READINGS.map((r) => r.id));
+// Lese- und Hörtexte: Textstelle steht wörtlich im Text, Glossar kommt vor, Optionen eindeutig und nicht an der Länge zu erkennen
+for (const r of READINGS) {
+  const all = r.paragraphs.join(' ');
+  if (r.voices && r.voices.length !== r.paragraphs.length) err(`${r.id}: Stimmen passen nicht zu den Absätzen`);
+  for (const q of r.questions) if (q.type === 'choice') {
+    if (new Set(q.options).size !== q.options.length || !q.options[q.answer]) err(`${q.id}: Optionen`);
+    const m = /^📖 „(.*)“$/.exec(q.explanation ?? '');
+    if (m && !all.includes(m[1])) err(`${q.id}: Textstelle fehlt im Text: ${m[1]}`);
+  }
+  if (/^(r|h)-/.test(r.id) && r.questions.some((q) => q.explanation)) for (const g of Object.keys(r.glossary ?? {})) if (!all.toLowerCase().includes(g.toLowerCase())) err(`${r.id}: Glossarwort steht nicht wörtlich im Text: ${g}`);
+}
 uniq('Schreibaufgaben', WRITING_TASKS.map((w) => w.id));
 uniq('Einstufung', PLACEMENT.map((q) => q.id));
 
@@ -126,4 +137,4 @@ for (const lvl of LEVELS) for (let set = 1; set <= setsOf(lvl); set++) {
 if (Math.max(...pos) > pos.reduce((a, b) => a + b, 0) * 0.45) err(`Prüfungen: Lösungen häufen sich auf einer Stelle (${pos})`);
 
 if (errors.length) { console.error(errors.map((e) => '✗ ' + e).join('\n')); process.exit(1); }
-console.log(`✓ Inhalte OK – ${LESSONS.length} Lektionen, ${GRAMMAR.length}/${CURRICULUM.length} Grammatikthemen, ${VOCAB.length} Vokabeln (${VOCAB.filter((v) => v.example).length} mit Beispielsatz), ${READINGS.length} Lesetexte, ${WRITING_TASKS.length} Schreibaufgaben, ${allEx.length} Übungen, ${examItems} Prüfungsfragen.`);
+console.log(`✓ Inhalte OK – ${LESSONS.length} Lektionen, ${GRAMMAR.length}/${CURRICULUM.length} Grammatikthemen, ${VOCAB.length} Vokabeln (${VOCAB.filter((v) => v.example).length} mit Beispielsatz), ${READINGS.filter((r) => !r.voices).length} Lesetexte, ${READINGS.filter((r) => r.voices).length} Hörtexte, ${WRITING_TASKS.length} Schreibaufgaben, ${allEx.length} Übungen, ${examItems} Prüfungsfragen.`);

@@ -1,15 +1,15 @@
 import '../content/vocab/examples';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
 import { LESSONS } from '../content/lessons';
-import { READINGS } from '../content/reading';
+import { LISTEN_TEXTS } from '../content/reading';
 import { VOCAB } from '../content/vocab';
 import { shuffle } from '../lib/normalize';
 import { uniqBy } from '../lib/twins';
-import { speak, ttsSupported } from '../lib/speech';
+import { playText, speak, ttsSupported } from '../lib/speech';
 import { actions, useProgress, useStartLevel } from '../store';
 import type { Exercise, Level, ReadingText } from '../types';
 import { TapText } from '../components/TapText';
@@ -67,7 +67,7 @@ function Training() {
 
 // ---------- Hörtexte: Lesetexte nur hören, dann Fragen ----------
 function Texts() {
-  const { settings } = useProgress();
+  const p = useProgress(), { settings } = p;
   const [lvl, setLvl] = useState<Level | 'all'>(useStartLevel());
   const [cur, setCur] = useState<ReadingText | null>(null);
   const [rate, setRate] = useState(0.9);
@@ -76,18 +76,15 @@ function Texts() {
   const [plays, setPlays] = useState(0);
   const [quiz, setQuiz] = useState(false);
   const [res, setRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
-  const stop = useRef(false);
-  useEffect(() => () => { stop.current = true; window.speechSynthesis?.cancel(); }, []);
-  const playFrom = (i: number) => {
-    if (!cur || i >= cur.paragraphs.length) { setPlaying(-1); return; }
-    stop.current = false; setPlaying(i);
-    speak(cur.paragraphs[i], { ...settings, ttsRate: rate }, () => { if (!stop.current) playFrom(i + 1); });
-  };
-  const halt = () => { stop.current = true; window.speechSynthesis?.cancel(); setPlaying(-1); };
+  const stop = useRef<() => void>(() => {});
+  useEffect(() => () => stop.current(), []);
+  const playFrom = (i: number) => { if (!cur) return; stop.current(); stop.current = playText(cur, { ...settings, ttsRate: rate }, i, setPlaying); };
+  const halt = () => { stop.current(); setPlaying(-1); };
+  const face = (r: ReadingText, i: number) => r.voices && new Set(r.voices).size > 1 ? (r.voices[i] === 'M' ? '👩 ' : '👨 ') : '';
 
   if (cur) {
     if (res) return <Result {...res} backTo="/hoeren" backLabel="Weitere Texte" onRetry={() => { setRes(null); setQuiz(false); }} />;
-    if (quiz) return <ExercisePlayer source="Hören" exercises={cur.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 7) + 4; actions.addXp(xp, 'listening'); setRes({ correct, total, xp }); }} />;
+    if (quiz) return <ExercisePlayer source="Hören" exercises={cur.questions} onFinish={({ correct, total }) => { const xp = Math.round(correct * 7) + 4; actions.addXp(xp, 'listening'); if (cur.voices) actions.finishReading(cur.id, correct / total); setRes({ correct, total, xp }); }} />;
     return (
       <>
         <p><button className="chip" onClick={() => { halt(); setCur(null); }}>{tr('← Texte')}</button></p>
@@ -98,21 +95,23 @@ function Texts() {
             {playing < 0 ? <button className="btn primary" onClick={() => { setPlays(plays + 1); playFrom(0); }}>{tr('▶ Text abspielen')}</button> : <button className="btn" onClick={halt}>{tr('⏹ Stopp')}</button>}
             {[0.7, 0.9, 1.1].map((r) => <button key={r} className={`chip ${rate === r ? 'on' : ''}`} onClick={() => setRate(r)}>{r === 0.7 ? tr('🐢 langsam') : r === 0.9 ? tr('normal') : tr('🐇 schnell')}</button>)}
           </div>
-          {playing >= 0 && <p className="muted">{tr('Absatz')} {playing + 1} / {cur.paragraphs.length}</p>}
+          {playing >= 0 && <p className="muted">{cur.voices ? `🔊 ${playing + 1} / ${cur.paragraphs.length}` : `${tr('Absatz')} ${playing + 1} / ${cur.paragraphs.length}`}</p>}
         </div>
         <div className="row"><button className="btn primary" onClick={() => { halt(); setQuiz(true); }}>{tr('Fragen beantworten')}</button>
           <button className="btn" onClick={() => setShow(!show)}>{show ? tr('Text verbergen') : tr('Transkript zeigen')}</button></div>
-        {show && <div className="card reading">{cur.paragraphs.map((t, i) => <p key={i} className={playing === i ? 'reading-now' : ''}><button type="button" className="icon-btn" onClick={() => { halt(); playFrom(i); }} aria-label={tr('Ab hier abspielen')}>▶</button> <TapText text={t} gloss={cur.glossary} /></p>)}</div>}
+        {show && <div className="card reading">{cur.paragraphs.map((t, i) => <p key={i} className={playing === i ? 'reading-now' : ''}><button type="button" className="icon-btn" onClick={() => { halt(); playFrom(i); }} aria-label={tr('Ab hier abspielen')}>▶</button> {face(cur, i)}<TapText text={t} gloss={cur.glossary} /></p>)}</div>}
       </>
     );
   }
   return (
     <>
       <LevelTabs all value={lvl} onChange={setLvl} />
-      <div className="list">{READINGS.filter((r) => lvl === 'all' || r.level === lvl).map((r) => (
-        <button key={r.id} className="card row-item" onClick={() => { setCur(r); setPlays(0); setShow(false); }}>
-          <span className="badge">{r.level}</span><div><b>🎧 {r.title}</b><div className="muted">ca. {Math.ceil(r.paragraphs.join(' ').split(/\s+/).length / 130)} {tr('Min. ·')} {r.questions.length} {tr('Fragen')}</div></div><span>›</span></button>
-      ))}</div>
+      {[true, false].map((real) => { const rs = LISTEN_TEXTS.filter((r) => !!r.voices === real && (lvl === 'all' || r.level === lvl)); return <Fragment key={String(real)}>
+        <h3>{real ? tr('Gespräche und Vorträge') : tr('Lesetexte zum Hören')}</h3>
+        <div className="list">{rs.map((r) => (
+          <button key={r.id} className="card row-item" onClick={() => { setCur(r); setPlays(0); setShow(false); setQuiz(false); setRes(null); }}>
+            <span className="badge">{r.level}</span><div><b>{real ? (new Set(r.voices).size > 1 ? '💬' : '🎙️') : '📖'} {r.title}</b><div className="muted">ca. {Math.ceil(r.paragraphs.join(' ').split(/\s+/).length / 130)} {tr('Min. ·')} {r.questions.length} {tr('Fragen')}{real && p.reading[r.id] ? ` · ${Math.round(p.reading[r.id].best * 100)} %` : ''}</div></div><span>›</span></button>
+        ))}</div></Fragment>; })}
     </>
   );
 }

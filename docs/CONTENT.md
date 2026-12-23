@@ -32,6 +32,8 @@ Größere Listen: CSV → JSON konvertieren (Skript folgt) und per `import` einb
 
 ## Lesetexte, Schreibaufgaben, Einstufungstest
 `reading/`, `writing/`, `placement/` – Beispiele in den jeweiligen `index.ts`.
+
+Neue Lese- und Hörtexte stehen als Kurzschrift in `reading/texte/<niveau>.ts` (Aufbau: Kopf von `reading/parse.ts`). `r-` = Lesetext (auch unter „Hören“), `h-` = Hörtext mit Frauen- und Männerstimme (nur unter „Hören“). Zu jeder Frage gehört mit `>` die Textstelle; `validate:content` prüft, dass sie wörtlich im Text steht. Ids nie ändern, Fragen nur anhängen.
 Eigene **Audiodateien**: in `public/audio/` ablegen und bei `listen`-Übungen `audio: './audio/datei.mp3'` setzen.
 
 ## Qualitätsregeln

@@ -68,3 +68,25 @@ export function listen(
   r.start();
   return () => r.stop();
 }
+
+const PITCH: Record<string, number> = { M: 1.15, H: 0.8 };
+/** satzweise – lange Texte bricht Chrome sonst mittendrin ab */
+const sentences = (s: string) => (s.match(/[^.!?…]+[.!?…]+[»”"]?\s*|[^.!?…]+$/g) ?? [s]).map((t) => t.trim()).filter((t) => /[\p{L}\p{N}]/u.test(t));
+/** Zeile „M: …“ / „H: …“: Frauen- bzw. Männerstimme über die Tonhöhe */
+export const spokenLines = (lines: string[]) => lines.flatMap((l) => {
+  const m = /^([MHN]): (.*)$/.exec(l);
+  return sentences(m?.[2] ?? l).map((t) => ({ t, pitch: PITCH[m?.[1] ?? ''] ?? 1 }));
+});
+/** Liest Absätze ab `from` vor; onAt(-1) am Ende. Gibt eine Funktion zum Abbrechen zurück. */
+export function playText(text: { paragraphs: string[]; voices?: ('M' | 'H')[] }, s: Parameters<typeof speak>[1], from: number, onAt: (i: number) => void) {
+  const parts = text.paragraphs.flatMap((p, i) => i < from ? [] : sentences(p).map((t) => ({ t, i, pitch: text.voices ? PITCH[text.voices[i]] : undefined })));
+  let live = true, wait = 0;
+  const step = (k: number) => {
+    if (!live) return;
+    if (k >= parts.length) { onAt(-1); return; }
+    if (k === 0 || parts[k].i !== parts[k - 1].i) onAt(parts[k].i);
+    speak(parts[k].t, s, () => { if (live) wait = window.setTimeout(() => step(k + 1), parts[k + 1]?.i === parts[k].i ? 60 : 300); }, { pitch: parts[k].pitch });
+  };
+  step(0);
+  return () => { live = false; window.clearTimeout(wait); if (ttsSupported()) window.speechSynthesis.cancel(); };
+}
